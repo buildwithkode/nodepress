@@ -241,6 +241,10 @@
           "label": "Marke",
           "description": "Name, Logo und Farben"
         },
+        "consent": {
+          "label": "Cookie-Einwilligung",
+          "description": "Cookie-Banner, Google Analytics und Tag Manager"
+        },
         "server_settings": {
           "label": "Servereinstellungen",
           "description": "E-Mail, Speicher und Suche"

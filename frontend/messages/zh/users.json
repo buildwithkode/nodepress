@@ -241,6 +241,10 @@
           "label": "品牌",
           "description": "名称、Logo 和颜色"
         },
+        "consent": {
+          "label": "Cookie 同意",
+          "description": "Cookie 横幅、Google Analytics 和 Tag Manager"
+        },
         "server_settings": {
           "label": "服务器设置",
           "description": "邮件、存储和搜索"

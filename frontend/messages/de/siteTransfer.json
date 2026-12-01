@@ -52,6 +52,7 @@
     "brand": "Marke und Design",
     "settings": "E-Mail- und Speichereinstellungen",
     "seo": "SEO-Einstellungen",
+    "consent": "Cookie-Einwilligung",
     "roles": "Eigene Rollen",
     "permissions": "Berechtigungen",
     "roleAccess": "Modulzugriff",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# neuer Webhook bleibt} other {# neue Webhooks bleiben}} ausgeschaltet, bis Sie ein Signatur-Secret setzen und sie einschalten.",
     "formHeaders": "Bei {count, plural, one {# Formular-Webhook-Aktion} other {# Formular-Webhook-Aktionen}} müssen die Header erneut eingegeben werden.",
     "mediaLinks": "Medienlinks ändern sich: {list}.",
-    "defaultLocale": "Die Hauptsprache wird zu {list}."
+    "defaultLocale": "Die Hauptsprache wird zu {list}.",
+    "consentScript": "Die Cookie-Einwilligung ist an: Fügen Sie das Banner-Tag auf den Seiten der neuen Website ein (Einstellungen → Cookie-Einwilligung)."
   }
 }

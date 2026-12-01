@@ -1,0 +1,97 @@
+{
+  "title": "Cookie-Einwilligung",
+  "subtitle": "Ein Cookie-Banner für Ihre Website. Google Analytics, Tag Manager und Ihre anderen Skripte laden erst, wenn Besucher zustimmen.",
+  "toasts": {
+    "loadFailed": "Cookie-Einstellungen konnten nicht geladen werden",
+    "saved": "Cookie-Einstellungen gespeichert",
+    "saveFailed": "Cookie-Einstellungen konnten nicht gespeichert werden",
+    "renewed": "Alle Besucher werden erneut gefragt",
+    "renewFailed": "Antworten konnten nicht zurückgesetzt werden"
+  },
+  "site": {
+    "title": "Auf Ihrer Website",
+    "description": "Fügen Sie das Tag auf jeder Seite vor anderen Skripten ein. Änderungen erreichen Besucher innerhalb von 5 Minuten.",
+    "on": "An",
+    "off": "Aus",
+    "tag": "Tag für jede Seite",
+    "tagHint": "In Next.js im Root-Layout einfügen. Entfernen Sie von Hand eingefügten Google-Analytics- oder Tag-Manager-Code: Das Banner lädt sie jetzt.",
+    "link": "Link „Cookie-Einstellungen“",
+    "linkText": "Cookie-Einstellungen",
+    "linkHint": "In den Footer setzen, damit Besucher ihre Wahl ändern können. Jedes Element mit data-np-consent-open funktioniert.",
+    "preview": "Banner-Vorschau",
+    "previewSaved": "Die Vorschau zeigt die gespeicherten Einstellungen.",
+    "version": "Version {version}",
+    "renew": "Alle erneut fragen",
+    "renewTitle": "Alle Besucher erneut fragen?",
+    "renewDescription": "Bisherige Antworten zählen nicht mehr, und jeder Besucher sieht das Banner beim nächsten Besuch. Tun Sie das, wenn Sie neues Tracking hinzufügen oder Ihre Cookie-Richtlinie ändern.",
+    "renewConfirm": "Erneut fragen"
+  },
+  "google": {
+    "title": "Google Analytics und Tag Manager",
+    "description": "Leer lassen, was Sie nicht nutzen.",
+    "ga": "Google-Analytics-Mess-ID",
+    "gaHint": "Lädt, nachdem der Besucher Statistik erlaubt hat.",
+    "gaInvalid": "Verwenden Sie die Mess-ID, z. B. G-ABC123XYZ.",
+    "gtm": "Google-Tag-Manager-Container-ID",
+    "gtmHint": "Lädt, nachdem der Besucher Statistik oder Marketing erlaubt hat. Richten Sie die Tags darin so ein, dass sie die Einwilligung beachten.",
+    "gtmInvalid": "Verwenden Sie die Container-ID, z. B. GTM-ABC1234.",
+    "consentMode": "Google Consent Mode",
+    "consentModeHint": "Teilt Google-Tags mit, was der Besucher erlaubt hat (abgelehnt, bis er wählt). Für Google Ads im EWR erforderlich.",
+    "none": "Keine Google-ID: Das Banner steuert nur die Skripte unten und die auf Ihren Seiten."
+  },
+  "categories": {
+    "title": "Cookie-Kategorien",
+    "description": "Was Besucher erlauben können. Zeigen Sie nur die, die Ihre Website nutzt.",
+    "necessary": "Notwendig",
+    "necessaryHint": "Immer aktiv und nicht abwählbar.",
+    "analytics": "Statistik",
+    "analyticsHint": "Besuchsstatistiken, etwa Google Analytics.",
+    "marketing": "Marketing",
+    "marketingHint": "Werbung und Kampagnen-Tracking, etwa Google Ads oder das Meta-Pixel.",
+    "preferences": "Präferenzen",
+    "preferencesHint": "Einstellungen wie Sprache oder Region merken."
+  },
+  "banner": {
+    "title": "Banner",
+    "description": "Wo es erscheint und was es sagt.",
+    "position": "Position",
+    "policyUrl": "Seite zur Cookie-Richtlinie",
+    "policyUrlHint": "Ein Pfad auf Ihrer Website wie /privacy oder eine vollständige Adresse. Wird im Banner verlinkt.",
+    "policyUrlInvalid": "Verwenden Sie einen Pfad mit / oder eine Adresse mit https://",
+    "wording": "Texte",
+    "wordingHint": "Das Banner wählt die Sprache nach dem html-lang-Attribut der Seite. Leere Felder nutzen die Texte der Standardsprache, dann den grauen Text.",
+    "positions": {
+      "bottom": "Leiste unten",
+      "bottom-left": "Box unten links",
+      "center": "Fenster in der Mitte (sperrt die Seite bis zur Antwort)"
+    }
+  },
+  "texts": {
+    "title": "Überschrift",
+    "message": "Text",
+    "acceptAll": "Schaltfläche Akzeptieren",
+    "rejectAll": "Schaltfläche Ablehnen",
+    "customize": "Schaltfläche Anpassen",
+    "save": "Schaltfläche Speichern",
+    "policyLink": "Link zur Richtlinie",
+    "necessaryLabel": "Notwendig: Name",
+    "necessaryDescription": "Notwendig: Beschreibung",
+    "analyticsLabel": "Statistik: Name",
+    "analyticsDescription": "Statistik: Beschreibung",
+    "marketingLabel": "Marketing: Name",
+    "marketingDescription": "Marketing: Beschreibung",
+    "preferencesLabel": "Präferenzen: Name",
+    "preferencesDescription": "Präferenzen: Beschreibung"
+  },
+  "scripts": {
+    "title": "Weitere Skripte",
+    "description": "Laden, nachdem der Besucher ihre Kategorie erlaubt hat. Ändern Sie Skripte, die schon in Ihren Seiten stehen, stattdessen zu <code>type=\"text/plain\" data-np-consent=\"analytics\"</code>.",
+    "empty": "Keine.",
+    "name": "Name",
+    "src": "Skript-Adresse",
+    "category": "Kategorie",
+    "invalid": "Geben Sie einen Namen und eine Adresse mit https:// an",
+    "add": "Skript hinzufügen"
+  },
+  "unsaved": "Ungespeicherte Änderungen"
+}

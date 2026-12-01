@@ -458,6 +458,8 @@ model Setting {
   storage       Json?
   // SEO defaults (seo/seo-settings.ts): website address, default share image, title template, X handle.
   seo           Json?
+  // Cookie consent banner + Google Analytics / Tag Manager (consent/consent-settings.ts).
+  consent       Json?
   updatedAt     DateTime @updatedAt
 
   @@map("settings")

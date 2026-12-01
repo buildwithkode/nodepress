@@ -52,6 +52,7 @@
     "brand": "Brand and theme",
     "settings": "Email and storage settings",
     "seo": "SEO settings",
+    "consent": "Cookie consent",
     "roles": "Custom roles",
     "permissions": "Permissions",
     "roleAccess": "Module access",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# new webhook stays} other {# new webhooks stay}} switched off until you set a signing secret and turn {count, plural, one {it} other {them}} on.",
     "formHeaders": "{count, plural, one {# form webhook action needs its} other {# form webhook actions need their}} headers entered again.",
     "mediaLinks": "Media links will change: {list}.",
-    "defaultLocale": "The main language will change to {list}."
+    "defaultLocale": "The main language will change to {list}.",
+    "consentScript": "Cookie consent is on: put the banner tag on the new site's pages (Settings → Cookie consent)."
   }
 }

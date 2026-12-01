@@ -50,6 +50,7 @@ export const CORE_MODULES: AccessModuleDef[] = [
   { key: 'plugins', label: 'Plugins', description: 'Turn plugins on and off and change their settings', defaults: none },
   { key: 'import', label: 'Import', description: 'WordPress import', defaults: none },
   { key: 'brand', label: 'Brand', description: 'Name, logo and colours', defaults: none },
+  { key: 'consent', label: 'Cookie consent', description: 'Cookie banner, Google Analytics and Tag Manager', defaults: none },
   { key: 'server_settings', label: 'Server settings', description: 'Email, storage and search', defaults: none },
 ];
 

@@ -241,6 +241,10 @@
           "label": "Marca",
           "description": "Nome, logotipo e cores"
         },
+        "consent": {
+          "label": "Consentimento de cookies",
+          "description": "Banner de cookies, Google Analytics e Tag Manager"
+        },
         "server_settings": {
           "label": "Configurações do servidor",
           "description": "E-mail, armazenamento e busca"

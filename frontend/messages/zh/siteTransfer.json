@@ -52,6 +52,7 @@
     "brand": "品牌和主题",
     "settings": "邮件和存储设置",
     "seo": "SEO 设置",
+    "consent": "Cookie 同意",
     "roles": "自定义角色",
     "permissions": "权限",
     "roleAccess": "模块访问权限",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count} 个新 Webhook 保持关闭，直到你设置签名密钥并开启。",
     "formHeaders": "{count} 个表单 Webhook 操作需要重新输入请求头。",
     "mediaLinks": "媒体链接将更改：{list}。",
-    "defaultLocale": "主要语言将更改为 {list}。"
+    "defaultLocale": "主要语言将更改为 {list}。",
+    "consentScript": "Cookie 同意已开启：请把横幅标签放到新网站的页面上（设置 → Cookie 同意）。"
   }
 }

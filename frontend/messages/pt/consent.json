@@ -1,0 +1,97 @@
+{
+  "title": "Consentimento de cookies",
+  "subtitle": "Um banner de cookies para o seu site. Google Analytics, Tag Manager e seus outros scripts só carregam depois que os visitantes permitem.",
+  "toasts": {
+    "loadFailed": "Não foi possível carregar as configurações de cookies",
+    "saved": "Configurações de cookies salvas",
+    "saveFailed": "Não foi possível salvar as configurações de cookies",
+    "renewed": "Todos os visitantes serão perguntados de novo",
+    "renewFailed": "Não foi possível redefinir as respostas"
+  },
+  "site": {
+    "title": "No seu site",
+    "description": "Coloque a tag em todas as páginas, antes de outros scripts. As mudanças chegam aos visitantes em até 5 minutos.",
+    "on": "Ligado",
+    "off": "Desligado",
+    "tag": "Tag para todas as páginas",
+    "tagHint": "No Next.js, adicione-a ao layout raiz. Remova o código do Google Analytics ou Tag Manager que você adicionou à mão: agora o banner os carrega.",
+    "link": "Link “Configurações de cookies”",
+    "linkText": "Configurações de cookies",
+    "linkHint": "Coloque-o no rodapé para que os visitantes possam mudar de ideia. Qualquer elemento com data-np-consent-open funciona.",
+    "preview": "Prévia do banner",
+    "previewSaved": "A prévia mostra as configurações salvas.",
+    "version": "Versão {version}",
+    "renew": "Perguntar a todos de novo",
+    "renewTitle": "Perguntar de novo a cada visitante?",
+    "renewDescription": "As respostas dadas até agora deixam de valer e cada visitante verá o banner na próxima visita. Faça isso quando adicionar um novo tipo de rastreamento ou mudar sua política de cookies.",
+    "renewConfirm": "Perguntar de novo"
+  },
+  "google": {
+    "title": "Google Analytics e Tag Manager",
+    "description": "Deixe vazio o que você não usa.",
+    "ga": "ID de medição do Google Analytics",
+    "gaHint": "Carrega depois que o visitante permite Análise.",
+    "gaInvalid": "Use o ID de medição, ex. G-ABC123XYZ.",
+    "gtm": "ID do contêiner do Google Tag Manager",
+    "gtmHint": "Carrega depois que o visitante permite Análise ou Marketing. Configure as tags nele para respeitar o consentimento.",
+    "gtmInvalid": "Use o ID do contêiner, ex. GTM-ABC1234.",
+    "consentMode": "Google Consent Mode",
+    "consentModeHint": "Informa às tags do Google o que o visitante permitiu (negado até ele escolher). Obrigatório para o Google Ads no EEE.",
+    "none": "Nenhum ID do Google: o banner só controla os scripts abaixo e os das suas páginas."
+  },
+  "categories": {
+    "title": "Categorias de cookies",
+    "description": "O que os visitantes podem permitir. Mostre só as que o seu site usa.",
+    "necessary": "Necessários",
+    "necessaryHint": "Sempre ativos e não podem ser recusados.",
+    "analytics": "Análise",
+    "analyticsHint": "Estatísticas de visitas, como o Google Analytics.",
+    "marketing": "Marketing",
+    "marketingHint": "Anúncios e rastreamento de campanhas, como o Google Ads ou o pixel da Meta.",
+    "preferences": "Preferências",
+    "preferencesHint": "Lembrar configurações como idioma ou região."
+  },
+  "banner": {
+    "title": "Banner",
+    "description": "Onde aparece e o que diz.",
+    "position": "Posição",
+    "policyUrl": "Página da política de cookies",
+    "policyUrlHint": "Um caminho no seu site, como /privacy, ou um endereço completo. Fica linkado no banner.",
+    "policyUrlInvalid": "Use um caminho começando com / ou um endereço começando com https://",
+    "wording": "Textos",
+    "wordingHint": "O banner escolhe o idioma pelo atributo html lang da página. Campos vazios usam os textos do idioma padrão e depois o texto em cinza.",
+    "positions": {
+      "bottom": "Barra embaixo",
+      "bottom-left": "Caixa no canto inferior esquerdo",
+      "center": "Janela no centro (bloqueia a página até a resposta)"
+    }
+  },
+  "texts": {
+    "title": "Título",
+    "message": "Mensagem",
+    "acceptAll": "Botão Aceitar",
+    "rejectAll": "Botão Recusar",
+    "customize": "Botão Personalizar",
+    "save": "Botão Salvar",
+    "policyLink": "Link da política",
+    "necessaryLabel": "Necessários: nome",
+    "necessaryDescription": "Necessários: descrição",
+    "analyticsLabel": "Análise: nome",
+    "analyticsDescription": "Análise: descrição",
+    "marketingLabel": "Marketing: nome",
+    "marketingDescription": "Marketing: descrição",
+    "preferencesLabel": "Preferências: nome",
+    "preferencesDescription": "Preferências: descrição"
+  },
+  "scripts": {
+    "title": "Outros scripts",
+    "description": "Carregados depois que o visitante permite a categoria deles. Para scripts que já estão nas suas páginas, mude-os para <code>type=\"text/plain\" data-np-consent=\"analytics\"</code>.",
+    "empty": "Nenhum.",
+    "name": "Nome",
+    "src": "Endereço do script",
+    "category": "Categoria",
+    "invalid": "Dê um nome e um endereço começando com https://",
+    "add": "Adicionar script"
+  },
+  "unsaved": "Alterações não salvas"
+}

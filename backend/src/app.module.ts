@@ -29,6 +29,7 @@ import { AiModule } from './ai/ai.module';
 import { SearchModule } from './search/search.module';
 import { ServerSettingsModule } from './server-settings/server-settings.module';
 import { SeoModule } from './seo/seo.module';
+import { ConsentModule } from './consent/consent.module';
 import { ImporterModule } from './importer/importer.module';
 import { RedirectsModule } from './redirects/redirects.module';
 import { SiteTransferModule } from './site-transfer/site-transfer.module';
@@ -132,6 +133,7 @@ import { LocalesModule } from './locales/locales.module';
     SearchModule,       // Global — optional external search (SEARCH_DRIVER=meilisearch)
     ServerSettingsModule, // Email + storage set up from the admin
     SeoModule,          // GET /sitemap.xml and GET /robots.txt
+    ConsentModule,      // Cookie banner script — GET /api/consent/script.js
     ImporterModule,     // WordPress (WXR) import — POST /api/import/wordpress
     RedirectsModule,    // Global — redirects manager + GET /redirects/resolve (auto 301 on slug change)
     SiteTransferModule, // Whole-site export / import — GET /api/site/export, POST /api/site/import

@@ -134,6 +134,7 @@ src/
   users/                   # User CRUD (admin only)
   health/                  # GET /api/health — DB connectivity check
   seo/                     # GET /api/sitemap.xml + GET /api/robots.txt
+  consent/                 # Cookie banner: Setting.consent, public /api/consent/script.js (consent-script.ts bannerMain is sent via toString — browser-only code, no imports), Google Consent Mode v2, GA/GTM/scripts gated by category
   scheduler/               # Cron jobs — auto-publishes entries when publishAt passes, weekly pruning
   releases/                # Content releases — batches of publish/unpublish/archive applied in one transaction, now or on a schedule (own @Cron)
   templates/               # Starter templates (blog/agency/docs) — starter-templates.ts data + apply via ContentTypeService/EntriesService

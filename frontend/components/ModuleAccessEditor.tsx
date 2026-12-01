@@ -31,7 +31,7 @@ const GROUPS: Array<[string, string[]]> = [
   ['content', ['content', 'option_lists', 'media', 'forms', 'releases', 'redirects', 'seo']],
   ['structure', ['content_model', 'languages']],
   ['team', ['users', 'api_keys', 'webhooks', 'jobs', 'audit_log', 'plugins']],
-  ['settings', ['import', 'brand', 'server_settings']],
+  ['settings', ['import', 'brand', 'consent', 'server_settings']],
 ];
 
 /** Edit on these is close to admin — say so next to them. */

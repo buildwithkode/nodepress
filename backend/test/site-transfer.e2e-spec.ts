@@ -349,6 +349,10 @@ describe('Site export / import (e2e)', () => {
         websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved',
         defaultImage: `${process.env.APP_URL}/uploads/og.png`,
       }).expect(200);
+      await request(server).put('/api/consent/settings').set(auth).send({
+        enabled: true, googleAnalyticsId: 'G-MOVED1234', texts: { en: { title: 'Cookies here' } },
+      }).expect(200);
+      await request(server).post('/api/consent/renew').set(auth).expect(201);
       await prisma.role.create({ data: { name: 'reviewer', label: 'Reviewer', baseRole: 'editor' } });
       await prisma.roleAccess.create({ data: { role: 'reviewer', module: 'media', level: 'view' } });
       await prisma.permission.create({ data: { role: 'reviewer', contentType: 'post', actions: ['read'] } });
@@ -377,6 +381,9 @@ describe('Site export / import (e2e)', () => {
       expect(full.settings.mail).toEqual({ host: 'smtp.example.test', port: 587, secure: false, user: 'mailer', from: null });
       expect(full.brand.brandName).toBe('Moved Site');
       expect(full.seo).toEqual({ websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved', defaultImage: `${process.env.APP_URL}/uploads/og.png` });
+      // The version stays with each site: it counts the answers given there.
+      expect(full.consent).toMatchObject({ enabled: true, googleAnalyticsId: 'G-MOVED1234', texts: { en: { title: 'Cookies here' } } });
+      expect(full.consent.version).toBeUndefined();
       expect(full.mediaFolders).toEqual([['photos'], ['photos', '2026']]);
       expect(full.media[0]).toMatchObject({ filename: 'a.png', folder: ['photos', '2026'] });
       expect(full.formSubmissions[0].files[0]).toMatchObject({ id: 'file-1', data: png });
@@ -435,6 +442,7 @@ describe('Site export / import (e2e)', () => {
       await wipeContent();
       await prisma.setting.update({ where: { id: 1 }, data: { brandName: 'NodePress', mail: Prisma.DbNull } });
       await request(server).put('/api/seo/settings').set(auth).send({ websiteUrl: null, titleTemplate: null, twitterSite: null, defaultImage: null }).expect(200);
+      await prisma.setting.update({ where: { id: 1 }, data: { consent: Prisma.DbNull } });
       const file = { ...full, siteUrl: 'http://old.example.test', seo: { ...full.seo, defaultImage: 'http://old.example.test/uploads/og.png' }, media: full.media.map((m: any) => ({ ...m, url: 'http://old.example.test/uploads/a.png' })) };
 
       const dry = await request(server).post('/api/site/import?dryRun=true').set(auth).send(file).expect(201);
@@ -442,7 +450,7 @@ describe('Site export / import (e2e)', () => {
       expect(dry.body.extras.users.toCreate).toBe(1);
       expect(dry.body.extras.media.toCreate).toBe(1);
       const codes = dry.body.notes.map((n: any) => n.code);
-      expect(codes).toEqual(expect.arrayContaining(['usersSetPassword', 'secretsLeftOut', 'webhooksOff', 'mediaLinks', 'mediaMissing']));
+      expect(codes).toEqual(expect.arrayContaining(['consentScript', 'usersSetPassword', 'secretsLeftOut', 'webhooksOff', 'mediaLinks', 'mediaMissing']));
       expect(await prisma.user.count()).toBe(1);
 
       const res = await request(server).post('/api/site/import').set(auth).send(file).expect(201);
@@ -462,6 +470,7 @@ describe('Site export / import (e2e)', () => {
       const setting = await prisma.setting.findUniqueOrThrow({ where: { id: 1 } });
       expect(setting.brandName).toBe('Moved Site');
       expect(setting.seo).toEqual({ websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved', defaultImage: `${process.env.APP_URL}/uploads/og.png` });
+      expect(setting.consent).toMatchObject({ enabled: true, version: 1, googleAnalyticsId: 'G-MOVED1234', texts: { en: { title: 'Cookies here' } } });
       expect((setting.mail as any).pass).toBeNull();
       const hook = await prisma.webhook.findFirstOrThrow();
       expect(hook).toMatchObject({ enabled: false, secret: null });

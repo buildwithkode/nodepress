@@ -99,7 +99,7 @@ const TOPICS: { title: string; pages: [string, string][] }[] = [
   { title: 'Managing content', pages: [
     ['Pages', 'content/entries'], ['Versions', 'content/versions'], ['Releases', 'content/releases'],
     ['Languages', 'content/languages'], ['Media', 'content/media'], ['Live preview', 'content/live-preview'],
-    ['SEO', 'content/seo'], ['Redirects', 'content/redirects'], ['Forms', 'content/forms'],
+    ['SEO', 'content/seo'], ['Cookie consent', 'content/cookie-consent'], ['Redirects', 'content/redirects'], ['Forms', 'content/forms'],
     ['Starter templates', 'content/templates'], ['Site export and import', 'content/site-export'], ['AI assistance', 'content/ai'],
   ] },
   { title: 'APIs', pages: [
@@ -289,6 +289,7 @@ export default function DocsPage() {
               <Endpoint method="POST" path="/graphql" desc="GraphQL, with typed queries for every public content type" />
               <Endpoint method="GET" path="/api/openapi.json" desc="OpenAPI document of the content API (Swagger UI at /api/docs/content)" />
               <Endpoint method="GET" path="/api/seo/head?type={type}&slug={slug}" desc="Everything for a page's <head>: title, description, canonical, Open Graph, X card, hreflang and JSON-LD" />
+              <Endpoint method="GET" path="/api/consent/script.js" desc="Cookie banner for your website: add it to every page; Google Analytics, Tag Manager and other scripts wait for consent" />
             </div>
             <CodeBlock code={`curl -X POST "${baseUrl}/api/{type}" \\
   -H "X-API-Key: np_…" \\

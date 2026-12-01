@@ -41,6 +41,7 @@ const PATH_MODULES: Array<[string, string]> = [
   ['/users/roles', ADMIN_ONLY],
   ['/users', 'users'],
   ['/brand', 'brand'],
+  ['/consent', 'consent'],
   ['/languages', 'languages'],
   ['/server-settings', 'server_settings'],
   ['/import', 'import'],

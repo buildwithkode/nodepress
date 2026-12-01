@@ -52,6 +52,7 @@
     "brand": "Marca e tema",
     "settings": "Definições de e-mail e armazenamento",
     "seo": "Configurações de SEO",
+    "consent": "Consentimento de cookies",
     "roles": "Funções personalizadas",
     "permissions": "Permissões",
     "roleAccess": "Acesso a módulos",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# novo webhook fica desligado} other {# novos webhooks ficam desligados}} até definir um segredo de assinatura e os ligar.",
     "formHeaders": "{count, plural, one {# ação de webhook de formulário precisa} other {# ações de webhook de formulário precisam}} que os cabeçalhos sejam introduzidos de novo.",
     "mediaLinks": "Os links de multimédia vão mudar: {list}.",
-    "defaultLocale": "O idioma principal passará a ser {list}."
+    "defaultLocale": "O idioma principal passará a ser {list}.",
+    "consentScript": "O consentimento de cookies está ligado: coloque a tag do banner nas páginas do novo site (Configurações → Consentimento de cookies)."
   }
 }

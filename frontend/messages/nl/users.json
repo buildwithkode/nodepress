@@ -241,6 +241,10 @@
           "label": "Merk",
           "description": "Naam, logo en kleuren"
         },
+        "consent": {
+          "label": "Cookietoestemming",
+          "description": "Cookiebanner, Google Analytics en Tag Manager"
+        },
         "server_settings": {
           "label": "Serverinstellingen",
           "description": "E-mail, opslag en zoeken"

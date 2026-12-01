@@ -1,0 +1,97 @@
+{
+  "title": "Cookie 同意",
+  "subtitle": "为你的网站提供 Cookie 横幅。Google Analytics、Tag Manager 和其他脚本只有在访客同意后才会加载。",
+  "toasts": {
+    "loadFailed": "无法加载 Cookie 设置",
+    "saved": "Cookie 设置已保存",
+    "saveFailed": "无法保存 Cookie 设置",
+    "renewed": "所有访客都会被重新询问",
+    "renewFailed": "无法重置回答"
+  },
+  "site": {
+    "title": "在你的网站上",
+    "description": "把标签放在每个页面中、其他脚本之前。更改会在 5 分钟内生效。",
+    "on": "开启",
+    "off": "关闭",
+    "tag": "每个页面的标签",
+    "tagHint": "在 Next.js 中把它加到根布局。删除你手动添加的 Google Analytics 或 Tag Manager 代码：现在由横幅加载它们。",
+    "link": "“Cookie 设置”链接",
+    "linkText": "Cookie 设置",
+    "linkHint": "放在页脚，方便访客更改选择。任何带 data-np-consent-open 的元素都可以。",
+    "preview": "预览横幅",
+    "previewSaved": "预览显示的是已保存的设置。",
+    "version": "版本 {version}",
+    "renew": "重新询问所有人",
+    "renewTitle": "重新询问每位访客？",
+    "renewDescription": "之前的回答将不再有效，每位访客下次访问时都会看到横幅。新增一种跟踪方式或修改 Cookie 政策时请这样做。",
+    "renewConfirm": "重新询问"
+  },
+  "google": {
+    "title": "Google Analytics 和 Tag Manager",
+    "description": "不用的留空即可。",
+    "ga": "Google Analytics 衡量 ID",
+    "gaHint": "访客允许“分析”后加载。",
+    "gaInvalid": "请使用衡量 ID，例如 G-ABC123XYZ。",
+    "gtm": "Google Tag Manager 容器 ID",
+    "gtmHint": "访客允许“分析”或“营销”后加载。请把其中的代码设置为遵守同意结果。",
+    "gtmInvalid": "请使用容器 ID，例如 GTM-ABC1234。",
+    "consentMode": "Google 同意模式",
+    "consentModeHint": "告诉 Google 代码访客允许了什么（选择前一律拒绝）。在欧洲经济区使用 Google Ads 必须开启。",
+    "none": "未设置 Google ID：横幅只管理下面的脚本和你页面中的脚本。"
+  },
+  "categories": {
+    "title": "Cookie 类别",
+    "description": "访客可以允许的内容。只显示你网站用到的类别。",
+    "necessary": "必要",
+    "necessaryHint": "始终开启，无法拒绝。",
+    "analytics": "分析",
+    "analyticsHint": "访问统计，例如 Google Analytics。",
+    "marketing": "营销",
+    "marketingHint": "广告和活动跟踪，例如 Google Ads 或 Meta 像素。",
+    "preferences": "偏好",
+    "preferencesHint": "记住语言或地区等设置。"
+  },
+  "banner": {
+    "title": "横幅",
+    "description": "显示位置和内容。",
+    "position": "位置",
+    "policyUrl": "Cookie 政策页面",
+    "policyUrlHint": "网站上的路径（如 /privacy）或完整地址。横幅中会链接到它。",
+    "policyUrlInvalid": "请使用以 / 开头的路径或以 https:// 开头的地址",
+    "wording": "文案",
+    "wordingHint": "横幅根据页面的 html lang 属性选择语言。留空的字段使用默认语言的文案，其次使用灰色文字。",
+    "positions": {
+      "bottom": "底部横条",
+      "bottom-left": "左下角卡片",
+      "center": "居中窗口（回答前页面无法操作）"
+    }
+  },
+  "texts": {
+    "title": "标题",
+    "message": "说明",
+    "acceptAll": "“接受”按钮",
+    "rejectAll": "“拒绝”按钮",
+    "customize": "“自定义”按钮",
+    "save": "“保存”按钮",
+    "policyLink": "政策链接",
+    "necessaryLabel": "必要：名称",
+    "necessaryDescription": "必要：说明",
+    "analyticsLabel": "分析：名称",
+    "analyticsDescription": "分析：说明",
+    "marketingLabel": "营销：名称",
+    "marketingDescription": "营销：说明",
+    "preferencesLabel": "偏好：名称",
+    "preferencesDescription": "偏好：说明"
+  },
+  "scripts": {
+    "title": "其他脚本",
+    "description": "访客允许其类别后加载。已经写在页面中的脚本，请改为 <code>type=\"text/plain\" data-np-consent=\"analytics\"</code>。",
+    "empty": "无。",
+    "name": "名称",
+    "src": "脚本地址",
+    "category": "类别",
+    "invalid": "请填写名称和以 https:// 开头的地址",
+    "add": "添加脚本"
+  },
+  "unsaved": "有未保存的更改"
+}

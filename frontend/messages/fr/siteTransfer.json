@@ -52,6 +52,7 @@
     "brand": "Marque et thème",
     "settings": "Réglages e-mail et stockage",
     "seo": "Réglages SEO",
+    "consent": "Consentement aux cookies",
     "roles": "Rôles personnalisés",
     "permissions": "Permissions",
     "roleAccess": "Accès aux modules",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# nouveau webhook reste désactivé} other {# nouveaux webhooks restent désactivés}} jusqu’à ce que vous définissiez un secret de signature et l’activiez.",
     "formHeaders": "{count, plural, one {# action webhook de formulaire doit} other {# actions webhook de formulaire doivent}} recevoir à nouveau ses en-têtes.",
     "mediaLinks": "Les liens des médias vont changer : {list}.",
-    "defaultLocale": "La langue principale deviendra {list}."
+    "defaultLocale": "La langue principale deviendra {list}.",
+    "consentScript": "Le consentement aux cookies est activé : placez la balise de la bannière sur les pages du nouveau site (Réglages → Consentement aux cookies)."
   }
 }

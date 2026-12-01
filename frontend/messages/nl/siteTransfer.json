@@ -52,6 +52,7 @@
     "brand": "Merk en thema",
     "settings": "E-mail- en opslaginstellingen",
     "seo": "SEO-instellingen",
+    "consent": "Cookietoestemming",
     "roles": "Aangepaste rollen",
     "permissions": "Rechten",
     "roleAccess": "Moduletoegang",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# nieuwe webhook blijft} other {# nieuwe webhooks blijven}} uit tot je een ondertekeningsgeheim instelt en ze aanzet.",
     "formHeaders": "Bij {count, plural, one {# formulierwebhookactie} other {# formulierwebhookacties}} moeten de headers opnieuw worden ingevoerd.",
     "mediaLinks": "Medialinks veranderen: {list}.",
-    "defaultLocale": "De hoofdtaal wordt {list}."
+    "defaultLocale": "De hoofdtaal wordt {list}.",
+    "consentScript": "Cookietoestemming staat aan: zet de banner-tag op de pagina’s van de nieuwe site (Instellingen → Cookietoestemming)."
   }
 }

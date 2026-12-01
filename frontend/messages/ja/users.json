@@ -241,6 +241,10 @@
           "label": "ブランド",
           "description": "名前、ロゴ、色"
         },
+        "consent": {
+          "label": "Cookie の同意",
+          "description": "Cookie バナー、Google Analytics、Tag Manager"
+        },
         "server_settings": {
           "label": "サーバー設定",
           "description": "メール、ストレージ、検索"

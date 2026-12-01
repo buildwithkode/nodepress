@@ -1,0 +1,97 @@
+{
+  "title": "Consentement aux cookies",
+  "subtitle": "Une bannière de cookies pour votre site. Google Analytics, Tag Manager et vos autres scripts ne se chargent qu’après l’accord des visiteurs.",
+  "toasts": {
+    "loadFailed": "Impossible de charger les réglages des cookies",
+    "saved": "Réglages des cookies enregistrés",
+    "saveFailed": "Impossible d’enregistrer les réglages des cookies",
+    "renewed": "Chaque visiteur sera de nouveau sollicité",
+    "renewFailed": "Impossible de réinitialiser les réponses"
+  },
+  "site": {
+    "title": "Sur votre site",
+    "description": "Placez la balise sur chaque page, avant les autres scripts. Les changements atteignent les visiteurs en 5 minutes.",
+    "on": "Activée",
+    "off": "Désactivée",
+    "tag": "Balise pour chaque page",
+    "tagHint": "Dans Next.js, ajoutez-la au layout racine. Retirez le code Google Analytics ou Tag Manager ajouté à la main : la bannière les charge désormais.",
+    "link": "Lien « Paramètres des cookies »",
+    "linkText": "Paramètres des cookies",
+    "linkHint": "Mettez-le dans le pied de page pour que les visiteurs puissent changer d’avis. Tout élément avec data-np-consent-open fonctionne.",
+    "preview": "Aperçu de la bannière",
+    "previewSaved": "L’aperçu montre les réglages enregistrés.",
+    "version": "Version {version}",
+    "renew": "Redemander à tous",
+    "renewTitle": "Redemander à chaque visiteur ?",
+    "renewDescription": "Les réponses données jusqu’ici ne comptent plus et chaque visiteur verra la bannière à sa prochaine visite. Faites-le quand vous ajoutez un nouveau suivi ou modifiez votre politique de cookies.",
+    "renewConfirm": "Redemander"
+  },
+  "google": {
+    "title": "Google Analytics et Tag Manager",
+    "description": "Laissez vide ce que vous n’utilisez pas.",
+    "ga": "ID de mesure Google Analytics",
+    "gaHint": "Se charge après que le visiteur a autorisé Analyse.",
+    "gaInvalid": "Utilisez l’ID de mesure, par ex. G-ABC123XYZ.",
+    "gtm": "ID de conteneur Google Tag Manager",
+    "gtmHint": "Se charge après que le visiteur a autorisé Analyse ou Marketing. Configurez ses balises pour respecter le consentement.",
+    "gtmInvalid": "Utilisez l’ID de conteneur, par ex. GTM-ABC1234.",
+    "consentMode": "Google Consent Mode",
+    "consentModeHint": "Indique aux balises Google ce que le visiteur a autorisé (refusé tant qu’il n’a pas choisi). Obligatoire pour Google Ads dans l’EEE.",
+    "none": "Aucun ID Google : la bannière ne gère que les scripts ci-dessous et ceux de vos pages."
+  },
+  "categories": {
+    "title": "Catégories de cookies",
+    "description": "Ce que les visiteurs peuvent autoriser. N’affichez que celles que votre site utilise.",
+    "necessary": "Nécessaires",
+    "necessaryHint": "Toujours actifs, ne peuvent pas être refusés.",
+    "analytics": "Analyse",
+    "analyticsHint": "Statistiques de visite, comme Google Analytics.",
+    "marketing": "Marketing",
+    "marketingHint": "Publicité et suivi des campagnes, comme Google Ads ou le pixel Meta.",
+    "preferences": "Préférences",
+    "preferencesHint": "Mémoriser des réglages comme la langue ou la région."
+  },
+  "banner": {
+    "title": "Bannière",
+    "description": "Où elle s’affiche et ce qu’elle dit.",
+    "position": "Position",
+    "policyUrl": "Page de politique de cookies",
+    "policyUrlHint": "Un chemin sur votre site, comme /privacy, ou une adresse complète. Lié depuis la bannière.",
+    "policyUrlInvalid": "Utilisez un chemin commençant par / ou une adresse commençant par https://",
+    "wording": "Textes",
+    "wordingHint": "La bannière choisit la langue d’après l’attribut html lang de la page. Les champs vides reprennent les textes de la langue par défaut, puis le texte grisé.",
+    "positions": {
+      "bottom": "Barre en bas",
+      "bottom-left": "Encadré en bas à gauche",
+      "center": "Fenêtre au centre (bloque la page jusqu’à la réponse)"
+    }
+  },
+  "texts": {
+    "title": "Titre",
+    "message": "Message",
+    "acceptAll": "Bouton Accepter",
+    "rejectAll": "Bouton Refuser",
+    "customize": "Bouton Personnaliser",
+    "save": "Bouton Enregistrer",
+    "policyLink": "Lien vers la politique",
+    "necessaryLabel": "Nécessaires : nom",
+    "necessaryDescription": "Nécessaires : description",
+    "analyticsLabel": "Analyse : nom",
+    "analyticsDescription": "Analyse : description",
+    "marketingLabel": "Marketing : nom",
+    "marketingDescription": "Marketing : description",
+    "preferencesLabel": "Préférences : nom",
+    "preferencesDescription": "Préférences : description"
+  },
+  "scripts": {
+    "title": "Autres scripts",
+    "description": "Chargés après que le visiteur a autorisé leur catégorie. Pour les scripts déjà dans vos pages, changez-les plutôt en <code>type=\"text/plain\" data-np-consent=\"analytics\"</code>.",
+    "empty": "Aucun.",
+    "name": "Nom",
+    "src": "Adresse du script",
+    "category": "Catégorie",
+    "invalid": "Indiquez un nom et une adresse commençant par https://",
+    "add": "Ajouter un script"
+  },
+  "unsaved": "Modifications non enregistrées"
+}

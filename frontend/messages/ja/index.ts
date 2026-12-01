@@ -21,5 +21,6 @@ import preview from './preview.json';
 import choiceLists from './choiceLists.json';
 import siteTransfer from './siteTransfer.json';
 import seo from './seo.json';
+import consent from './consent.json';
 
-export default { common, nav, auth, dashboard, contentTypes, entries, entryEditor, releases, media, forms, users, developer, settings, errors, roles, components, importer, redirects, preview, choiceLists, siteTransfer, seo };
+export default { common, nav, auth, dashboard, contentTypes, entries, entryEditor, releases, media, forms, users, developer, settings, errors, roles, components, importer, redirects, preview, choiceLists, siteTransfer, seo, consent };

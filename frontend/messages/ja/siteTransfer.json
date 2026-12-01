@@ -52,6 +52,7 @@
     "brand": "ブランドとテーマ",
     "settings": "メールとストレージの設定",
     "seo": "SEO 設定",
+    "consent": "Cookie の同意",
     "roles": "カスタムロール",
     "permissions": "権限",
     "roleAccess": "モジュールアクセス",
@@ -78,6 +79,7 @@
     "webhooksOff": "新しい Webhook {count} 件は、署名シークレットを設定してオンにするまでオフのままです。",
     "formHeaders": "フォーム Webhook アクション {count} 件のヘッダーを再入力する必要があります。",
     "mediaLinks": "メディアリンクが変わります: {list}。",
-    "defaultLocale": "メイン言語が {list} に変わります。"
+    "defaultLocale": "メイン言語が {list} に変わります。",
+    "consentScript": "Cookie の同意がオンです。新しいサイトのページにバナーのタグを設置してください（設定 → Cookie の同意）。"
   }
 }

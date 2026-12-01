@@ -16,6 +16,7 @@ import { BASE_ROLES, isBuiltInRole } from '../roles/roles.constants';
 import { ServerSettingsService } from '../server-settings/server-settings.service';
 import { rewriteBaseUrl } from './site-bundle';
 import { SeoSettingsService, normalizeSeoSettings, EMPTY_SEO_SETTINGS } from '../seo/seo-settings';
+import { ConsentSettingsService, normalizeConsentSettings, DEFAULT_CONSENT } from '../consent/consent-settings';
 
 export interface ExtraCounts { total: number; toCreate: number; toUpdate: number; toSkip: number }
 export interface ExtraWritten { created: number; updated: number; skipped: number }
@@ -23,7 +24,7 @@ export interface ExtraWritten { created: number; updated: number; skipped: numbe
 export interface ExtraNote { code: string; count?: number; list?: string; message: string }
 
 export const EXTRA_SECTIONS = [
-  'brand', 'settings', 'seo', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
+  'brand', 'settings', 'seo', 'consent', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
   'plugins', 'pluginPackages', 'releases', 'formSubmissions', 'entryVersions', 'schemaVersions', 'auditLog',
 ] as const;
 export type ExtraSection = (typeof EXTRA_SECTIONS)[number];
@@ -80,11 +81,12 @@ export class SiteExtrasService {
     private readonly components: ComponentsService,
     private readonly cache: AppCacheService,
     private readonly seo: SeoSettingsService,
+    private readonly consent: ConsentSettingsService,
   ) {}
 
   async export() {
     // Independent reads run side by side (see SiteTransferService.export).
-    const [users, b, folders, media, packages, installed, releases, forms, submissions, versions, types, schemaVersions, components, audit, settings, roles, permissions, roleAccess, seo] = await Promise.all([
+    const [users, b, folders, media, packages, installed, releases, forms, submissions, versions, types, schemaVersions, components, audit, settings, roles, permissions, roleAccess, seo, consent] = await Promise.all([
       this.prisma.user.findMany({ orderBy: { id: 'asc' }, select: { id: true, email: true, name: true, role: true, createdAt: true } }),
       this.brand.get(),
       this.prisma.mediaFolder.findMany({ select: { id: true, name: true, parentId: true } }),
@@ -107,6 +109,7 @@ export class SiteExtrasService {
       this.prisma.permission.findMany({ orderBy: [{ role: 'asc' }, { contentType: 'asc' }], select: { role: true, contentType: true, actions: true } }),
       this.prisma.roleAccess.findMany({ orderBy: [{ role: 'asc' }, { module: 'asc' }], select: { role: true, module: true, level: true } }),
       this.seo.context().then((c) => c.settings),
+      this.consent.get().then(({ version, ...rest }) => rest),
     ]);
     const emailOf = new Map(users.map((u) => [u.id, u.email]));
     const by = (id: number | null) => (id == null ? null : emailOf.get(id) ?? null);
@@ -127,6 +130,7 @@ export class SiteExtrasService {
       brand: { brandName: b.brandName, brandLogoUrl: b.brandLogoUrl, brandColor: b.brandColor, buttonColor: b.buttonColor, inputColor: b.inputColor },
       settings,
       seo,
+      consent,
       roles,
       permissions,
       roleAccess,
@@ -209,6 +213,25 @@ export class SiteExtrasService {
         } else c.toSkip = 1;
       } catch (err: any) {
         bad('seo', err?.response?.message ?? err.message);
+      }
+    }
+
+    // ── Cookie consent (banner, Google IDs, scripts); this site keeps its own version ──
+    if (bundle.consent !== undefined && bundle.consent !== null) {
+      try {
+        const { version: _ignored, ...incoming } = isObject(bundle.consent) ? bundle.consent : ({} as any);
+        normalizeConsentSettings(incoming, DEFAULT_CONSENT);
+        const current = await this.consent.get();
+        const c = section('consent');
+        c.total = 1;
+        const untouched = JSON.stringify({ ...current, version: 1 }) === JSON.stringify(DEFAULT_CONSENT);
+        if (overwrite || untouched) {
+          c.toUpdate = 1;
+          steps.push(['consent', async () => { await this.consent.replace(incoming); }]);
+        } else c.toSkip = 1;
+        if (incoming.enabled === true) notes.push({ code: 'consentScript', message: 'Cookie consent is on: include the banner script on the new site (Settings → Cookie consent shows the tag).' });
+      } catch (err: any) {
+        bad('consent', err?.response?.message ?? err.message);
       }
     }
 

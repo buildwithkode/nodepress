@@ -1,0 +1,97 @@
+{
+  "title": "Cookie consent",
+  "subtitle": "A cookie banner for your website. Google Analytics, Tag Manager and your other scripts load only after visitors allow them.",
+  "toasts": {
+    "loadFailed": "Couldn't load the cookie settings",
+    "saved": "Cookie settings saved",
+    "saveFailed": "Couldn't save the cookie settings",
+    "renewed": "Every visitor will be asked again",
+    "renewFailed": "Couldn't reset the answers"
+  },
+  "site": {
+    "title": "On your website",
+    "description": "Put the tag on every page, before other scripts. Changes reach visitors within 5 minutes.",
+    "on": "On",
+    "off": "Off",
+    "tag": "Tag for every page",
+    "tagHint": "In Next.js, add it to the root layout. Remove any Google Analytics or Tag Manager code you added by hand: the banner loads them now.",
+    "link": "\"Cookie settings\" link",
+    "linkText": "Cookie settings",
+    "linkHint": "Put it in your footer so visitors can change their mind. Any element with data-np-consent-open works.",
+    "preview": "Preview banner",
+    "previewSaved": "The preview shows the saved settings.",
+    "version": "Version {version}",
+    "renew": "Ask everyone again",
+    "renewTitle": "Ask every visitor again?",
+    "renewDescription": "Answers given so far stop counting, and every visitor sees the banner on their next visit. Do this when you add a new kind of tracking or change your cookie policy.",
+    "renewConfirm": "Ask again"
+  },
+  "google": {
+    "title": "Google Analytics and Tag Manager",
+    "description": "Leave empty what you don't use.",
+    "ga": "Google Analytics measurement ID",
+    "gaHint": "Loads after the visitor allows Analytics.",
+    "gaInvalid": "Use the measurement ID, such as G-ABC123XYZ.",
+    "gtm": "Google Tag Manager container ID",
+    "gtmHint": "Loads after the visitor allows Analytics or Marketing. Set the tags in it to respect consent.",
+    "gtmInvalid": "Use the container ID, such as GTM-ABC1234.",
+    "consentMode": "Google Consent Mode",
+    "consentModeHint": "Tells Google tags what the visitor allowed (denied until they choose). Required for Google Ads in the EEA.",
+    "none": "No Google ID set: the banner only manages the scripts below and the ones on your pages."
+  },
+  "categories": {
+    "title": "Cookie categories",
+    "description": "What visitors can allow. Show only the ones your site uses.",
+    "necessary": "Necessary",
+    "necessaryHint": "Always on and can't be refused.",
+    "analytics": "Analytics",
+    "analyticsHint": "Visit statistics, such as Google Analytics.",
+    "marketing": "Marketing",
+    "marketingHint": "Ads and campaign tracking, such as Google Ads or the Meta pixel.",
+    "preferences": "Preferences",
+    "preferencesHint": "Remembering settings such as language or region."
+  },
+  "banner": {
+    "title": "Banner",
+    "description": "Where it shows and what it says.",
+    "position": "Position",
+    "positions": {
+      "bottom": "Bar at the bottom",
+      "bottom-left": "Box in the bottom-left corner",
+      "center": "Window in the middle (blocks the page until answered)"
+    },
+    "policyUrl": "Cookie policy page",
+    "policyUrlHint": "A path on your site, such as /privacy, or a full address. Linked from the banner.",
+    "policyUrlInvalid": "Use a path starting with / or an address starting with https://",
+    "wording": "Wording",
+    "wordingHint": "The banner picks the language from the page's html lang attribute. Empty boxes use the default language's wording, then the text shown in grey."
+  },
+  "texts": {
+    "title": "Heading",
+    "message": "Message",
+    "acceptAll": "Accept button",
+    "rejectAll": "Reject button",
+    "customize": "Customize button",
+    "save": "Save button",
+    "policyLink": "Policy link",
+    "necessaryLabel": "Necessary: name",
+    "necessaryDescription": "Necessary: description",
+    "analyticsLabel": "Analytics: name",
+    "analyticsDescription": "Analytics: description",
+    "marketingLabel": "Marketing: name",
+    "marketingDescription": "Marketing: description",
+    "preferencesLabel": "Preferences: name",
+    "preferencesDescription": "Preferences: description"
+  },
+  "scripts": {
+    "title": "Other scripts",
+    "description": "Loaded after the visitor allows their category. For scripts already in your pages, change them to <code>type=\"text/plain\" data-np-consent=\"analytics\"</code> instead.",
+    "empty": "None.",
+    "name": "Name",
+    "src": "Script address",
+    "category": "Category",
+    "invalid": "Give it a name and an address starting with https://",
+    "add": "Add script"
+  },
+  "unsaved": "Unsaved changes"
+}

@@ -15,7 +15,7 @@ type Written = { created: number; updated: number; skipped: number };
 type Note = { code: string; count?: number; list?: string; message: string };
 /** The order the extra sections are listed in. */
 const EXTRA_SECTIONS = [
-  'brand', 'settings', 'seo', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
+  'brand', 'settings', 'seo', 'consent', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
   'plugins', 'pluginPackages', 'releases', 'formSubmissions', 'entryVersions', 'schemaVersions', 'auditLog',
 ] as const;
 type Preview = {

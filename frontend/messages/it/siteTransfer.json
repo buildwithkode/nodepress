@@ -52,6 +52,7 @@
     "brand": "Marchio e tema",
     "settings": "Impostazioni email e archiviazione",
     "seo": "Impostazioni SEO",
+    "consent": "Consenso ai cookie",
     "roles": "Ruoli personalizzati",
     "permissions": "Permessi",
     "roleAccess": "Accesso ai moduli",
@@ -78,6 +79,7 @@
     "webhooksOff": "{count, plural, one {# nuovo webhook resta disattivato} other {# nuovi webhook restano disattivati}} finché non imposti un segreto di firma e li attivi.",
     "formHeaders": "Per {count, plural, one {# azione webhook di modulo} other {# azioni webhook di modulo}} vanno inserite di nuovo le intestazioni.",
     "mediaLinks": "I link dei media cambieranno: {list}.",
-    "defaultLocale": "La lingua principale diventerà {list}."
+    "defaultLocale": "La lingua principale diventerà {list}.",
+    "consentScript": "Il consenso ai cookie è attivo: inserisci il tag del banner nelle pagine del nuovo sito (Impostazioni → Consenso ai cookie)."
   }
 }

@@ -1,0 +1,97 @@
+{
+  "title": "Cookie の同意",
+  "subtitle": "ウェブサイト用の Cookie バナーです。Google Analytics、Tag Manager、その他のスクリプトは訪問者が許可した後にだけ読み込まれます。",
+  "toasts": {
+    "loadFailed": "Cookie 設定を読み込めませんでした",
+    "saved": "Cookie 設定を保存しました",
+    "saveFailed": "Cookie 設定を保存できませんでした",
+    "renewed": "すべての訪問者にもう一度確認します",
+    "renewFailed": "回答をリセットできませんでした"
+  },
+  "site": {
+    "title": "ウェブサイトへの設置",
+    "description": "すべてのページの、他のスクリプトより前にタグを置いてください。変更は 5 分以内に訪問者に反映されます。",
+    "on": "オン",
+    "off": "オフ",
+    "tag": "全ページ用のタグ",
+    "tagHint": "Next.js ではルートレイアウトに追加します。手動で追加した Google Analytics や Tag Manager のコードは削除してください。今後はバナーが読み込みます。",
+    "link": "「Cookie 設定」リンク",
+    "linkText": "Cookie 設定",
+    "linkHint": "訪問者が選択を変更できるようフッターに置いてください。data-np-consent-open を持つ要素なら何でも使えます。",
+    "preview": "バナーをプレビュー",
+    "previewSaved": "プレビューには保存済みの設定が表示されます。",
+    "version": "バージョン {version}",
+    "renew": "全員にもう一度確認",
+    "renewTitle": "すべての訪問者にもう一度確認しますか？",
+    "renewDescription": "これまでの回答は無効になり、すべての訪問者が次回の訪問時にバナーを見ます。新しい種類のトラッキングを追加したときや Cookie ポリシーを変更したときに行ってください。",
+    "renewConfirm": "もう一度確認"
+  },
+  "google": {
+    "title": "Google Analytics と Tag Manager",
+    "description": "使わないものは空欄のままにします。",
+    "ga": "Google Analytics 測定 ID",
+    "gaHint": "訪問者が「分析」を許可した後に読み込まれます。",
+    "gaInvalid": "G-ABC123XYZ のような測定 ID を入力してください。",
+    "gtm": "Google Tag Manager コンテナ ID",
+    "gtmHint": "訪問者が「分析」または「マーケティング」を許可した後に読み込まれます。コンテナ内のタグは同意に従うよう設定してください。",
+    "gtmInvalid": "GTM-ABC1234 のようなコンテナ ID を入力してください。",
+    "consentMode": "Google 同意モード",
+    "consentModeHint": "訪問者が許可した内容を Google タグに伝えます（選択するまでは拒否）。EEA で Google 広告を使う場合は必須です。",
+    "none": "Google ID が未設定です。バナーは下のスクリプトとページ内のスクリプトだけを管理します。"
+  },
+  "categories": {
+    "title": "Cookie のカテゴリ",
+    "description": "訪問者が許可できる項目です。サイトで使うものだけを表示してください。",
+    "necessary": "必須",
+    "necessaryHint": "常にオンで、拒否できません。",
+    "analytics": "分析",
+    "analyticsHint": "Google Analytics などのアクセス統計。",
+    "marketing": "マーケティング",
+    "marketingHint": "Google 広告や Meta ピクセルなどの広告・キャンペーン計測。",
+    "preferences": "設定",
+    "preferencesHint": "言語や地域などの設定を記憶します。"
+  },
+  "banner": {
+    "title": "バナー",
+    "description": "表示位置と表示内容。",
+    "position": "位置",
+    "policyUrl": "Cookie ポリシーのページ",
+    "policyUrlHint": "/privacy のようなサイト内のパス、または完全なアドレス。バナーからリンクされます。",
+    "policyUrlInvalid": "/ で始まるパスか https:// で始まるアドレスを入力してください",
+    "wording": "文言",
+    "wordingHint": "バナーはページの html lang 属性から言語を選びます。空欄は既定の言語の文言、次に灰色の文字が使われます。",
+    "positions": {
+      "bottom": "画面下部のバー",
+      "bottom-left": "左下のボックス",
+      "center": "中央のウィンドウ（回答するまでページを操作不可）"
+    }
+  },
+  "texts": {
+    "title": "見出し",
+    "message": "メッセージ",
+    "acceptAll": "「同意」ボタン",
+    "rejectAll": "「拒否」ボタン",
+    "customize": "「カスタマイズ」ボタン",
+    "save": "「保存」ボタン",
+    "policyLink": "ポリシーへのリンク",
+    "necessaryLabel": "必須: 名前",
+    "necessaryDescription": "必須: 説明",
+    "analyticsLabel": "分析: 名前",
+    "analyticsDescription": "分析: 説明",
+    "marketingLabel": "マーケティング: 名前",
+    "marketingDescription": "マーケティング: 説明",
+    "preferencesLabel": "設定: 名前",
+    "preferencesDescription": "設定: 説明"
+  },
+  "scripts": {
+    "title": "その他のスクリプト",
+    "description": "訪問者がそのカテゴリを許可した後に読み込まれます。すでにページ内にあるスクリプトは、代わりに <code>type=\"text/plain\" data-np-consent=\"analytics\"</code> に変更してください。",
+    "empty": "なし。",
+    "name": "名前",
+    "src": "スクリプトのアドレス",
+    "category": "カテゴリ",
+    "invalid": "名前と https:// で始まるアドレスを入力してください",
+    "add": "スクリプトを追加"
+  },
+  "unsaved": "未保存の変更があります"
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Cookietoestemming",
+  "subtitle": "Een cookiebanner voor je website. Google Analytics, Tag Manager en je andere scripts laden pas als bezoekers toestemming geven.",
+  "toasts": {
+    "loadFailed": "Cookie-instellingen laden mislukt",
+    "saved": "Cookie-instellingen opgeslagen",
+    "saveFailed": "Cookie-instellingen opslaan mislukt",
+    "renewed": "Elke bezoeker krijgt de vraag opnieuw",
+    "renewFailed": "Antwoorden resetten mislukt"
+  },
+  "site": {
+    "title": "Op je website",
+    "description": "Zet de tag op elke pagina, vóór andere scripts. Wijzigingen bereiken bezoekers binnen 5 minuten.",
+    "on": "Aan",
+    "off": "Uit",
+    "tag": "Tag voor elke pagina",
+    "tagHint": "Zet hem in Next.js in de root-layout. Verwijder Google Analytics- of Tag Manager-code die je zelf hebt toegevoegd: de banner laadt ze nu.",
+    "link": "Link ‘Cookie-instellingen’",
+    "linkText": "Cookie-instellingen",
+    "linkHint": "Zet hem in je footer zodat bezoekers hun keuze kunnen wijzigen. Elk element met data-np-consent-open werkt.",
+    "preview": "Banner bekijken",
+    "previewSaved": "De voorbeeldweergave toont de opgeslagen instellingen.",
+    "version": "Versie {version}",
+    "renew": "Iedereen opnieuw vragen",
+    "renewTitle": "Elke bezoeker opnieuw vragen?",
+    "renewDescription": "Antwoorden die tot nu toe zijn gegeven tellen niet meer en elke bezoeker ziet de banner bij het volgende bezoek. Doe dit als je een nieuw soort tracking toevoegt of je cookiebeleid wijzigt.",
+    "renewConfirm": "Opnieuw vragen"
+  },
+  "google": {
+    "title": "Google Analytics en Tag Manager",
+    "description": "Laat leeg wat je niet gebruikt.",
+    "ga": "Google Analytics-meet-ID",
+    "gaHint": "Laadt nadat de bezoeker Statistieken toestaat.",
+    "gaInvalid": "Gebruik de meet-ID, bijv. G-ABC123XYZ.",
+    "gtm": "Google Tag Manager-container-ID",
+    "gtmHint": "Laadt nadat de bezoeker Statistieken of Marketing toestaat. Stel de tags daarin in om toestemming te respecteren.",
+    "gtmInvalid": "Gebruik de container-ID, bijv. GTM-ABC1234.",
+    "consentMode": "Google Consent Mode",
+    "consentModeHint": "Vertelt Google-tags wat de bezoeker heeft toegestaan (geweigerd tot hij kiest). Verplicht voor Google Ads in de EER.",
+    "none": "Geen Google-ID: de banner beheert alleen de scripts hieronder en die op je pagina’s."
+  },
+  "categories": {
+    "title": "Cookiecategorieën",
+    "description": "Wat bezoekers kunnen toestaan. Toon alleen wat je site gebruikt.",
+    "necessary": "Noodzakelijk",
+    "necessaryHint": "Altijd aan, kan niet worden geweigerd.",
+    "analytics": "Statistieken",
+    "analyticsHint": "Bezoekstatistieken, zoals Google Analytics.",
+    "marketing": "Marketing",
+    "marketingHint": "Advertenties en campagnetracking, zoals Google Ads of de Meta-pixel.",
+    "preferences": "Voorkeuren",
+    "preferencesHint": "Instellingen onthouden, zoals taal of regio."
+  },
+  "banner": {
+    "title": "Banner",
+    "description": "Waar hij verschijnt en wat erin staat.",
+    "position": "Positie",
+    "policyUrl": "Pagina met cookiebeleid",
+    "policyUrlHint": "Een pad op je site, zoals /privacy, of een volledig adres. Gelinkt vanuit de banner.",
+    "policyUrlInvalid": "Gebruik een pad dat begint met / of een adres dat begint met https://",
+    "wording": "Teksten",
+    "wordingHint": "De banner kiest de taal op basis van het html lang-attribuut van de pagina. Lege velden gebruiken de teksten van de standaardtaal, daarna de grijze tekst.",
+    "positions": {
+      "bottom": "Balk onderaan",
+      "bottom-left": "Vak linksonder",
+      "center": "Venster in het midden (blokkeert de pagina tot er gekozen is)"
+    }
+  },
+  "texts": {
+    "title": "Kop",
+    "message": "Bericht",
+    "acceptAll": "Knop Accepteren",
+    "rejectAll": "Knop Weigeren",
+    "customize": "Knop Aanpassen",
+    "save": "Knop Opslaan",
+    "policyLink": "Link naar beleid",
+    "necessaryLabel": "Noodzakelijk: naam",
+    "necessaryDescription": "Noodzakelijk: beschrijving",
+    "analyticsLabel": "Statistieken: naam",
+    "analyticsDescription": "Statistieken: beschrijving",
+    "marketingLabel": "Marketing: naam",
+    "marketingDescription": "Marketing: beschrijving",
+    "preferencesLabel": "Voorkeuren: naam",
+    "preferencesDescription": "Voorkeuren: beschrijving"
+  },
+  "scripts": {
+    "title": "Andere scripts",
+    "description": "Geladen nadat de bezoeker hun categorie toestaat. Verander scripts die al in je pagina’s staan in plaats daarvan naar <code>type=\"text/plain\" data-np-consent=\"analytics\"</code>.",
+    "empty": "Geen.",
+    "name": "Naam",
+    "src": "Scriptadres",
+    "category": "Categorie",
+    "invalid": "Geef een naam en een adres dat begint met https://",
+    "add": "Script toevoegen"
+  },
+  "unsaved": "Niet-opgeslagen wijzigingen"
+}
