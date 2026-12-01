@@ -20,6 +20,7 @@ import { PermissionsService } from '../permissions/permissions.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { SeoSettingsService } from '../seo/seo-settings';
 import { entryUrl } from '../common/entry-url';
+import { DEFAULT_CREATE_STATUS, needsPublish } from './entry-status';
 
 /** Content permissions are checked against the custom role when the user has one. */
 const permissionRole = (user: { role: string; customRole?: string }) => user.customRole ?? user.role;
@@ -49,9 +50,10 @@ export class EntriesController {
       const ctName = ct?.name ?? '*';
       const allowed = await this.permissionsService.can(permissionRole(req.user), ctName, 'create');
       if (!allowed) throw new ForbiddenException('You do not have permission to create entries of this content type');
-      if (dto.status === 'published') {
+      // A missing status means published (the service default), so it needs publish too.
+      if (needsPublish(dto.status ?? DEFAULT_CREATE_STATUS)) {
         const canPublish = await this.permissionsService.can(permissionRole(req.user), ctName, 'publish');
-        if (!canPublish) throw new ForbiddenException('You do not have permission to publish entries');
+        if (!canPublish) throw new ForbiddenException('You do not have permission to publish entries — save it as a draft or send it for review');
       }
     }
     const entry = await this.entriesService.create(dto, req.user.id, req.user) as any;
@@ -187,7 +189,7 @@ export class EntriesController {
 
   /** Changing what's live (publish, staging, archive) needs publish; draft / review need update. */
   private static actionFor(status: string): 'update' | 'publish' {
-    return status === 'published' || status === 'staging' || status === 'archived' ? 'publish' : 'update';
+    return needsPublish(status) ? 'publish' : 'update';
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -343,7 +345,7 @@ export class EntriesController {
       const ctName = (entry as any).contentType?.name || '*';
       const allowed = await this.permissionsService.can(permissionRole(req.user), ctName, 'update');
       if (!allowed) throw new ForbiddenException('You do not have permission to update entries of this content type');
-      if (dto.status === 'published' && entry.status !== 'published') {
+      if (dto.status !== undefined && dto.status !== entry.status && needsPublish(dto.status)) {
         const canPublish = await this.permissionsService.can(permissionRole(req.user), ctName, 'publish');
         if (!canPublish) throw new ForbiddenException('You do not have permission to publish entries of this content type');
       }

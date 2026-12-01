@@ -8,6 +8,7 @@ import { EntryModel, EntryPage, BulkResult, DeleteResult } from '../models/entry
 import { RolesGuard } from '../../auth/guards/roles.guard';
 import { Roles } from '../../auth/decorators/roles.decorator';
 import { GqlJwtOptionalGuard } from '../guards/gql-jwt-optional.guard';
+import { needsPublish } from '../../entries/entry-status';
 import { GqlJwtAuthGuard } from '../guards/gql-jwt-auth.guard';
 
 @Resolver(() => EntryModel)
@@ -84,9 +85,11 @@ export class EntriesResolver {
   ) {
     // Same content permissions as POST /api/entries.
     await this.permissions.assertCanContentType(ctx.req.user, contentTypeId, 'create');
-    if (status === 'published') await this.permissions.assertCanContentType(ctx.req.user, contentTypeId, 'publish');
+    // An explicit null skips the GraphQL default — keep it a draft rather than the service's published.
+    const effective = status ?? 'draft';
+    if (needsPublish(effective)) await this.permissions.assertCanContentType(ctx.req.user, contentTypeId, 'publish');
     return this.entriesService.create(
-      { contentTypeId, slug, locale, status: status as any, data: JSON.parse(dataJson) },
+      { contentTypeId, slug, locale, status: effective as any, data: JSON.parse(dataJson) },
       ctx.req?.user?.id,
       ctx.req?.user,
     );
@@ -102,7 +105,7 @@ export class EntriesResolver {
     @Context() ctx?: any,
   ) {
     await this.permissions.assertCanEntries(ctx.req.user, [id], 'update');
-    if (status === 'published') await this.permissions.assertCanEntries(ctx.req.user, [id], 'publish');
+    if (needsPublish(status)) await this.permissions.assertCanEntries(ctx.req.user, [id], 'publish');
     return this.entriesService.update(
       id,
       { data: dataJson ? JSON.parse(dataJson) : undefined, status: status as any, slug },

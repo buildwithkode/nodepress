@@ -80,3 +80,50 @@ describe('EntriesController — bulk permission checks', () => {
     expect(entriesService.bulkDelete).toHaveBeenCalled();
   });
 });
+
+// Creating or changing an entry into a live status needs publish — including
+// a create with no status, which the service stores as published.
+describe('EntriesController — publish permission on create / update', () => {
+  const entriesService = {
+    create: jest.fn(async (dto: any) => ({ id: 9, slug: dto.slug, status: dto.status ?? 'published', contentType: { name: 'blog' } })),
+    findOne: jest.fn(async () => ({ id: 9, slug: 'a', status: 'draft', contentType: { name: 'blog' } })),
+    update: jest.fn(async (_id: number, dto: any) => ({ id: 9, slug: 'a', status: dto.status ?? 'draft' })),
+  };
+  // contributor may create and update blog entries, but not publish them.
+  const can = jest.fn(async (_role: string, _type: string, action: string) => action !== 'publish');
+  const prisma = { contentType: { findUnique: jest.fn().mockResolvedValue({ name: 'blog' }) } };
+  const audit = { log: jest.fn() };
+  const controller = new EntriesController(entriesService as any, audit as any, { can } as any, prisma as any, {} as any);
+  const req = { user: { id: 5, role: 'contributor' }, ip: '127.0.0.1' };
+  const base = { contentTypeId: 1, slug: 'a', data: {} };
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('refuses a create with no status (it would go live)', async () => {
+    await expect(controller.create(base as any, req)).rejects.toThrow(ForbiddenException);
+    expect(can).toHaveBeenCalledWith('contributor', 'blog', 'publish');
+    expect(entriesService.create).not.toHaveBeenCalled();
+  });
+
+  it.each(['published', 'staging', 'archived'])('refuses a create as %s', async (status) => {
+    await expect(controller.create({ ...base, status } as any, req)).rejects.toThrow(ForbiddenException);
+    expect(entriesService.create).not.toHaveBeenCalled();
+  });
+
+  it.each(['draft', 'pending_review'])('allows a create as %s', async (status) => {
+    await controller.create({ ...base, status } as any, req);
+    expect(entriesService.create).toHaveBeenCalled();
+    expect(can).not.toHaveBeenCalledWith('contributor', 'blog', 'publish');
+  });
+
+  it.each(['published', 'staging', 'archived'])('refuses moving a draft to %s', async (status) => {
+    await expect(controller.update(9, { status } as any, req)).rejects.toThrow(ForbiddenException);
+    expect(entriesService.update).not.toHaveBeenCalled();
+  });
+
+  it('allows an edit that keeps the status, or sends it for review', async () => {
+    await controller.update(9, { status: 'draft', data: { title: 'x' } } as any, req);
+    await controller.update(9, { status: 'pending_review' } as any, req);
+    expect(entriesService.update).toHaveBeenCalledTimes(2);
+  });
+});

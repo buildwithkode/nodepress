@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'util';
+import { DEFAULT_CREATE_STATUS } from './entry-status';
 import {
   Injectable,
   NotFoundException,
@@ -224,7 +225,7 @@ export class EntriesService {
       data: {
         slug: dto.slug,
         locale,
-        status: dto.status ?? 'published',
+        status: dto.status ?? DEFAULT_CREATE_STATUS,
         data: normalizeDataKeys(
           sanitizeEntryData(
             injectRepeaterIds(dto.data as Record<string, any>),
