@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Upload, ImageIcon, Check, Loader2, Crop, X, RefreshCw, Pencil, Trash2 } from 'lucide-react';
+import { Upload, ImageIcon, Check, Loader2, Crop, RefreshCw, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -128,73 +128,20 @@ export function MediaPickerModal({ value, onChange }: Props) {
   return (
     <>
       <div className="space-y-2">
-        {/* Input-style trigger bar matching standard inputs */}
-        <div
-          onClick={() => setOpen(true)}
-          className={cn(
-            "group flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 text-sm shadow-xs transition-colors cursor-pointer hover:bg-muted/30 focus-within:ring-1 focus-within:ring-ring",
-            value?.url ? "border-primary/40 bg-primary/[0.02]" : "text-muted-foreground"
-          )}
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            {value?.url ? (
-              <img
-                src={value.url}
-                alt={value.alt || ''}
-                className="h-6 w-6 rounded object-cover border border-border/80 shrink-0"
-              />
-            ) : (
-              <ImageIcon className="h-4 w-4 text-muted-foreground shrink-0 group-hover:text-foreground transition-colors" />
-            )}
-            <span className={cn("truncate text-xs sm:text-sm font-normal", value?.url ? "text-foreground font-medium" : "text-muted-foreground")}>
-              {value?.url ? (value.alt ? `${value.alt} (${value.url.split('/').pop()})` : value.url.split('/').pop() || value.url) : t('picker.placeholder')}
+        {/* Empty: an input-style button that opens the library. Once an image is chosen, the card below has every action. */}
+        {!value?.url && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="group flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <ImageIcon className="h-4 w-4 shrink-0 transition-colors group-hover:text-foreground" />
+              <span className="truncate text-xs font-normal sm:text-sm">{t('picker.placeholder')}</span>
             </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0 ml-2">
-            {value?.url && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedUrl(value.url);
-                    setAlt(value.alt || '');
-                    setCropModalOpen(true);
-                  }}
-                  className="rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                  title={t('picker.cropZoomTitle')}
-                >
-                  <Crop className="h-3 w-3 inline mr-1" />
-                  {t('picker.crop')}
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onChange(null);
-                  }}
-                  className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
-                  title={t('picker.removeImage')}
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </>
-            )}
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-6 px-2 text-xs text-primary font-medium hover:bg-primary/10"
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpen(true);
-              }}
-            >
-              {value?.url ? t('picker.change') : t('picker.browse')}
-            </Button>
-          </div>
-        </div>
+            <span className="ml-2 shrink-0 rounded-md px-2 py-0.5 text-xs font-medium text-primary group-hover:bg-primary/10">{t('picker.browse')}</span>
+          </button>
+        )}
 
         {/* Thumbnail Preview Card when image is selected */}
         {value?.url && (
