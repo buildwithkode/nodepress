@@ -7,7 +7,9 @@
     "fieldPermissions": "フィールド権限",
     "fieldPermissionsTitle": "フィールドレベルの権限を設定",
     "creating": "作成中…",
-    "publish": "公開"
+    "publish": "公開",
+    "duplicate": "複製",
+    "duplicateTitle": "このページを新しい下書きにコピー"
   },
   "new": {
     "title": "新規ページ",
@@ -38,7 +40,9 @@
     "approved": "ページを承認して公開しました",
     "approveFailed": "ページを承認できませんでした",
     "returnedToDraft": "ページを下書きに戻しました",
-    "returnToDraftFailed": "ページを下書きに戻せませんでした"
+    "returnToDraftFailed": "ページを下書きに戻せませんでした",
+    "duplicated": "下書き「{slug}」として複製しました",
+    "duplicateFailed": "複製に失敗しました"
   },
   "presence": {
     "online": "{count} 人がオンライン",

@@ -131,6 +131,45 @@ describe('EntriesService', () => {
     });
   });
 
+  // ── duplicate ──────────────────────────────────────────────────────────────
+
+  describe('duplicate()', () => {
+    it('copies data, SEO and language into a draft under the first free -copy slug', async () => {
+      const source = { ...mockEntry, locale: 'fr', seo: { title: 'SEO' } };
+      mockPrisma.entry.findUnique
+        .mockResolvedValueOnce(source) // the source
+        .mockResolvedValueOnce(null);  // create(): slug free
+      mockPrisma.entry.findMany.mockResolvedValueOnce([{ slug: 'hello-world-copy' }]);
+      mockPrisma.contentType.findUnique.mockResolvedValue(mockContentType);
+      mockPrisma.entry.create.mockImplementation(({ data }: any) => Promise.resolve({ id: 11, ...data, contentType: mockContentType }));
+
+      const copy: any = await service.duplicate(10, 1);
+
+      expect(mockPrisma.entry.findMany).toHaveBeenCalledWith(expect.objectContaining({
+        where: expect.objectContaining({ contentTypeId: 1, locale: 'fr' }),
+      }));
+      expect(copy).toMatchObject({ slug: 'hello-world-copy-2', locale: 'fr', status: 'draft', seo: { title: 'SEO' } });
+      expect(copy.data).toMatchObject({ title: 'Hello World' });
+    });
+
+    it('a copy of a copy counts on from the original slug', async () => {
+      mockPrisma.entry.findUnique
+        .mockResolvedValueOnce({ ...mockEntry, slug: 'hello-world-copy-3' })
+        .mockResolvedValueOnce(null);
+      mockPrisma.entry.findMany.mockResolvedValueOnce([]);
+      mockPrisma.contentType.findUnique.mockResolvedValue(mockContentType);
+      mockPrisma.entry.create.mockImplementation(({ data }: any) => Promise.resolve({ id: 12, ...data }));
+
+      const copy: any = await service.duplicate(10, 1);
+      expect(copy.slug).toBe('hello-world-copy');
+    });
+
+    it('404s for a trashed or missing entry', async () => {
+      mockPrisma.entry.findUnique.mockResolvedValueOnce({ ...mockEntry, deletedAt: new Date() });
+      await expect(service.duplicate(10)).rejects.toThrow(NotFoundException);
+    });
+  });
+
   // ── findAll ────────────────────────────────────────────────────────────────
 
   describe('findAll()', () => {

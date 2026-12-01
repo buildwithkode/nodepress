@@ -7,7 +7,9 @@
     "fieldPermissions": "Veldrechten",
     "fieldPermissionsTitle": "Rechten per veld instellen",
     "creating": "Aanmaken…",
-    "publish": "Publiceren"
+    "publish": "Publiceren",
+    "duplicate": "Dupliceren",
+    "duplicateTitle": "Deze pagina naar een nieuw concept kopiëren"
   },
   "new": {
     "title": "Nieuwe pagina",
@@ -38,7 +40,9 @@
     "approved": "Pagina goedgekeurd en gepubliceerd",
     "approveFailed": "Pagina goedkeuren mislukt",
     "returnedToDraft": "Pagina teruggezet naar concept",
-    "returnToDraftFailed": "Pagina terugzetten naar concept mislukt"
+    "returnToDraftFailed": "Pagina terugzetten naar concept mislukt",
+    "duplicated": "Gedupliceerd als concept \"{slug}\"",
+    "duplicateFailed": "Dupliceren mislukt"
   },
   "presence": {
     "online": "{count} online",

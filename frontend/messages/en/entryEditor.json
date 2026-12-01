@@ -7,7 +7,9 @@
     "fieldPermissions": "Field Permissions",
     "fieldPermissionsTitle": "Configure field-level permissions",
     "creating": "Creating…",
-    "publish": "Publish"
+    "publish": "Publish",
+    "duplicate": "Duplicate",
+    "duplicateTitle": "Copy this page into a new draft"
   },
   "new": {
     "title": "New Page",
@@ -38,7 +40,9 @@
     "approved": "Page approved and published",
     "approveFailed": "Failed to approve page",
     "returnedToDraft": "Page returned to draft",
-    "returnToDraftFailed": "Failed to return page to draft"
+    "returnToDraftFailed": "Failed to return page to draft",
+    "duplicated": "Duplicated as draft \"{slug}\"",
+    "duplicateFailed": "Duplicate failed"
   },
   "presence": {
     "online": "{count} online",

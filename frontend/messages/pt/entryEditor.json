@@ -7,7 +7,9 @@
     "fieldPermissions": "Permissões de campos",
     "fieldPermissionsTitle": "Configurar permissões por campo",
     "creating": "Criando…",
-    "publish": "Publicar"
+    "publish": "Publicar",
+    "duplicate": "Duplicar",
+    "duplicateTitle": "Copiar esta página para um novo rascunho"
   },
   "new": {
     "title": "Nova página",
@@ -38,7 +40,9 @@
     "approved": "Página aprovada e publicada",
     "approveFailed": "Falha ao aprovar a página",
     "returnedToDraft": "Página devolvida para rascunho",
-    "returnToDraftFailed": "Falha ao devolver a página para rascunho"
+    "returnToDraftFailed": "Falha ao devolver a página para rascunho",
+    "duplicated": "Duplicado como rascunho \"{slug}\"",
+    "duplicateFailed": "Falha ao duplicar"
   },
   "presence": {
     "online": "{count} online",

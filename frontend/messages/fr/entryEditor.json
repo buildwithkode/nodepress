@@ -7,7 +7,9 @@
     "fieldPermissions": "Permissions des champs",
     "fieldPermissionsTitle": "Configurer les permissions par champ",
     "creating": "Création…",
-    "publish": "Publier"
+    "publish": "Publier",
+    "duplicate": "Dupliquer",
+    "duplicateTitle": "Copier cette page dans un nouveau brouillon"
   },
   "new": {
     "title": "Nouvelle page",
@@ -38,7 +40,9 @@
     "approved": "Page approuvée et publiée",
     "approveFailed": "Impossible d’approuver la page",
     "returnedToDraft": "Page repassée en brouillon",
-    "returnToDraftFailed": "Impossible de repasser la page en brouillon"
+    "returnToDraftFailed": "Impossible de repasser la page en brouillon",
+    "duplicated": "Dupliqué en brouillon « {slug} »",
+    "duplicateFailed": "Échec de la duplication"
   },
   "presence": {
     "online": "{count} en ligne",

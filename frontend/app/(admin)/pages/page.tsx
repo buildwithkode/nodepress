@@ -679,30 +679,15 @@ export default function EntriesPage() {
   /* ── Duplicate ──────────────────────────────────────────────────────────── */
   const handleDuplicate = async (entry: Entry) => {
     setDuplicating(entry.id);
-    const candidates = [
-      `${entry.slug}-copy`,
-      ...Array.from({ length: 9 }, (_, i) => `${entry.slug}-copy-${i + 2}`),
-    ];
-    for (const slug of candidates) {
-      try {
-        const res = await api.post('/entries', {
-          slug,
-          data: entry.data,
-          contentTypeId: entry.contentTypeId,
-        });
-        toast.success(t('toasts.duplicated', { slug }));
-        router.push(`/pages/${res.data.id}/edit`);
-        return;
-      } catch (err: any) {
-        if (err.response?.status !== 409) {
-          toast.error(apiErrorMessage(err, t('toasts.duplicateFailed')));
-          setDuplicating(null);
-          return;
-        }
-      }
+    try {
+      // Server-side copy: same language, a free <slug>-copy slug, always a draft.
+      const res = await api.post(`/entries/${entry.id}/duplicate`);
+      toast.success(t('toasts.duplicated', { slug: res.data.slug }));
+      router.push(`/pages/${res.data.id}/edit`);
+    } catch (err: any) {
+      toast.error(apiErrorMessage(err, t('toasts.duplicateFailed')));
+      setDuplicating(null);
     }
-    toast.error(t('toasts.noUniqueSlug'));
-    setDuplicating(null);
   };
 
   /* ── Copy public API URL ──────────────────────────────────────────────────── */

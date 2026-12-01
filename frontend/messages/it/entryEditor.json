@@ -7,7 +7,9 @@
     "fieldPermissions": "Permessi dei campi",
     "fieldPermissionsTitle": "Configura i permessi a livello di campo",
     "creating": "Creazione in corso…",
-    "publish": "Pubblica"
+    "publish": "Pubblica",
+    "duplicate": "Duplica",
+    "duplicateTitle": "Copia questa pagina in una nuova bozza"
   },
   "new": {
     "title": "Nuova pagina",
@@ -38,7 +40,9 @@
     "approved": "Pagina approvata e pubblicata",
     "approveFailed": "Impossibile approvare la pagina",
     "returnedToDraft": "Pagina riportata in bozza",
-    "returnToDraftFailed": "Impossibile riportare la pagina in bozza"
+    "returnToDraftFailed": "Impossibile riportare la pagina in bozza",
+    "duplicated": "Duplicato come bozza \"{slug}\"",
+    "duplicateFailed": "Duplicazione non riuscita"
   },
   "presence": {
     "online": "{count} online",

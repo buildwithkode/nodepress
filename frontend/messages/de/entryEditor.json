@@ -7,7 +7,9 @@
     "fieldPermissions": "Feldberechtigungen",
     "fieldPermissionsTitle": "Berechtigungen auf Feldebene konfigurieren",
     "creating": "Wird erstellt…",
-    "publish": "Veröffentlichen"
+    "publish": "Veröffentlichen",
+    "duplicate": "Duplizieren",
+    "duplicateTitle": "Diese Seite als neuen Entwurf kopieren"
   },
   "new": {
     "title": "Neue Seite",
@@ -38,7 +40,9 @@
     "approved": "Seite genehmigt und veröffentlicht",
     "approveFailed": "Seite konnte nicht genehmigt werden",
     "returnedToDraft": "Seite zurück auf Entwurf gesetzt",
-    "returnToDraftFailed": "Seite konnte nicht auf Entwurf zurückgesetzt werden"
+    "returnToDraftFailed": "Seite konnte nicht auf Entwurf zurückgesetzt werden",
+    "duplicated": "Als Entwurf „{slug}“ dupliziert",
+    "duplicateFailed": "Duplizieren fehlgeschlagen"
   },
   "presence": {
     "online": "{count} online",

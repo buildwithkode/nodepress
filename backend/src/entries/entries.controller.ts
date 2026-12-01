@@ -290,6 +290,24 @@ export class EntriesController {
     return result;
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Post(':id/duplicate')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Copy an entry into a new draft (same language, slug <slug>-copy) — needs read and create' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiResponse({ status: 201, description: 'The new draft entry' })
+  async duplicate(@Param('id', ParseIntPipe) id: number, @Request() req: any) {
+    await this.permissionsService.assertCanEntries(req.user, [id], 'read');
+    await this.permissionsService.assertCanEntries(req.user, [id], 'create');
+    const entry = await this.entriesService.duplicate(id, req.user.id, req.user) as any;
+    await this.auditService.log(
+      { id: req.user.id, email: req.user.email, ip: req.ip },
+      'created', 'entry', entry.slug,
+      { contentType: entry.contentType?.name, action: 'duplicate', sourceId: id },
+    );
+    return entry;
+  }
+
   // Declared before PUT :id so "order" isn't read as an id
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Put('order')

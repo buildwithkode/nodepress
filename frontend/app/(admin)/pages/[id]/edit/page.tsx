@@ -11,6 +11,7 @@ import {
   Search,
   Eye,
   Copy,
+  CopyPlus,
   Check,
   ThumbsUp,
   Undo2,
@@ -421,6 +422,22 @@ export default function EditEntryPage() {
     });
   })();
   const canCreateTranslation = access.canContent('create', contentType?.name);
+
+  // Copy the saved page into a new draft (unsaved edits go through the leave dialog first).
+  const [duplicating, setDuplicating] = useState(false);
+  const handleDuplicate = async () => {
+    if (!entry) return;
+    setDuplicating(true);
+    try {
+      const res = await api.post(`/entries/${entry.id}/duplicate`);
+      toast.success(t('toast.duplicated', { slug: res.data.slug }));
+      router.push(`/pages/${res.data.id}/edit`);
+    } catch (err: any) {
+      toast.error(apiErrorMessage(err, t('toast.duplicateFailed')));
+    } finally {
+      setDuplicating(false);
+    }
+  };
   // The languages this page exists in: they all share the slug
   const sharedSlugLanguages = languageTabs.filter((tab) => tab.id).map((tab) => tab.label);
 
@@ -542,6 +559,20 @@ export default function EditEntryPage() {
             </div>
           )}
 
+          {entry && canCreateTranslation && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 h-8 text-xs"
+              disabled={duplicating}
+              onClick={() => guard(handleDuplicate)}
+              title={t('header.duplicateTitle')}
+              data-testid="duplicate-entry"
+            >
+              {duplicating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CopyPlus className="h-3.5 w-3.5 text-sky-500" />}
+              {t('header.duplicate')}
+            </Button>
+          )}
           {contentType && access.canEdit('content_model') && (
             <Button
               variant="outline"

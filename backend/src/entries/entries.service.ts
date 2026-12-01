@@ -61,7 +61,7 @@ export interface PaginatedResult<T> {
   };
 }
 
-import { assertValidSlug, canonicalLocale } from '../common/slug-locale.util';
+import { assertValidSlug, canonicalLocale, SLUG_MAX } from '../common/slug-locale.util';
 /** One entry for `writeSiteEntries`. */
 export interface SiteEntryWrite {
   existingId?: number;
@@ -586,6 +586,46 @@ export class EntriesService {
     });
 
     return { ...entry, data, translations };
+  }
+
+  /**
+   * Copies an entry (data + SEO, same language) into a new **draft** under the
+   * first free `<slug>-copy`, `<slug>-copy-2`… slug. Goes through `create()`, so
+   * validation, field write rules, hooks and webhooks run as for any new entry.
+   */
+  async duplicate(id: number, actorId?: number, role?: FieldAccessRole) {
+    const source = await this.prisma.entry.findUnique({ where: { id } });
+    if (!source || source.deletedAt !== null) throw new NotFoundException(`Entry #${id} not found`);
+
+    const slug = await this.freeCopySlug(source.contentTypeId, source.slug, source.locale);
+    return this.create(
+      {
+        contentTypeId: source.contentTypeId,
+        slug,
+        locale: source.locale,
+        status: 'draft',
+        data: (source.data ?? {}) as Record<string, any>,
+        ...(source.seo ? { seo: source.seo as any } : {}),
+      },
+      actorId,
+      role,
+    );
+  }
+
+  /** `about` → `about-copy`, then `about-copy-2`…; a copy of a copy counts on from the original. */
+  private async freeCopySlug(contentTypeId: number, slug: string, locale: string): Promise<string> {
+    const base = slug.replace(/-copy(?:-\d+)?$/, '').slice(0, SLUG_MAX - 12).replace(/[-_]+$/, '') || 'entry';
+    const candidates = [`${base}-copy`, ...Array.from({ length: 98 }, (_, i) => `${base}-copy-${i + 2}`)];
+    // Trashed entries still hold their slug (unique per type + slug + locale).
+    const taken = new Set(
+      (await this.prisma.entry.findMany({
+        where: { contentTypeId, locale, slug: { in: candidates } },
+        select: { slug: true },
+      })).map((e) => e.slug),
+    );
+    const free = candidates.find((c) => !taken.has(c));
+    if (!free) throw new ConflictException(`No free slug left for a copy of "${slug}"`);
+    return free;
   }
 
   async createTranslation(

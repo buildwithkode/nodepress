@@ -7,7 +7,9 @@
     "fieldPermissions": "字段权限",
     "fieldPermissionsTitle": "配置字段级权限",
     "creating": "正在创建…",
-    "publish": "发布"
+    "publish": "发布",
+    "duplicate": "复制",
+    "duplicateTitle": "将此页面复制为新草稿"
   },
   "new": {
     "title": "新建页面",
@@ -38,7 +40,9 @@
     "approved": "页面已批准并发布",
     "approveFailed": "批准页面失败",
     "returnedToDraft": "页面已退回草稿",
-    "returnToDraftFailed": "将页面退回草稿失败"
+    "returnToDraftFailed": "将页面退回草稿失败",
+    "duplicated": "已复制为草稿“{slug}”",
+    "duplicateFailed": "复制失败"
   },
   "presence": {
     "online": "{count} 人在线",
