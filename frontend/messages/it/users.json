@@ -197,6 +197,10 @@
           "label": "Reindirizzamenti",
           "description": "Reindirizzamenti URL"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Impostazioni di ricerca e analisi del sito"
+        },
         "content_model": {
           "label": "Modello dei contenuti",
           "description": "Tipi di contenuto, componenti e modelli"

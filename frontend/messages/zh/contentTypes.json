@@ -202,5 +202,22 @@
     "deleteValues": "删除“{field}”的已存储值",
     "cancel": "取消",
     "save": "保存并更新页面"
+  },
+  "seo": {
+    "title": "网站上的页面",
+    "description": "此类型的条目在网站上的位置。站点地图、规范链接、重定向和 SEO 检查都会用到。",
+    "urlPattern": "URL 模式",
+    "urlPatternHint": "路径，或另一个网站的完整地址。占位符：",
+    "urlPatternExample": "示例：",
+    "urlPatternDefault": "留空时的默认值",
+    "urlPatternInvalid": "以 /（例如 /blog/'{slug}'）或 https:// 开头，不含 ? 或 #，只使用 '{slug}'、'{locale}' 和 '{localePrefix}'。",
+    "inSitemap": "加入 sitemap.xml",
+    "inSitemapHint": "对不是独立页面的类型（如客户评价或常见问题条目）关闭。",
+    "jsonLd": "结构化数据（JSON-LD）",
+    "jsonLdPlaceholder": "可选。选择上方的模板，或粘贴你自己的。",
+    "jsonLdInvalid": "这不是有效的 JSON。",
+    "jsonLdObject": "请使用 JSON 对象或对象列表。",
+    "jsonLdPlaceholderUnknown": "未知占位符 '{{'{name}'}}'。",
+    "jsonLdHint": "为每个页面填充，并由 /api/seo/head 返回。占位符："
   }
 }

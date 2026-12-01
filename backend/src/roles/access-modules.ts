@@ -37,6 +37,8 @@ export const CORE_MODULES: AccessModuleDef[] = [
     defaults: { editor: 'edit', contributor: 'view', viewer: 'view' } },
   { key: 'redirects', label: 'Redirects', description: 'URL redirects',
     defaults: { editor: 'edit', contributor: 'none', viewer: 'none' } },
+  { key: 'seo', label: 'SEO', description: 'Search settings and the site audit',
+    defaults: { editor: 'edit', contributor: 'none', viewer: 'none' } },
   { key: 'content_model', label: 'Content model', description: 'Content types, components and templates',
     defaults: { editor: 'view', contributor: 'view', viewer: 'view' } },
   { key: 'languages', label: 'Languages', description: 'Content languages', defaults: none },

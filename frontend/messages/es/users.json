@@ -197,6 +197,10 @@
           "label": "Redirecciones",
           "description": "Redirecciones de URL"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Ajustes de búsqueda y auditoría del sitio"
+        },
         "content_model": {
           "label": "Modelo de contenido",
           "description": "Tipos de contenido, componentes y plantillas"

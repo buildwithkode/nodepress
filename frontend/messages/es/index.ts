@@ -20,5 +20,6 @@ import redirects from './redirects.json';
 import preview from './preview.json';
 import choiceLists from './choiceLists.json';
 import siteTransfer from './siteTransfer.json';
+import seo from './seo.json';
 
-export default { common, nav, auth, dashboard, contentTypes, entries, entryEditor, releases, media, forms, users, developer, settings, errors, roles, components, importer, redirects, preview, choiceLists, siteTransfer };
+export default { common, nav, auth, dashboard, contentTypes, entries, entryEditor, releases, media, forms, users, developer, settings, errors, roles, components, importer, redirects, preview, choiceLists, siteTransfer, seo };

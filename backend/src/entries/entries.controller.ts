@@ -18,6 +18,8 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { AuditService } from '../audit/audit.service';
 import { PermissionsService } from '../permissions/permissions.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { SeoSettingsService } from '../seo/seo-settings';
+import { entryUrl } from '../common/entry-url';
 
 /** Content permissions are checked against the custom role when the user has one. */
 const permissionRole = (user: { role: string; customRole?: string }) => user.customRole ?? user.role;
@@ -30,6 +32,7 @@ export class EntriesController {
     private readonly auditService: AuditService,
     private readonly permissionsService: PermissionsService,
     private readonly prisma: PrismaService,
+    private readonly seoSettings: SeoSettingsService,
   ) {}
 
   // ─── Write — editor, contributor, or admin ────────────────────────────────
@@ -260,7 +263,12 @@ export class EntriesController {
   ) {
     await this.permissionsService.assertCanEntries(req.user, [id], 'read');
     const fields = populate ? populate.split(',').map((f) => f.trim()).filter(Boolean) : [];
-    return this.entriesService.findOne(id, await this.permissionsService.readablePopulate(req.user, id, fields), req?.user);
+    const entry: any = await this.entriesService.findOne(id, await this.permissionsService.readablePopulate(req.user, id, fields), req?.user);
+    // The page's address on the website (URL pattern), for the editor's SEO panel.
+    const { websiteUrl, defaultLocale } = await this.seoSettings.context();
+    return entry?.contentType
+      ? { ...entry, url: entryUrl(websiteUrl, entry.contentType, entry.slug, entry.locale, defaultLocale) }
+      : entry;
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

@@ -197,6 +197,10 @@
           "label": "Redirections",
           "description": "Redirections d'URL"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Réglages de recherche et audit du site"
+        },
         "content_model": {
           "label": "Modèle de contenu",
           "description": "Types de contenu, composants et modèles"

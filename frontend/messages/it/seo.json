@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "Come appaiono le tue pagine nei risultati di ricerca e quando vengono condivise, e un controllo dell’intero sito.",
+  "toasts": {
+    "loadFailed": "Impossibile caricare le impostazioni SEO",
+    "saved": "Impostazioni SEO salvate",
+    "saveFailed": "Impossibile salvare le impostazioni SEO",
+    "auditDone": "Analisi completata",
+    "auditFailed": "L’analisi non è riuscita"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "description": "Valori predefiniti del sito. Ogni pagina può sostituirli nella sua sezione SEO.",
+    "websiteUrl": "Indirizzo del sito",
+    "websiteUrlHint": "Il sito pubblico. Indirizzi delle pagine, sitemap.xml e link canonici si basano su questo.",
+    "websiteUrlEnv": "Vuoto: usa {url} (SITE_URL del server).",
+    "websiteUrlInvalid": "Usa un indirizzo completo che inizia con https://",
+    "titleTemplate": "Modello del titolo",
+    "titleTemplateHint": "Aggiunto al titolo di ogni pagina. Esempio: {example}",
+    "titleTemplateInvalid": "Il modello deve contenere '{title}'",
+    "exampleTitle": "Chi siamo",
+    "defaultImage": "Immagine di condivisione predefinita",
+    "defaultImageHint": "Mostrata quando una pagina condivisa non ha un’immagine propria. Ideale 1200×630.",
+    "twitterSite": "Account X (Twitter)",
+    "twitterSiteHint": "L’account del sito, ad es. @marchio. Aggiunto alle card di X."
+  },
+  "audit": {
+    "title": "Analisi del sito",
+    "description": "Controlla ogni pagina pubblicata nella sitemap per titoli, descrizioni e immagini di condivisione mancanti o deboli.",
+    "run": "Avvia analisi",
+    "runAgain": "Ripeti",
+    "never": "Nessuna analisi finora. Avviane una per vedere il punteggio.",
+    "summary": "{pages, plural, one {# pagina controllata} other {# pagine controllate}} · {issues, plural, =0 {nessun problema} one {# con problemi} other {# con problemi}}",
+    "checkedAt": "Controllato {when}",
+    "noIndex": "{count, plural, one {# pagina è nascosta} other {# pagine sono nascoste}} ai motori di ricerca e non controllate.",
+    "allGood": "Nessun problema trovato.",
+    "pageCount": "{count, plural, one {# pagina} other {# pagine}}",
+    "morePages": "…e altre {count}",
+    "typesTitle": "Tipi di contenuto",
+    "noUrlPattern": "nessun modello di URL, gli indirizzi delle pagine sono ipotizzati",
+    "noJsonLd": "nessun modello di dati strutturati (JSON-LD)",
+    "history": "Punteggio nel tempo"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "Titolo mancante",
+      "hint": "Nessun titolo SEO né campo titolo."
+    },
+    "missing_description": {
+      "label": "Descrizione mancante",
+      "hint": "Nessuna meta descrizione né testo sostitutivo."
+    },
+    "duplicate_title": {
+      "label": "Titoli duplicati",
+      "hint": "Più pagine nella stessa lingua hanno lo stesso titolo."
+    },
+    "missing_image": {
+      "label": "Nessuna immagine di condivisione",
+      "hint": "Niente da mostrare quando si condivide. Imposta un’immagine predefinita qui sotto."
+    },
+    "duplicate_description": {
+      "label": "Descrizioni duplicate",
+      "hint": "Più pagine nella stessa lingua hanno la stessa descrizione."
+    },
+    "title_too_short": {
+      "label": "Titolo troppo corto",
+      "hint": "Meno di 30 caratteri."
+    },
+    "title_too_long": {
+      "label": "Titolo troppo lungo",
+      "hint": "Più di 60 caratteri; viene tagliato nei risultati."
+    },
+    "description_too_short": {
+      "label": "Descrizione troppo corta",
+      "hint": "Meno di 70 caratteri."
+    },
+    "description_too_long": {
+      "label": "Descrizione troppo lunga",
+      "hint": "Più di 160 caratteri; viene tagliata nei risultati."
+    },
+    "no_seo_title": {
+      "label": "Nessun titolo SEO",
+      "hint": "Usa il campo titolo della pagina."
+    },
+    "no_seo_description": {
+      "label": "Nessuna meta descrizione",
+      "hint": "Usa un testo della pagina."
+    }
+  }
+}

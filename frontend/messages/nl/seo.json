@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "Hoe je pagina's eruitzien in zoekresultaten en bij delen, en een controle van de hele site.",
+  "toasts": {
+    "loadFailed": "SEO-instellingen laden mislukt",
+    "saved": "SEO-instellingen opgeslagen",
+    "saveFailed": "SEO-instellingen opslaan mislukt",
+    "auditDone": "Controle klaar",
+    "auditFailed": "De controle is mislukt"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "description": "Standaardwaarden voor de site. Elke pagina kan ze aanpassen in haar SEO-onderdeel.",
+    "websiteUrl": "Websiteadres",
+    "websiteUrlHint": "De openbare website. Paginaadressen, sitemap.xml en canonieke links worden hierop gebouwd.",
+    "websiteUrlEnv": "Leeg: gebruikt {url} (SITE_URL van de server).",
+    "websiteUrlInvalid": "Gebruik een volledig adres dat begint met https://",
+    "titleTemplate": "Titelsjabloon",
+    "titleTemplateHint": "Toegevoegd aan elke paginatitel. Voorbeeld: {example}",
+    "titleTemplateInvalid": "Het sjabloon moet '{title}' bevatten",
+    "exampleTitle": "Over ons",
+    "defaultImage": "Standaard deelafbeelding",
+    "defaultImageHint": "Getoond als een gedeelde pagina geen eigen afbeelding heeft. Bij voorkeur 1200×630.",
+    "twitterSite": "X-(Twitter-)account",
+    "twitterSiteHint": "Het account van de site, bijv. @merk. Toegevoegd aan X-kaarten."
+  },
+  "audit": {
+    "title": "Sitecontrole",
+    "description": "Controleert elke gepubliceerde pagina in de sitemap op ontbrekende of zwakke titels, beschrijvingen en deelafbeeldingen.",
+    "run": "Controle starten",
+    "runAgain": "Opnieuw",
+    "never": "Nog geen controle. Start er een om je score te zien.",
+    "summary": "{pages, plural, one {# pagina gecontroleerd} other {# pagina's gecontroleerd}} · {issues, plural, =0 {geen problemen} one {# met problemen} other {# met problemen}}",
+    "checkedAt": "Gecontroleerd {when}",
+    "noIndex": "{count, plural, one {# pagina is} other {# pagina's zijn}} verborgen voor zoekmachines en niet gecontroleerd.",
+    "allGood": "Geen problemen gevonden.",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina's}}",
+    "morePages": "…en nog {count}",
+    "typesTitle": "Contenttypen",
+    "noUrlPattern": "geen URL-patroon, paginaadressen zijn een gok",
+    "noJsonLd": "geen sjabloon voor gestructureerde gegevens (JSON-LD)",
+    "history": "Score door de tijd"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "Titel ontbreekt",
+      "hint": "Geen SEO-titel en geen titelveld."
+    },
+    "missing_description": {
+      "label": "Beschrijving ontbreekt",
+      "hint": "Geen metabeschrijving en geen vervangende tekst."
+    },
+    "duplicate_title": {
+      "label": "Dubbele titels",
+      "hint": "Meerdere pagina's in dezelfde taal hebben dezelfde titel."
+    },
+    "missing_image": {
+      "label": "Geen deelafbeelding",
+      "hint": "Niets te tonen bij delen. Stel hieronder een standaardafbeelding in."
+    },
+    "duplicate_description": {
+      "label": "Dubbele beschrijvingen",
+      "hint": "Meerdere pagina's in dezelfde taal hebben dezelfde beschrijving."
+    },
+    "title_too_short": {
+      "label": "Titel te kort",
+      "hint": "Minder dan 30 tekens."
+    },
+    "title_too_long": {
+      "label": "Titel te lang",
+      "hint": "Meer dan 60 tekens; wordt afgekapt in zoekresultaten."
+    },
+    "description_too_short": {
+      "label": "Beschrijving te kort",
+      "hint": "Minder dan 70 tekens."
+    },
+    "description_too_long": {
+      "label": "Beschrijving te lang",
+      "hint": "Meer dan 160 tekens; wordt afgekapt in zoekresultaten."
+    },
+    "no_seo_title": {
+      "label": "Geen SEO-titel",
+      "hint": "Gebruikt in plaats daarvan het titelveld van de pagina."
+    },
+    "no_seo_description": {
+      "label": "Geen metabeschrijving",
+      "hint": "Gebruikt in plaats daarvan tekst van de pagina."
+    }
+  }
+}

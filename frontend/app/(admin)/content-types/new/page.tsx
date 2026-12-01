@@ -37,6 +37,7 @@ import { AddComponentButton, AddComponentLayoutButton, ComponentFieldCard, Compo
 import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
 import { AiContentModelButton } from '@/components/AiAssist';
 import { PreviewUrlSetting } from '@/components/LivePreviewPane';
+import { SeoTypeSettings } from '@/components/SeoTypeSettings';
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
 import type { FieldCondition } from '@/lib/field-condition';
 
@@ -141,6 +142,9 @@ export default function NewContentTypePage() {
   const rows = useOpenRows(fields.filter((f) => !isComponentField(f)).map((f) => f._id), true);
   const [allowedMethods, setAllowedMethods] = useState(['list', 'read', 'create', 'update', 'delete']);
   const [previewUrl, setPreviewUrl] = useState('');
+  const [urlPattern, setUrlPattern] = useState('');
+  const [inSitemap, setInSitemap] = useState(true);
+  const [jsonLd, setJsonLd] = useState('');
   const [jsonOpen, setJsonOpen] = useState(true);
   // Phones start with the side pane closed: the form comes first.
   useEffect(() => { if (isNarrowScreen()) setJsonOpen(false); }, []);
@@ -202,6 +206,9 @@ export default function NewContentTypePage() {
         );
         if (Array.isArray(ct.allowedMethods)) setAllowedMethods(ct.allowedMethods);
         if (typeof ct.previewUrl === 'string') setPreviewUrl(ct.previewUrl);
+        if (typeof ct.urlPattern === 'string') setUrlPattern(ct.urlPattern);
+        if (typeof ct.inSitemap === 'boolean') setInSitemap(ct.inSitemap);
+        if (typeof ct.jsonLd === 'string') setJsonLd(ct.jsonLd);
         toast.success(t('editor.imported', { name: ct.name }));
       } catch {
         toast.error(t('editor.parseFailed'));
@@ -253,7 +260,7 @@ export default function NewContentTypePage() {
     if (validFields.length === 0) { toast.error(t('editor.atLeastOneField')); return; }
     setSubmitting(true);
     try {
-      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, previewUrl: previewUrl.trim() || null });
+      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, previewUrl: previewUrl.trim() || null, urlPattern: urlPattern.trim() || null, inSitemap, jsonLd: jsonLd.trim() || null });
       toast.success(t('editor.created'));
       router.push(`/content-types/${res.data.id}/edit`);
     } catch (err: any) {
@@ -335,6 +342,14 @@ export default function NewContentTypePage() {
 
             {/* Live preview page */}
             <PreviewUrlSetting value={previewUrl} onChange={setPreviewUrl} />
+
+            {/* Page address, sitemap and structured data */}
+            <SeoTypeSettings
+              urlPattern={urlPattern} onUrlPattern={setUrlPattern}
+              inSitemap={inSitemap} onInSitemap={setInSitemap}
+              jsonLd={jsonLd} onJsonLd={setJsonLd}
+              typePath={computedName.replace(/_/g, '-')}
+            />
 
             {/* API Endpoints */}
             <div className="space-y-2">

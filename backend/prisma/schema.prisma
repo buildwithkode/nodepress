@@ -15,6 +15,12 @@ model ContentType {
   schema         Json
   allowedMethods Json? // null = all enabled. e.g. ["list","read","create","update","delete"]
   previewUrl     String? // live preview page for the editor, e.g. "https://site.com/blog/{slug}" ({slug}, {locale}, {token} filled in)
+  /// Where entries live on the website, e.g. "/blog/{slug}" ({slug}, {locale}, {localePrefix}) — common/entry-url.ts
+  urlPattern     String?
+  /// false = leave this type's entries out of sitemap.xml (e.g. testimonials that aren't pages)
+  inSitemap      Boolean                    @default(true)
+  /// Structured data (JSON-LD) template with {{placeholders}} — seo/json-ld.ts
+  jsonLd         String?
   /// Order on the Content Types page, chosen by dragging rows.
   position       Int                        @default(0)
   createdAt      DateTime                   @default(now())
@@ -450,6 +456,8 @@ model Setting {
   // Secrets inside are encrypted (common/secret-box.ts). SMTP_* / STORAGE_* env vars take precedence.
   mail          Json?
   storage       Json?
+  // SEO defaults (seo/seo-settings.ts): website address, default share image, title template, X handle.
+  seo           Json?
   updatedAt     DateTime @updatedAt
 
   @@map("settings")
@@ -530,4 +538,19 @@ model ChoiceList {
   updatedAt   DateTime @updatedAt
 
   @@map("choice_lists")
+}
+
+/// One run of the site-wide SEO audit (seo/seo-audit.service.ts). The newest 50 are kept.
+model SeoAuditRun {
+  id        Int      @id @default(autoincrement())
+  score     Int // 0–100
+  pages     Int // pages checked
+  issues    Int // pages with at least one problem
+  summary   Json // { [issueCode]: count }
+  details   Json // [{ entryId, type, slug, locale, url, issues: [code] }] — pages with problems, capped
+  userId    Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("seo_audit_runs")
 }

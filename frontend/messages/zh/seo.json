@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "页面在搜索结果和分享时的样子，以及对整个网站的检查。",
+  "toasts": {
+    "loadFailed": "无法加载 SEO 设置",
+    "saved": "SEO 设置已保存",
+    "saveFailed": "无法保存 SEO 设置",
+    "auditDone": "检查完成",
+    "auditFailed": "检查失败"
+  },
+  "settings": {
+    "title": "设置",
+    "description": "全站默认值。每个页面都可以在其 SEO 部分中覆盖。",
+    "websiteUrl": "网站地址",
+    "websiteUrlHint": "公开网站。页面地址、sitemap.xml 和规范链接都基于它生成。",
+    "websiteUrlEnv": "留空：使用服务器 SITE_URL 中的 {url}。",
+    "websiteUrlInvalid": "请使用以 https:// 开头的完整地址",
+    "titleTemplate": "标题模板",
+    "titleTemplateHint": "添加到每个页面标题。示例：{example}",
+    "titleTemplateInvalid": "模板必须包含 '{title}'",
+    "exampleTitle": "关于我们",
+    "defaultImage": "默认分享图片",
+    "defaultImageHint": "分享的页面没有自己的图片时显示。建议 1200×630。",
+    "twitterSite": "X（Twitter）账号",
+    "twitterSiteHint": "网站的账号，例如 @brand。会添加到 X 卡片。"
+  },
+  "audit": {
+    "title": "网站检查",
+    "description": "检查站点地图中每个已发布页面的标题、描述和分享图片是否缺失或不足。",
+    "run": "开始检查",
+    "runAgain": "重新检查",
+    "never": "还没有检查记录。运行一次即可看到得分。",
+    "summary": "已检查 {pages} 个页面 · {issues, plural, =0 {没有问题} other {# 个有问题}}",
+    "checkedAt": "检查于 {when}",
+    "noIndex": "{count} 个页面对搜索引擎隐藏，未检查。",
+    "allGood": "没有发现问题。",
+    "pageCount": "{count} 个页面",
+    "morePages": "…另有 {count} 个",
+    "typesTitle": "内容类型",
+    "noUrlPattern": "没有 URL 模式，页面地址是推测的",
+    "noJsonLd": "没有结构化数据（JSON-LD）模板",
+    "history": "得分变化"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "缺少标题",
+      "hint": "没有 SEO 标题，也没有标题字段。"
+    },
+    "missing_description": {
+      "label": "缺少描述",
+      "hint": "没有元描述，也没有可替代的文字。"
+    },
+    "duplicate_title": {
+      "label": "标题重复",
+      "hint": "同一语言的多个页面标题相同。"
+    },
+    "missing_image": {
+      "label": "没有分享图片",
+      "hint": "分享时没有可显示的图片。请在下方设置默认图片。"
+    },
+    "duplicate_description": {
+      "label": "描述重复",
+      "hint": "同一语言的多个页面描述相同。"
+    },
+    "title_too_short": {
+      "label": "标题太短",
+      "hint": "少于 30 个字符。"
+    },
+    "title_too_long": {
+      "label": "标题太长",
+      "hint": "超过 60 个字符，搜索结果会截断。"
+    },
+    "description_too_short": {
+      "label": "描述太短",
+      "hint": "少于 70 个字符。"
+    },
+    "description_too_long": {
+      "label": "描述太长",
+      "hint": "超过 160 个字符，搜索结果会截断。"
+    },
+    "no_seo_title": {
+      "label": "没有 SEO 标题",
+      "hint": "改用页面的标题字段。"
+    },
+    "no_seo_description": {
+      "label": "没有元描述",
+      "hint": "改用页面中的文字。"
+    }
+  }
+}

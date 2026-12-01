@@ -12,6 +12,8 @@ import { UpdateContentTypeDto } from './dto/update-content-type.dto';
 import { SchemaValidator } from '../fields/schema.validator';
 import { FormGenerator } from '../fields/form.generator';
 import { FieldIndexService } from './field-index.service';
+import { normalizeUrlPattern } from '../common/entry-url';
+import { normalizeJsonLd } from '../seo/json-ld';
 import { normalizePreviewUrl } from './preview-url';
 import { FieldDef, RelationFieldDef, isReverseRelation } from '../fields/field.types';
 import { normalizeSchemaNames, normalizeKey } from '../common/normalize';
@@ -39,7 +41,7 @@ const CT_ALL_CACHE_KEY = 'ct:meta:all_content_types';
 const RESERVED_NAMES = [
   'ai', 'api-keys', 'audit-log', 'auth', 'brand', 'components', 'content-types', 'entries',
   'forms', 'graphql', 'health', 'import', 'jobs', 'locales', 'media', 'metrics', 'option-lists', 'permissions', 'plugins',
-  'redirects', 'releases', 'roles', 'search', 'server-settings', 'share', 'site', 'submit', 'templates', 'uploads', 'users', 'webhooks',
+  'redirects', 'releases', 'roles', 'search', 'seo', 'server-settings', 'share', 'site', 'submit', 'templates', 'uploads', 'users', 'webhooks',
 ].map(contentTypeName);
 
 const normalizeName = contentTypeName;
@@ -97,6 +99,9 @@ export class ContentTypeService {
         schema: validatedSchema as any,
         allowedMethods: dto.allowedMethods ?? null,
         previewUrl: normalizePreviewUrl(dto.previewUrl),
+        urlPattern: normalizeUrlPattern(dto.urlPattern),
+        inSitemap: dto.inSitemap ?? true,
+        jsonLd: normalizeJsonLd(dto.jsonLd),
       },
     });
 
@@ -152,7 +157,7 @@ export class ContentTypeService {
   async update(id: number, dto: UpdateContentTypeDto, actorId?: number) {
     const current = await this.findOne(id);
 
-    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null }> = {};
+    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null; urlPattern: string | null; inSitemap: boolean; jsonLd: string | null }> = {};
 
     if ('displayName' in dto) {
       updateData.displayName = dto.displayName?.trim() || null;
@@ -195,6 +200,18 @@ export class ContentTypeService {
 
     if ('previewUrl' in dto) {
       updateData.previewUrl = normalizePreviewUrl(dto.previewUrl);
+    }
+
+    if ('urlPattern' in dto) {
+      updateData.urlPattern = normalizeUrlPattern(dto.urlPattern);
+    }
+
+    if (typeof dto.inSitemap === 'boolean') {
+      updateData.inSitemap = dto.inSitemap;
+    }
+
+    if ('jsonLd' in dto) {
+      updateData.jsonLd = normalizeJsonLd(dto.jsonLd);
     }
 
     // Snapshot current schema before applying changes so history is preserved
@@ -416,6 +433,9 @@ export class ContentTypeService {
             schema: ct.schema,
             allowedMethods: ct.allowedMethods,
             previewUrl: ct.previewUrl,
+            urlPattern: ct.urlPattern,
+            inSitemap: ct.inSitemap,
+            jsonLd: ct.jsonLd,
           },
         ],
         components: (await this.components?.exportComponents([ct.schema])) ?? [],
@@ -434,6 +454,9 @@ export class ContentTypeService {
         schema: ct.schema,
         allowedMethods: ct.allowedMethods,
         previewUrl: ct.previewUrl,
+        urlPattern: ct.urlPattern,
+        inSitemap: ct.inSitemap,
+        jsonLd: ct.jsonLd,
       })),
       components: (await this.components?.exportComponents()) ?? [],
       choiceLists: (await this.choiceLists?.exportLists()) ?? [],
@@ -443,7 +466,7 @@ export class ContentTypeService {
   /** Import schemas with Dry-Run Validation and Duplicate Overwrite options */
   async importSchemas(
     dto: {
-      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null }>;
+      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null; urlPattern?: string | null; inSitemap?: boolean; jsonLd?: string | null }>;
       dryRun?: boolean;
       overwrite?: boolean;
       components?: Array<{ name: string; displayName?: string | null; description?: string | null; fields: any[] }>;
@@ -503,6 +526,8 @@ export class ContentTypeService {
         try {
           validated.set(name, this.schemaValidator.validate(normalizeSchema(await this.expandComponents(ct.schema, bundleComponents, bundleLists))));
           normalizePreviewUrl(ct.previewUrl);
+          normalizeUrlPattern(ct.urlPattern);
+          normalizeJsonLd(ct.jsonLd);
         } catch (err: any) {
           errorMsg = `"${name}": ${err?.response?.message ?? err?.message ?? 'invalid schema'}`;
           errors.push(errorMsg);
@@ -573,6 +598,9 @@ export class ContentTypeService {
           allowedMethods: ct.allowedMethods,
           // Bundles from before previewUrl existed leave it alone.
           ...('previewUrl' in ct ? { previewUrl: ct.previewUrl } : {}),
+          ...('urlPattern' in ct ? { urlPattern: ct.urlPattern } : {}),
+          ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
+          ...('jsonLd' in ct ? { jsonLd: ct.jsonLd } : {}),
         }, actorId);
         updated++;
       } else {
@@ -582,6 +610,9 @@ export class ContentTypeService {
           schema: validatedSchema as any,
           allowedMethods: ct.allowedMethods,
           previewUrl: ct.previewUrl,
+          urlPattern: ct.urlPattern,
+          jsonLd: ct.jsonLd,
+          ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
         });
         created++;
       }

@@ -197,6 +197,10 @@
           "label": "リダイレクト",
           "description": "URL リダイレクト"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "検索設定とサイト監査"
+        },
         "content_model": {
           "label": "コンテンツモデル",
           "description": "コンテンツタイプ、コンポーネント、テンプレート"

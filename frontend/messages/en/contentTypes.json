@@ -202,5 +202,22 @@
     "deleteValues": "Delete stored values of “{field}”",
     "cancel": "Cancel",
     "save": "Save and update pages"
+  },
+  "seo": {
+    "title": "Pages on your website",
+    "description": "Where this type's entries live on the site. Sitemaps, canonical links, redirects and the SEO audit use it.",
+    "urlPattern": "URL pattern",
+    "urlPatternHint": "A path, or a full address for another site. Placeholders:",
+    "urlPatternExample": "Example:",
+    "urlPatternDefault": "the default when empty",
+    "urlPatternInvalid": "Start with / (e.g. /blog/'{slug}') or https://, without ? or #, using only '{slug}', '{locale}' and '{localePrefix}'.",
+    "inSitemap": "Include in sitemap.xml",
+    "inSitemapHint": "Turn off for types that aren't pages of their own, such as testimonials or FAQ items.",
+    "jsonLd": "Structured data (JSON-LD)",
+    "jsonLdPlaceholder": "Optional. Pick a starting template above, or paste your own.",
+    "jsonLdInvalid": "This isn't valid JSON.",
+    "jsonLdObject": "Use a JSON object or a list of objects.",
+    "jsonLdPlaceholderUnknown": "Unknown placeholder '{{'{name}'}}'.",
+    "jsonLdHint": "Filled in for each page and returned by /api/seo/head. Placeholders:"
   }
 }

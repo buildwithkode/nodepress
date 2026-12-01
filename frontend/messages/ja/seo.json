@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "検索結果やシェア時のページの見え方と、サイト全体のチェック。",
+  "toasts": {
+    "loadFailed": "SEO 設定を読み込めませんでした",
+    "saved": "SEO 設定を保存しました",
+    "saveFailed": "SEO 設定を保存できませんでした",
+    "auditDone": "監査が完了しました",
+    "auditFailed": "監査に失敗しました"
+  },
+  "settings": {
+    "title": "設定",
+    "description": "サイト全体の既定値です。各ページの SEO セクションで上書きできます。",
+    "websiteUrl": "ウェブサイトのアドレス",
+    "websiteUrlHint": "公開サイトです。ページのアドレス、sitemap.xml、canonical リンクはこれを基に作られます。",
+    "websiteUrlEnv": "空欄: サーバーの SITE_URL（{url}）を使います。",
+    "websiteUrlInvalid": "https:// から始まる完全なアドレスを入力してください",
+    "titleTemplate": "タイトルのテンプレート",
+    "titleTemplateHint": "すべてのページタイトルに付きます。例: {example}",
+    "titleTemplateInvalid": "テンプレートには '{title}' が必要です",
+    "exampleTitle": "会社概要",
+    "defaultImage": "既定のシェア画像",
+    "defaultImageHint": "シェアされたページに画像がないときに表示されます。1200×630 推奨。",
+    "twitterSite": "X（Twitter）アカウント",
+    "twitterSiteHint": "サイトのアカウント（例: @brand）。X カードに追加されます。"
+  },
+  "audit": {
+    "title": "サイト監査",
+    "description": "サイトマップ内の公開ページすべてで、タイトル・説明・シェア画像の不足や弱さをチェックします。",
+    "run": "監査を実行",
+    "runAgain": "再実行",
+    "never": "まだ監査がありません。実行するとスコアが表示されます。",
+    "summary": "{pages} ページをチェック · {issues, plural, =0 {問題なし} other {# ページに問題}}",
+    "checkedAt": "{when} にチェック",
+    "noIndex": "{count} ページは検索エンジンから非表示のためチェックしていません。",
+    "allGood": "問題は見つかりませんでした。",
+    "pageCount": "{count} ページ",
+    "morePages": "…ほか {count} 件",
+    "typesTitle": "コンテンツタイプ",
+    "noUrlPattern": "URL パターンがないため、ページのアドレスは推測です",
+    "noJsonLd": "構造化データ（JSON-LD）のテンプレートがありません",
+    "history": "スコアの推移"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "タイトルなし",
+      "hint": "SEO タイトルもタイトル欄もありません。"
+    },
+    "missing_description": {
+      "label": "説明なし",
+      "hint": "メタディスクリプションも代わりのテキストもありません。"
+    },
+    "duplicate_title": {
+      "label": "タイトルの重複",
+      "hint": "同じ言語の複数のページが同じタイトルです。"
+    },
+    "missing_image": {
+      "label": "シェア画像なし",
+      "hint": "シェア時に表示するものがありません。下で既定の画像を設定してください。"
+    },
+    "duplicate_description": {
+      "label": "説明の重複",
+      "hint": "同じ言語の複数のページが同じ説明です。"
+    },
+    "title_too_short": {
+      "label": "タイトルが短すぎる",
+      "hint": "30 文字未満です。"
+    },
+    "title_too_long": {
+      "label": "タイトルが長すぎる",
+      "hint": "60 文字超。検索結果で切れます。"
+    },
+    "description_too_short": {
+      "label": "説明が短すぎる",
+      "hint": "70 文字未満です。"
+    },
+    "description_too_long": {
+      "label": "説明が長すぎる",
+      "hint": "160 文字超。検索結果で切れます。"
+    },
+    "no_seo_title": {
+      "label": "SEO タイトルなし",
+      "hint": "代わりにページのタイトル欄を使います。"
+    },
+    "no_seo_description": {
+      "label": "メタディスクリプションなし",
+      "hint": "代わりにページのテキストを使います。"
+    }
+  }
+}

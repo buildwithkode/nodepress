@@ -1,6 +1,6 @@
 import {
   IsString, IsNotEmpty, IsInt, IsObject,
-  IsOptional, IsIn, IsBoolean, IsDateString, ValidateNested,
+  IsOptional, IsIn, IsBoolean, IsDateString, ValidateNested, MaxLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -28,6 +28,58 @@ export class SeoDto {
   @IsOptional()
   @IsBoolean()
   noIndex?: boolean;
+
+  @ApiPropertyOptional({ example: false, description: 'Set true to leave the page out of sitemap.xml (it can still be indexed)' })
+  @IsOptional()
+  @IsBoolean()
+  noSitemap?: boolean;
+
+  @ApiPropertyOptional({ example: 'https://example.com/blog/original-post', description: 'Canonical URL; empty = the page\'s own address' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  canonical?: string;
+
+  @ApiPropertyOptional({ description: 'Open Graph title (Facebook, LinkedIn…); empty = the SEO title' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  ogTitle?: string;
+
+  @ApiPropertyOptional({ description: 'Open Graph description; empty = the SEO description' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  ogDescription?: string;
+
+  @ApiPropertyOptional({ description: 'Open Graph image URL; empty = the SEO image, then the site default' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  ogImage?: string;
+
+  @ApiPropertyOptional({ description: 'X/Twitter title; empty = the Open Graph title' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  twitterTitle?: string;
+
+  @ApiPropertyOptional({ description: 'X/Twitter description; empty = the Open Graph description' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  twitterDescription?: string;
+
+  @ApiPropertyOptional({ description: 'X/Twitter image URL; empty = the Open Graph image' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  twitterImage?: string;
+
+  @ApiPropertyOptional({ enum: ['summary', 'summary_large_image'], description: 'X/Twitter card size; default summary_large_image when there is an image' })
+  @IsOptional()
+  @IsIn(['summary', 'summary_large_image'])
+  twitterCard?: 'summary' | 'summary_large_image';
 }
 
 export class CreateEntryDto {

@@ -197,6 +197,10 @@
           "label": "Redirects",
           "description": "URL redirects"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Search settings and the site audit"
+        },
         "content_model": {
           "label": "Content model",
           "description": "Content types, components and templates"

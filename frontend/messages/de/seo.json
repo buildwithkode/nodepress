@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "Wie Ihre Seiten in Suchergebnissen und beim Teilen aussehen, und eine Prüfung der ganzen Website.",
+  "toasts": {
+    "loadFailed": "SEO-Einstellungen konnten nicht geladen werden",
+    "saved": "SEO-Einstellungen gespeichert",
+    "saveFailed": "SEO-Einstellungen konnten nicht gespeichert werden",
+    "auditDone": "Prüfung abgeschlossen",
+    "auditFailed": "Die Prüfung ist fehlgeschlagen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Standardwerte für die Website. Jede Seite kann sie in ihrem SEO-Bereich überschreiben.",
+    "websiteUrl": "Website-Adresse",
+    "websiteUrlHint": "Die öffentliche Website. Seitenadressen, sitemap.xml und Canonical-Links bauen darauf auf.",
+    "websiteUrlEnv": "Leer: verwendet {url} (SITE_URL des Servers).",
+    "websiteUrlInvalid": "Verwenden Sie eine vollständige Adresse mit https://",
+    "titleTemplate": "Titelvorlage",
+    "titleTemplateHint": "Wird an jeden Seitentitel angehängt. Beispiel: {example}",
+    "titleTemplateInvalid": "Die Vorlage muss '{title}' enthalten",
+    "exampleTitle": "Über uns",
+    "defaultImage": "Standard-Teilbild",
+    "defaultImageHint": "Wird gezeigt, wenn eine geteilte Seite kein eigenes Bild hat. Am besten 1200×630.",
+    "twitterSite": "X-(Twitter-)Konto",
+    "twitterSiteHint": "Das Konto der Website, z. B. @marke. Wird X-Karten hinzugefügt."
+  },
+  "audit": {
+    "title": "Website-Prüfung",
+    "description": "Prüft jede veröffentlichte Seite der Sitemap auf fehlende oder schwache Titel, Beschreibungen und Teilbilder.",
+    "run": "Prüfung starten",
+    "runAgain": "Erneut prüfen",
+    "never": "Noch keine Prüfung. Starten Sie eine, um Ihre Punktzahl zu sehen.",
+    "summary": "{pages, plural, one {# Seite geprüft} other {# Seiten geprüft}} · {issues, plural, =0 {keine Probleme} one {# mit Problemen} other {# mit Problemen}}",
+    "checkedAt": "Geprüft {when}",
+    "noIndex": "{count, plural, one {# Seite ist} other {# Seiten sind}} für Suchmaschinen verborgen und nicht geprüft.",
+    "allGood": "Keine Probleme gefunden.",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "morePages": "…und {count} weitere",
+    "typesTitle": "Inhaltstypen",
+    "noUrlPattern": "kein URL-Muster, die Seitenadressen sind geschätzt",
+    "noJsonLd": "keine Vorlage für strukturierte Daten (JSON-LD)",
+    "history": "Punktzahl im Verlauf"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "Titel fehlt",
+      "hint": "Kein SEO-Titel und kein Titelfeld."
+    },
+    "missing_description": {
+      "label": "Beschreibung fehlt",
+      "hint": "Keine Meta-Beschreibung und kein Ersatztext."
+    },
+    "duplicate_title": {
+      "label": "Doppelte Titel",
+      "hint": "Mehrere Seiten derselben Sprache haben denselben Titel."
+    },
+    "missing_image": {
+      "label": "Kein Teilbild",
+      "hint": "Beim Teilen wird nichts gezeigt. Legen Sie unten ein Standardbild fest."
+    },
+    "duplicate_description": {
+      "label": "Doppelte Beschreibungen",
+      "hint": "Mehrere Seiten derselben Sprache haben dieselbe Beschreibung."
+    },
+    "title_too_short": {
+      "label": "Titel zu kurz",
+      "hint": "Unter 30 Zeichen."
+    },
+    "title_too_long": {
+      "label": "Titel zu lang",
+      "hint": "Über 60 Zeichen; wird in Suchergebnissen gekürzt."
+    },
+    "description_too_short": {
+      "label": "Beschreibung zu kurz",
+      "hint": "Unter 70 Zeichen."
+    },
+    "description_too_long": {
+      "label": "Beschreibung zu lang",
+      "hint": "Über 160 Zeichen; wird in Suchergebnissen gekürzt."
+    },
+    "no_seo_title": {
+      "label": "Kein SEO-Titel",
+      "hint": "Stattdessen wird das Titelfeld der Seite verwendet."
+    },
+    "no_seo_description": {
+      "label": "Keine Meta-Beschreibung",
+      "hint": "Stattdessen wird Text der Seite verwendet."
+    }
+  }
+}

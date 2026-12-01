@@ -197,6 +197,10 @@
           "label": "Weiterleitungen",
           "description": "URL-Weiterleitungen"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Sucheinstellungen und Website-Prüfung"
+        },
         "content_model": {
           "label": "Inhaltsmodell",
           "description": "Inhaltstypen, Komponenten und Vorlagen"

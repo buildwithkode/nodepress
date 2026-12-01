@@ -1,3 +1,4 @@
+import { entryPath, UrlContentType } from '../common/entry-url';
 import {
   BadRequestException, ConflictException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit,
 } from '@nestjs/common';
@@ -9,7 +10,6 @@ import { env } from '../config/env';
 import {
   assertStatus, csvCell, findChainProblems, normalizeFrom, normalizeTo, parseRedirectCsv, RedirectEdge, targetKey,
 } from './redirect-path';
-import { contentTypePath } from '../common/content-type-name';
 
 const CACHE_PREFIX = 'redirects:';
 const CACHE_TTL_MS = 5 * 60_000;
@@ -44,7 +44,7 @@ interface SlugChangeEntry {
   slug: string;
   status: string;
   locale?: string;
-  contentType?: { name: string; previewUrl?: string | null } | null;
+  contentType?: UrlContentType | null;
 }
 
 @Injectable()
@@ -400,27 +400,18 @@ export class RedirectsService implements OnModuleInit, OnModuleDestroy {
 }
 
 /**
- * The public path of an entry on the site. The CMS doesn't render the site, so:
- * a content type's previewUrl whose path contains {slug} (e.g.
- * "https://site.com/blog/{slug}?token={token}" → "/blog/<slug>") is used when
- * set; otherwise "/{type}/{slug}" with the type in kebab case (like the public
- * API path), prefixed with "/{locale}" for entries not in the default language.
+ * The public path of an entry on the site (common/entry-url.ts): the content
+ * type's URL pattern, else a previewUrl whose path holds {slug}, else
+ * "{localePrefix}/{type}/{slug}". An absolute pattern gives its path part.
  */
 export function publicEntryPath(
-  contentType: { name: string; previewUrl?: string | null },
+  contentType: UrlContentType,
   slug: string,
   locale: string,
   defaultLocale: string,
 ): string | null {
-  const template = contentType.previewUrl?.trim();
-  if (template) {
-    const path = template.replace(/^https?:\/\/[^/?#]*/i, '').replace(/[?#].*$/, '') || '/';
-    if (path.includes('{slug}') && !path.includes('{token}')) {
-      return path.replace(/\{slug\}/g, encodeURIComponent(slug)).replace(/\{locale\}/g, encodeURIComponent(locale));
-    }
-  }
-  const type = contentTypePath(contentType.name);
-  return `${locale && locale !== defaultLocale ? `/${locale}` : ''}/${type}/${encodeURIComponent(slug)}`;
+  const path = entryPath(contentType, slug, locale, defaultLocale);
+  return path.replace(/^https?:\/\/[^/]*/i, '') || '/';
 }
 
 function errorMessage(err: any): string {

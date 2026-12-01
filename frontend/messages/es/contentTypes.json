@@ -202,5 +202,22 @@
     "deleteValues": "Borrar los valores guardados de «{field}»",
     "cancel": "Cancelar",
     "save": "Guardar y actualizar páginas"
+  },
+  "seo": {
+    "title": "Páginas en tu sitio web",
+    "description": "Dónde viven las entradas de este tipo en el sitio. Lo usan los sitemaps, enlaces canónicos, redirecciones y la auditoría SEO.",
+    "urlPattern": "Patrón de URL",
+    "urlPatternHint": "Una ruta, o una dirección completa para otro sitio. Marcadores:",
+    "urlPatternExample": "Ejemplo:",
+    "urlPatternDefault": "el valor por defecto si está vacío",
+    "urlPatternInvalid": "Empieza por / (p. ej. /blog/'{slug}') o https://, sin ? ni #, usando solo '{slug}', '{locale}' y '{localePrefix}'.",
+    "inSitemap": "Incluir en sitemap.xml",
+    "inSitemapHint": "Desactívalo para tipos que no son páginas propias, como testimonios o preguntas frecuentes.",
+    "jsonLd": "Datos estructurados (JSON-LD)",
+    "jsonLdPlaceholder": "Opcional. Elige una plantilla arriba o pega la tuya.",
+    "jsonLdInvalid": "No es JSON válido.",
+    "jsonLdObject": "Usa un objeto JSON o una lista de objetos.",
+    "jsonLdPlaceholderUnknown": "Marcador desconocido '{{'{name}'}}'.",
+    "jsonLdHint": "Se rellena para cada página y lo devuelve /api/seo/head. Marcadores:"
   }
 }

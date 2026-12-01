@@ -33,7 +33,7 @@ import {
   Loader2,
   Palette,
   Menu,
-  X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight } from 'lucide-react';
+  X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight, SearchCheck } from 'lucide-react';
 
 interface NavLink { href: string; label: string; icon: React.ComponentType<{ className?: string }> }
 interface NavGroup { label: string; items: NavLink[]; externalLinks?: NavLink[] }
@@ -59,6 +59,7 @@ const ALL_NAV_GROUPS: Array<{
       { href: '/releases',      labelKey: 'releases',       icon: Package },
       { href: '/forms',         labelKey: 'forms',          icon: ClipboardList },
       { href: '/redirects',     labelKey: 'redirects',      icon: Signpost },
+      { href: '/seo',           labelKey: 'seo',            icon: SearchCheck },
     ],
   },
   {

@@ -26,7 +26,7 @@ describe('EntriesController — bulk permission checks', () => {
   };
   // The real shared checks (assertCanEntries) on top of a mocked can() and Prisma.
   const permissions = Object.assign(Object.create(PermissionsService.prototype), { prisma, can });
-  const controller = new EntriesController(entriesService as any, {} as any, permissions as any, prisma as any);
+  const controller = new EntriesController(entriesService as any, {} as any, permissions as any, prisma as any, { context: async () => ({ websiteUrl: 'https://site.example', defaultLocale: 'en', settings: {} }) } as any);
   const reviewer = { id: 2, role: 'editor', customRole: 'reviewer' };
   const dto = { ids: [1, 2, 3] };
 

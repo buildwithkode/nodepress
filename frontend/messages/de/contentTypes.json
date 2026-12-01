@@ -202,5 +202,22 @@
     "deleteValues": "Gespeicherte Werte von „{field}“ löschen",
     "cancel": "Abbrechen",
     "save": "Speichern und Seiten aktualisieren"
+  },
+  "seo": {
+    "title": "Seiten auf Ihrer Website",
+    "description": "Wo die Einträge dieses Typs auf der Website liegen. Sitemaps, Canonical-Links, Weiterleitungen und die SEO-Prüfung nutzen das.",
+    "urlPattern": "URL-Muster",
+    "urlPatternHint": "Ein Pfad oder eine vollständige Adresse für eine andere Website. Platzhalter:",
+    "urlPatternExample": "Beispiel:",
+    "urlPatternDefault": "Standard, wenn leer",
+    "urlPatternInvalid": "Beginnen Sie mit / (z. B. /blog/'{slug}') oder https://, ohne ? oder #, nur mit '{slug}', '{locale}' und '{localePrefix}'.",
+    "inSitemap": "In sitemap.xml aufnehmen",
+    "inSitemapHint": "Für Typen ausschalten, die keine eigenen Seiten sind, etwa Kundenstimmen oder FAQ-Einträge.",
+    "jsonLd": "Strukturierte Daten (JSON-LD)",
+    "jsonLdPlaceholder": "Optional. Wählen Sie oben eine Vorlage oder fügen Sie Ihre eigene ein.",
+    "jsonLdInvalid": "Das ist kein gültiges JSON.",
+    "jsonLdObject": "Verwenden Sie ein JSON-Objekt oder eine Liste von Objekten.",
+    "jsonLdPlaceholderUnknown": "Unbekannter Platzhalter '{{'{name}'}}'.",
+    "jsonLdHint": "Wird für jede Seite ausgefüllt und von /api/seo/head geliefert. Platzhalter:"
   }
 }

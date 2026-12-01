@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import { ArrowLeft, Braces, Copy, Check, PanelRight, Search, ChevronRight, WrapText, Rocket, Globe, Shield, Settings, X, Clock } from 'lucide-react';
+import { SeoPanel, cleanSeo, type EntrySeo } from '@/components/SeoPanel';
 import { useLocales, localeLabel } from '@/lib/locales';
 import api from '@/lib/axios';
 import { highlightCode } from '@/lib/highlight';
@@ -65,11 +66,7 @@ export default function NewEntryPage() {
     if (localesConfig && !localeTouched.current) setLocale(localesConfig.defaultLocale);
   }, [localesConfig]);
   // SEO fields
-  const [seoOpen, setSeoOpen] = useState(false);
-  const [seoTitle, setSeoTitle] = useState('');
-  const [seoDescription, setSeoDescription] = useState('');
-  const [seoImage, setSeoImage] = useState('');
-  const [seoNoIndex, setSeoNoIndex] = useState(false);
+  const [seo, setSeo] = useState<EntrySeo>({});
   const [jsonOpen, setJsonOpen] = useState(false);
   const [jsonCopied, setJsonCopied] = useState(false);
   const [jsonWrap, setJsonWrap] = useState(true);
@@ -138,20 +135,13 @@ export default function NewEntryPage() {
     try {
       const { slug, ...rest } = values;
       const cleanFinalSlug = cleanSlug(slug || '');
-      const seo = {
-        title: seoTitle.trim() || undefined,
-        description: seoDescription.trim() || undefined,
-        image: seoImage.trim() || undefined,
-        noIndex: seoNoIndex || undefined,
-      };
-      const hasSeo = Object.values(seo).some((v) => v !== undefined);
       const res = await api.post('/entries', {
         contentTypeId: selectedCT.id,
         slug: cleanFinalSlug,
         locale,
         status: saveStatus,
         data: pruneEntryData(rest, selectedCT?.schema ?? []),
-        seo: hasSeo ? seo : null,
+        seo: cleanSeo(seo),
         publishAt: saveStatus === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
       });
       toast.success(t('toast.created'));
@@ -491,68 +481,7 @@ export default function NewEntryPage() {
                     <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
                     <Separator className="mt-1 mb-3 bg-border/70" />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSeoOpen((v) => !v)}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors w-full text-left px-1 py-1.5"
-                  >
-                    <Search className="h-3.5 w-3.5" />
-                    <span>{t('seo.toggle')}</span>
-                    {(seoTitle || seoDescription || seoImage || seoNoIndex) && (
-                      <span className="ml-auto text-[10px] bg-blue-500/15 text-blue-400 rounded px-1.5 py-0.5">{t('seo.customized')}</span>
-                    )}
-                    <ChevronRight className={cn('h-3.5 w-3.5 ml-auto transition-transform duration-200', seoOpen && 'rotate-90')} />
-                  </button>
-
-                  <FoldPanel open={seoOpen} lazy>
-                    <div className="rounded-md border border-border bg-muted/20 p-4 space-y-3 mt-1">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="seo-title" className="text-xs">{t('seo.title')}</Label>
-                        <Input
-                          id="seo-title"
-                          placeholder={t('seo.titlePlaceholder')}
-                          value={seoTitle}
-                          onChange={(e) => setSeoTitle(e.target.value)}
-                          maxLength={70}
-                        />
-                        <p className="text-[10px] text-muted-foreground">{t('seo.charCount', { count: seoTitle.length, max: 70 })}</p>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <Label htmlFor="seo-desc" className="text-xs">{t('seo.description')}</Label>
-                        <textarea
-                          id="seo-desc"
-                          placeholder={t('seo.descriptionPlaceholder')}
-                          value={seoDescription}
-                          onChange={(e) => setSeoDescription(e.target.value)}
-                          maxLength={160}
-                          rows={2}
-                          className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
-                        />
-                        <p className="text-[10px] text-muted-foreground">{t('seo.charCount', { count: seoDescription.length, max: 160 })}</p>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <Label htmlFor="seo-image" className="text-xs">{t('seo.image')}</Label>
-                        <Input
-                          id="seo-image"
-                          placeholder={t('seo.imagePlaceholder')}
-                          value={seoImage}
-                          onChange={(e) => setSeoImage(e.target.value)}
-                        />
-                      </div>
-
-                      <label className="flex items-center gap-2.5 cursor-pointer select-none">
-                        <input
-                          type="checkbox"
-                          checked={seoNoIndex}
-                          onChange={(e) => setSeoNoIndex(e.target.checked)}
-                          className="h-4 w-4 rounded border border-input"
-                        />
-                        <span className="text-xs text-foreground">{t('seo.noIndex')}</span>
-                      </label>
-                    </div>
-                  </FoldPanel>
+                  <SeoPanel value={seo} onChange={setSeo} data={watchedValues} />
                 </div>
               </form>
             )}
@@ -575,20 +504,13 @@ export default function NewEntryPage() {
           {/* Right pane: JSON preview */}
           {selectedCT && jsonOpen && (() => {
             const { slug, ...fieldData } = watchedValues;
-            const previewSeo = {
-              title: seoTitle.trim() || undefined,
-              description: seoDescription.trim() || undefined,
-              image: seoImage.trim() || undefined,
-              noIndex: seoNoIndex || undefined,
-            };
-            const hasSeo = Object.values(previewSeo).some((v) => v !== undefined);
             const liveJson = {
               slug: slug ?? '',
               status,
               locale,
               contentTypeId: selectedCT.id,
               data: pruneEntryData(fieldData, selectedCT?.schema ?? []),
-              seo: hasSeo ? previewSeo : null,
+              seo: cleanSeo(seo),
               publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
             };
             const jsonStr = JSON.stringify(liveJson, null, 2);

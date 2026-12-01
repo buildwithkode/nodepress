@@ -202,5 +202,22 @@
     "deleteValues": "Elimina i valori salvati di “{field}”",
     "cancel": "Annulla",
     "save": "Salva e aggiorna le pagine"
+  },
+  "seo": {
+    "title": "Pagine sul tuo sito",
+    "description": "Dove si trovano sul sito le voci di questo tipo. Lo usano sitemap, link canonici, reindirizzamenti e l’analisi SEO.",
+    "urlPattern": "Modello di URL",
+    "urlPatternHint": "Un percorso, o un indirizzo completo per un altro sito. Segnaposto:",
+    "urlPatternExample": "Esempio:",
+    "urlPatternDefault": "il predefinito se vuoto",
+    "urlPatternInvalid": "Inizia con / (ad es. /blog/'{slug}') o https://, senza ? o #, usando solo '{slug}', '{locale}' e '{localePrefix}'.",
+    "inSitemap": "Includi in sitemap.xml",
+    "inSitemapHint": "Disattiva per i tipi che non sono pagine proprie, come testimonianze o voci FAQ.",
+    "jsonLd": "Dati strutturati (JSON-LD)",
+    "jsonLdPlaceholder": "Facoltativo. Scegli un modello sopra o incolla il tuo.",
+    "jsonLdInvalid": "Non è JSON valido.",
+    "jsonLdObject": "Usa un oggetto JSON o un elenco di oggetti.",
+    "jsonLdPlaceholderUnknown": "Segnaposto sconosciuto '{{'{name}'}}'.",
+    "jsonLdHint": "Compilato per ogni pagina e restituito da /api/seo/head. Segnaposto:"
   }
 }

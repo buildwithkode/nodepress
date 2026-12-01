@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "How your pages look in search results and when shared, and a check of the whole site.",
+  "toasts": {
+    "loadFailed": "Couldn't load SEO settings",
+    "saved": "SEO settings saved",
+    "saveFailed": "Couldn't save SEO settings",
+    "auditDone": "Audit finished",
+    "auditFailed": "The audit failed"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Site-wide defaults. Each page can override them in its SEO section.",
+    "websiteUrl": "Website address",
+    "websiteUrlHint": "The public website. Page addresses, sitemap.xml and canonical links are built on it.",
+    "websiteUrlEnv": "Empty: uses {url} from the server's SITE_URL.",
+    "websiteUrlInvalid": "Use a full address starting with https://",
+    "titleTemplate": "Title template",
+    "titleTemplateHint": "Added to every page title. Example: {example}",
+    "titleTemplateInvalid": "The template must contain '{title}'",
+    "exampleTitle": "About us",
+    "defaultImage": "Default share image",
+    "defaultImageHint": "Shown when a page shared on social media has no image of its own. 1200×630 works best.",
+    "twitterSite": "X (Twitter) handle",
+    "twitterSiteHint": "Your site's account, e.g. @brand. Added to X cards."
+  },
+  "audit": {
+    "title": "Site audit",
+    "description": "Checks every published page that's in the sitemap for missing or weak titles, descriptions and share images.",
+    "run": "Run audit",
+    "runAgain": "Run again",
+    "never": "No audit yet. Run one to see your score.",
+    "summary": "{pages, plural, one {# page checked} other {# pages checked}} · {issues, plural, =0 {no problems} one {# with problems} other {# with problems}}",
+    "checkedAt": "Checked {when}",
+    "noIndex": "{count, plural, one {# page is} other {# pages are}} hidden from search engines and not checked.",
+    "allGood": "No problems found.",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "morePages": "…and {count} more",
+    "typesTitle": "Content types",
+    "noUrlPattern": "no URL pattern, so page addresses are a guess",
+    "noJsonLd": "no structured data (JSON-LD) template",
+    "history": "Score over time"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "Missing title",
+      "hint": "No SEO title and no title field."
+    },
+    "missing_description": {
+      "label": "Missing description",
+      "hint": "No meta description and no text to use instead."
+    },
+    "duplicate_title": {
+      "label": "Duplicate titles",
+      "hint": "Several pages in the same language share a title."
+    },
+    "missing_image": {
+      "label": "No share image",
+      "hint": "Nothing to show when shared. Set a default image below."
+    },
+    "duplicate_description": {
+      "label": "Duplicate descriptions",
+      "hint": "Several pages in the same language share a description."
+    },
+    "title_too_short": {
+      "label": "Title too short",
+      "hint": "Under 30 characters."
+    },
+    "title_too_long": {
+      "label": "Title too long",
+      "hint": "Over 60 characters; search results cut it off."
+    },
+    "description_too_short": {
+      "label": "Description too short",
+      "hint": "Under 70 characters."
+    },
+    "description_too_long": {
+      "label": "Description too long",
+      "hint": "Over 160 characters; search results cut it off."
+    },
+    "no_seo_title": {
+      "label": "No SEO title",
+      "hint": "Uses the page's title field instead."
+    },
+    "no_seo_description": {
+      "label": "No meta description",
+      "hint": "Uses text from the page instead."
+    }
+  }
+}

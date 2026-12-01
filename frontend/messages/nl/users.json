@@ -197,6 +197,10 @@
           "label": "Doorverwijzingen",
           "description": "URL-doorverwijzingen"
         },
+        "seo": {
+          "label": "SEO",
+          "description": "Zoekinstellingen en de sitecontrole"
+        },
         "content_model": {
           "label": "Contentmodel",
           "description": "Contenttypes, componenten en sjablonen"

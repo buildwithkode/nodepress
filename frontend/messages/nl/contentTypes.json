@@ -202,5 +202,22 @@
     "deleteValues": "Opgeslagen waarden van “{field}” verwijderen",
     "cancel": "Annuleren",
     "save": "Opslaan en pagina's bijwerken"
+  },
+  "seo": {
+    "title": "Pagina's op je website",
+    "description": "Waar de items van dit type op de site staan. Sitemaps, canonieke links, doorverwijzingen en de SEO-controle gebruiken dit.",
+    "urlPattern": "URL-patroon",
+    "urlPatternHint": "Een pad, of een volledig adres voor een andere site. Plaatshouders:",
+    "urlPatternExample": "Voorbeeld:",
+    "urlPatternDefault": "de standaard als het leeg is",
+    "urlPatternInvalid": "Begin met / (bijv. /blog/'{slug}') of https://, zonder ? of #, met alleen '{slug}', '{locale}' en '{localePrefix}'.",
+    "inSitemap": "Opnemen in sitemap.xml",
+    "inSitemapHint": "Zet uit voor typen die geen eigen pagina's zijn, zoals reviews of FAQ-items.",
+    "jsonLd": "Gestructureerde gegevens (JSON-LD)",
+    "jsonLdPlaceholder": "Optioneel. Kies hierboven een sjabloon of plak je eigen.",
+    "jsonLdInvalid": "Dit is geen geldige JSON.",
+    "jsonLdObject": "Gebruik een JSON-object of een lijst van objecten.",
+    "jsonLdPlaceholderUnknown": "Onbekende plaatshouder '{{'{name}'}}'.",
+    "jsonLdHint": "Ingevuld per pagina en teruggegeven door /api/seo/head. Plaatshouders:"
   }
 }

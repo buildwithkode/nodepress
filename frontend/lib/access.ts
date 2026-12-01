@@ -30,6 +30,7 @@ const PATH_MODULES: Array<[string, string]> = [
   ['/releases', 'releases'],
   ['/forms', 'forms'],
   ['/redirects', 'redirects'],
+  ['/seo', 'seo'],
   ['/media', 'media'],
   ['/plugins', 'plugins'],
   ['/api-keys', 'api_keys'],

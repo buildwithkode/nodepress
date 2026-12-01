@@ -1,0 +1,90 @@
+{
+  "title": "SEO",
+  "subtitle": "L’apparence de vos pages dans les résultats de recherche et lors d’un partage, et un contrôle de tout le site.",
+  "toasts": {
+    "loadFailed": "Impossible de charger les réglages SEO",
+    "saved": "Réglages SEO enregistrés",
+    "saveFailed": "Impossible d’enregistrer les réglages SEO",
+    "auditDone": "Audit terminé",
+    "auditFailed": "L’audit a échoué"
+  },
+  "settings": {
+    "title": "Réglages",
+    "description": "Valeurs par défaut du site. Chaque page peut les remplacer dans sa section SEO.",
+    "websiteUrl": "Adresse du site",
+    "websiteUrlHint": "Le site public. Les adresses des pages, sitemap.xml et les liens canoniques en dépendent.",
+    "websiteUrlEnv": "Vide : utilise {url} (SITE_URL du serveur).",
+    "websiteUrlInvalid": "Utilisez une adresse complète commençant par https://",
+    "titleTemplate": "Modèle de titre",
+    "titleTemplateHint": "Ajouté au titre de chaque page. Exemple : {example}",
+    "titleTemplateInvalid": "Le modèle doit contenir '{title}'",
+    "exampleTitle": "À propos",
+    "defaultImage": "Image de partage par défaut",
+    "defaultImageHint": "Affichée quand une page partagée n’a pas d’image. 1200×630 conseillé.",
+    "twitterSite": "Compte X (Twitter)",
+    "twitterSiteHint": "Le compte du site, p. ex. @marque. Ajouté aux cartes X."
+  },
+  "audit": {
+    "title": "Audit du site",
+    "description": "Vérifie chaque page publiée du sitemap : titres, descriptions et images de partage manquants ou faibles.",
+    "run": "Lancer l’audit",
+    "runAgain": "Relancer",
+    "never": "Aucun audit pour l’instant. Lancez-en un pour voir votre score.",
+    "summary": "{pages, plural, one {# page vérifiée} other {# pages vérifiées}} · {issues, plural, =0 {aucun problème} one {# avec des problèmes} other {# avec des problèmes}}",
+    "checkedAt": "Vérifié le {when}",
+    "noIndex": "{count, plural, one {# page est masquée} other {# pages sont masquées}} aux moteurs de recherche et non vérifiée(s).",
+    "allGood": "Aucun problème trouvé.",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "morePages": "…et {count} de plus",
+    "typesTitle": "Types de contenu",
+    "noUrlPattern": "pas de modèle d’URL : les adresses des pages sont supposées",
+    "noJsonLd": "pas de modèle de données structurées (JSON-LD)",
+    "history": "Score dans le temps"
+  },
+  "issues": {
+    "missing_title": {
+      "label": "Titre manquant",
+      "hint": "Ni titre SEO ni champ titre."
+    },
+    "missing_description": {
+      "label": "Description manquante",
+      "hint": "Ni méta-description ni texte de remplacement."
+    },
+    "duplicate_title": {
+      "label": "Titres en double",
+      "hint": "Plusieurs pages de la même langue ont le même titre."
+    },
+    "missing_image": {
+      "label": "Pas d’image de partage",
+      "hint": "Rien à afficher lors d’un partage. Définissez une image par défaut ci-dessous."
+    },
+    "duplicate_description": {
+      "label": "Descriptions en double",
+      "hint": "Plusieurs pages de la même langue ont la même description."
+    },
+    "title_too_short": {
+      "label": "Titre trop court",
+      "hint": "Moins de 30 caractères."
+    },
+    "title_too_long": {
+      "label": "Titre trop long",
+      "hint": "Plus de 60 caractères ; coupé dans les résultats."
+    },
+    "description_too_short": {
+      "label": "Description trop courte",
+      "hint": "Moins de 70 caractères."
+    },
+    "description_too_long": {
+      "label": "Description trop longue",
+      "hint": "Plus de 160 caractères ; coupée dans les résultats."
+    },
+    "no_seo_title": {
+      "label": "Pas de titre SEO",
+      "hint": "Le champ titre de la page est utilisé."
+    },
+    "no_seo_description": {
+      "label": "Pas de méta-description",
+      "hint": "Un texte de la page est utilisé."
+    }
+  }
+}

@@ -74,6 +74,7 @@ import { withCondition } from '@/components/ConditionalField';
 import { pruneEntryData } from '@/lib/prune-entry-data';
 import { entrySnapshot } from '@/lib/entry-snapshot';
 import { FoldPanel } from '@/components/FoldPanel';
+import { SeoPanel, cleanSeo, type EntrySeo } from '@/components/SeoPanel';
 import { EntryReviewNotes } from '@/components/EntryReviewNotes';
 import { ShareEntryDialog } from '@/components/ShareEntryDialog';
 import { SendBackDialog } from '@/components/SendBackDialog';
@@ -94,7 +95,9 @@ interface Entry {
   locale?: string;
   contentTypeId: number;
   data: Record<string, any>;
-  seo?: { title?: string; description?: string; image?: string; noIndex?: boolean } | null;
+  seo?: EntrySeo | null;
+  /** The page's address on the website (content type URL pattern). */
+  url?: string;
   publishAt?: string | null;
   unpublishAt?: string | null;
   translations?: TranslationItem[];
@@ -136,7 +139,6 @@ export default function EditEntryPage() {
   const localesConfig = useLocales();
   const defaultLocale = localesConfig?.defaultLocale ?? 'en';
   const SUPPORTED_LOCALES = (localesConfig?.locales ?? [locale]).map((code) => ({ code, label: localeLabel(code) }));
-  const [seoOpen, setSeoOpen] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewCopied, setPreviewCopied] = useState(false);
 
@@ -199,10 +201,7 @@ export default function EditEntryPage() {
   const [restoringVersion, setRestoringVersion] = useState<number | null>(null);
 
   // SEO fields
-  const [seoTitle, setSeoTitle] = useState('');
-  const [seoDescription, setSeoDescription] = useState('');
-  const [seoImage, setSeoImage] = useState('');
-  const [seoNoIndex, setSeoNoIndex] = useState(false);
+  const [seo, setSeo] = useState<EntrySeo>({});
   const [publishAt, setPublishAt] = useState('');
   const [unpublishAt, setUnpublishAt] = useState('');
 
@@ -226,17 +225,11 @@ export default function EditEntryPage() {
   /** What Update would send now, in the shape `markSaved` stores. */
   const currentState = (): SavedState => {
     const { slug, ...rest } = getValues();
-    const seo = {
-      title: seoTitle.trim() || undefined,
-      description: seoDescription.trim() || undefined,
-      image: seoImage.trim() || undefined,
-      noIndex: seoNoIndex || undefined,
-    };
     return {
       slug: cleanSlug(slug || ''),
       status,
       data: rest,
-      seo: Object.values(seo).some((v) => v !== undefined) ? seo : null,
+      seo: cleanSeo(seo),
       publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
       unpublishAt: status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null,
     };
@@ -267,10 +260,7 @@ export default function EditEntryPage() {
           ? (transList.find((t) => t.locale !== entryLocale)?.locale || cfg.locales.find((l) => l !== entryLocale) || entryLocale)
           : cfg.defaultLocale;
         setBaseLocale(defaultRef);
-        setSeoTitle(e.seo?.title ?? '');
-        setSeoDescription(e.seo?.description ?? '');
-        setSeoImage(e.seo?.image ?? '');
-        setSeoNoIndex(e.seo?.noIndex ?? false);
+        setSeo(e.seo ?? {});
         setPublishAt(toLocalDatetimeString(e.publishAt));
         setUnpublishAt(toLocalDatetimeString(e.unpublishAt));
         const ctRes = await api.get(`/content-types/${e.contentTypeId}`);
@@ -299,13 +289,7 @@ export default function EditEntryPage() {
       const { slug, ...rest } = values;
       const cleanFinalSlug = cleanSlug(slug || '');
 
-      const seo = {
-        title: seoTitle.trim() || undefined,
-        description: seoDescription.trim() || undefined,
-        image: seoImage.trim() || undefined,
-        noIndex: seoNoIndex || undefined,
-      };
-      const hasSeo = Object.values(seo).some((v) => v !== undefined);
+      const seoToSave = cleanSeo(seo);
 
       const publishAtIso = status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null;
       const unpublishAtIso = status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null;
@@ -313,7 +297,7 @@ export default function EditEntryPage() {
         slug: cleanFinalSlug,
         status,
         data: pruneEntryData(rest, contentType?.schema ?? []),
-        seo: hasSeo ? seo : null,
+        seo: seoToSave,
         publishAt: publishAtIso,
         unpublishAt: unpublishAtIso,
       });
@@ -325,7 +309,7 @@ export default function EditEntryPage() {
         slug: cleanFinalSlug,
         status,
         data: rest,
-        seo: hasSeo ? seo : null,
+        seo: seoToSave,
         publishAt: publishAtIso,
         unpublishAt: unpublishAtIso,
       });
@@ -1051,68 +1035,7 @@ export default function EditEntryPage() {
                 <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
                 <Separator className="mt-2 bg-foreground/15" />
               </div>
-              <button
-                type="button"
-                onClick={() => setSeoOpen((v) => !v)}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors w-full text-left px-1 py-1.5"
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span>{t('seo.toggle')}</span>
-                {(seoTitle || seoDescription || seoImage || seoNoIndex) && (
-                  <span className="ml-auto text-[10px] bg-blue-500/15 text-blue-400 rounded px-1.5 py-0.5">{t('seo.customized')}</span>
-                )}
-                <ChevronRight className={cn('h-3.5 w-3.5 ml-auto transition-transform duration-200', seoOpen && 'rotate-90')} />
-              </button>
-
-              <FoldPanel open={seoOpen} lazy>
-                <div className="rounded-md border border-border bg-muted/20 p-4 space-y-3 mt-1">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="seo-title" className="text-xs">{t('seo.title')}</Label>
-                    <Input
-                      id="seo-title"
-                      placeholder={t('seo.titlePlaceholder')}
-                      value={seoTitle}
-                      onChange={(e) => setSeoTitle(e.target.value)}
-                      maxLength={70}
-                    />
-                    <p className="text-[10px] text-muted-foreground">{t('seo.charCount', { count: seoTitle.length, max: 70 })}</p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label htmlFor="seo-desc" className="text-xs">{t('seo.description')}</Label>
-                    <textarea
-                      id="seo-desc"
-                      placeholder={t('seo.descriptionPlaceholder')}
-                      value={seoDescription}
-                      onChange={(e) => setSeoDescription(e.target.value)}
-                      maxLength={160}
-                      rows={2}
-                      className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
-                    />
-                    <p className="text-[10px] text-muted-foreground">{t('seo.charCount', { count: seoDescription.length, max: 160 })}</p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label htmlFor="seo-image" className="text-xs">{t('seo.image')}</Label>
-                    <Input
-                      id="seo-image"
-                      placeholder={t('seo.imagePlaceholder')}
-                      value={seoImage}
-                      onChange={(e) => setSeoImage(e.target.value)}
-                    />
-                  </div>
-
-                  <label className="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={seoNoIndex}
-                      onChange={(e) => setSeoNoIndex(e.target.checked)}
-                      className="h-4 w-4 rounded border border-input"
-                    />
-                    <span className="text-xs text-foreground">{t('seo.noIndex')}</span>
-                  </label>
-                </div>
-              </FoldPanel>
+              <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={entry?.url} />
             </div>
           </form>
           </div>
@@ -1261,13 +1184,6 @@ export default function EditEntryPage() {
             }
 
             const { slug, ...fieldData } = watchedValues;
-            const seo = {
-              title: seoTitle.trim() || undefined,
-              description: seoDescription.trim() || undefined,
-              image: seoImage.trim() || undefined,
-              noIndex: seoNoIndex || undefined,
-            };
-            const hasSeo = Object.values(seo).some((v) => v !== undefined);
             const liveJson = {
               id: entry?.id,
               slug: slug ?? entry?.slug,
@@ -1275,7 +1191,7 @@ export default function EditEntryPage() {
               locale,
               contentTypeId: entry?.contentTypeId,
               data: pruneEntryData(fieldData, contentType?.schema ?? []),
-              seo: hasSeo ? seo : null,
+              seo: cleanSeo(seo),
               publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
               unpublishAt: status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null,
             };

@@ -202,5 +202,22 @@
     "deleteValues": "Effacer les valeurs enregistrées de « {field} »",
     "cancel": "Annuler",
     "save": "Enregistrer et mettre à jour les pages"
+  },
+  "seo": {
+    "title": "Pages de votre site",
+    "description": "Où se trouvent les entrées de ce type sur le site. Utilisé par les sitemaps, liens canoniques, redirections et l’audit SEO.",
+    "urlPattern": "Modèle d’URL",
+    "urlPatternHint": "Un chemin, ou une adresse complète pour un autre site. Variables :",
+    "urlPatternExample": "Exemple :",
+    "urlPatternDefault": "valeur par défaut si vide",
+    "urlPatternInvalid": "Commencez par / (p. ex. /blog/'{slug}') ou https://, sans ? ni #, avec seulement '{slug}', '{locale}' et '{localePrefix}'.",
+    "inSitemap": "Inclure dans sitemap.xml",
+    "inSitemapHint": "Désactivez pour les types qui ne sont pas des pages, comme les témoignages ou les questions de FAQ.",
+    "jsonLd": "Données structurées (JSON-LD)",
+    "jsonLdPlaceholder": "Facultatif. Choisissez un modèle ci-dessus ou collez le vôtre.",
+    "jsonLdInvalid": "Ce n’est pas du JSON valide.",
+    "jsonLdObject": "Utilisez un objet JSON ou une liste d’objets.",
+    "jsonLdPlaceholderUnknown": "Variable inconnue '{{'{name}'}}'.",
+    "jsonLdHint": "Rempli pour chaque page et renvoyé par /api/seo/head. Variables :"
   }
 }

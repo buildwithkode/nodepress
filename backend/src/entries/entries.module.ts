@@ -10,9 +10,10 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { RealtimeModule } from '../realtime/realtime.module';
 import { AuthModule } from '../auth/auth.module';
 import { PermissionsModule } from '../permissions/permissions.module';
+import { SeoModule } from '../seo/seo.module';
 
 @Module({
-  imports: [FieldsModule, PrismaModule, RealtimeModule, AuthModule, PermissionsModule],
+  imports: [FieldsModule, PrismaModule, RealtimeModule, AuthModule, PermissionsModule, SeoModule],
   controllers: [EntriesController, EntryReviewController, ShareController],
   providers: [EntriesService, EntryNotesService, EntryShareService],
   exports: [EntriesService],

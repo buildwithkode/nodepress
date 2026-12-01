@@ -1,3 +1,5 @@
+import { JSON_LD_MAX_LENGTH } from '../../seo/json-ld';
+import { URL_PATTERN_MAX_LENGTH, URL_PATTERN_SHAPE } from '../../common/entry-url';
 import { IsString, IsNotEmpty, IsArray, ValidateNested, IsIn, IsOptional, IsBoolean, ArrayUnique, Matches, MaxLength } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -129,4 +131,22 @@ export class CreateContentTypeDto {
   @MaxLength(PREVIEW_URL_MAX_LENGTH)
   @Matches(PREVIEW_URL_PATTERN, { message: 'previewUrl must be an http(s) URL template' })
   previewUrl?: string | null;
+
+  @ApiPropertyOptional({ example: '/blog/{slug}', description: 'Where entries live on the website: a path or http(s) URL with {slug}, {locale}, {localePrefix}. Empty clears it.' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(URL_PATTERN_MAX_LENGTH)
+  @Matches(URL_PATTERN_SHAPE, { message: 'urlPattern must be a path starting with / (e.g. /blog/{slug}) or an http(s) URL' })
+  urlPattern?: string | null;
+
+  @ApiPropertyOptional({ example: true, description: 'false leaves this type out of sitemap.xml' })
+  @IsOptional()
+  @IsBoolean()
+  inSitemap?: boolean;
+
+  @ApiPropertyOptional({ example: '{"@context":"https://schema.org","@type":"Article","headline":"{{title}}"}', description: 'Structured data (JSON-LD) template with {{placeholders}}. Empty clears it.' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(JSON_LD_MAX_LENGTH)
+  jsonLd?: string | null;
 }

@@ -202,5 +202,22 @@
     "deleteValues": "「{field}」の保存済みの値を削除",
     "cancel": "キャンセル",
     "save": "保存してページを更新"
+  },
+  "seo": {
+    "title": "ウェブサイト上のページ",
+    "description": "このタイプのエントリーがサイトのどこにあるか。サイトマップ、canonical リンク、リダイレクト、SEO 監査で使います。",
+    "urlPattern": "URL パターン",
+    "urlPatternHint": "パス、または別サイトの完全なアドレス。プレースホルダー:",
+    "urlPatternExample": "例:",
+    "urlPatternDefault": "空欄時の既定値",
+    "urlPatternInvalid": "/（例: /blog/'{slug}'）または https:// で始め、? と # は使わず、'{slug}'、'{locale}'、'{localePrefix}' だけを使ってください。",
+    "inSitemap": "sitemap.xml に含める",
+    "inSitemapHint": "お客様の声や FAQ 項目など、単独のページではないタイプではオフにします。",
+    "jsonLd": "構造化データ（JSON-LD）",
+    "jsonLdPlaceholder": "任意。上のテンプレートを選ぶか、独自のものを貼り付けてください。",
+    "jsonLdInvalid": "有効な JSON ではありません。",
+    "jsonLdObject": "JSON オブジェクトかオブジェクトのリストにしてください。",
+    "jsonLdPlaceholderUnknown": "不明なプレースホルダー '{{'{name}'}}'。",
+    "jsonLdHint": "ページごとに埋められ、/api/seo/head が返します。プレースホルダー:"
   }
 }
