@@ -272,7 +272,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* ── Main content (Full width on mobile, offset on desktop) ── */}
       <SaveShortcut />
-      <main className="flex-1 md:ml-64 flex flex-col min-h-screen w-full min-w-0">
+      <main className="admin-main bg-background flex-1 md:ml-64 flex flex-col min-h-screen w-full min-w-0">
         {/* Top bar with Mobile Hamburger Button */}
         <div className="sticky top-0 z-30 h-14 bg-background/80 backdrop-blur-sm border-b border-border flex items-center justify-between px-4 md:px-6">
           <div className="flex flex-1 items-center gap-2.5 min-w-0">
