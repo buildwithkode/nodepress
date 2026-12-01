@@ -33,7 +33,7 @@
   },
   "library": {
     "empty": "此处暂无文件",
-    "fileCount": "{count, plural, other {# 个文件}}",
+    "fileCount": "共 {count, plural, other {# 个文件}}",
     "copyWebpUrl": "复制 WebP URL",
     "copyUrl": "复制 URL",
     "focalPointAt": "焦点 {x}, {y}",

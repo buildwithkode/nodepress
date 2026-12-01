@@ -33,7 +33,7 @@
   },
   "library": {
     "empty": "No files here yet",
-    "fileCount": "{count, plural, one {# file} other {# files}}",
+    "fileCount": "Total: {count, plural, one {# file} other {# files}}",
     "copyWebpUrl": "Copy WebP URL",
     "copyUrl": "Copy URL",
     "focalPointAt": "Focal point {x}, {y}",

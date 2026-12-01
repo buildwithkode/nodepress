@@ -33,7 +33,7 @@
   },
   "library": {
     "empty": "ファイルはまだありません",
-    "fileCount": "{count, plural, other {# 個のファイル}}",
+    "fileCount": "合計: {count, plural, other {# 個のファイル}}",
     "copyWebpUrl": "WebP の URL をコピー",
     "copyUrl": "URL をコピー",
     "focalPointAt": "焦点 {x}, {y}",

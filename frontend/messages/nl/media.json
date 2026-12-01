@@ -33,7 +33,7 @@
   },
   "library": {
     "empty": "Hier staan nog geen bestanden",
-    "fileCount": "{count, plural, one {# bestand} other {# bestanden}}",
+    "fileCount": "Totaal: {count, plural, one {# bestand} other {# bestanden}}",
     "copyWebpUrl": "WebP-URL kopiëren",
     "copyUrl": "URL kopiëren",
     "focalPointAt": "Focuspunt {x}, {y}",
