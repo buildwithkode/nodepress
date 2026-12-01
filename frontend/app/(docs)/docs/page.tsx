@@ -288,6 +288,7 @@ export default function DocsPage() {
               <Endpoint method="GET" path="/api/{type}?locale=fr&fallback=true" desc="Entries in one content language, plus default-language entries without a translation" />
               <Endpoint method="POST" path="/graphql" desc="GraphQL, with typed queries for every public content type" />
               <Endpoint method="GET" path="/api/openapi.json" desc="OpenAPI document of the content API (Swagger UI at /api/docs/content)" />
+              <Endpoint method="GET" path="/api/seo/head?type={type}&slug={slug}" desc="Everything for a page's <head>: title, description, canonical, Open Graph, X card, hreflang and JSON-LD" />
             </div>
             <CodeBlock code={`curl -X POST "${baseUrl}/api/{type}" \\
   -H "X-API-Key: np_…" \\
