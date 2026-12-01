@@ -149,7 +149,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
             <img
               src={value.url}
               alt={value.alt || ''}
-              className="aspect-video w-full border-b border-border/80 bg-black/10 object-contain"
+              className="aspect-video w-full border-b border-border/80 bg-black/10 object-cover"
             />
             <div className="min-w-0 space-y-1 p-2.5 text-xs">
               <p className="truncate font-medium text-foreground" title={value.url.split('/').pop()}>
