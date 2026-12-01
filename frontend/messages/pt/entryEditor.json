@@ -171,11 +171,11 @@
     "collapseAll": "Recolher tudo"
   },
   "flexible": {
-    "selectLayout": "Selecione um layout",
-    "removeBlock": "Remover bloco",
-    "sectionType": "Tipo de seção",
-    "chooseLayout": "Escolha o layout da seção…",
-    "addBlock": "+ Adicionar bloco…",
+    "selectLayout": "Selecionar um componente",
+    "removeBlock": "Remover componente",
+    "sectionType": "Componente",
+    "chooseLayout": "Escolher um componente…",
+    "addBlock": "+ Adicionar componente…",
     "enterValue": "Digite {field}",
     "sectionKey": "Chave da seção (opcional)",
     "sectionKeyPlaceholder": "ex.: hero_section",

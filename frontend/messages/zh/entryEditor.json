@@ -171,11 +171,11 @@
     "collapseAll": "全部折叠"
   },
   "flexible": {
-    "selectLayout": "选择布局",
-    "removeBlock": "移除区块",
-    "sectionType": "区块类型",
-    "chooseLayout": "选择区块布局…",
-    "addBlock": "+ 添加区块…",
+    "selectLayout": "选择组件",
+    "removeBlock": "移除组件",
+    "sectionType": "组件",
+    "chooseLayout": "选择组件…",
+    "addBlock": "+ 添加组件…",
     "enterValue": "输入 {field}",
     "sectionKey": "分区键（可选）",
     "sectionKeyPlaceholder": "例如 hero_section",

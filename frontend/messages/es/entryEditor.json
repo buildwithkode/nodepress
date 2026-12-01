@@ -171,11 +171,11 @@
     "collapseAll": "Contraer todo"
   },
   "flexible": {
-    "selectLayout": "Selecciona un diseño",
-    "removeBlock": "Eliminar bloque",
-    "sectionType": "Tipo de sección",
-    "chooseLayout": "Elige el diseño de la sección…",
-    "addBlock": "+ Añadir bloque…",
+    "selectLayout": "Seleccionar un componente",
+    "removeBlock": "Quitar componente",
+    "sectionType": "Componente",
+    "chooseLayout": "Elegir un componente…",
+    "addBlock": "+ Añadir componente…",
     "enterValue": "Introduce {field}",
     "sectionKey": "Clave de sección (opcional)",
     "sectionKeyPlaceholder": "p. ej. hero_section",

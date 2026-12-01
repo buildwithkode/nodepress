@@ -171,11 +171,11 @@
     "collapseAll": "すべて折りたたむ"
   },
   "flexible": {
-    "selectLayout": "レイアウトを選択",
-    "removeBlock": "ブロックを削除",
-    "sectionType": "セクションの種類",
-    "chooseLayout": "セクションのレイアウトを選択…",
-    "addBlock": "+ ブロックを追加…",
+    "selectLayout": "コンポーネントを選択",
+    "removeBlock": "コンポーネントを削除",
+    "sectionType": "コンポーネント",
+    "chooseLayout": "コンポーネントを選択…",
+    "addBlock": "+ コンポーネントを追加…",
     "enterValue": "{field} を入力",
     "sectionKey": "セクションキー（任意）",
     "sectionKeyPlaceholder": "例: hero_section",

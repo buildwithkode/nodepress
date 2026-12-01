@@ -171,11 +171,11 @@
     "collapseAll": "Collapse all"
   },
   "flexible": {
-    "selectLayout": "Select a layout",
-    "removeBlock": "Remove block",
-    "sectionType": "Section Type",
-    "chooseLayout": "Choose section layout…",
-    "addBlock": "+ Add Block…",
+    "selectLayout": "Select a component",
+    "removeBlock": "Remove component",
+    "sectionType": "Component",
+    "chooseLayout": "Choose a component…",
+    "addBlock": "+ Add component…",
     "enterValue": "Enter {field}",
     "sectionKey": "Section key (optional)",
     "sectionKeyPlaceholder": "e.g. hero_section",

@@ -171,11 +171,11 @@
     "collapseAll": "Alle zuklappen"
   },
   "flexible": {
-    "selectLayout": "Layout auswählen",
-    "removeBlock": "Block entfernen",
-    "sectionType": "Abschnittstyp",
-    "chooseLayout": "Abschnittslayout wählen…",
-    "addBlock": "+ Block hinzufügen…",
+    "selectLayout": "Komponente auswählen",
+    "removeBlock": "Komponente entfernen",
+    "sectionType": "Komponente",
+    "chooseLayout": "Komponente wählen…",
+    "addBlock": "+ Komponente hinzufügen…",
     "enterValue": "{field} eingeben",
     "sectionKey": "Abschnittsschlüssel (optional)",
     "sectionKeyPlaceholder": "z. B. hero_section",

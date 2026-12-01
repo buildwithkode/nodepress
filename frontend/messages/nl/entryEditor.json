@@ -171,11 +171,11 @@
     "collapseAll": "Alles inklappen"
   },
   "flexible": {
-    "selectLayout": "Kies een lay-out",
-    "removeBlock": "Blok verwijderen",
-    "sectionType": "Sectietype",
-    "chooseLayout": "Kies sectie-lay-out…",
-    "addBlock": "+ Blok toevoegen…",
+    "selectLayout": "Selecteer een component",
+    "removeBlock": "Component verwijderen",
+    "sectionType": "Component",
+    "chooseLayout": "Kies een component…",
+    "addBlock": "+ Component toevoegen…",
     "enterValue": "Voer {field} in",
     "sectionKey": "Sectiesleutel (optioneel)",
     "sectionKeyPlaceholder": "bijv. hero_section",
