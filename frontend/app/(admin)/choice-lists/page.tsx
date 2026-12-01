@@ -15,7 +15,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog';
@@ -212,17 +211,14 @@ export default function ChoiceListsPage() {
 
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader>
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <CardTitle className="flex items-center gap-2"><ListOrdered className="h-5 w-5" /> {t('title')}</CardTitle>
-              <CardDescription>{t('description')}</CardDescription>
-            </div>
-            {editable && <Button onClick={openCreate}><Plus className="h-4 w-4 mr-1.5" /> {t('new')}</Button>}
-          </div>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><ListOrdered className="h-5 w-5" /> {t('title')}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
+        </div>
+        {editable && <Button className="shrink-0" onClick={openCreate}><Plus className="h-4 w-4 mr-1.5" /> {t('new')}</Button>}
+      </div>
+      <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -333,8 +329,7 @@ export default function ChoiceListsPage() {
               ))}
             </TableBody>
           </Table>
-        </CardContent>
-      </Card>
+      </div>
 
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
