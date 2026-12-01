@@ -20,7 +20,7 @@ export function SortableTableRow({ id, number, canDrag, handleLabel, numberCellC
   className?: string;
   /** Cells before the Sr. No. cell, e.g. a selection checkbox */
   leading?: React.ReactNode;
-  /** Clicking the row (not the drag handle) */
+  /** Clicking the row itself. Clicks on its own controls (buttons, links, inputs, menus, dialogs) and text selections don't count. */
   onClick?: () => void;
   children: React.ReactNode;
 }) {
@@ -29,8 +29,15 @@ export function SortableTableRow({ id, number, canDrag, handleLabel, numberCellC
     <tr
       ref={setNodeRef}
       data-slot="table-row"
-      onClick={onClick}
-      className={cn('border-b border-border hover:bg-muted/20 transition-colors', className, isDragging && 'relative z-10 bg-muted')}
+      onClick={onClick && ((e) => {
+        const target = e.target as Element;
+        // Menus and dialogs are portaled: React still bubbles their clicks here, the DOM doesn't contain them.
+        if (!e.currentTarget.contains(target)) return;
+        if (target.closest('button, a, input, select, textarea, label, [role="menuitem"], [role="checkbox"], [data-row-click="ignore"]')) return;
+        if (window.getSelection()?.toString()) return;
+        onClick();
+      })}
+      className={cn('border-b border-border hover:bg-muted/20 transition-colors', onClick && 'cursor-pointer', className, isDragging && 'relative z-10 bg-muted')}
       // Up and down only, without stretching the row to the height of the one it passes.
       style={{ transform: CSS.Translate.toString(transform && { ...transform, x: 0 }), transition }}
     >

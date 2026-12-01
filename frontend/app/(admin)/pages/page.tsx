@@ -1256,8 +1256,9 @@ export default function EntriesPage() {
               handleLabel={t('table.dragToReorder')}
               numberCellClassName="align-middle py-2"
               className={selected.has(entry.id) ? 'bg-muted/40' : undefined}
+              onClick={canEdit && !showTrash ? () => router.push(`/pages/${entry.id}/edit`) : undefined}
               leading={canSelect && !showTrash ? (
-                <TableCell>
+                <TableCell data-row-click="ignore">
                   <input
                     type="checkbox"
                     className="h-4 w-4 rounded border-border cursor-pointer accent-primary"
