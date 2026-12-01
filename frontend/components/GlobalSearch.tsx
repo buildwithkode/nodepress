@@ -160,7 +160,7 @@ export function GlobalSearch({ pages }: { pages: SearchPage[] }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted/70 md:max-w-md"
+        className="flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-md sm:w-full sm:min-w-0 sm:shrink sm:justify-start border border-input bg-muted/40 text-sm text-muted-foreground transition-colors sm:px-3 hover:bg-muted/70 md:max-w-md"
         aria-label={t('search.open')}
         data-testid="global-search"
       >

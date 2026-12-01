@@ -285,8 +285,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="text-base font-semibold text-foreground truncate shrink-0 max-w-[40%] lg:w-48 lg:max-w-none">{pageTitle}</h1>
-            <div className="flex min-w-0 flex-1 justify-center px-1 md:px-4">
+            {/* Each page shows its own heading, so the top bar holds the search instead of the title. */}
+            <div className="flex min-w-0 flex-1 md:pr-4">
               <GlobalSearch pages={allNavItems.filter((i) => i.href !== '/graphql')} />
             </div>
           </div>
