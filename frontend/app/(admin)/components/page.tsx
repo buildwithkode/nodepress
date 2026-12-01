@@ -30,7 +30,6 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
@@ -217,19 +216,16 @@ export default function ComponentsPage() {
 
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <CardTitle className="flex items-center gap-2"><Blocks className="h-5 w-5" /> {t('title')}</CardTitle>
-              <CardDescription>{t('description')}</CardDescription>
-            </div>
-            {canEditModel && (
-              <Button onClick={openCreate}><Plus className="h-4 w-4 mr-1.5" /> {t('new')}</Button>
-            )}
-          </div>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><Blocks className="h-5 w-5" /> {t('title')}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
+        </div>
+        {canEditModel && (
+          <Button className="shrink-0" onClick={openCreate}><Plus className="h-4 w-4 mr-1.5" /> {t('new')}</Button>
+        )}
+      </div>
+      <div className="overflow-x-auto">
           <div className="mb-4 w-full sm:max-w-xs">
             <SearchInput placeholder={t('searchPlaceholder')} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
@@ -334,8 +330,7 @@ export default function ComponentsPage() {
             </TableBody>
           </Table>
           </DndContext>
-        </CardContent>
-      </Card>
+      </div>
 
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
