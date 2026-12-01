@@ -25,6 +25,9 @@ const ISSUES = {
   description_too_long: 'warning',
   no_seo_title: 'warning',
   no_seo_description: 'warning',
+  keyword_not_in_title: 'warning',
+  keyword_not_in_description: 'warning',
+  duplicate_keyword: 'warning',
 } as const;
 type Issue = keyof typeof ISSUES;
 

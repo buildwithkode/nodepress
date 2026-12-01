@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "Geen metabeschrijving",
       "hint": "Gebruikt in plaats daarvan tekst van de pagina."
+    },
+    "keyword_not_in_title": {
+      "label": "Focuszoekwoord niet in titel",
+      "hint": "Het focuszoekwoord van de pagina staat niet in de titel."
+    },
+    "keyword_not_in_description": {
+      "label": "Focuszoekwoord niet in beschrijving",
+      "hint": "Het focuszoekwoord van de pagina staat niet in de beschrijving."
+    },
+    "duplicate_keyword": {
+      "label": "Zelfde focuszoekwoord",
+      "hint": "Meerdere pagina’s in dezelfde taal richten zich op één zoekwoord en concurreren met elkaar."
     }
   }
 }

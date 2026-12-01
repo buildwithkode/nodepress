@@ -29,6 +29,17 @@ export class SeoDto {
   @IsBoolean()
   noIndex?: boolean;
 
+  @ApiPropertyOptional({ example: false, description: 'Set true to tell search engines not to follow the page\'s links (robots nofollow)' })
+  @IsOptional()
+  @IsBoolean()
+  noFollow?: boolean;
+
+  @ApiPropertyOptional({ example: 'headless cms', description: 'The phrase this page should rank for. Used by the editor\'s checks and the site audit; not part of the page head' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  focusKeyword?: string;
+
   @ApiPropertyOptional({ example: false, description: 'Set true to leave the page out of sitemap.xml (it can still be indexed)' })
   @IsOptional()
   @IsBoolean()

@@ -41,6 +41,11 @@ describe('buildHead', () => {
     expect(head.twitter).toMatchObject({ card: 'summary', title: 'TW', image: 'https://cdn.example/og.jpg' });
   });
 
+  it('nofollow keeps the page indexed but tells crawlers not to follow its links', () => {
+    expect(buildHead(entry({ noFollow: true }, { title: 'x' }), ct, ctx()).robots).toBe('index, nofollow');
+    expect(buildHead(entry({ noFollow: true, noIndex: true }, { title: 'x' }), ct, ctx()).robots).toBe('noindex, nofollow');
+  });
+
   it('lists translations at their own addresses as alternates, with x-default', () => {
     const head = buildHead(entry(null, { title: 'x' }), ct, ctx(), [{ locale: 'fr', slug: 'hello' }]);
     expect(head.alternates).toEqual([
@@ -91,6 +96,23 @@ describe('normalizeJsonLd', () => {
 describe('auditPages', () => {
   const page = (id: number, seo: unknown, data: Record<string, unknown>, locale = 'en') =>
     ({ id, slug: `p${id}`, locale, seo, data, contentType: 'blog', url: `https://s/p${id}` });
+
+  it('checks the focus keyword against the title and description, and flags pages sharing one', () => {
+    const seo = (title: string, description: string, focusKeyword?: string) =>
+      ({ title, description, image: 'https://x/i.jpg', ...(focusKeyword ? { focusKeyword } : {}) });
+    const desc = 'A description that is long enough to be a proper search snippet, about yoga retreats.';
+    const r = auditPages([
+      page(1, seo('Yoga Retreats in the Himalayas for Beginners', desc, '  Yoga   retreats ') , {}),
+      page(2, seo('Meditation weekends by the sea for everyone', 'Quiet weekends of guided meditation by the sea, open to every level of practice.', 'yoga retreats'), {}),
+      page(3, seo('Another perfectly reasonable page title here', 'Yet another description long enough to be a proper search snippet here.'), {}),
+      page(4, seo('Yoga retreats in France for beginners all year', desc, 'yoga retreats'), {}, 'fr'),
+    ], null);
+    const issues = (id: number) => r.details.find((p) => p.entryId === id)?.issues ?? [];
+    expect(issues(1)).toEqual(['duplicate_keyword']);
+    expect(issues(2)).toEqual(expect.arrayContaining(['keyword_not_in_title', 'keyword_not_in_description', 'duplicate_keyword']));
+    expect(issues(3)).toEqual([]); // no keyword, no keyword checks
+    expect(issues(4)).toEqual([]); // the same keyword in another language is fine
+  });
 
   it('finds missing, short and duplicate values and scores the site', () => {
     const good = { title: 'A perfectly reasonable page title here', description: 'A description that is long enough to be a proper search snippet for this page.', image: 'https://x/i.jpg' };

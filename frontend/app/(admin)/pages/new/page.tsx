@@ -481,7 +481,7 @@ export default function NewEntryPage() {
                     <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
                     <Separator className="mt-1 mb-3 bg-border/70" />
                   </div>
-                  <SeoPanel value={seo} onChange={setSeo} data={watchedValues} />
+                  <SeoPanel value={seo} onChange={setSeo} data={watchedValues} slug={watchedSlug} />
                 </div>
               </form>
             )}

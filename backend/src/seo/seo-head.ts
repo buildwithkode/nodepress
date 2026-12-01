@@ -4,7 +4,9 @@ import type { SeoContext } from './seo-settings';
 
 /** What an entry stores in `seo` (entries/dto/create-entry.dto.ts SeoDto). */
 export interface EntrySeo {
-  title?: string; description?: string; image?: string; noIndex?: boolean; noSitemap?: boolean; canonical?: string;
+  title?: string; description?: string; image?: string; noIndex?: boolean; noFollow?: boolean; noSitemap?: boolean; canonical?: string;
+  /** For the editor's checks and the site audit; not part of the page head. */
+  focusKeyword?: string;
   ogTitle?: string; ogDescription?: string; ogImage?: string;
   twitterTitle?: string; twitterDescription?: string; twitterImage?: string; twitterCard?: 'summary' | 'summary_large_image';
 }
@@ -130,7 +132,7 @@ export function buildHead(
     description,
     url,
     canonical: absolute(seo.canonical?.trim() ?? '', ctx.websiteUrl) ?? url,
-    robots: seo.noIndex ? 'noindex, nofollow' : 'index, follow',
+    robots: seo.noIndex ? 'noindex, nofollow' : seo.noFollow ? 'index, nofollow' : 'index, follow',
     openGraph: { type: 'website', title: ogTitle, description: ogDescription, image: ogImage, url, siteName: ctx.siteName, locale: entry.locale },
     twitter: {
       card: seo.twitterCard ?? (twImage ? 'summary_large_image' : 'summary'),

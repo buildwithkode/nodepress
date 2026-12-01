@@ -22,6 +22,9 @@ export const AUDIT_ISSUES = {
   description_too_long: 'warning',
   no_seo_title: 'warning',
   no_seo_description: 'warning',
+  keyword_not_in_title: 'warning',
+  keyword_not_in_description: 'warning',
+  duplicate_keyword: 'warning',
 } as const;
 export type AuditIssue = keyof typeof AUDIT_ISSUES;
 
@@ -65,6 +68,16 @@ export function auditPages(pages: AuditInput[], defaultImage: string | null) {
     return m;
   };
   const titles = counts('title');
+  // Focus keywords, compared the way a reader would: case and spacing ignored.
+  const keywordOf = (p: { seo: unknown }) => {
+    const k = (p.seo as { focusKeyword?: unknown } | null)?.focusKeyword;
+    return typeof k === 'string' ? k.trim().replace(/\s+/g, ' ').toLowerCase() : '';
+  };
+  const keywords = new Map<string, number>();
+  for (const { p } of resolved) {
+    const k = keywordOf(p);
+    if (k) keywords.set(`${p.locale}\u0000${k}`, (keywords.get(`${p.locale}\u0000${k}`) ?? 0) + 1);
+  }
   const descriptions = counts('description');
 
   let total = 0;
@@ -87,6 +100,12 @@ export function auditPages(pages: AuditInput[], defaultImage: string | null) {
       if ((descriptions.get(`${p.locale}\u0000${r.description.toLowerCase()}`) ?? 0) > 1) issues.push('duplicate_description');
     }
     if (!r.image) issues.push('missing_image');
+    const keyword = keywordOf(p);
+    if (keyword) {
+      if (r.title && !r.title.toLowerCase().includes(keyword)) issues.push('keyword_not_in_title');
+      if (r.description && !r.description.toLowerCase().includes(keyword)) issues.push('keyword_not_in_description');
+      if ((keywords.get(`${p.locale}\u0000${keyword}`) ?? 0) > 1) issues.push('duplicate_keyword');
+    }
 
     const errors = issues.filter((i) => AUDIT_ISSUES[i] === 'error').length;
     const warnings = issues.length - errors;

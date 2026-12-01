@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { ChevronRight, Search, Share2 } from 'lucide-react';
+import { Check, ChevronRight, Search, Share2, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FoldPanel } from '@/components/FoldPanel';
@@ -15,8 +15,11 @@ export interface EntrySeo {
   description?: string;
   image?: string;
   noIndex?: boolean;
+  noFollow?: boolean;
   noSitemap?: boolean;
   canonical?: string;
+  /** The phrase the page should rank for: drives the checks below and the site audit. */
+  focusKeyword?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
@@ -26,7 +29,7 @@ export interface EntrySeo {
   twitterCard?: 'summary' | 'summary_large_image';
 }
 
-const TEXT_KEYS = ['title', 'description', 'image', 'canonical', 'ogTitle', 'ogDescription', 'ogImage', 'twitterTitle', 'twitterDescription', 'twitterImage'] as const;
+const TEXT_KEYS = ['title', 'description', 'focusKeyword', 'image', 'canonical', 'ogTitle', 'ogDescription', 'ogImage', 'twitterTitle', 'twitterDescription', 'twitterImage'] as const;
 
 /** What Save sends: trimmed, empty values left out; null when nothing is set. */
 export function cleanSeo(v: EntrySeo | null | undefined): EntrySeo | null {
@@ -37,6 +40,7 @@ export function cleanSeo(v: EntrySeo | null | undefined): EntrySeo | null {
     if (s) out[k] = s;
   }
   if (v.noIndex) out.noIndex = true;
+  if (v.noFollow) out.noFollow = true;
   if (v.noSitemap) out.noSitemap = true;
   if (v.twitterCard) out.twitterCard = v.twitterCard;
   return Object.keys(out).length ? out : null;
@@ -51,6 +55,17 @@ const firstText = (data: Record<string, unknown> | undefined, fields: string[]) 
   return '';
 };
 
+/** Every piece of text in the entry (nested groups, repeaters and sections included), as one plain string. */
+function allText(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') { const t = plain(v); if (t && !/^(https?:)?\/\//.test(t)) out.push(t); }
+  else if (Array.isArray(v)) v.forEach((x) => allText(x, out));
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (!k.startsWith('_')) allText(x, out); });
+  return out;
+}
+const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+
 const textareaCls = 'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none';
 
 function Counter({ count, range: [min, max] }: { count: number; range: [number, number] }) {
@@ -63,13 +78,15 @@ function Counter({ count, range: [min, max] }: { count: number; range: [number, 
  * The entry editor's SEO section: search result (title, description, image),
  * a Google-style preview, social sharing (Open Graph / X) and indexing options.
  */
-export function SeoPanel({ value, onChange, data, pageUrl }: {
+export function SeoPanel({ value, onChange, data, pageUrl, slug }: {
   value: EntrySeo;
   onChange: (next: EntrySeo) => void;
   /** The entry's fields, for the fallbacks shown as placeholders. */
   data?: Record<string, unknown>;
   /** Where the page lives on the website (from the content type's URL pattern). */
   pageUrl?: string | null;
+  /** The entry's slug, for the focus keyword's address check. */
+  slug?: string;
 }) {
   const t = useTranslations('entryEditor');
   const [open, setOpen] = useState(false);
@@ -80,6 +97,19 @@ export function SeoPanel({ value, onChange, data, pageUrl }: {
   const shownTitle = value.title?.trim() || fallbackTitle;
   const shownDescription = value.description?.trim() || fallbackDescription;
   const customized = !!cleanSeo(value);
+  const keyword = norm(value.focusKeyword ?? '');
+  const keywordChecks = useMemo(() => {
+    if (!keyword) return null;
+    const body = norm(allText(data).join(' '));
+    const uses = body ? (body.match(new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(keyword)}(?=$|[^\\p{L}\\p{N}])`, 'gu')) ?? []).length : 0;
+    const kSlug = slugify(keyword);
+    return [
+      { key: 'kwTitle', ok: norm(shownTitle).includes(keyword) },
+      { key: 'kwDescription', ok: norm(shownDescription).includes(keyword) },
+      { key: 'kwUrl', ok: !!kSlug && (slug ?? '').toLowerCase().includes(kSlug) },
+      { key: 'kwContent', ok: uses > 0, count: uses },
+    ];
+  }, [keyword, data, shownTitle, shownDescription, slug]);
   const socialSet = !!(value.ogTitle || value.ogDescription || value.ogImage || value.twitterTitle || value.twitterDescription || value.twitterImage || value.twitterCard);
 
   const text = (k: 'canonical' | 'ogTitle' | 'ogDescription' | 'twitterTitle' | 'twitterDescription', placeholder: string, multiline = false) => (
@@ -123,11 +153,28 @@ export function SeoPanel({ value, onChange, data, pageUrl }: {
             {value.noIndex && <p className="mt-1 text-[10px] font-medium text-amber-500">{t('seo.hiddenFromSearch')}</p>}
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="seo-title" className="text-xs">{t('seo.title')}</Label>
-            <Input id="seo-title" placeholder={fallbackTitle || t('seo.titlePlaceholder')} value={value.title ?? ''} onChange={(e) => set('title')(e.target.value)} maxLength={300} />
-            <Counter count={(value.title ?? '').trim().length} range={[30, 60]} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="seo-title" className="text-xs">{t('seo.title')}</Label>
+              <Input id="seo-title" placeholder={fallbackTitle || t('seo.titlePlaceholder')} value={value.title ?? ''} onChange={(e) => set('title')(e.target.value)} maxLength={300} />
+              <Counter count={(value.title ?? '').trim().length} range={[30, 60]} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="seo-focusKeyword" className="text-xs">{t('seo.focusKeyword')}</Label>
+              <Input id="seo-focusKeyword" placeholder={t('seo.focusKeywordPlaceholder')} value={value.focusKeyword ?? ''} onChange={(e) => set('focusKeyword')(e.target.value)} maxLength={100} />
+              {!keywordChecks && <p className="text-[10px] text-muted-foreground">{t('seo.focusKeywordHint')}</p>}
+            </div>
           </div>
+          {keywordChecks && (
+            <ul className="-mt-2 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2" data-testid="seo-keyword-checks">
+              {keywordChecks.map((c) => (
+                <li key={c.key} className={cn('flex items-center gap-1.5 text-[11px]', c.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400')} data-ok={c.ok}>
+                  {c.ok ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
+                  {c.key === 'kwContent' ? t('seo.kwContent', { count: c.count ?? 0 }) : t(`seo.${c.key}`)}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="space-y-1.5">
             <Label htmlFor="seo-desc" className="text-xs">{t('seo.description')}</Label>
@@ -144,6 +191,10 @@ export function SeoPanel({ value, onChange, data, pageUrl }: {
             <label className="flex cursor-pointer select-none items-center gap-2.5">
               <input type="checkbox" checked={!!value.noIndex} onChange={(e) => set('noIndex')(e.target.checked)} className="h-4 w-4 rounded border border-input" />
               <span className="text-xs text-foreground">{t('seo.noIndex')}</span>
+            </label>
+            <label className="flex cursor-pointer select-none items-center gap-2.5">
+              <input type="checkbox" checked={!!value.noFollow || !!value.noIndex} disabled={!!value.noIndex} onChange={(e) => set('noFollow')(e.target.checked)} className="h-4 w-4 rounded border border-input" />
+              <span className="text-xs text-foreground">{t('seo.noFollow')}</span>
             </label>
             <label className="flex cursor-pointer select-none items-center gap-2.5">
               <input type="checkbox" checked={!!value.noSitemap || !!value.noIndex} disabled={!!value.noIndex} onChange={(e) => set('noSitemap')(e.target.checked)} className="h-4 w-4 rounded border border-input" />

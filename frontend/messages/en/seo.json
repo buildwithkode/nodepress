@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "No meta description",
       "hint": "Uses text from the page instead."
+    },
+    "keyword_not_in_title": {
+      "label": "Focus keyword not in title",
+      "hint": "The page's focus keyword isn't in its title."
+    },
+    "keyword_not_in_description": {
+      "label": "Focus keyword not in description",
+      "hint": "The page's focus keyword isn't in its description."
+    },
+    "duplicate_keyword": {
+      "label": "Same focus keyword",
+      "hint": "Several pages in the same language target one keyword and compete with each other."
     }
   }
 }

@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "Keine Meta-Beschreibung",
       "hint": "Stattdessen wird Text der Seite verwendet."
+    },
+    "keyword_not_in_title": {
+      "label": "Fokus-Keyword nicht im Titel",
+      "hint": "Das Fokus-Keyword der Seite steht nicht im Titel."
+    },
+    "keyword_not_in_description": {
+      "label": "Fokus-Keyword nicht in der Beschreibung",
+      "hint": "Das Fokus-Keyword der Seite steht nicht in der Beschreibung."
+    },
+    "duplicate_keyword": {
+      "label": "Gleiches Fokus-Keyword",
+      "hint": "Mehrere Seiten derselben Sprache zielen auf ein Keyword und konkurrieren miteinander."
     }
   }
 }

@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "没有元描述",
       "hint": "改用页面中的文字。"
+    },
+    "keyword_not_in_title": {
+      "label": "标题中没有焦点关键词",
+      "hint": "页面的焦点关键词不在标题中。"
+    },
+    "keyword_not_in_description": {
+      "label": "描述中没有焦点关键词",
+      "hint": "页面的焦点关键词不在描述中。"
+    },
+    "duplicate_keyword": {
+      "label": "焦点关键词重复",
+      "hint": "同一语言的多个页面针对同一个关键词，相互竞争。"
     }
   }
 }

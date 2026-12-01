@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "Pas de méta-description",
       "hint": "Un texte de la page est utilisé."
+    },
+    "keyword_not_in_title": {
+      "label": "Mot-clé absent du titre",
+      "hint": "Le mot-clé principal de la page n’est pas dans son titre."
+    },
+    "keyword_not_in_description": {
+      "label": "Mot-clé absent de la description",
+      "hint": "Le mot-clé principal de la page n’est pas dans sa description."
+    },
+    "duplicate_keyword": {
+      "label": "Même mot-clé principal",
+      "hint": "Plusieurs pages de la même langue visent le même mot-clé et se font concurrence."
     }
   }
 }

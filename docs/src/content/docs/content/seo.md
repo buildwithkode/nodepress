@@ -52,11 +52,15 @@ Every entry has an **SEO & Open Graph** section in the editor, apart from the co
 | Field | Key | Use |
 |---|---|---|
 | **SEO Title** | `title` | The page title in search results, instead of the entry's own title |
+| **Focus keyword** | `focusKeyword` | The phrase people search for to find the page (up to 100 characters). Not part of the page head; it drives the checks below and the audit |
 | **Meta Description** | `description` | The snippet search engines show |
 | **Share image** | `image` | The image for search and social shares |
 | **Canonical URL** | `canonical` | Only when this page copies another one. Empty: the page's own address |
 | **Exclude from search engines** | `noIndex` | `noindex, nofollow`; also keeps the page out of the sitemap and the audit |
+| **Don't follow links on this page** | `noFollow` | `index, nofollow`: the page is indexed, but search engines don't follow its links |
 | **Leave out of sitemap.xml** | `noSitemap` | Keeps the page out of the sitemap, but search engines may still index it |
+
+With a focus keyword set, the editor checks as you type whether it appears in the SEO title, the meta description, the page address (slug) and the page's text, and how many times. The checks ignore case and extra spaces and read the text in every field, including groups, repeaters and sections.
 
 **Social sharing (Open Graph, X)** overrides what shows when the page is shared. Empty fields use the values above.
 
@@ -200,6 +204,8 @@ Search engines look for these files at the root of your site, but NodePress serv
 | Title under 30 or over 60 characters | Warning |
 | Description under 70 characters, or an SEO description over 160 | Warning |
 | No SEO title, no meta description (a fallback is used) | Warning |
+| Focus keyword not in the title or the description | Warning |
+| Same focus keyword on several pages in the same language | Warning |
 
 Each problem opens to list its pages, linked to the editor. The audit also notes content types without a URL pattern or a JSON-LD template, and keeps the last 50 scores as a history.
 

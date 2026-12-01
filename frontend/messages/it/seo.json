@@ -85,6 +85,18 @@
     "no_seo_description": {
       "label": "Nessuna meta descrizione",
       "hint": "Usa un testo della pagina."
+    },
+    "keyword_not_in_title": {
+      "label": "Parola chiave assente dal titolo",
+      "hint": "La parola chiave principale della pagina non è nel titolo."
+    },
+    "keyword_not_in_description": {
+      "label": "Parola chiave assente dalla descrizione",
+      "hint": "La parola chiave principale della pagina non è nella descrizione."
+    },
+    "duplicate_keyword": {
+      "label": "Stessa parola chiave",
+      "hint": "Più pagine nella stessa lingua puntano alla stessa parola chiave e si fanno concorrenza."
     }
   }
 }
