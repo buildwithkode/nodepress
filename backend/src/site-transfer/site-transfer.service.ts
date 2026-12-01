@@ -9,7 +9,7 @@ import { RedirectsService } from '../redirects/redirects.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
 import { env } from '../config/env';
 import { ExistingEntry, planEntries, planWebhooks, remapIds, rewriteBaseUrl, SITE_BUNDLE_FORMAT, SITE_BUNDLE_VERSION } from './site-bundle';
-import { ExtraNote, SiteExtrasService } from './site-extras.service';
+import { ExtraNote, SiteExtrasService, EXTRA_SECTIONS } from './site-extras.service';
 import { FormsService } from '../forms/forms.service';
 import { planForms } from '../forms/form-import';
 
@@ -22,7 +22,7 @@ export interface SiteImportOptions {
 }
 
 /** Sections an API key can't read or write: a full-access key must not become an admin login. */
-const ADMIN_SECTIONS = ['brand', 'settings', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media', 'plugins', 'pluginPackages', 'releases', 'formSubmissions', 'entryVersions', 'schemaVersions', 'auditLog'];
+const ADMIN_SECTIONS: readonly string[] = EXTRA_SECTIONS;
 
 /** Form webhook headers often hold API tokens, so a site export leaves them out. */
 function withoutHeaders(actions: unknown) {

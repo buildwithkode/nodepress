@@ -51,6 +51,7 @@
   "section": {
     "brand": "Merk en thema",
     "settings": "E-mail- en opslaginstellingen",
+    "seo": "SEO-instellingen",
     "roles": "Aangepaste rollen",
     "permissions": "Rechten",
     "roleAccess": "Moduletoegang",

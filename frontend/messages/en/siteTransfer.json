@@ -51,6 +51,7 @@
   "section": {
     "brand": "Brand and theme",
     "settings": "Email and storage settings",
+    "seo": "SEO settings",
     "roles": "Custom roles",
     "permissions": "Permissions",
     "roleAccess": "Module access",

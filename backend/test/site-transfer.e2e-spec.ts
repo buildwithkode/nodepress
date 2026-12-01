@@ -345,6 +345,10 @@ describe('Site export / import (e2e)', () => {
         brandName: 'Moved Site',
         mail: { host: 'smtp.example.test', port: 587, secure: false, user: 'mailer', pass: 'SEALED-MAIL-PASS', from: null },
       } });
+      await request(server).put('/api/seo/settings').set(auth).send({
+        websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved',
+        defaultImage: `${process.env.APP_URL}/uploads/og.png`,
+      }).expect(200);
       await prisma.role.create({ data: { name: 'reviewer', label: 'Reviewer', baseRole: 'editor' } });
       await prisma.roleAccess.create({ data: { role: 'reviewer', module: 'media', level: 'view' } });
       await prisma.permission.create({ data: { role: 'reviewer', contentType: 'post', actions: ['read'] } });
@@ -372,6 +376,7 @@ describe('Site export / import (e2e)', () => {
       expect(full.users.find((u: any) => u.email === 'writer@example.test')).toEqual({ email: 'writer@example.test', role: 'reviewer', createdAt: expect.any(String) });
       expect(full.settings.mail).toEqual({ host: 'smtp.example.test', port: 587, secure: false, user: 'mailer', from: null });
       expect(full.brand.brandName).toBe('Moved Site');
+      expect(full.seo).toEqual({ websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved', defaultImage: `${process.env.APP_URL}/uploads/og.png` });
       expect(full.mediaFolders).toEqual([['photos'], ['photos', '2026']]);
       expect(full.media[0]).toMatchObject({ filename: 'a.png', folder: ['photos', '2026'] });
       expect(full.formSubmissions[0].files[0]).toMatchObject({ id: 'file-1', data: png });
@@ -429,7 +434,8 @@ describe('Site export / import (e2e)', () => {
       await prisma.webhook.deleteMany({});
       await wipeContent();
       await prisma.setting.update({ where: { id: 1 }, data: { brandName: 'NodePress', mail: Prisma.DbNull } });
-      const file = { ...full, siteUrl: 'http://old.example.test', media: full.media.map((m: any) => ({ ...m, url: 'http://old.example.test/uploads/a.png' })) };
+      await request(server).put('/api/seo/settings').set(auth).send({ websiteUrl: null, titleTemplate: null, twitterSite: null, defaultImage: null }).expect(200);
+      const file = { ...full, siteUrl: 'http://old.example.test', seo: { ...full.seo, defaultImage: 'http://old.example.test/uploads/og.png' }, media: full.media.map((m: any) => ({ ...m, url: 'http://old.example.test/uploads/a.png' })) };
 
       const dry = await request(server).post('/api/site/import?dryRun=true').set(auth).send(file).expect(201);
       expect(dry.body.errors).toEqual([]);
@@ -455,6 +461,7 @@ describe('Site export / import (e2e)', () => {
       expect(media.folder?.parent?.name).toBe('photos');
       const setting = await prisma.setting.findUniqueOrThrow({ where: { id: 1 } });
       expect(setting.brandName).toBe('Moved Site');
+      expect(setting.seo).toEqual({ websiteUrl: 'https://www.moved.example.test', titleTemplate: '{title} | Moved', twitterSite: '@moved', defaultImage: `${process.env.APP_URL}/uploads/og.png` });
       expect((setting.mail as any).pass).toBeNull();
       const hook = await prisma.webhook.findFirstOrThrow();
       expect(hook).toMatchObject({ enabled: false, secret: null });

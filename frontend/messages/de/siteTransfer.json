@@ -51,6 +51,7 @@
   "section": {
     "brand": "Marke und Design",
     "settings": "E-Mail- und Speichereinstellungen",
+    "seo": "SEO-Einstellungen",
     "roles": "Eigene Rollen",
     "permissions": "Berechtigungen",
     "roleAccess": "Modulzugriff",

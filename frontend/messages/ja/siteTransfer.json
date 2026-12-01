@@ -51,6 +51,7 @@
   "section": {
     "brand": "ブランドとテーマ",
     "settings": "メールとストレージの設定",
+    "seo": "SEO 設定",
     "roles": "カスタムロール",
     "permissions": "権限",
     "roleAccess": "モジュールアクセス",

@@ -15,6 +15,7 @@ import { AccessService } from '../roles/access.service';
 import { BASE_ROLES, isBuiltInRole } from '../roles/roles.constants';
 import { ServerSettingsService } from '../server-settings/server-settings.service';
 import { rewriteBaseUrl } from './site-bundle';
+import { SeoSettingsService, normalizeSeoSettings, EMPTY_SEO_SETTINGS } from '../seo/seo-settings';
 
 export interface ExtraCounts { total: number; toCreate: number; toUpdate: number; toSkip: number }
 export interface ExtraWritten { created: number; updated: number; skipped: number }
@@ -22,7 +23,7 @@ export interface ExtraWritten { created: number; updated: number; skipped: numbe
 export interface ExtraNote { code: string; count?: number; list?: string; message: string }
 
 export const EXTRA_SECTIONS = [
-  'brand', 'settings', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
+  'brand', 'settings', 'seo', 'roles', 'permissions', 'roleAccess', 'users', 'mediaFolders', 'media',
   'plugins', 'pluginPackages', 'releases', 'formSubmissions', 'entryVersions', 'schemaVersions', 'auditLog',
 ] as const;
 export type ExtraSection = (typeof EXTRA_SECTIONS)[number];
@@ -78,11 +79,12 @@ export class SiteExtrasService {
     private readonly contentTypes: ContentTypeService,
     private readonly components: ComponentsService,
     private readonly cache: AppCacheService,
+    private readonly seo: SeoSettingsService,
   ) {}
 
   async export() {
     // Independent reads run side by side (see SiteTransferService.export).
-    const [users, b, folders, media, packages, installed, releases, forms, submissions, versions, types, schemaVersions, components, audit, settings, roles, permissions, roleAccess] = await Promise.all([
+    const [users, b, folders, media, packages, installed, releases, forms, submissions, versions, types, schemaVersions, components, audit, settings, roles, permissions, roleAccess, seo] = await Promise.all([
       this.prisma.user.findMany({ orderBy: { id: 'asc' }, select: { id: true, email: true, name: true, role: true, createdAt: true } }),
       this.brand.get(),
       this.prisma.mediaFolder.findMany({ select: { id: true, name: true, parentId: true } }),
@@ -104,6 +106,7 @@ export class SiteExtrasService {
       this.prisma.role.findMany({ orderBy: { name: 'asc' }, select: { name: true, label: true, description: true, baseRole: true } }),
       this.prisma.permission.findMany({ orderBy: [{ role: 'asc' }, { contentType: 'asc' }], select: { role: true, contentType: true, actions: true } }),
       this.prisma.roleAccess.findMany({ orderBy: [{ role: 'asc' }, { module: 'asc' }], select: { role: true, module: true, level: true } }),
+      this.seo.context().then((c) => c.settings),
     ]);
     const emailOf = new Map(users.map((u) => [u.id, u.email]));
     const by = (id: number | null) => (id == null ? null : emailOf.get(id) ?? null);
@@ -123,6 +126,7 @@ export class SiteExtrasService {
       order: { contentTypes: types.map((t) => t.name), components: components.map((c) => c.name), forms: forms.map((f) => f.slug) },
       brand: { brandName: b.brandName, brandLogoUrl: b.brandLogoUrl, brandColor: b.brandColor, buttonColor: b.buttonColor, inputColor: b.inputColor },
       settings,
+      seo,
       roles,
       permissions,
       roleAccess,
@@ -186,6 +190,25 @@ export class SiteExtrasService {
             await this.brand.update({ brandName: b.brandName, brandLogoUrl: b.brandLogoUrl == null ? null : rewrite(b.brandLogoUrl), brandColor: b.brandColor ?? undefined, buttonColor: b.buttonColor ?? null, inputColor: b.inputColor ?? null });
           }]);
         } else c.toSkip = 1;
+      }
+    }
+
+    // ── SEO settings (website address, title template, share image, X handle) ──
+    if (bundle.seo !== undefined && bundle.seo !== null) {
+      try {
+        const next = normalizeSeoSettings(bundle.seo, EMPTY_SEO_SETTINGS);
+        const current = (await this.seo.context()).settings;
+        const c = section('seo');
+        c.total = 1;
+        const isEmpty = Object.values(current).every((v) => v == null);
+        if (overwrite || isEmpty) {
+          c.toUpdate = 1;
+          steps.push(['seo', async () => {
+            await this.seo.update({ ...next, defaultImage: next.defaultImage == null ? null : rewrite(next.defaultImage) });
+          }]);
+        } else c.toSkip = 1;
+      } catch (err: any) {
+        bad('seo', err?.response?.message ?? err.message);
       }
     }
 

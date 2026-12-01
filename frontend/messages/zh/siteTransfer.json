@@ -51,6 +51,7 @@
   "section": {
     "brand": "品牌和主题",
     "settings": "邮件和存储设置",
+    "seo": "SEO 设置",
     "roles": "自定义角色",
     "permissions": "权限",
     "roleAccess": "模块访问权限",

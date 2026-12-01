@@ -7,10 +7,11 @@ import { ComponentsModule } from '../components/components.module';
 import { ServerSettingsModule } from '../server-settings/server-settings.module';
 import { SiteTransferController } from './site-transfer.controller';
 import { SiteExtrasService } from './site-extras.service';
+import { SeoModule } from '../seo/seo.module';
 import { SiteTransferService } from './site-transfer.service';
 
 @Module({
-  imports: [ApiKeysModule, ContentTypeModule, EntriesModule, FormsModule, ComponentsModule, ServerSettingsModule], // ApiKeysModule: FullAccessKeyOrJwtGuard
+  imports: [ApiKeysModule, ContentTypeModule, EntriesModule, FormsModule, ComponentsModule, ServerSettingsModule, SeoModule], // ApiKeysModule: FullAccessKeyOrJwtGuard
   controllers: [SiteTransferController],
   providers: [SiteTransferService, SiteExtrasService],
 })
