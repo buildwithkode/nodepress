@@ -163,7 +163,7 @@ See [Releases](/content/releases/).
 
 Uploaded files themselves are served at `/uploads/<filename>` with local storage. See [Media](/content/media/).
 
-## Languages, SEO and redirects
+## Languages, SEO, cookie consent and redirects
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
@@ -179,6 +179,11 @@ Uploaded files themselves are served at `/uploads/<filename>` with local storage
 | GET | `/api/seo/audit` | SEO view | Latest audit with its pages |
 | GET | `/api/seo/audit/history` | SEO view | Audit scores over time |
 | GET | `/api/seo/audit/:id` | SEO view | One audit run |
+| GET | `/api/consent/script.js` | Public | The cookie banner script |
+| GET | `/api/consent/config` | Public | Cookie banner settings and wording |
+| GET | `/api/consent/settings` | Cookie consent view | Cookie banner settings |
+| PUT | `/api/consent/settings` | Cookie consent edit | Change the cookie banner settings |
+| POST | `/api/consent/renew` | Cookie consent edit | Ask every visitor again |
 | GET | `/api/redirects/resolve?path=` | Public | Look up a redirect: `{ to, statusCode }`, or 404 |
 | GET | `/api/redirects` | admin, editor | List redirects (`search`, `page`, `limit`, `sort`) |
 | POST | `/api/redirects` | admin, editor | Create a redirect |
@@ -187,7 +192,7 @@ Uploaded files themselves are served at `/uploads/<filename>` with local storage
 | GET | `/api/redirects/export` | admin, editor | All redirects as CSV |
 | POST | `/api/redirects/import` | admin, editor | Import CSV rows, all or nothing (`dryRun` only reports) |
 
-See [Languages](/content/languages/), [SEO](/content/seo/) and [Redirects](/content/redirects/).
+See [Languages](/content/languages/), [SEO](/content/seo/), [Cookie consent](/content/cookie-consent/) and [Redirects](/content/redirects/).
 
 ## Forms
 

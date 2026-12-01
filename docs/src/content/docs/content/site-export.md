@@ -21,7 +21,7 @@ Admins open **Settings → Export & import**. The [CLI](#from-the-command-line) 
 | [Redirects](/content/redirects/): source, target, status code | Redirect hit counts |
 | Users' emails and roles, custom roles, permissions and module access | Login sessions and password reset links |
 | Media records and folders, so the Media library fills once the files are there | Queued jobs and webhook delivery history |
-| Email and storage settings, plugin on/off state and settings, uploaded plugins | |
+| SEO and cookie consent settings, email and storage settings, plugin on/off state and settings, uploaded plugins | |
 | Releases, content type history and the audit log | Review notes and [shared preview links](/content/entries/#sharing-a-preview) |
 
 The file holds no credentials, but it does hold user emails, drafts, form submissions with visitors' personal details, and every field, including ones hidden from the public API. Keep it private.

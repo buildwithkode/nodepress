@@ -47,6 +47,7 @@ The other tab, **Field-level (advanced)**, controls single fields. See [Field ac
 | Audit log | Who changed what | | | |
 | Plugins | Turn plugins on and off and change their settings | | | |
 | Brand | Name, logo and colours | | | |
+| Cookie consent | Cookie banner, Google Analytics and Tag Manager | | | |
 | Server settings | Email, storage and search | | | |
 
 An empty cell is **No access**. These are the defaults; you can change any of them. A [custom role](/access-control/users-and-roles/#custom-roles) starts with its base role's column.
