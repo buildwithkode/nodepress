@@ -37,6 +37,7 @@ import { withCondition } from '@/components/ConditionalField';
 import { pruneEntryData } from '@/lib/prune-entry-data';
 import { apiErrorMessage } from '@/lib/api-error';
 import { FoldPanel } from '@/components/FoldPanel';
+import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 interface Field { name: string; type: string; options?: any }
 interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null }
@@ -67,7 +68,7 @@ export default function NewEntryPage() {
   }, [localesConfig]);
   // SEO fields
   const [seo, setSeo] = useState<EntrySeo>({});
-  const [jsonOpen, setJsonOpen] = useState(false);
+  const [jsonOpen, setJsonOpen] = useJsonPreviewOpen();
   const [jsonCopied, setJsonCopied] = useState(false);
   const [jsonWrap, setJsonWrap] = useState(true);
   const [leftPct, setLeftPct] = useState(58);

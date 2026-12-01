@@ -47,7 +47,7 @@ import api from '@/lib/axios';
 import { highlightCode } from '@/lib/highlight';
 import { useAuth } from '@/context/AuthContext';
 import { useAccess } from '@/lib/use-access';
-import { STICKY_HEADER, STICKY_PANE_ROW, MAIN_PANE, SIDE_PANE, SIDE_PANE_BODY, paneWidth, isNarrowScreen } from '@/components/SidePane';
+import { STICKY_HEADER, STICKY_PANE_ROW, MAIN_PANE, SIDE_PANE, SIDE_PANE_BODY, paneWidth } from '@/components/SidePane';
 import { useStickyHeader } from '@/lib/use-sticky-header';
 import { AddToReleaseDialog } from '@/components/AddToReleaseDialog';
 import { Button } from '@/components/ui/button';
@@ -79,6 +79,7 @@ import { EntryReviewNotes } from '@/components/EntryReviewNotes';
 import { ShareEntryDialog } from '@/components/ShareEntryDialog';
 import { SendBackDialog } from '@/components/SendBackDialog';
 import { apiErrorMessage } from '@/lib/api-error';
+import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 interface Field { name: string; type: string; options?: any; label?: string }
 interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null }
@@ -154,9 +155,20 @@ export default function EditEntryPage() {
   // Multilingual translations and live reference state
   const [translations, setTranslations] = useState<TranslationItem[]>([]);
   const [creatingTranslation, setCreatingTranslation] = useState(false);
-  const [sidePanel, setSidePanel] = useState<'none' | 'reference' | 'json' | 'live'>('json');
+  const [sidePanel, setSidePanel] = useState<'none' | 'reference' | 'json' | 'live'>('none');
   // Phones start with the side pane closed: the form comes first.
-  useEffect(() => { if (isNarrowScreen()) setSidePanel('none'); }, []);
+  // The JSON preview follows the choice shared by every editor (lib/json-preview.ts): closed until opened.
+  const [jsonRemembered, setJsonRemembered] = useJsonPreviewOpen();
+  useEffect(() => {
+    if (jsonRemembered) setSidePanel((p) => (p === 'none' ? 'json' : p));
+    else setSidePanel((p) => (p === 'json' ? 'none' : p));
+  }, [jsonRemembered]);
+  const lastPanel = useRef(sidePanel);
+  useEffect(() => {
+    if (sidePanel === 'json') setJsonRemembered(true);
+    else if (lastPanel.current === 'json' && sidePanel === 'none') setJsonRemembered(false);
+    lastPanel.current = sidePanel;
+  }, [sidePanel, setJsonRemembered]);
 
   // Others see which entry this tab is editing (top bar, Online now)
   useEffect(() => {

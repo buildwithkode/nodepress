@@ -17,6 +17,7 @@ import FieldEditor from './FieldEditor';
 import { FormField, blankField, isFieldValid, normalizeField, buildExamplePayload } from './field-types';
 import { highlightCode } from '@/lib/highlight';
 import { useTranslations } from 'use-intl';
+import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 // Small labeled code box with a copy button + syntax highlighting — used by the payload preview.
 function CodeSnippet({ title, code, lang }: { title: string; code: string; lang?: string }) {
@@ -102,7 +103,7 @@ export default function FormBuilder({
   const [submitting, setSubmitting] = useState(false);
 
   // Side-by-side payload preview box
-  const [jsonOpen,  setJsonOpen]  = useState(true);
+  const [jsonOpen, setJsonOpen] = useJsonPreviewOpen();
   const [jsonWrap,  setJsonWrap]  = useState(true);
   const [jsonCopied,setJsonCopied]= useState(false);
 

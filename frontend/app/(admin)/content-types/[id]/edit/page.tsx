@@ -19,7 +19,7 @@ import { useTranslations } from 'use-intl';
 import api from '@/lib/axios';
 import { highlightCode } from '@/lib/highlight';
 import { cn, humanizeName } from '@/lib/utils';
-import { STICKY_HEADER, STICKY_PANE_ROW, MAIN_PANE, SIDE_PANE, SIDE_PANE_BODY, paneWidth, isNarrowScreen } from '@/components/SidePane';
+import { STICKY_HEADER, STICKY_PANE_ROW, MAIN_PANE, SIDE_PANE, SIDE_PANE_BODY, paneWidth } from '@/components/SidePane';
 import { useStickyHeader } from '@/lib/use-sticky-header';
 import { ExpandCollapseAll, useOpenRows } from '@/components/OpenRows';
 import { FieldCardRow } from '@/components/FieldCardRow';
@@ -55,6 +55,7 @@ import { nestedRenames, withLoadedKeys, withoutLoadedKeys } from '@/lib/schema-e
 import { NestedFields, NestedLayouts, defaultOptionsFor } from '@/components/NestedFieldsEditor';
 import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { downloadBlob } from '@/lib/download';
+import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 // Labels come from contentTypes.fieldTypes.<value>.
 const FIELD_TYPES = [
@@ -173,9 +174,8 @@ export default function EditContentTypePage() {
   const [savedKeys, setSavedKeys] = useState<string[]>([]);
   const schemaCheck = useSchemaChangeCheck(id);
   const { stickyHeaderRef, paneRowStyle } = useStickyHeader();
-  const [jsonOpen, setJsonOpen] = useState(true);
+  const [jsonOpen, setJsonOpen] = useJsonPreviewOpen();
   // Phones start with the side pane closed: the form comes first.
-  useEffect(() => { if (isNarrowScreen()) setJsonOpen(false); }, []);
   const [jsonCopied, setJsonCopied] = useState(false);
   const [jsonWrap, setJsonWrap] = useState(true);
   const [leftPct, setLeftPct] = useState(58);
