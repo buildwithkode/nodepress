@@ -143,24 +143,24 @@ export function MediaPickerModal({ value, onChange }: Props) {
           </button>
         )}
 
-        {/* Thumbnail Preview Card when image is selected */}
+        {/* The chosen image: about a third of the field wide (at least 220px), image on top, details and actions below. */}
         {value?.url && (
-          <div className="relative inline-flex max-w-full items-center gap-3 p-2 rounded-lg border border-border/80 bg-muted/20">
+          <div className="w-full overflow-hidden rounded-lg border border-border/80 bg-muted/20 sm:w-1/3 sm:min-w-[220px]" data-testid="media-picker-card">
             <img
               src={value.url}
               alt={value.alt || ''}
-              className="h-16 w-24 shrink-0 rounded-md border border-border object-cover bg-black/10"
+              className="aspect-video w-full border-b border-border/80 bg-black/10 object-contain"
             />
-            <div className="min-w-0 text-xs space-y-1">
-              <p className="font-medium text-foreground truncate max-w-[240px]">
+            <div className="min-w-0 space-y-1 p-2.5 text-xs">
+              <p className="truncate font-medium text-foreground" title={value.url.split('/').pop()}>
                 {value.url.split('/').pop()}
               </p>
               {value.alt && (
-                <p className="text-[11px] text-muted-foreground truncate max-w-[240px]">
+                <p className="truncate text-[11px] text-muted-foreground" title={value.alt}>
                   {t('picker.altPrefix', { alt: value.alt })}
                 </p>
               )}
-              <div className="flex items-center gap-0.5 pt-0.5" data-testid="media-picker-actions">
+              <div className="-ml-1.5 flex items-center gap-0.5 pt-0.5" data-testid="media-picker-actions">
                 {[
                   { key: 'edit', icon: Pencil, label: t('picker.editImage'), cls: 'text-muted-foreground hover:text-foreground', onClick: () => { setEditAlt(value.alt || ''); setEditOpen(true); } },
                   { key: 'crop', icon: Crop, label: t('picker.crop'), cls: 'text-indigo-400 hover:text-indigo-300', onClick: () => { setSelectedUrl(value.url); setAlt(value.alt || ''); setCropModalOpen(true); } },
