@@ -36,6 +36,7 @@ The other tab, **Field-level (advanced)**, controls single fields. See [Field ac
 | Forms | Forms and their submissions | edit | | |
 | Releases | Batches of scheduled publishing | edit | view | view |
 | Redirects | URL redirects | edit | | |
+| SEO | Search settings and the site audit | edit | | |
 | Option lists | Shared lists of options, such as blog categories | edit | view | view |
 | Content model | Content types, components and templates | view | view | view |
 | Languages | Content languages | | | |

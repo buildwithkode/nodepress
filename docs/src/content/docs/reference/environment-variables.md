@@ -37,7 +37,7 @@ Boolean variables take the strings `true` and `false`.
 | `PORT` | `3000` | Port the API listens on. In development the admin picks it up from `backend/.env` automatically. |
 | `NODE_ENV` | `development` | `development`, `production` or `test`. |
 | `APP_URL` | `http://localhost:<PORT>` in development | The backend's public URL. Local media URLs, the OpenAPI server URL and logo links in emails are built from it. |
-| `SITE_URL` | `http://localhost:5173` | The admin's public URL. Used in password reset and invitation links, the sitemap and the SSO callback. |
+| `SITE_URL` | `http://localhost:5173` | The admin's public URL. Used in password reset and invitation links and the SSO callback, and for the sitemap and page addresses unless **SEO → Website address** is set. |
 | `TRUST_PROXY` | `loopback, linklocal, uniquelocal` | Which proxies may set `X-Forwarded-For`, so rate limits and the audit log see the real client IP. The default trusts private networks (Docker nginx, Kubernetes ingress). Behind a CDN on a public IP, set a hop count such as `2`. |
 | `LOG_LEVEL` | `debug` in development, `info` in production | `debug`, `info`, `warn` or `error`. |
 | `JWT_EXPIRES_IN` | `7d` | Access token lifetime. Refresh tokens always last 30 days. |

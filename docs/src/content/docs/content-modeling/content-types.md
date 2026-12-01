@@ -52,6 +52,16 @@ https://www.example.com/{locale}/docs/{slug}
 
 Placeholders aren't allowed in the host name.
 
+## Pages on your website
+
+The **Pages on your website** section sets where the content type's entries live on your site, for sitemaps, canonical links, redirects and the SEO audit:
+
+- **URL pattern**, such as `/blog/{slug}` or `{localePrefix}/blog/{slug}`;
+- **Include in sitemap.xml**, off for types that aren't pages of their own, such as testimonials;
+- **Structured data (JSON-LD)**, a template filled in for each page.
+
+See [SEO](/content/seo/#page-addresses-url-patterns).
+
 ## Changing a content type
 
 You can rename a content type, and add, remove, reorder or retype fields at any time. Every change saves a schema version.
@@ -90,7 +100,10 @@ Admins can create content types with `POST /api/content-types`:
     { "name": "body", "type": "richtext" }
   ],
   "allowedMethods": ["list", "read"],
-  "previewUrl": "https://www.example.com/blog/{slug}?preview={token}"
+  "previewUrl": "https://www.example.com/blog/{slug}?preview={token}",
+  "urlPattern": "/blog/{slug}",
+  "inSitemap": true,
+  "jsonLd": null
 }
 ```
 

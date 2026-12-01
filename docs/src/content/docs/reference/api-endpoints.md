@@ -172,6 +172,13 @@ Uploaded files themselves are served at `/uploads/<filename>` with local storage
 | PUT | `/api/locales` | Admin | Set the enabled languages and the default |
 | GET | `/api/sitemap.xml` | Public | XML sitemap of published entries |
 | GET | `/api/robots.txt` | Public | robots.txt |
+| GET | `/api/seo/head?type=&slug=&locale=` | Public | Everything for one page's `<head>`: title, description, canonical, robots, Open Graph, X card, alternates, JSON-LD |
+| GET | `/api/seo/settings` | SEO view | Website address, title template, default share image, X handle |
+| PUT | `/api/seo/settings` | SEO edit | Change the SEO settings |
+| POST | `/api/seo/audit` | SEO edit | Run the site audit |
+| GET | `/api/seo/audit` | SEO view | Latest audit with its pages |
+| GET | `/api/seo/audit/history` | SEO view | Audit scores over time |
+| GET | `/api/seo/audit/:id` | SEO view | One audit run |
 | GET | `/api/redirects/resolve?path=` | Public | Look up a redirect: `{ to, statusCode }`, or 404 |
 | GET | `/api/redirects` | admin, editor | List redirects (`search`, `page`, `limit`, `sort`) |
 | POST | `/api/redirects` | admin, editor | Create a redirect |

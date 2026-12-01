@@ -46,15 +46,17 @@ NodePress refuses a redirect that would create a loop (`/a` → `/b` → `/a`) o
 
 When you change the slug of an entry that is published, or was published before, NodePress adds a 301 from its old path to the new one. It also points existing redirects that led to the old path straight at the new path, so no chain builds up, and removes any redirect away from the new path.
 
-The paths come from the content type's [Preview URL](/content-modeling/content-types/#preview-url) when its path contains `{slug}` (and no `{token}`):
+The paths come from the content type's [URL pattern](/content/seo/#page-addresses-url-patterns), the same page addresses the sitemap uses. Without a pattern, they come from its [Preview URL](/content-modeling/content-types/#preview-url) when its path contains `{slug}` (and no `{token}`):
 
-| Preview URL | Old slug → new slug | Redirect |
+| URL pattern / Preview URL | Old slug → new slug | Redirect |
 |---|---|---|
-| `https://www.example.com/articles/{slug}` | `hello` → `hello-world` | `/articles/hello` → `/articles/hello-world` |
-| *(none)*, content type `blog_post` | `hello` → `hello-world` | `/blog-post/hello` → `/blog-post/hello-world` |
-| *(none)*, French entry, default language English | `bonjour` → `bonjour-monde` | `/fr/blog-post/bonjour` → `/fr/blog-post/bonjour-monde` |
+| Pattern `/articles/{slug}` | `hello` → `hello-world` | `/articles/hello` → `/articles/hello-world` |
+| Pattern `{localePrefix}/news/{slug}`, French entry | `bonjour` → `bonjour-monde` | `/fr/news/bonjour` → `/fr/news/bonjour-monde` |
+| Preview URL `https://www.example.com/blog/{slug}` | `hello` → `hello-world` | `/blog/hello` → `/blog/hello-world` |
+| *(neither)*, content type `blog_post` | `hello` → `hello-world` | `/blog-post/hello` → `/blog-post/hello-world` |
+| *(neither)*, French entry, default language English | `bonjour` → `bonjour-monde` | `/fr/blog-post/bonjour` → `/fr/blog-post/bonjour-monde` |
 
-Without a usable Preview URL, the path is `/{type}/{slug}` with the content type in its URL form, prefixed with `/{locale}` for entries not in the default language. Set a Preview URL if your site's paths look different.
+Without either, the path is `/{type}/{slug}` with the content type in its URL form, prefixed with `/{locale}` for entries not in the default language. Set a URL pattern if your site's paths look different. A pattern with a full address (`https://…`) redirects its path.
 
 To turn automatic redirects off, set `REDIRECTS_ON_SLUG_CHANGE=false` on the server.
 

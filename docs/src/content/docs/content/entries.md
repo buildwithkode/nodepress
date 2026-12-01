@@ -83,7 +83,7 @@ Notes are how a reviewer and a writer talk about an entry without leaving the ad
 
 ![The pages list with an open change request badge on one row and an "Ends 23 Nov" line under a Production status](../../../assets/screenshots/entries-review-badges.png)
 
-A contributor who tries to save an entry as Published gets an error. New entries default to Published in the editor, so contributors should pick Draft or Pending review before creating one.
+Saving an entry as Published, Staging or Archived needs the publish permission; a contributor who tries gets an error. New entries default to Published in the editor, so contributors should pick Draft or Pending review before creating one. The same goes for the API: `POST /api/entries` without a `status` creates a published entry, so it needs publish too.
 
 ## Scheduled publishing
 
