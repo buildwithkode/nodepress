@@ -25,7 +25,6 @@
     "titleWithType": "Editar página — {type}",
     "description": "Cambiar el slug modifica la URL pública de la página. Cambia el estado para controlar su visibilidad.",
     "unsaved": "Cambios sin guardar",
-    "leaveUnsaved": "Tienes cambios sin guardar. ¿Salir de esta página y perderlos?",
     "update": "Actualizar",
     "release": "Lanzamiento",
     "releaseTitle": "Añadir a un lanzamiento",

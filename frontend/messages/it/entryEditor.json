@@ -25,7 +25,6 @@
     "titleWithType": "Modifica pagina — {type}",
     "description": "Modificare lo slug cambia l'URL pubblico della pagina. Cambia lo stato per controllarne la visibilità.",
     "unsaved": "Modifiche non salvate",
-    "leaveUnsaved": "Hai modifiche non salvate. Uscire da questa pagina e perderle?",
     "update": "Aggiorna",
     "release": "Release",
     "releaseTitle": "Aggiungi a una release",

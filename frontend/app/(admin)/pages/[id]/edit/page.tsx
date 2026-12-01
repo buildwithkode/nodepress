@@ -242,7 +242,12 @@ export default function EditEntryPage() {
   };
   const isDirty = () => !!entry && !!saved.current && entrySnapshot(currentState()) !== saved.current.snapshot;
   const dirty = !loading && isDirty();
-  const confirmLeave = useLeaveGuard(dirty, t('edit.leaveUnsaved'));
+  /** Saves as Update does; true when nothing is left unsaved. */
+  const saveNow = async () => {
+    await handleSubmit(onSubmit)();
+    return !isDirty();
+  };
+  const { guard, leaveDialog } = useLeaveGuard(dirty, () => saveNow());
 
   useEffect(() => {
     api.get(`/entries/${id}`)
@@ -421,10 +426,8 @@ export default function EditEntryPage() {
 
   /** Save what's typed (as Update does), then open or create the other language. */
   const switchLanguage = async (code: string, targetId?: number) => {
-    if (isDirty()) {
-      await handleSubmit(onSubmit)();
-      if (isDirty()) return; // the save failed or a field is invalid: stay, so nothing is lost
-    }
+    // The save failed or a field is invalid: stay, so nothing is lost.
+    if (isDirty() && !(await saveNow())) return;
     if (targetId) router.push(`/pages/${targetId}/edit`);
     else await handleAddTranslation(code);
   };
@@ -510,7 +513,7 @@ export default function EditEntryPage() {
     <div className="space-y-4">
       {/* Top breadcrumbs and active user presence */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => { if (confirmLeave()) router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages'); }}>
+        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => guard(() => router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages'))}>
           <ArrowLeft className="h-4 w-4" /> {t('header.backTo', { name: contentType ? ctLabel(contentType) : t('header.entries') })}
         </Button>
 
@@ -544,7 +547,7 @@ export default function EditEntryPage() {
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => { if (confirmLeave()) router.push(`/content-types/${contentType.id}/edit`); }}
+              onClick={() => guard(() => router.push(`/content-types/${contentType.id}/edit`))}
               title={t('header.editSchemaTitle')}
             >
               <Settings className="h-3.5 w-3.5 text-indigo-400" />
@@ -556,7 +559,7 @@ export default function EditEntryPage() {
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => { if (confirmLeave()) router.push(`/users/permissions?tab=fields&ct=${contentType.name}`); }}
+              onClick={() => guard(() => router.push(`/users/permissions?tab=fields&ct=${contentType.name}`))}
               title={t('header.fieldPermissionsTitle')}
             >
               <Shield className="h-3.5 w-3.5 text-amber-400" />
@@ -609,6 +612,8 @@ export default function EditEntryPage() {
           <SendBackDialog slug={entry?.slug ?? ''} open={sendBackOpen} onOpenChange={setSendBackOpen} onConfirm={(note) => void handleReturnToDraft(note)} />
         </div>
       )}
+
+      {leaveDialog}
 
       <Card>
         {/* Sticks below the top bar (h-14) from lg up; on small screens its controls wrap too tall to keep in view.
@@ -1407,7 +1412,7 @@ export default function EditEntryPage() {
               <Eye className="h-3.5 w-3.5" />
               {t('preview.live')}
             </Button>
-            <Button variant="outline" onClick={() => { if (confirmLeave()) router.push('/pages'); }}>{tc('cancel')}</Button>
+            <Button variant="outline" onClick={() => guard(() => router.push('/pages'))}>{tc('cancel')}</Button>
             <Button data-save-shortcut type="submit" form="entry-form" disabled={submitting}>
               {submitting ? tc('saving') : t('edit.submit')}
             </Button>

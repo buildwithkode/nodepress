@@ -25,7 +25,6 @@
     "titleWithType": "Edit Page — {type}",
     "description": "Editing the slug changes the page's public URL. Change status to control visibility.",
     "unsaved": "Unsaved changes",
-    "leaveUnsaved": "You have unsaved changes. Leave this page and lose them?",
     "update": "Update",
     "release": "Release",
     "releaseTitle": "Add to a release",

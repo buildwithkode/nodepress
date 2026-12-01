@@ -25,7 +25,6 @@
     "titleWithType": "Editar página — {type}",
     "description": "Editar o slug altera a URL pública da página. Altere o status para controlar a visibilidade.",
     "unsaved": "Alterações não salvas",
-    "leaveUnsaved": "Você tem alterações não salvas. Sair desta página e perdê-las?",
     "update": "Atualizar",
     "release": "Lançamento",
     "releaseTitle": "Adicionar a um lançamento",

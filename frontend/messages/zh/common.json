@@ -63,5 +63,12 @@
   "readOnly": "你可以查看此页面，但你的角色无法在这里做任何更改。",
   "showPassword": "显示密码",
   "hidePassword": "隐藏密码",
-  "passwordRules": "至少 8 个字符。请避免常见密码、你的电子邮件地址以及在数据泄露中出现过的密码。几个随机单词组合效果很好，例如 river-lamp-orbit-tea。"
+  "passwordRules": "至少 8 个字符。请避免常见密码、你的电子邮件地址以及在数据泄露中出现过的密码。几个随机单词组合效果很好，例如 river-lamp-orbit-tea。",
+  "leaveDialog": {
+    "title": "不保存就离开吗？",
+    "description": "此页面有未保存的更改。如果现在离开，这些更改将会丢失。",
+    "stay": "留在此页",
+    "discard": "不保存离开",
+    "saveAndLeave": "保存并离开"
+  }
 }

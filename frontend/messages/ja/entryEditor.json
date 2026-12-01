@@ -25,7 +25,6 @@
     "titleWithType": "ページを編集 — {type}",
     "description": "スラッグを編集すると、ページの公開 URL が変わります。表示状態はステータスで切り替えます。",
     "unsaved": "未保存の変更",
-    "leaveUnsaved": "保存されていない変更があります。このページを離れて変更を破棄しますか？",
     "update": "更新",
     "release": "リリース",
     "releaseTitle": "リリースに追加",

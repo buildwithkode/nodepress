@@ -63,5 +63,12 @@
   "readOnly": "Je kunt deze pagina bekijken, maar je rol mag hier niets wijzigen.",
   "showPassword": "Wachtwoord tonen",
   "hidePassword": "Wachtwoord verbergen",
-  "passwordRules": "Minstens 8 tekens. Vermijd veelgebruikte wachtwoorden, je e-mailadres en wachtwoorden die in datalekken zijn verschenen. Een paar willekeurige woorden werken goed, bijvoorbeeld river-lamp-orbit-tea."
+  "passwordRules": "Minstens 8 tekens. Vermijd veelgebruikte wachtwoorden, je e-mailadres en wachtwoorden die in datalekken zijn verschenen. Een paar willekeurige woorden werken goed, bijvoorbeeld river-lamp-orbit-tea.",
+  "leaveDialog": {
+    "title": "Verlaten zonder op te slaan?",
+    "description": "Deze pagina heeft niet-opgeslagen wijzigingen. Als je nu weggaat, gaan ze verloren.",
+    "stay": "Op pagina blijven",
+    "discard": "Verlaten zonder opslaan",
+    "saveAndLeave": "Opslaan en verlaten"
+  }
 }

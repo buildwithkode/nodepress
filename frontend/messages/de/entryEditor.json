@@ -25,7 +25,6 @@
     "titleWithType": "Seite bearbeiten — {type}",
     "description": "Eine Änderung des Slugs ändert die öffentliche URL der Seite. Über den Status steuern Sie die Sichtbarkeit.",
     "unsaved": "Ungespeicherte Änderungen",
-    "leaveUnsaved": "Du hast ungespeicherte Änderungen. Diese Seite verlassen und sie verwerfen?",
     "update": "Aktualisieren",
     "release": "Release",
     "releaseTitle": "Zu einem Release hinzufügen",

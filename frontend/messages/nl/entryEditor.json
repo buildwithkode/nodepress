@@ -25,7 +25,6 @@
     "titleWithType": "Pagina bewerken — {type}",
     "description": "Als je de slug wijzigt, verandert de publieke URL van de pagina. Wijzig de status om de zichtbaarheid te bepalen.",
     "unsaved": "Niet-opgeslagen wijzigingen",
-    "leaveUnsaved": "Je hebt niet-opgeslagen wijzigingen. Deze pagina verlaten en ze kwijtraken?",
     "update": "Bijwerken",
     "release": "Release",
     "releaseTitle": "Toevoegen aan een release",

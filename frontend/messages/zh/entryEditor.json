@@ -25,7 +25,6 @@
     "titleWithType": "编辑页面——{type}",
     "description": "编辑别名会更改页面的公开 URL。更改状态以控制可见性。",
     "unsaved": "未保存的更改",
-    "leaveUnsaved": "您有未保存的更改。确定离开此页面并放弃这些更改吗？",
     "update": "更新",
     "release": "发布批次",
     "releaseTitle": "添加到发布批次",
