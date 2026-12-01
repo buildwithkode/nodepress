@@ -41,7 +41,10 @@
     "moveToFolder": "Déplacer vers un dossier",
     "deleteConfirmTitle": "Supprimer le fichier ?",
     "deleteConfirmDescription": "<strong>{name}</strong> sera définitivement supprimé.",
-    "deleteConfirmWebp": "La version WebP sera également supprimée."
+    "deleteConfirmWebp": "La version WebP sera également supprimée.",
+    "searchPlaceholder": "Rechercher des fichiers…",
+    "noMatches": "Aucun fichier ne correspond à « {query} »",
+    "fileCountOf": "{count} fichiers affichés sur {total}"
   },
   "renameDialog": {
     "title": "Renommer le dossier",

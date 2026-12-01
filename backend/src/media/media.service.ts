@@ -178,10 +178,15 @@ export class MediaService {
     return record;
   }
 
-  async findAll(page = 1, limit = 50, folderId?: number | null) {
+  async findAll(page = 1, limit = 50, folderId?: number | null, search?: string) {
     const skip  = (page - 1) * limit;
     // folderId=null → unfiled (root); folderId=undefined → all files
     const where: any = folderId !== undefined ? { folderId } : {};
+    // search: original name, stored filename or type (e.g. "pdf"), any case
+    const q = (search ?? '').trim().slice(0, 200);
+    if (q) {
+      where.OR = ['originalName', 'filename', 'mimetype'].map((f) => ({ [f]: { contains: q, mode: 'insensitive' } }));
+    }
     const [total, data] = await Promise.all([
       this.prisma.media.count({ where }),
       this.prisma.media.findMany({

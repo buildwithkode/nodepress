@@ -41,7 +41,10 @@
     "moveToFolder": "Sposta nella cartella",
     "deleteConfirmTitle": "Eliminare il file?",
     "deleteConfirmDescription": "<strong>{name}</strong> verrà eliminato definitivamente.",
-    "deleteConfirmWebp": "Verrà eliminata anche la versione WebP."
+    "deleteConfirmWebp": "Verrà eliminata anche la versione WebP.",
+    "searchPlaceholder": "Cerca file…",
+    "noMatches": "Nessun file corrisponde a \"{query}\"",
+    "fileCountOf": "{count} file su {total}"
   },
   "renameDialog": {
     "title": "Rinomina cartella",

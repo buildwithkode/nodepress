@@ -108,11 +108,13 @@ export class MediaController {
   @ApiQuery({ name: 'page',     required: false, type: Number })
   @ApiQuery({ name: 'limit',    required: false, type: Number })
   @ApiQuery({ name: 'folderId', required: false, type: Number, description: 'Filter by folder ID. Omit for all files, use "null" for unfiled.' })
+  @ApiQuery({ name: 'search',   required: false, type: String, description: 'Match the file name or type (e.g. "pdf"), any case' })
   @ApiResponse({ status: 200, description: '{ data: Media[], meta: { total, page, limit, totalPages } }' })
   findAll(
     @Query('page') page?: string,
     @Query('limit') limit?: string,
     @Query('folderId') folderId?: string,
+    @Query('search') search?: string,
   ) {
     let folderIdParsed: number | null | undefined;
     if (folderId === 'null') folderIdParsed = null;
@@ -122,6 +124,7 @@ export class MediaController {
       page ? parseInt(page, 10) : 1,
       limit ? parseInt(limit, 10) : 50,
       folderIdParsed,
+      typeof search === 'string' ? search : undefined,
     );
   }
 

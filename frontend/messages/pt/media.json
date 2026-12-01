@@ -41,7 +41,10 @@
     "moveToFolder": "Mover para pasta",
     "deleteConfirmTitle": "Excluir arquivo?",
     "deleteConfirmDescription": "<strong>{name}</strong> será excluído permanentemente.",
-    "deleteConfirmWebp": "A versão WebP também será excluída."
+    "deleteConfirmWebp": "A versão WebP também será excluída.",
+    "searchPlaceholder": "Pesquisar arquivos…",
+    "noMatches": "Nenhum arquivo corresponde a \"{query}\"",
+    "fileCountOf": "Mostrando {count} de {total} arquivos"
   },
   "renameDialog": {
     "title": "Renomear pasta",

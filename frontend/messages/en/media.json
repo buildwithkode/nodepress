@@ -41,7 +41,10 @@
     "moveToFolder": "Move to Folder",
     "deleteConfirmTitle": "Delete file?",
     "deleteConfirmDescription": "<strong>{name}</strong> will be permanently deleted.",
-    "deleteConfirmWebp": "The WebP version will also be deleted."
+    "deleteConfirmWebp": "The WebP version will also be deleted.",
+    "searchPlaceholder": "Search files…",
+    "noMatches": "No files match \"{query}\"",
+    "fileCountOf": "Showing {count} of {total} files"
   },
   "renameDialog": {
     "title": "Rename Folder",

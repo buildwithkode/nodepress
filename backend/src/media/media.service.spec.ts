@@ -111,6 +111,25 @@ describe('MediaService', () => {
         expect.objectContaining({ where: { folderId: null } }),
       );
     });
+
+    it('searches name, filename and type in any case, inside the folder', async () => {
+      mockPrisma.media.count.mockResolvedValue(0);
+      mockPrisma.media.findMany.mockResolvedValue([]);
+
+      await service.findAll(1, 50, 3, '  Hero ');
+
+      const match = { contains: 'Hero', mode: 'insensitive' };
+      expect(mockPrisma.media.findMany).toHaveBeenCalledWith(expect.objectContaining({
+        where: { folderId: 3, OR: [{ originalName: match }, { filename: match }, { mimetype: match }] },
+      }));
+    });
+
+    it('ignores a blank search', async () => {
+      mockPrisma.media.count.mockResolvedValue(0);
+      mockPrisma.media.findMany.mockResolvedValue([]);
+      await service.findAll(1, 50, undefined, '   ');
+      expect(mockPrisma.media.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: {} }));
+    });
   });
 
   // ── remove ──────────────────────────────────────────────────────────────────

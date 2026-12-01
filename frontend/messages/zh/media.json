@@ -41,7 +41,10 @@
     "moveToFolder": "移动到文件夹",
     "deleteConfirmTitle": "删除文件？",
     "deleteConfirmDescription": "<strong>{name}</strong> 将被永久删除。",
-    "deleteConfirmWebp": "WebP 版本也将被删除。"
+    "deleteConfirmWebp": "WebP 版本也将被删除。",
+    "searchPlaceholder": "搜索文件…",
+    "noMatches": "没有与“{query}”匹配的文件",
+    "fileCountOf": "显示 {total} 个文件中的 {count} 个"
   },
   "renameDialog": {
     "title": "重命名文件夹",

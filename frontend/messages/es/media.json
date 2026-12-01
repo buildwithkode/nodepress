@@ -41,7 +41,10 @@
     "moveToFolder": "Mover a carpeta",
     "deleteConfirmTitle": "¿Eliminar archivo?",
     "deleteConfirmDescription": "<strong>{name}</strong> se eliminará de forma permanente.",
-    "deleteConfirmWebp": "La versión WebP también se eliminará."
+    "deleteConfirmWebp": "La versión WebP también se eliminará.",
+    "searchPlaceholder": "Buscar archivos…",
+    "noMatches": "Ningún archivo coincide con «{query}»",
+    "fileCountOf": "Mostrando {count} de {total} archivos"
   },
   "renameDialog": {
     "title": "Renombrar carpeta",

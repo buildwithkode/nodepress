@@ -41,7 +41,10 @@
     "moveToFolder": "Naar map verplaatsen",
     "deleteConfirmTitle": "Bestand verwijderen?",
     "deleteConfirmDescription": "<strong>{name}</strong> wordt definitief verwijderd.",
-    "deleteConfirmWebp": "De WebP-versie wordt ook verwijderd."
+    "deleteConfirmWebp": "De WebP-versie wordt ook verwijderd.",
+    "searchPlaceholder": "Bestanden zoeken…",
+    "noMatches": "Geen bestanden gevonden voor \"{query}\"",
+    "fileCountOf": "{count} van {total} bestanden"
   },
   "renameDialog": {
     "title": "Map hernoemen",

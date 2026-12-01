@@ -41,7 +41,10 @@
     "moveToFolder": "フォルダーへ移動",
     "deleteConfirmTitle": "ファイルを削除しますか?",
     "deleteConfirmDescription": "<strong>{name}</strong> は完全に削除されます。",
-    "deleteConfirmWebp": "WebP 版も削除されます。"
+    "deleteConfirmWebp": "WebP 版も削除されます。",
+    "searchPlaceholder": "ファイルを検索…",
+    "noMatches": "「{query}」に一致するファイルはありません",
+    "fileCountOf": "{total} 件中 {count} 件を表示"
   },
   "renameDialog": {
     "title": "フォルダー名の変更",

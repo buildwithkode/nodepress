@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SearchInput } from '@/components/ui/search-input';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -118,6 +119,14 @@ export default function MediaPage() {
   const [movingFile, setMovingFile] = useState<MediaFile | null>(null);
   const [focalFile, setFocalFile] = useState<MediaFile | null>(null);
   const [usageFile, setUsageFile] = useState<MediaFile | null>(null);
+  // Search by file name or type, within the open folder ("All Files" = everywhere)
+  const [search, setSearch] = useState('');
+  const [query, setQuery] = useState('');
+  const [total, setTotal] = useState(0);
+  useEffect(() => {
+    const id = setTimeout(() => setQuery(search.trim()), 300);
+    return () => clearTimeout(id);
+  }, [search]);
   const [targetFolderId, setTargetFolderId] = useState<string>('unfiled');
   const [movingLoading, setMovingLoading] = useState(false);
 
@@ -128,13 +137,18 @@ export default function MediaPage() {
     } catch { /* non-critical */ }
   };
 
+  const queryRef = useRef(query);
+  queryRef.current = query;
   const fetchFiles = async (folderId?: number | null) => {
     setLoading(true);
     try {
       const params: Record<string, any> = { limit: 100 };
       if (folderId !== undefined) params.folderId = folderId === null ? 'null' : folderId;
+      if (queryRef.current) params.search = queryRef.current;
       const res = await api.get('/media', { params });
-      setFiles(Array.isArray(res.data) ? res.data : (res.data.data ?? []));
+      const list: MediaFile[] = Array.isArray(res.data) ? res.data : (res.data.data ?? []);
+      setFiles(list);
+      setTotal(res.data?.meta?.total ?? list.length);
     } catch {
       toast.error(t('toasts.loadFailed'));
     } finally {
@@ -146,7 +160,7 @@ export default function MediaPage() {
     fetchFolders();
     fetchFiles(activeFolderId);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFolderId]);
+  }, [activeFolderId, query]);
 
   useRealtimeEvents({
     onMediaUploaded: () => fetchFiles(activeFolderId),
@@ -400,10 +414,23 @@ export default function MediaPage() {
         {/* Toolbar */}
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-sm font-semibold text-foreground">{activeFolderLabel}</h2>
-          <Button variant="outline" size="sm" onClick={() => fetchFiles(activeFolderId)}>
-            <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
-            {tc('refresh')}
-          </Button>
+          <div className="flex items-center gap-2">
+            <div className="w-44 sm:w-64">
+              <SearchInput
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Escape') setSearch(''); }}
+                placeholder={t('library.searchPlaceholder')}
+                aria-label={t('library.searchPlaceholder')}
+                data-testid="media-search"
+              />
+            </div>
+            <Button variant="outline" size="sm" onClick={() => fetchFiles(activeFolderId)}>
+              <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
+              {tc('refresh')}
+            </Button>
+          </div>
         </div>
 
         {/* Upload Zone */}
@@ -444,11 +471,13 @@ export default function MediaPage() {
         ) : files.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
             <Upload className="h-10 w-10 mx-auto mb-3" />
-            <p className="text-sm">{t('library.empty')}</p>
+            <p className="text-sm">{query ? t('library.noMatches', { query }) : t('library.empty')}</p>
           </div>
         ) : (
           <>
-            <p className="text-xs text-muted-foreground mb-4">{t('library.fileCount', { count: files.length })}</p>
+            <p className="text-xs text-muted-foreground mb-4">{total > files.length
+              ? t('library.fileCountOf', { count: files.length, total })
+              : t('library.fileCount', { count: files.length })}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
               {files.map((file) => (
                 <div key={file.filename}
