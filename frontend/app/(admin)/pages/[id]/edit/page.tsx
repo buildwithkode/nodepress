@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   ChevronRight,
   Search,
-  CloudIcon,
   Eye,
   Copy,
   Check,
@@ -39,7 +38,7 @@ import {
   Package,
   MonitorPlay,
 } from 'lucide-react';
-import { useAutosave } from '@/lib/useAutosave';
+import { useLeaveGuard } from '@/lib/useLeaveGuard';
 import { useEntryPresence } from '@/lib/useEntryPresence';
 import { setPresenceDetail } from '@/lib/presence-detail';
 import { useLocales, loadLocales, localeLabel } from '@/lib/locales';
@@ -72,7 +71,7 @@ import {
 } from '@/components/ui/select';
 import { withCondition } from '@/components/ConditionalField';
 import { pruneEntryData } from '@/lib/prune-entry-data';
-import { autosaveSnapshot } from '@/lib/autosave-snapshot';
+import { entrySnapshot } from '@/lib/entry-snapshot';
 import { FoldPanel } from '@/components/FoldPanel';
 import { EntryReviewNotes } from '@/components/EntryReviewNotes';
 import { ShareEntryDialog } from '@/components/ShareEntryDialog';
@@ -127,7 +126,6 @@ export default function EditEntryPage() {
   const access = useAccess();
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [entry, setEntry] = useState<Entry | null>(null);
   const [contentType, setContentType] = useState<ContentType | null>(null);
   const [status, setStatus] = useState<string>('published');
@@ -209,52 +207,42 @@ export default function EditEntryPage() {
 
   const { register, control, handleSubmit, reset, setValue, watch, getValues, formState: { errors } } = useForm<Record<string, any>>();
 
-  // ── Autosave ──────────────────────────────────────────────────────────────
-  const watchedValues = watch();
+  // ── Unsaved changes ───────────────────────────────────────────────────────
+  // Nothing saves on its own: only Update does (and switching language, which
+  // saves first). The form is compared with what was loaded or last saved to
+  // show "Unsaved changes" and to warn before leaving the page.
+  const watchedValues = watch(); // re-renders on every change, so the marker stays current
   const watchedSlug = watch('slug') || '';
   const previewSlug = cleanSlug(watchedSlug);
 
-  // What was loaded or last saved — autosave skips when nothing changed.
-  const savedSnapshot = useRef<string | null>(null);
-  const autosaveFn = useCallback(async () => {
-    if (!entry) return;
-    const values = getValues();
-    const { slug, ...rest } = values;
-    const cleanFinalSlug = cleanSlug(slug || '');
+  type SavedState = { slug: string; status: string; data: unknown; seo: unknown; publishAt: string | null; unpublishAt: string | null };
+  const saved = useRef<{ payload: SavedState; snapshot: string } | null>(null);
+  const [, setSavedVersion] = useState(0);
+  const markSaved = (payload: SavedState) => {
+    saved.current = { payload, snapshot: entrySnapshot(payload) };
+    setSavedVersion((v) => v + 1);
+  };
+  /** What Update would send now, in the shape `markSaved` stores. */
+  const currentState = (): SavedState => {
+    const { slug, ...rest } = getValues();
     const seo = {
       title: seoTitle.trim() || undefined,
       description: seoDescription.trim() || undefined,
       image: seoImage.trim() || undefined,
       noIndex: seoNoIndex || undefined,
     };
-    const hasSeo = Object.values(seo).some((v) => v !== undefined);
-    const payload = {
-      slug: cleanFinalSlug,
+    return {
+      slug: cleanSlug(slug || ''),
       status,
       data: rest,
-      seo: hasSeo ? seo : null,
+      seo: Object.values(seo).some((v) => v !== undefined) ? seo : null,
       publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
       unpublishAt: status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null,
     };
-    const snapshot = autosaveSnapshot(payload);
-    if (snapshot === savedSnapshot.current) return;
-    setAutosaveStatus('saving');
-    try {
-      await api.put(`/entries/${entry.id}`, payload);
-      savedSnapshot.current = snapshot;
-      setAutosaveStatus('saved');
-      setTimeout(() => setAutosaveStatus('idle'), 2000);
-    } catch {
-      setAutosaveStatus('idle');
-    }
-  }, [entry, getValues, status, seoTitle, seoDescription, seoImage, seoNoIndex, publishAt, unpublishAt]);
-
-  useAutosave(
-    JSON.stringify({ watchedValues, status, seoTitle, seoDescription, seoImage, seoNoIndex, publishAt, unpublishAt }),
-    autosaveFn,
-    3000,      // 3-second debounce
-    !loading,  // only autosave after entry is fully loaded
-  );
+  };
+  const isDirty = () => !!entry && !!saved.current && entrySnapshot(currentState()) !== saved.current.snapshot;
+  const dirty = !loading && isDirty();
+  const confirmLeave = useLeaveGuard(dirty, t('edit.leaveUnsaved'));
 
   useEffect(() => {
     api.get(`/entries/${id}`)
@@ -285,7 +273,7 @@ export default function EditEntryPage() {
         if (ctRes.data?.previewUrl && new URLSearchParams(window.location.search).get('live') === '1') setSidePanel('live');
         reset({ slug: e.slug, ...e.data });
         const loadedPublishAt = toLocalDatetimeString(e.publishAt);
-        savedSnapshot.current = autosaveSnapshot({
+        markSaved({
           slug: e.slug,
           status: e.status ?? 'published',
           data: e.data,
@@ -324,10 +312,10 @@ export default function EditEntryPage() {
         unpublishAt: unpublishAtIso,
       });
       // Stay on the page. The form keeps its values, so nothing remounts and the scroll position
-      // holds; the snapshot is built the way autosaveFn builds it, so autosave doesn't save again.
+      // holds; what was sent becomes the saved state, so "Unsaved changes" clears.
       setEntry((e) => e ? { ...e, ...res.data } : e);
       setValue('slug', cleanFinalSlug);
-      savedSnapshot.current = autosaveSnapshot({
+      markSaved({
         slug: cleanFinalSlug,
         status,
         data: rest,
@@ -357,6 +345,7 @@ export default function EditEntryPage() {
       await api.put(`/entries/${entry.id}`, { status: 'published' });
       setStatus('published');
       setEntry((e) => e ? { ...e, status: 'published' } : e);
+      if (saved.current) markSaved({ ...saved.current.payload, status: 'published' });
       toast.success(t('toast.approved'));
     } catch (err: any) {
       toast.error(apiErrorMessage(err, t('toast.approveFailed')));
@@ -375,6 +364,7 @@ export default function EditEntryPage() {
       await api.put(`/entries/${entry.id}`, { status: 'draft' });
       setStatus('draft');
       setEntry((e) => e ? { ...e, status: 'draft' } : e);
+      if (saved.current) markSaved({ ...saved.current.payload, status: 'draft' });
       toast.success(t('toast.returnedToDraft'));
     } catch (err: any) {
       toast.error(apiErrorMessage(err, t('toast.returnToDraftFailed')));
@@ -405,6 +395,7 @@ export default function EditEntryPage() {
       setEntry(restored);
       setStatus(restored.status ?? 'published');
       reset({ slug: restored.slug, ...restored.data });
+      markSaved({ ...currentState(), status: restored.status ?? 'published' });
       toast.success(t('versions.restored'));
       await loadVersions();
     } catch (err: any) {
@@ -428,9 +419,12 @@ export default function EditEntryPage() {
   // The languages this page exists in: they all share the slug
   const sharedSlugLanguages = languageTabs.filter((tab) => tab.id).map((tab) => tab.label);
 
-  /** Save what's typed (as autosave would), then open or create the other language. */
+  /** Save what's typed (as Update does), then open or create the other language. */
   const switchLanguage = async (code: string, targetId?: number) => {
-    try { await autosaveFn(); } catch { /* autosave reports its own state */ }
+    if (isDirty()) {
+      await handleSubmit(onSubmit)();
+      if (isDirty()) return; // the save failed or a field is invalid: stay, so nothing is lost
+    }
     if (targetId) router.push(`/pages/${targetId}/edit`);
     else await handleAddTranslation(code);
   };
@@ -516,7 +510,7 @@ export default function EditEntryPage() {
     <div className="space-y-4">
       {/* Top breadcrumbs and active user presence */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages')}>
+        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => { if (confirmLeave()) router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages'); }}>
           <ArrowLeft className="h-4 w-4" /> {t('header.backTo', { name: contentType ? ctLabel(contentType) : t('header.entries') })}
         </Button>
 
@@ -550,7 +544,7 @@ export default function EditEntryPage() {
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => router.push(`/content-types/${contentType.id}/edit`)}
+              onClick={() => { if (confirmLeave()) router.push(`/content-types/${contentType.id}/edit`); }}
               title={t('header.editSchemaTitle')}
             >
               <Settings className="h-3.5 w-3.5 text-indigo-400" />
@@ -562,7 +556,7 @@ export default function EditEntryPage() {
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => router.push(`/users/permissions?tab=fields&ct=${contentType.name}`)}
+              onClick={() => { if (confirmLeave()) router.push(`/users/permissions?tab=fields&ct=${contentType.name}`); }}
               title={t('header.fieldPermissionsTitle')}
             >
               <Shield className="h-3.5 w-3.5 text-amber-400" />
@@ -627,10 +621,10 @@ export default function EditEntryPage() {
               <CardDescription>{t('edit.description')}</CardDescription>
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              {autosaveStatus !== 'idle' && (
-                <span className="flex items-center gap-1.5 text-xs text-muted-foreground mr-1">
-                  <CloudIcon className="h-3.5 w-3.5" />
-                  {autosaveStatus === 'saving' ? tc('saving') : t('edit.autosaved')}
+              {dirty && (
+                <span data-testid="unsaved-changes" className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 mr-1">
+                  <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden />
+                  {t('edit.unsaved')}
                 </span>
               )}
 
@@ -1413,7 +1407,7 @@ export default function EditEntryPage() {
               <Eye className="h-3.5 w-3.5" />
               {t('preview.live')}
             </Button>
-            <Button variant="outline" onClick={() => router.push('/pages')}>{tc('cancel')}</Button>
+            <Button variant="outline" onClick={() => { if (confirmLeave()) router.push('/pages'); }}>{tc('cancel')}</Button>
             <Button data-save-shortcut type="submit" form="entry-form" disabled={submitting}>
               {submitting ? tc('saving') : t('edit.submit')}
             </Button>
