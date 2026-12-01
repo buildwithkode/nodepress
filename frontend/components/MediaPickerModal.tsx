@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Upload, ImageIcon, Check, Loader2, Crop, X } from 'lucide-react';
+import { Upload, ImageIcon, Check, Loader2, Crop, X, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -223,6 +223,16 @@ export function MediaPickerModal({ value, onChange }: Props) {
                 >
                   <Crop className="h-3 w-3" />
                   {t('picker.crop')}
+                </button>
+                <span className="text-muted-foreground/40">·</span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(true)}
+                  className="text-[11px] text-primary/90 hover:text-primary font-medium flex items-center gap-1"
+                  data-testid="media-picker-change"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  {t('picker.change')}
                 </button>
                 <span className="text-muted-foreground/40">·</span>
                 <button
