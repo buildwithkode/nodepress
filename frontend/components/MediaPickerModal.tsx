@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Upload, ImageIcon, Check, Loader2, Crop, X, RefreshCw } from 'lucide-react';
+import { Upload, ImageIcon, Check, Loader2, Crop, X, RefreshCw, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -53,6 +53,8 @@ export function MediaPickerModal({ value, onChange }: Props) {
   const tc = useTranslations('common');
   const [open, setOpen]               = useState(false);
   const [cropModalOpen, setCropModalOpen] = useState(false);
+  const [editOpen, setEditOpen]       = useState(false);
+  const [editAlt, setEditAlt]         = useState('');
   const [files, setFiles]             = useState<MediaFile[]>([]);
   const [loading, setLoading]         = useState(false);
   const [selectedUrl, setSelectedUrl] = useState<string>(value?.url ?? '');
@@ -211,37 +213,25 @@ export function MediaPickerModal({ value, onChange }: Props) {
                   {t('picker.altPrefix', { alt: value.alt })}
                 </p>
               )}
-              <div className="flex items-center gap-2 pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedUrl(value.url);
-                    setAlt(value.alt || '');
-                    setCropModalOpen(true);
-                  }}
-                  className="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1"
-                >
-                  <Crop className="h-3 w-3" />
-                  {t('picker.crop')}
-                </button>
-                <span className="text-muted-foreground/40">·</span>
-                <button
-                  type="button"
-                  onClick={() => setOpen(true)}
-                  className="text-[11px] text-primary/90 hover:text-primary font-medium flex items-center gap-1"
-                  data-testid="media-picker-change"
-                >
-                  <RefreshCw className="h-3 w-3" />
-                  {t('picker.change')}
-                </button>
-                <span className="text-muted-foreground/40">·</span>
-                <button
-                  type="button"
-                  onClick={() => onChange(null)}
-                  className="text-[11px] text-destructive/80 hover:text-destructive font-medium"
-                >
-                  {tc('remove')}
-                </button>
+              <div className="flex items-center gap-0.5 pt-0.5" data-testid="media-picker-actions">
+                {[
+                  { key: 'edit', icon: Pencil, label: t('picker.editImage'), cls: 'text-muted-foreground hover:text-foreground', onClick: () => { setEditAlt(value.alt || ''); setEditOpen(true); } },
+                  { key: 'crop', icon: Crop, label: t('picker.crop'), cls: 'text-indigo-400 hover:text-indigo-300', onClick: () => { setSelectedUrl(value.url); setAlt(value.alt || ''); setCropModalOpen(true); } },
+                  { key: 'change', icon: RefreshCw, label: t('picker.change'), cls: 'text-primary/90 hover:text-primary', onClick: () => setOpen(true) },
+                  { key: 'remove', icon: Trash2, label: tc('remove'), cls: 'text-destructive/80 hover:text-destructive', onClick: () => onChange(null) },
+                ].map(({ key, icon: Icon, label, cls, onClick }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={onClick}
+                    title={label}
+                    aria-label={label}
+                    className={cn('flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-muted', cls)}
+                    data-testid={`media-picker-${key}`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -428,6 +418,36 @@ export function MediaPickerModal({ value, onChange }: Props) {
       </Dialog>
 
       {/* Image Crop & Resize Modal */}
+      {/* Edit the chosen image's details (its alt text) without picking it again */}
+      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('picker.editImage')}</DialogTitle>
+          </DialogHeader>
+          {value?.url && (
+            <div className="space-y-4">
+              <img src={value.url} alt={editAlt} className="max-h-56 w-full rounded-md border border-border bg-black/10 object-contain" />
+              <p className="truncate text-xs text-muted-foreground" title={value.url}>{value.url.split('/').pop()}</p>
+              <div className="space-y-1.5">
+                <Label htmlFor="media-edit-alt" className="text-sm">{t('picker.altText')}</Label>
+                <Input
+                  id="media-edit-alt"
+                  autoFocus
+                  placeholder={t('picker.altPlaceholder')}
+                  value={editAlt}
+                  onChange={(e) => setEditAlt(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onChange({ url: value.url, alt: editAlt.trim() }); setEditOpen(false); } }}
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setEditOpen(false)}>{tc('cancel')}</Button>
+            <Button type="button" data-testid="media-picker-edit-save" onClick={() => { if (value?.url) onChange({ url: value.url, alt: editAlt.trim() }); setEditOpen(false); }}>{tc('save')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <ImageCropModal
         open={cropModalOpen}
         onOpenChange={setCropModalOpen}

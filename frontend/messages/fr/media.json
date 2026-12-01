@@ -77,6 +77,7 @@
     "title": "Médiathèque",
     "placeholder": "Choisir une image dans la médiathèque…",
     "crop": "Recadrer",
+    "editImage": "Modifier l’image",
     "cropZoomTitle": "Recadrer / Zoomer",
     "cropZoom": "Recadrer et zoomer",
     "removeImage": "Retirer l’image",

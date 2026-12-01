@@ -77,6 +77,7 @@
     "title": "媒体库",
     "placeholder": "从媒体库选择图片…",
     "crop": "裁剪",
+    "editImage": "编辑图片",
     "cropZoomTitle": "裁剪 / 缩放",
     "cropZoom": "裁剪与缩放",
     "removeImage": "移除图片",

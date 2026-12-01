@@ -77,6 +77,7 @@
     "title": "Biblioteca de mídia",
     "placeholder": "Escolha uma imagem da biblioteca de mídia…",
     "crop": "Recortar",
+    "editImage": "Editar imagem",
     "cropZoomTitle": "Recortar / Zoom",
     "cropZoom": "Recortar e zoom",
     "removeImage": "Remover imagem",

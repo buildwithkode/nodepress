@@ -77,6 +77,7 @@
     "title": "Mediathek",
     "placeholder": "Bild aus der Mediathek auswählen…",
     "crop": "Zuschneiden",
+    "editImage": "Bild bearbeiten",
     "cropZoomTitle": "Zuschneiden / Zoomen",
     "cropZoom": "Zuschneiden & Zoomen",
     "removeImage": "Bild entfernen",
