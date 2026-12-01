@@ -91,5 +91,18 @@
     "linkHint": "Füge einen vollständigen Link von ImageKit oder einem anderen Bilddienst ein. Das Bild bleibt dort und wird nicht in die Medien kopiert.",
     "linkInvalid": "Gib einen vollständigen Link ein, der mit http:// oder https:// beginnt.",
     "linkBroken": "Dieses Bild konnte nicht geladen werden. Prüfe den Link."
+  },
+  "usage": {
+    "button": "Verwendung",
+    "title": "Wo diese Datei verwendet wird",
+    "loading": "Verwendung wird geprüft…",
+    "none": "Auf keiner Seite verwendet.",
+    "brandLogo": "Markenlogo",
+    "trashed": "Im Papierkorb",
+    "failed": "Verwendung konnte nicht geprüft werden.",
+    "more": "Die ersten {shown} von {total} Seiten.",
+    "hidden": "{count, plural, one {# weitere Seite} other {# weitere Seiten}}, die Sie nicht öffnen können.",
+    "warn": "{count, plural, one {Auf # Seite verwendet} other {Auf # Seiten verwendet}} — dort fehlt die Datei dann.",
+    "warnLogo": "Sie ist auch das Markenlogo."
   }
 }

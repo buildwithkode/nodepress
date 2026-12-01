@@ -91,5 +91,18 @@
     "linkHint": "Plak een volledige link van ImageKit of een andere afbeeldingsdienst. De afbeelding blijft daar staan en wordt niet naar Media gekopieerd.",
     "linkInvalid": "Voer een volledige link in die begint met http:// of https://.",
     "linkBroken": "Deze afbeelding kon niet worden geladen. Controleer de link."
+  },
+  "usage": {
+    "button": "Waar gebruikt",
+    "title": "Waar dit bestand wordt gebruikt",
+    "loading": "Gebruik wordt gecontroleerd…",
+    "none": "Op geen enkele pagina gebruikt.",
+    "brandLogo": "Merklogo",
+    "trashed": "In prullenbak",
+    "failed": "Kon niet controleren waar dit bestand wordt gebruikt.",
+    "more": "De eerste {shown} van {total} pagina's.",
+    "hidden": "{count, plural, one {Nog # pagina} other {Nog # pagina's}} die je niet kunt openen.",
+    "warn": "{count, plural, one {Gebruikt op # pagina} other {Gebruikt op # pagina's}} — daar ontbreekt het bestand dan.",
+    "warnLogo": "Het is ook het merklogo."
   }
 }

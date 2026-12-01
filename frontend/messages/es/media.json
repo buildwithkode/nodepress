@@ -91,5 +91,18 @@
     "linkHint": "Pega un enlace completo de ImageKit u otro servicio de imágenes. La imagen permanece allí y no se copia a Medios.",
     "linkInvalid": "Introduce un enlace completo que empiece por http:// o https://.",
     "linkBroken": "No se pudo cargar esta imagen. Comprueba el enlace."
+  },
+  "usage": {
+    "button": "Dónde se usa",
+    "title": "Dónde se usa este archivo",
+    "loading": "Comprobando dónde se usa…",
+    "none": "No se usa en ninguna página.",
+    "brandLogo": "Logotipo de la marca",
+    "trashed": "En la papelera",
+    "failed": "No se pudo comprobar dónde se usa este archivo.",
+    "more": "Se muestran las primeras {shown} de {total} páginas.",
+    "hidden": "{count, plural, one {# página más} other {# páginas más}} que no puedes abrir.",
+    "warn": "{count, plural, one {Se usa en # página} other {Se usa en # páginas}}: mostrarán un archivo roto.",
+    "warnLogo": "También es el logotipo de la marca."
   }
 }

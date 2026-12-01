@@ -15,6 +15,7 @@ import {
   Pencil,
   FolderInput,
   Crosshair,
+  Link2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -54,6 +55,7 @@ import { useRealtimeEvents } from '@/lib/useRealtimeEvents';
 import { canEdit as canEditModule } from '@/lib/access';
 import { transformUrl } from '@/lib/media-url';
 import { FocalPointDialog } from './_components/FocalPointDialog';
+import { MediaUsageList, MediaUsageWarning } from './_components/MediaUsage';
 import { useTranslations } from 'use-intl';
 import { useUploadLimitMb } from '@/lib/use-upload-limit';
 import { uploadMedia } from '@/lib/upload-media';
@@ -115,6 +117,7 @@ export default function MediaPage() {
   // Move file state
   const [movingFile, setMovingFile] = useState<MediaFile | null>(null);
   const [focalFile, setFocalFile] = useState<MediaFile | null>(null);
+  const [usageFile, setUsageFile] = useState<MediaFile | null>(null);
   const [targetFolderId, setTargetFolderId] = useState<string>('unfiled');
   const [movingLoading, setMovingLoading] = useState(false);
 
@@ -499,6 +502,19 @@ export default function MediaPage() {
                         <Copy className="h-3 w-3" />{file.webpUrl ? 'WebP' : tc('copy')}
                       </Button>
 
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setUsageFile(file)}
+                        className="h-7 text-xs px-2"
+                        title={t('usage.button')}
+                        aria-label={t('usage.button')}
+                        data-testid="media-usage-button"
+                      >
+                        <Link2 className="h-3 w-3 text-muted-foreground" />
+                      </Button>
+
                       {canEdit && isImage(file.filename) && (
                         <Button
                           type="button"
@@ -545,6 +561,7 @@ export default function MediaPage() {
                                   name: file.originalName || file.filename,
                                   strong: (chunks) => <span className="font-medium">{chunks}</span>,
                                 })}{file.webpUrl && ` ${t('library.deleteConfirmWebp')}`}
+                                <MediaUsageWarning filename={file.filename} />
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -603,6 +620,22 @@ export default function MediaPage() {
               </Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Where this file is used ──────────────────────────────────────────── */}
+      <Dialog open={usageFile !== null} onOpenChange={(open) => !open && setUsageFile(null)}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-base font-semibold">
+              <Link2 className="h-4 w-4 text-indigo-400" />
+              {t('usage.title')}
+            </DialogTitle>
+            <DialogDescription className="truncate text-xs text-muted-foreground">
+              {usageFile?.originalName || usageFile?.filename}
+            </DialogDescription>
+          </DialogHeader>
+          {usageFile && <MediaUsageList filename={usageFile.filename} />}
         </DialogContent>
       </Dialog>
 

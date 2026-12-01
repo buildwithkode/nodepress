@@ -91,5 +91,18 @@
     "linkHint": "Paste a full link from ImageKit or another image service. The image stays there and is not copied to Media.",
     "linkInvalid": "Enter a full link starting with http:// or https://.",
     "linkBroken": "This image couldn't be loaded. Check the link."
+  },
+  "usage": {
+    "button": "Where used",
+    "title": "Where this is used",
+    "loading": "Checking where this file is used…",
+    "none": "Not used on any page.",
+    "brandLogo": "Brand logo",
+    "trashed": "In trash",
+    "failed": "Couldn't check where this file is used.",
+    "more": "Showing the first {shown} of {total} pages.",
+    "hidden": "{count, plural, one {# more page} other {# more pages}} you can't open.",
+    "warn": "{count, plural, one {Used on # page} other {Used on # pages}} — they will show a broken file.",
+    "warnLogo": "It is also the brand logo."
   }
 }

@@ -6,6 +6,7 @@ import { MediaController } from './media.controller';
 import { MediaService } from './media.service';
 import { ImageTransformService } from './image-transform.service';
 import { RealtimeModule } from '../realtime/realtime.module';
+import { PermissionsModule } from '../permissions/permissions.module';
 import { STORAGE_ADAPTER } from './adapters/storage.adapter';
 import { LocalStorageAdapter } from './adapters/local.adapter';
 import { adapterFromEnv, adapterFromSaved, isStorageDriver, StorageDriver } from './adapters/storage-config';
@@ -61,7 +62,7 @@ const storageAdapterProvider = {
 };
 
 @Module({
-  imports: [PrismaModule, RealtimeModule],
+  imports: [PrismaModule, RealtimeModule, PermissionsModule],
   controllers: [MediaController],
   providers: [MediaService, ImageTransformService, storageAdapterProvider],
   exports: [MediaService],

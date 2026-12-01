@@ -91,5 +91,18 @@
     "linkHint": "Collez un lien complet depuis ImageKit ou un autre service d’images. L’image y reste et n’est pas copiée dans les médias.",
     "linkInvalid": "Saisissez un lien complet commençant par http:// ou https://.",
     "linkBroken": "Impossible de charger cette image. Vérifiez le lien."
+  },
+  "usage": {
+    "button": "Où est-il utilisé",
+    "title": "Où ce fichier est utilisé",
+    "loading": "Recherche des utilisations…",
+    "none": "Utilisé sur aucune page.",
+    "brandLogo": "Logo de la marque",
+    "trashed": "Dans la corbeille",
+    "failed": "Impossible de vérifier où ce fichier est utilisé.",
+    "more": "Affichage des {shown} premières pages sur {total}.",
+    "hidden": "{count, plural, one {# autre page} other {# autres pages}} que vous ne pouvez pas ouvrir.",
+    "warn": "{count, plural, one {Utilisé sur # page} other {Utilisé sur # pages}} — elles afficheront un fichier manquant.",
+    "warnLogo": "C’est aussi le logo de la marque."
   }
 }

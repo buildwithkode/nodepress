@@ -19,6 +19,7 @@ import { maxUploadBytes } from './upload-limits';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Access } from '../auth/decorators/access.decorator';
+import { PermissionsService } from '../permissions/permissions.service';
 
 import { uploadName } from '../common/upload-name';
 const storage = diskStorage({
@@ -68,6 +69,7 @@ export class MediaController {
   constructor(
     private readonly mediaService: MediaService,
     private readonly imageTransform: ImageTransformService,
+    private readonly permissions: PermissionsService,
   ) {}
 
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -252,6 +254,17 @@ export class MediaController {
     @Body('y') y: number | null,
   ) {
     return this.mediaService.setFocalPoint(filename, x, y);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Access('media', 'view')
+  @Get(':filename/usage')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Where a file is used — entries (trash included) and the brand logo' })
+  @ApiParam({ name: 'filename', example: '1234567890-abc123.jpg' })
+  async usage(@Param('filename') filename: string, @Request() req: any) {
+    const types = await this.permissions.allowedContentTypes(req.user, 'read');
+    return this.mediaService.usage(filename, types && types.map((t) => t.id));
   }
 
   // ── File delete — must come after all static /folders/* routes ─────────────

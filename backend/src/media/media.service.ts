@@ -30,6 +30,47 @@ export class MediaService {
     private realtime: RealtimeGateway,
   ) {}
 
+  /**
+   * Where a file is used: entries (trash included) whose data or SEO mention its
+   * filename or WebP sibling, and the brand logo. `readableTypeIds` (null = all)
+   * hides entries of types the caller can't read; they are only counted.
+   */
+  async usage(filename: string, readableTypeIds: number[] | null) {
+    const media = await this.prisma.media.findUnique({
+      where: { filename: basename(filename) },
+      select: { filename: true, webpFilename: true, url: true },
+    });
+    if (!media) throw new NotFoundException('File not found');
+
+    const like = (name: string) => `%${name.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    const a = like(media.filename);
+    const b = like(media.webpFilename || media.filename);
+    const rows = await this.prisma.$queryRaw<Array<{
+      id: number; slug: string; locale: string; status: string; deletedAt: Date | null;
+      contentTypeId: number; name: string; displayName: string | null;
+    }>>`
+      SELECT e.id, e.slug, e.locale, e.status, e."deletedAt", e."contentTypeId", ct.name, ct."displayName"
+      FROM entries e JOIN content_types ct ON ct.id = e."contentTypeId"
+      WHERE e.data::text LIKE ${a} OR e.data::text LIKE ${b}
+         OR COALESCE(e.seo::text, '') LIKE ${a} OR COALESCE(e.seo::text, '') LIKE ${b}
+      ORDER BY e."deletedAt" NULLS FIRST, e."updatedAt" DESC
+      LIMIT 500`;
+
+    const allowed = readableTypeIds && new Set(readableTypeIds);
+    const visible = allowed ? rows.filter((r) => allowed.has(r.contentTypeId)) : rows;
+    const setting = await this.prisma.setting.findUnique({ where: { id: 1 }, select: { brandLogoUrl: true } });
+    const logo = setting?.brandLogoUrl ?? '';
+    return {
+      entries: visible.slice(0, 100).map((r) => ({
+        id: r.id, slug: r.slug, locale: r.locale, status: r.status, trashed: r.deletedAt !== null,
+        contentType: { id: r.contentTypeId, name: r.name, displayName: r.displayName },
+      })),
+      total: rows.length,
+      hidden: rows.length - visible.length,
+      brandLogo: !!logo && (logo.includes(media.filename) || (!!media.webpFilename && logo.includes(media.webpFilename))),
+    };
+  }
+
   /** The stored URL of a file, or null. */
   async urlOf(filename: string): Promise<string | null> {
     const media = await this.prisma.media.findUnique({ where: { filename: basename(filename) }, select: { url: true } });

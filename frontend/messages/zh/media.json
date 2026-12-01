@@ -91,5 +91,18 @@
     "linkHint": "粘贴来自 ImageKit 或其他图片服务的完整链接。图片保留在原处，不会复制到媒体库。",
     "linkInvalid": "请输入以 http:// 或 https:// 开头的完整链接。",
     "linkBroken": "无法加载此图片。请检查链接。"
+  },
+  "usage": {
+    "button": "使用位置",
+    "title": "此文件的使用位置",
+    "loading": "正在检查使用位置…",
+    "none": "没有页面使用此文件。",
+    "brandLogo": "品牌标志",
+    "trashed": "在回收站中",
+    "failed": "无法检查此文件的使用位置。",
+    "more": "显示 {total} 个页面中的前 {shown} 个。",
+    "hidden": "另有 {count} 个页面你无权打开。",
+    "warn": "{count} 个页面使用了此文件——删除后这些页面会显示损坏的文件。",
+    "warnLogo": "它也是品牌标志。"
   }
 }
