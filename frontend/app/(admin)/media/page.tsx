@@ -82,6 +82,10 @@ interface MediaFolder {
   parentId: number | null;
 }
 
+/** Files per "page" as the library scrolls; a reload keeps at most MAX_RELOAD on screen. */
+const PAGE_SIZE = 100;
+const MAX_RELOAD = 1000;
+
 const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
 const isImage = (filename: string) => IMAGE_EXTS.includes(filename.split('.').pop()?.toLowerCase() ?? '');
 const formatSize = (bytes: number) => {
@@ -139,26 +143,83 @@ export default function MediaPage() {
 
   const queryRef = useRef(query);
   queryRef.current = query;
-  const fetchFiles = async (folderId?: number | null) => {
-    setLoading(true);
+  const filesRef = useRef(files);
+  filesRef.current = files;
+  // Bumped by every reload, so a slower "load more" for an old folder/search is dropped.
+  const generation = useRef(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const loadingMoreRef = useRef(false);
+
+  const listParams = (folderId: number | null | undefined, page: number, limit: number) => {
+    const params: Record<string, any> = { page, limit };
+    if (folderId !== undefined) params.folderId = folderId === null ? 'null' : folderId;
+    if (queryRef.current) params.search = queryRef.current;
+    return params;
+  };
+
+  /**
+   * Loads the first page. `keep` (refresh, upload, delete, move) reloads as many
+   * pages as are already on screen, so the list doesn't shrink back to 100.
+   */
+  const fetchFiles = async (folderId?: number | null, keep = true) => {
+    const gen = ++generation.current;
+    const shown = keep ? filesRef.current.length : 0;
+    const limit = Math.min(MAX_RELOAD, Math.max(PAGE_SIZE, Math.ceil(shown / PAGE_SIZE) * PAGE_SIZE));
+    if (!keep || shown === 0) setLoading(true);
     try {
-      const params: Record<string, any> = { limit: 100 };
-      if (folderId !== undefined) params.folderId = folderId === null ? 'null' : folderId;
-      if (queryRef.current) params.search = queryRef.current;
-      const res = await api.get('/media', { params });
+      const res = await api.get('/media', { params: listParams(folderId, 1, limit) });
+      if (gen !== generation.current) return;
       const list: MediaFile[] = Array.isArray(res.data) ? res.data : (res.data.data ?? []);
       setFiles(list);
       setTotal(res.data?.meta?.total ?? list.length);
     } catch {
       toast.error(t('toasts.loadFailed'));
     } finally {
-      setLoading(false);
+      if (gen === generation.current) setLoading(false);
     }
   };
 
+  /** Next 100 files, added below the ones already shown. */
+  const loadMore = async () => {
+    if (loadingMoreRef.current) return;
+    const gen = generation.current;
+    const page = Math.floor(filesRef.current.length / PAGE_SIZE) + 1;
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+    try {
+      const res = await api.get('/media', { params: listParams(activeFolderId, page, PAGE_SIZE) });
+      if (gen !== generation.current) return;
+      const list: MediaFile[] = res.data?.data ?? [];
+      setFiles((prev) => {
+        const seen = new Set(prev.map((f) => f.filename));
+        return [...prev, ...list.filter((f) => !seen.has(f.filename))];
+      });
+      setTotal(res.data?.meta?.total ?? total);
+    } catch {
+      toast.error(t('toasts.loadFailed'));
+    } finally {
+      loadingMoreRef.current = false;
+      setLoadingMore(false);
+    }
+  };
+
+  const hasMore = files.length < total;
+  // Load the next page when the bottom of the grid scrolls into view.
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || !hasMore || loading) return;
+    const io = new IntersectionObserver((items) => {
+      if (items.some((i) => i.isIntersecting)) loadMore();
+    }, { rootMargin: '400px' });
+    io.observe(el);
+    return () => io.disconnect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasMore, loading, files.length, activeFolderId, query]);
+
   useEffect(() => {
     fetchFolders();
-    fetchFiles(activeFolderId);
+    fetchFiles(activeFolderId, false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeFolderId, query]);
 
@@ -607,6 +668,14 @@ export default function MediaPage() {
                 </div>
               ))}
             </div>
+            {hasMore && (
+              <div ref={sentinelRef} className="mt-6 flex justify-center">
+                <Button variant="outline" size="sm" onClick={loadMore} disabled={loadingMore} data-testid="media-load-more">
+                  {loadingMore && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+                  {t('library.loadMore', { count: Math.min(PAGE_SIZE, total - files.length) })}
+                </Button>
+              </div>
+            )}
           </>
         )}
       </div>

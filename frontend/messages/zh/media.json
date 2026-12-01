@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "WebP 版本也将被删除。",
     "searchPlaceholder": "搜索文件…",
     "noMatches": "没有与“{query}”匹配的文件",
-    "fileCountOf": "显示 {total} 个文件中的 {count} 个"
+    "fileCountOf": "显示 {total} 个文件中的 {count} 个",
+    "loadMore": "再加载 {count} 个"
   },
   "renameDialog": {
     "title": "重命名文件夹",

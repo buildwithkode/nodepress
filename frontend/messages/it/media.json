@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "Verrà eliminata anche la versione WebP.",
     "searchPlaceholder": "Cerca file…",
     "noMatches": "Nessun file corrisponde a \"{query}\"",
-    "fileCountOf": "{count} file su {total}"
+    "fileCountOf": "{count} file su {total}",
+    "loadMore": "Carica altri {count}"
   },
   "renameDialog": {
     "title": "Rinomina cartella",

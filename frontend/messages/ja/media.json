@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "WebP 版も削除されます。",
     "searchPlaceholder": "ファイルを検索…",
     "noMatches": "「{query}」に一致するファイルはありません",
-    "fileCountOf": "{total} 件中 {count} 件を表示"
+    "fileCountOf": "{total} 件中 {count} 件を表示",
+    "loadMore": "さらに {count} 件読み込む"
   },
   "renameDialog": {
     "title": "フォルダー名の変更",

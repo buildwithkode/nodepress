@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "Die WebP-Version wird ebenfalls gelöscht.",
     "searchPlaceholder": "Dateien suchen…",
     "noMatches": "Keine Dateien zu „{query}“",
-    "fileCountOf": "{count} von {total} Dateien"
+    "fileCountOf": "{count} von {total} Dateien",
+    "loadMore": "{count} weitere laden"
   },
   "renameDialog": {
     "title": "Ordner umbenennen",

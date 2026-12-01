@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "A versão WebP também será excluída.",
     "searchPlaceholder": "Pesquisar arquivos…",
     "noMatches": "Nenhum arquivo corresponde a \"{query}\"",
-    "fileCountOf": "Mostrando {count} de {total} arquivos"
+    "fileCountOf": "Mostrando {count} de {total} arquivos",
+    "loadMore": "Carregar mais {count}"
   },
   "renameDialog": {
     "title": "Renomear pasta",

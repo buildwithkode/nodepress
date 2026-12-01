@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "De WebP-versie wordt ook verwijderd.",
     "searchPlaceholder": "Bestanden zoeken…",
     "noMatches": "Geen bestanden gevonden voor \"{query}\"",
-    "fileCountOf": "{count} van {total} bestanden"
+    "fileCountOf": "{count} van {total} bestanden",
+    "loadMore": "Nog {count} laden"
   },
   "renameDialog": {
     "title": "Map hernoemen",

@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "La version WebP sera également supprimée.",
     "searchPlaceholder": "Rechercher des fichiers…",
     "noMatches": "Aucun fichier ne correspond à « {query} »",
-    "fileCountOf": "{count} fichiers affichés sur {total}"
+    "fileCountOf": "{count} fichiers affichés sur {total}",
+    "loadMore": "Charger {count} de plus"
   },
   "renameDialog": {
     "title": "Renommer le dossier",

@@ -44,7 +44,8 @@
     "deleteConfirmWebp": "The WebP version will also be deleted.",
     "searchPlaceholder": "Search files…",
     "noMatches": "No files match \"{query}\"",
-    "fileCountOf": "Showing {count} of {total} files"
+    "fileCountOf": "Showing {count} of {total} files",
+    "loadMore": "Load {count} more"
   },
   "renameDialog": {
     "title": "Rename Folder",
