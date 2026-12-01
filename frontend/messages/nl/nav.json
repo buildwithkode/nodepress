@@ -46,5 +46,18 @@
   "onlineHint": "Klik op iemand om de pagina te openen waar diegene is.",
   "twoFactorOff": "Inloggen in twee stappen staat uit",
   "twoFactorTurnOn": "Inloggen in twee stappen aanzetten",
-  "accountMenuTwoFactorOff": "Accountmenu (inloggen in twee stappen staat uit)"
+  "accountMenuTwoFactorOff": "Accountmenu (inloggen in twee stappen staat uit)",
+  "search": {
+    "open": "Zoeken",
+    "placeholder": "Zoek pagina’s, media en instellingen…",
+    "entries": "Pagina’s",
+    "media": "Media",
+    "pages": "Beheer",
+    "typeMore": "Typ minstens 2 letters om pagina’s en media te doorzoeken.",
+    "searching": "Zoeken…",
+    "empty": "Niets gevonden voor ‘{term}’.",
+    "navigate": "om te bewegen",
+    "select": "om te openen",
+    "close": "om te sluiten"
+  }
 }

@@ -46,5 +46,18 @@
   "onlineHint": "Click someone to open the page they're on.",
   "twoFactorOff": "Two-step sign-in is off",
   "twoFactorTurnOn": "Turn on two-step sign-in",
-  "accountMenuTwoFactorOff": "Account menu (two-step sign-in is off)"
+  "accountMenuTwoFactorOff": "Account menu (two-step sign-in is off)",
+  "search": {
+    "open": "Search",
+    "placeholder": "Search pages, media and settings…",
+    "entries": "Pages",
+    "media": "Media",
+    "pages": "Admin",
+    "typeMore": "Type at least 2 letters to search pages and media.",
+    "searching": "Searching…",
+    "empty": "Nothing found for “{term}”.",
+    "navigate": "to move",
+    "select": "to open",
+    "close": "to close"
+  }
 }

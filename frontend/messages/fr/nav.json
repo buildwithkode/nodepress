@@ -46,5 +46,18 @@
   "onlineHint": "Cliquez sur une personne pour ouvrir la page où elle se trouve.",
   "twoFactorOff": "La connexion en deux étapes est désactivée",
   "twoFactorTurnOn": "Activer la connexion en deux étapes",
-  "accountMenuTwoFactorOff": "Menu du compte (connexion en deux étapes désactivée)"
+  "accountMenuTwoFactorOff": "Menu du compte (connexion en deux étapes désactivée)",
+  "search": {
+    "open": "Rechercher",
+    "placeholder": "Rechercher pages, médias et réglages…",
+    "entries": "Pages",
+    "media": "Médias",
+    "pages": "Administration",
+    "typeMore": "Tapez au moins 2 lettres pour chercher dans les pages et les médias.",
+    "searching": "Recherche…",
+    "empty": "Aucun résultat pour « {term} ».",
+    "navigate": "pour naviguer",
+    "select": "pour ouvrir",
+    "close": "pour fermer"
+  }
 }

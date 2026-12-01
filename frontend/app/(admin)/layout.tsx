@@ -34,6 +34,7 @@ import {
   Palette,
   Menu,
   X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight, SearchCheck, Cookie } from 'lucide-react';
+import { GlobalSearch } from '@/components/GlobalSearch';
 
 interface NavLink { href: string; label: string; icon: React.ComponentType<{ className?: string }> }
 interface NavGroup { label: string; items: NavLink[]; externalLinks?: NavLink[] }
@@ -274,7 +275,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <main className="flex-1 md:ml-64 flex flex-col min-h-screen w-full min-w-0">
         {/* Top bar with Mobile Hamburger Button */}
         <div className="sticky top-0 z-30 h-14 bg-background/80 backdrop-blur-sm border-b border-border flex items-center justify-between px-4 md:px-6">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex flex-1 items-center gap-2.5 min-w-0">
             <Button
               variant="ghost"
               size="icon"
@@ -284,9 +285,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="text-base font-semibold text-foreground truncate">{pageTitle}</h1>
+            <h1 className="text-base font-semibold text-foreground truncate shrink-0 max-w-[40%] lg:w-48 lg:max-w-none">{pageTitle}</h1>
+            <div className="flex min-w-0 flex-1 justify-center px-1 md:px-4">
+              <GlobalSearch pages={allNavItems.filter((i) => i.href !== '/graphql')} />
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <OnlineUsers pageLabel={titleFor} />
             <AdminLanguageSwitcher className="w-auto" />
             <ThemeToggle />

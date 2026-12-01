@@ -46,5 +46,18 @@
   "onlineHint": "Clique em alguém para abrir a página em que está.",
   "twoFactorOff": "O login em duas etapas está desativado",
   "twoFactorTurnOn": "Ativar o login em duas etapas",
-  "accountMenuTwoFactorOff": "Menu da conta (login em duas etapas desativado)"
+  "accountMenuTwoFactorOff": "Menu da conta (login em duas etapas desativado)",
+  "search": {
+    "open": "Pesquisar",
+    "placeholder": "Pesquisar páginas, mídia e configurações…",
+    "entries": "Páginas",
+    "media": "Mídia",
+    "pages": "Administração",
+    "typeMore": "Digite pelo menos 2 letras para pesquisar páginas e mídia.",
+    "searching": "Pesquisando…",
+    "empty": "Nada encontrado para “{term}”.",
+    "navigate": "para mover",
+    "select": "para abrir",
+    "close": "para fechar"
+  }
 }

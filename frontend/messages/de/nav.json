@@ -46,5 +46,18 @@
   "onlineHint": "Klicken Sie auf eine Person, um die Seite zu öffnen, auf der sie gerade ist.",
   "twoFactorOff": "Die Anmeldung in zwei Schritten ist aus",
   "twoFactorTurnOn": "Anmeldung in zwei Schritten einschalten",
-  "accountMenuTwoFactorOff": "Kontomenü (Anmeldung in zwei Schritten ist aus)"
+  "accountMenuTwoFactorOff": "Kontomenü (Anmeldung in zwei Schritten ist aus)",
+  "search": {
+    "open": "Suchen",
+    "placeholder": "Seiten, Medien und Einstellungen durchsuchen…",
+    "entries": "Seiten",
+    "media": "Medien",
+    "pages": "Verwaltung",
+    "typeMore": "Mindestens 2 Zeichen eingeben, um Seiten und Medien zu durchsuchen.",
+    "searching": "Suche…",
+    "empty": "Nichts gefunden für „{term}“.",
+    "navigate": "zum Bewegen",
+    "select": "zum Öffnen",
+    "close": "zum Schließen"
+  }
 }

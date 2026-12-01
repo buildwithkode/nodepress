@@ -46,5 +46,18 @@
   "onlineHint": "点击某人即可打开其所在的页面。",
   "twoFactorOff": "两步验证未开启",
   "twoFactorTurnOn": "开启两步验证",
-  "accountMenuTwoFactorOff": "账户菜单（两步验证未开启）"
+  "accountMenuTwoFactorOff": "账户菜单（两步验证未开启）",
+  "search": {
+    "open": "搜索",
+    "placeholder": "搜索页面、媒体和设置…",
+    "entries": "页面",
+    "media": "媒体",
+    "pages": "管理",
+    "typeMore": "输入至少 2 个字符来搜索页面和媒体。",
+    "searching": "搜索中…",
+    "empty": "没有找到“{term}”。",
+    "navigate": "移动",
+    "select": "打开",
+    "close": "关闭"
+  }
 }

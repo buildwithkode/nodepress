@@ -46,5 +46,18 @@
   "onlineHint": "Haz clic en alguien para abrir la página en la que está.",
   "twoFactorOff": "El inicio de sesión en dos pasos está desactivado",
   "twoFactorTurnOn": "Activar el inicio de sesión en dos pasos",
-  "accountMenuTwoFactorOff": "Menú de la cuenta (inicio de sesión en dos pasos desactivado)"
+  "accountMenuTwoFactorOff": "Menú de la cuenta (inicio de sesión en dos pasos desactivado)",
+  "search": {
+    "open": "Buscar",
+    "placeholder": "Buscar páginas, medios y ajustes…",
+    "entries": "Páginas",
+    "media": "Medios",
+    "pages": "Administración",
+    "typeMore": "Escribe al menos 2 letras para buscar páginas y medios.",
+    "searching": "Buscando…",
+    "empty": "No se encontró nada para «{term}».",
+    "navigate": "para moverte",
+    "select": "para abrir",
+    "close": "para cerrar"
+  }
 }

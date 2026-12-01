@@ -46,5 +46,18 @@
   "onlineHint": "名前をクリックすると、その人が開いているページを開きます。",
   "twoFactorOff": "2段階認証がオフです",
   "twoFactorTurnOn": "2段階認証をオンにする",
-  "accountMenuTwoFactorOff": "アカウントメニュー（2段階認証がオフ）"
+  "accountMenuTwoFactorOff": "アカウントメニュー（2段階認証がオフ）",
+  "search": {
+    "open": "検索",
+    "placeholder": "ページ、メディア、設定を検索…",
+    "entries": "ページ",
+    "media": "メディア",
+    "pages": "管理画面",
+    "typeMore": "2 文字以上入力するとページとメディアを検索します。",
+    "searching": "検索中…",
+    "empty": "「{term}」に一致するものはありません。",
+    "navigate": "で移動",
+    "select": "で開く",
+    "close": "で閉じる"
+  }
 }

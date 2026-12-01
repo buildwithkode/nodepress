@@ -126,6 +126,11 @@ export default function MediaPage() {
   // Search by file name or type, within the open folder ("All Files" = everywhere)
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
+  // ?search= (from the top-bar search) opens the library already filtered.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('search');
+    if (q) setSearch(q);
+  }, []);
   const [total, setTotal] = useState(0);
   useEffect(() => {
     const id = setTimeout(() => setQuery(search.trim()), 300);
