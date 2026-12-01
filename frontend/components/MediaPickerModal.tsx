@@ -143,9 +143,9 @@ export function MediaPickerModal({ value, onChange }: Props) {
           </button>
         )}
 
-        {/* The chosen image: about a third of the field wide (at least 220px), image on top, details and actions below. */}
+        {/* The chosen image: about a sixth of the field wide (at least 180px), image on top, details and actions below. */}
         {value?.url && (
-          <div className="w-full overflow-hidden rounded-lg border border-border/80 bg-muted/20 sm:w-1/3 sm:min-w-[220px]" data-testid="media-picker-card">
+          <div className="w-full overflow-hidden rounded-lg border border-border/80 bg-muted/20 sm:w-1/6 sm:min-w-[180px]" data-testid="media-picker-card">
             <img
               src={value.url}
               alt={value.alt || ''}
