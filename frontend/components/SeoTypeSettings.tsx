@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'use-intl';
+import { ChevronDown } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
@@ -70,13 +72,34 @@ export function SeoTypeSettings({ urlPattern, onUrlPattern, inSitemap, onInSitem
   const sample = (urlPattern.trim() || `{localePrefix}/${typePath || 'type'}/{slug}`)
     .replace(/\{slug\}/g, 'my-first-post').replace(/\{localePrefix\}/g, '').replace(/\{locale\}/g, 'en');
   const ldProblem = jsonLdProblem(jsonLd);
+  // Closed by default to keep the editor short; a problem keeps it open so the message is seen.
+  const [opened, setOpened] = useState(false);
+  const hasProblem = !patternOk || !!ldProblem;
+  const open = opened || hasProblem;
+  const shownPattern = urlPattern.trim() || `/${typePath || 'type'}/{slug}`;
 
   return (
-    <div className="space-y-4 rounded-md border p-4" data-testid="seo-type-settings">
-      <div>
-        <p className="text-sm font-medium">{t('seo.title')}</p>
-        <p className="text-xs text-muted-foreground">{t('seo.description')}</p>
-      </div>
+    <div className="rounded-md border" data-testid="seo-type-settings">
+      <button type="button" onClick={() => setOpened(!open)} disabled={hasProblem}
+        aria-expanded={open} aria-controls="seo-type-settings-body" data-testid="seo-type-settings-toggle"
+        className="flex w-full items-start gap-3 p-4 text-left disabled:cursor-default">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium">{t('seo.title')}</span>
+          {open ? (
+            <span className="block text-xs text-muted-foreground">{t('seo.description')}</span>
+          ) : (
+            <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground" data-testid="seo-type-settings-summary">
+              <code className={code}>{shownPattern}</code>
+              <span>· {inSitemap ? t('seo.summaryInSitemap') : t('seo.summaryNotInSitemap')}</span>
+              {jsonLd.trim() && <span>· JSON-LD</span>}
+            </span>
+          )}
+        </span>
+        <ChevronDown className={cn('mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+      </button>
+
+      {open && (
+      <div id="seo-type-settings-body" className="space-y-4 border-t px-4 pb-4 pt-4">
 
       <div className="space-y-1.5">
         <Label htmlFor="url-pattern">{t('seo.urlPattern')}</Label>
@@ -145,6 +168,8 @@ export function SeoTypeSettings({ urlPattern, onUrlPattern, inSitemap, onInSitem
           </p>
         )}
       </div>
+      </div>
+      )}
     </div>
   );
 }

@@ -218,6 +218,8 @@
     "jsonLdInvalid": "Non è JSON valido.",
     "jsonLdObject": "Usa un oggetto JSON o un elenco di oggetti.",
     "jsonLdPlaceholderUnknown": "Segnaposto sconosciuto '{{'{name}'}}'.",
-    "jsonLdHint": "Compilato per ogni pagina e restituito da /api/seo/head. Segnaposto:"
+    "jsonLdHint": "Compilato per ogni pagina e restituito da /api/seo/head. Segnaposto:",
+    "summaryInSitemap": "Nella sitemap",
+    "summaryNotInSitemap": "Fuori dalla sitemap"
   }
 }

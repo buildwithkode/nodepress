@@ -218,6 +218,8 @@
     "jsonLdInvalid": "这不是有效的 JSON。",
     "jsonLdObject": "请使用 JSON 对象或对象列表。",
     "jsonLdPlaceholderUnknown": "未知占位符 '{{'{name}'}}'。",
-    "jsonLdHint": "为每个页面填充，并由 /api/seo/head 返回。占位符："
+    "jsonLdHint": "为每个页面填充，并由 /api/seo/head 返回。占位符：",
+    "summaryInSitemap": "包含在站点地图中",
+    "summaryNotInSitemap": "不在站点地图中"
   }
 }

@@ -218,6 +218,8 @@
     "jsonLdInvalid": "Das ist kein gültiges JSON.",
     "jsonLdObject": "Verwenden Sie ein JSON-Objekt oder eine Liste von Objekten.",
     "jsonLdPlaceholderUnknown": "Unbekannter Platzhalter '{{'{name}'}}'.",
-    "jsonLdHint": "Wird für jede Seite ausgefüllt und von /api/seo/head geliefert. Platzhalter:"
+    "jsonLdHint": "Wird für jede Seite ausgefüllt und von /api/seo/head geliefert. Platzhalter:",
+    "summaryInSitemap": "In der Sitemap",
+    "summaryNotInSitemap": "Nicht in der Sitemap"
   }
 }

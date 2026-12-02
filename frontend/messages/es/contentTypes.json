@@ -218,6 +218,8 @@
     "jsonLdInvalid": "No es JSON válido.",
     "jsonLdObject": "Usa un objeto JSON o una lista de objetos.",
     "jsonLdPlaceholderUnknown": "Marcador desconocido '{{'{name}'}}'.",
-    "jsonLdHint": "Se rellena para cada página y lo devuelve /api/seo/head. Marcadores:"
+    "jsonLdHint": "Se rellena para cada página y lo devuelve /api/seo/head. Marcadores:",
+    "summaryInSitemap": "En el sitemap",
+    "summaryNotInSitemap": "Fuera del sitemap"
   }
 }

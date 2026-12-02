@@ -218,6 +218,8 @@
     "jsonLdInvalid": "Dit is geen geldige JSON.",
     "jsonLdObject": "Gebruik een JSON-object of een lijst van objecten.",
     "jsonLdPlaceholderUnknown": "Onbekende plaatshouder '{{'{name}'}}'.",
-    "jsonLdHint": "Ingevuld per pagina en teruggegeven door /api/seo/head. Plaatshouders:"
+    "jsonLdHint": "Ingevuld per pagina en teruggegeven door /api/seo/head. Plaatshouders:",
+    "summaryInSitemap": "In sitemap",
+    "summaryNotInSitemap": "Niet in sitemap"
   }
 }

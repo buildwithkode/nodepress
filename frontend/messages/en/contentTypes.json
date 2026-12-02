@@ -218,6 +218,8 @@
     "jsonLdInvalid": "This isn't valid JSON.",
     "jsonLdObject": "Use a JSON object or a list of objects.",
     "jsonLdPlaceholderUnknown": "Unknown placeholder '{{'{name}'}}'.",
-    "jsonLdHint": "Filled in for each page and returned by /api/seo/head. Placeholders:"
+    "jsonLdHint": "Filled in for each page and returned by /api/seo/head. Placeholders:",
+    "summaryInSitemap": "In sitemap",
+    "summaryNotInSitemap": "Not in sitemap"
   }
 }

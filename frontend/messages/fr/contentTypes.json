@@ -218,6 +218,8 @@
     "jsonLdInvalid": "Ce n’est pas du JSON valide.",
     "jsonLdObject": "Utilisez un objet JSON ou une liste d’objets.",
     "jsonLdPlaceholderUnknown": "Variable inconnue '{{'{name}'}}'.",
-    "jsonLdHint": "Rempli pour chaque page et renvoyé par /api/seo/head. Variables :"
+    "jsonLdHint": "Rempli pour chaque page et renvoyé par /api/seo/head. Variables :",
+    "summaryInSitemap": "Dans le sitemap",
+    "summaryNotInSitemap": "Hors du sitemap"
   }
 }

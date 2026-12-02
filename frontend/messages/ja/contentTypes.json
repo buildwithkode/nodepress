@@ -218,6 +218,8 @@
     "jsonLdInvalid": "有効な JSON ではありません。",
     "jsonLdObject": "JSON オブジェクトかオブジェクトのリストにしてください。",
     "jsonLdPlaceholderUnknown": "不明なプレースホルダー '{{'{name}'}}'。",
-    "jsonLdHint": "ページごとに埋められ、/api/seo/head が返します。プレースホルダー:"
+    "jsonLdHint": "ページごとに埋められ、/api/seo/head が返します。プレースホルダー:",
+    "summaryInSitemap": "サイトマップに含む",
+    "summaryNotInSitemap": "サイトマップに含まない"
   }
 }
