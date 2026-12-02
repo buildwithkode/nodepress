@@ -335,7 +335,8 @@ export default function ComponentsPage() {
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
         <DialogContent scrollBody className="bg-sidebar sm:max-w-3xl">
-          <DialogHeader>
+          {/* A line under the heading, across the popup's full width */}
+          <DialogHeader className="-mx-6 border-b px-6 pb-4">
             <DialogTitle>{draft?.id ? t('editor.editTitle') : t('editor.newTitle')}</DialogTitle>
             <DialogDescription>{t('editor.hint')}</DialogDescription>
           </DialogHeader>
