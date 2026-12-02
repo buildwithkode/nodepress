@@ -388,7 +388,8 @@ export default function ContentTypesPage() {
           ) : (
             <SortableContext items={paginated.map((ct) => ct.id)} strategy={verticalListSortingStrategy}>
             {paginated.map((ct, index) => (
-            <SortableTableRow key={ct.id} id={ct.id} number={firstNumber + index} canDrag={canEditModel && !searching} handleLabel={t('list.dragToReorder')} numberCellClassName="py-4">
+            <SortableTableRow key={ct.id} id={ct.id} number={firstNumber + index} canDrag={canEditModel && !searching} handleLabel={t('list.dragToReorder')} numberCellClassName="py-4"
+              onClick={canEditModel ? () => router.push(`/content-types/${ct.id}/edit`) : undefined}>
               <TableCell className="md:w-64 md:min-w-[220px] align-top py-4">
                 <button
                   type="button"
