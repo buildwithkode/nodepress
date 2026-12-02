@@ -31,6 +31,7 @@ const mockPrisma = {
     findUnique: jest.fn(),
     delete:     jest.fn(),
     update:     jest.fn(),
+    updateMany: jest.fn(),
   },
   mediaFolder: {
     findMany:   jest.fn(),
@@ -145,6 +146,39 @@ describe('MediaService', () => {
     it('rejects path traversal attempts', async () => {
       await expect(service.remove('../etc/passwd')).rejects.toThrow(BadRequestException);
       await expect(service.remove('../../secret')).rejects.toThrow(BadRequestException);
+    });
+  });
+
+  // ── removeMany / moveMany ──────────────────────────────────────────────────
+
+  describe('removeMany()', () => {
+    it('deletes what it can, reports the rest, and sends one realtime event', async () => {
+      mockPrisma.media.findUnique.mockResolvedValue({ ...mockMedia, webpFilename: null });
+      mockPrisma.media.delete.mockResolvedValue(mockMedia);
+      mockRealtime.notifyMediaDeleted.mockClear();
+      const result = await service.removeMany(['a.jpg', 'a.jpg', '../evil', 'b.png']);
+      expect(result.deleted).toEqual(['a.jpg', 'b.png']);
+      expect(result.failed).toEqual([{ filename: '../evil', message: 'Invalid filename' }]);
+      expect(mockRealtime.notifyMediaDeleted).toHaveBeenCalledTimes(1);
+      expect(mockRealtime.notifyMediaDeleted).toHaveBeenCalledWith({ filename: 'b.png' });
+    });
+  });
+
+  describe('moveMany()', () => {
+    it('refuses a folder that does not exist', async () => {
+      mockPrisma.mediaFolder.findUnique.mockResolvedValue(null);
+      await expect(service.moveMany(['a.jpg'], 99)).rejects.toThrow(NotFoundException);
+    });
+
+    it('moves every named file in one update, by base name', async () => {
+      mockPrisma.mediaFolder.findUnique.mockResolvedValue({ id: 5, name: 'Photos', parentId: null });
+      mockPrisma.media.updateMany.mockResolvedValue({ count: 2 });
+      const result = await service.moveMany(['a.jpg', 'x/../b.png', 'a.jpg'], 5);
+      expect(mockPrisma.media.updateMany).toHaveBeenCalledWith({
+        where: { filename: { in: ['a.jpg', 'b.png'] } },
+        data: { folderId: 5 },
+      });
+      expect(result).toEqual({ moved: 2 });
     });
   });
 

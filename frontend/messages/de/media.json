@@ -12,7 +12,10 @@
     "moveFileFailed": "Datei konnte nicht verschoben werden",
     "urlCopied": "URL kopiert",
     "uploaded": "{name} hochgeladen",
-    "uploadFailed": "Hochladen von {name} fehlgeschlagen"
+    "uploadFailed": "Hochladen von {name} fehlgeschlagen",
+    "bulkDeleted": "{count, plural, one {# Datei gelöscht} other {# Dateien gelöscht}}",
+    "bulkDeleteFailed": "{count, plural, one {# Datei konnte nicht gelöscht werden} other {# Dateien konnten nicht gelöscht werden}}",
+    "bulkMoved": "{count, plural, one {# Datei nach {folder} verschoben} other {# Dateien nach {folder} verschoben}}"
   },
   "folders": {
     "title": "Ordner",
@@ -57,7 +60,15 @@
       "dimensions": "Abmessungen",
       "folder": "Ordner",
       "added": "Hinzugefügt"
-    }
+    },
+    "selectFile": "{name} auswählen",
+    "selectAll": "Alle auswählen",
+    "clearSelection": "Auswahl aufheben",
+    "selectedCount": "{count} ausgewählt",
+    "moveSelected": "{count} verschieben nach…",
+    "deleteSelected": "{count} löschen",
+    "bulkDeleteTitle": "{count, plural, one {# Datei löschen?} other {# Dateien löschen?}}",
+    "bulkDeleteDescription": "Sie werden samt ihren WebP-Versionen endgültig gelöscht. Seiten, die sie verwenden, zeigen dann eine fehlende Datei."
   },
   "renameDialog": {
     "title": "Ordner umbenennen",

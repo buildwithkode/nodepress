@@ -18,6 +18,9 @@ import {
   List,
   LayoutGrid,
   MoreHorizontal,
+  Check,
+  X,
+  ChevronDown,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -39,6 +42,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import {
   Dialog,
@@ -138,6 +142,11 @@ export default function MediaPage() {
   const [usageFile, setUsageFile] = useState<MediaFile | null>(null);
   const [deletingFile, setDeletingFile] = useState<MediaFile | null>(null);
   const [deletingFolder, setDeletingFolder] = useState<MediaFolder | null>(null);
+  // Files picked for a bulk move or delete (by filename). Shift-click picks a range.
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const lastPicked = useRef<number | null>(null);
   // Grid or list, remembered in this browser.
   const [view, setView] = useState<'grid' | 'list'>('grid');
   useEffect(() => {
@@ -252,6 +261,12 @@ export default function MediaPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeFolderId, query]);
 
+  // A new folder or search starts with nothing picked.
+  useEffect(() => {
+    setSelected(new Set());
+    lastPicked.current = null;
+  }, [activeFolderId, query]);
+
   useRealtimeEvents({
     onMediaUploaded: () => fetchFiles(activeFolderId),
     onMediaDeleted:  () => fetchFiles(activeFolderId),
@@ -329,6 +344,97 @@ export default function MediaPage() {
     } finally {
       setMovingLoading(false);
     }
+  };
+
+  // Only files still on screen count (another tab may have deleted some).
+  const selectedFiles = files.filter((f) => selected.has(f.filename));
+  const selectionOn = selectedFiles.length > 0;
+  const allSelected = files.length > 0 && selectedFiles.length === files.length;
+  const clearSelection = () => { setSelected(new Set()); lastPicked.current = null; };
+  const selectAll = () => setSelected(new Set(files.map((f) => f.filename)));
+  const togglePick = (index: number, range: boolean) => {
+    const name = files[index]?.filename;
+    if (!name) return;
+    setSelected((prev) => {
+      const next = new Set(prev);
+      const on = !prev.has(name);
+      if (range && lastPicked.current !== null) {
+        const from = Math.min(lastPicked.current, index);
+        const to = Math.max(lastPicked.current, index);
+        for (let i = from; i <= to; i++) {
+          if (on) next.add(files[i].filename); else next.delete(files[i].filename);
+        }
+      } else if (on) next.add(name); else next.delete(name);
+      return next;
+    });
+    lastPicked.current = index;
+  };
+
+  // Escape clears the selection (but not while typing or inside a dialog/menu).
+  useEffect(() => {
+    if (!selectionOn) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== 'Escape' || e.defaultPrevented || el?.closest('input, textarea, [role=dialog], [role=menu]')) return;
+      clearSelection();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectionOn]);
+
+  /** The bulk routes take up to 500 names per request. */
+  const chunks = (names: string[]) => {
+    const out: string[][] = [];
+    for (let i = 0; i < names.length; i += 500) out.push(names.slice(i, i + 500));
+    return out;
+  };
+
+  const handleBulkDelete = async () => {
+    setBulkBusy(true);
+    let deleted = 0;
+    const failed: { filename: string; message: string }[] = [];
+    try {
+      for (const filenames of chunks(selectedFiles.map((f) => f.filename))) {
+        const res = await api.post('/media/bulk-delete', { filenames });
+        deleted += res.data?.deleted?.length ?? 0;
+        failed.push(...(res.data?.failed ?? []));
+      }
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || t('toasts.deleteFailed'));
+    } finally {
+      if (deleted) toast.success(t('toasts.bulkDeleted', { count: deleted }));
+      if (failed.length) toast.error(t('toasts.bulkDeleteFailed', { count: failed.length }), { description: failed[0].message });
+      setBulkBusy(false);
+      setConfirmBulkDelete(false);
+      clearSelection();
+      fetchFiles(activeFolderId);
+    }
+  };
+
+  const handleBulkMove = async (folderId: number | null) => {
+    setBulkBusy(true);
+    let moved = 0;
+    try {
+      for (const filenames of chunks(selectedFiles.map((f) => f.filename))) {
+        const res = await api.put('/media/bulk-folder', { filenames, folderId });
+        moved += res.data?.moved ?? 0;
+      }
+      const folder = folderId === null ? t('folders.unfiled') : folderPath(folderId);
+      toast.success(t('toasts.bulkMoved', { count: moved, folder }));
+      clearSelection();
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || t('toasts.moveFileFailed'));
+    } finally {
+      setBulkBusy(false);
+      fetchFiles(activeFolderId);
+    }
+  };
+
+  /** "Parent / Child" for the move menu. */
+  const folderPath = (id: number) => {
+    const names: string[] = [];
+    for (let f = folders.find((x) => x.id === id); f && names.length < 20; f = folders.find((x) => x.id === f!.parentId)) names.unshift(f.name);
+    return names.join(' / ') || t('folders.folder');
   };
 
   const handleCopyUrl = (url: string) => {
@@ -434,12 +540,58 @@ export default function MediaPage() {
           <h2 className="text-2xl font-semibold tracking-tight">{t('library.title')}</h2>
           <p className="mt-1 text-sm text-muted-foreground" data-testid="media-total">{t('library.total', { count: total })}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {canEdit && selectionOn && (
+            <>
+              <Button variant="ghost" onClick={clearSelection} data-testid="media-clear-selection"
+                title={t('library.clearSelection')} aria-label={t('library.clearSelection')}>
+                <X className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">{t('library.selectedCount', { count: selectedFiles.length })}</span>
+              </Button>
+              {!allSelected && (
+                <Button variant="outline" onClick={selectAll} data-testid="media-select-all">
+                  {t('library.selectAll')}
+                </Button>
+              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" disabled={bulkBusy} data-testid="media-bulk-move">
+                    <FolderInput className="h-4 w-4 mr-1.5" />
+                    {t('library.moveSelected', { count: selectedFiles.length })}
+                    <ChevronDown className="h-3.5 w-3.5 ml-1 text-muted-foreground" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="max-h-80 w-56 overflow-y-auto">
+                  <DropdownMenuItem className="gap-2 text-sm" onSelect={() => handleBulkMove(null)}>
+                    <Folder className="h-4 w-4 opacity-50" /> {t('moveDialog.unfiledRoot')}
+                  </DropdownMenuItem>
+                  {folders.length > 0 && <DropdownMenuSeparator />}
+                  {folders
+                    .map((f) => ({ id: f.id, label: folderPath(f.id) }))
+                    .sort((a, b) => a.label.localeCompare(b.label))
+                    .map((f) => (
+                      <DropdownMenuItem key={f.id} className="gap-2 text-sm" disabled={f.id === activeFolderId}
+                        onSelect={() => handleBulkMove(f.id)}>
+                        <Folder className="h-4 w-4 shrink-0 text-amber-500" />
+                        <span className="truncate">{f.label}</span>
+                      </DropdownMenuItem>
+                    ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button variant="outline" disabled={bulkBusy} onClick={() => setConfirmBulkDelete(true)} data-testid="media-bulk-delete"
+                className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 hover:text-destructive">
+                {bulkBusy ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Trash2 className="h-4 w-4 mr-1.5" />}
+                {t('library.deleteSelected', { count: selectedFiles.length })}
+              </Button>
+            </>
+          )}
+          {!selectionOn && (
           <Button variant="outline" size="icon" onClick={() => fetchFiles(activeFolderId)}
             title={tc('refresh')} aria-label={tc('refresh')}>
             <RefreshCw className="h-4 w-4" />
           </Button>
-          {canEdit && (
+          )}
+          {canEdit && !selectionOn && (
             <Button variant="outline" onClick={() => { setNewFolderName(''); setShowNewFolder(true); }} data-testid="media-new-folder"
               title={t('folders.new')} aria-label={t('folders.new')}>
               <FolderPlus className="h-4 w-4 sm:mr-1.5" />
@@ -558,11 +710,19 @@ export default function MediaPage() {
         <>
           {view === 'grid' ? (
             <div className={GRID} data-testid="media-grid">
-              {files.map((file) => (
-                <div key={file.filename} data-testid="media-card"
-                  className="group relative rounded-lg border border-border overflow-hidden bg-card transition-colors hover:border-primary/40">
-                  <a href={file.url} target="_blank" rel="noopener noreferrer" className="block aspect-square bg-muted/40"
-                    title={file.originalName || file.filename}>
+              {files.map((file, index) => {
+                const picked = selected.has(file.filename);
+                return (
+                <div key={file.filename} data-testid="media-card" data-selected={picked || undefined}
+                  className={cn('group relative rounded-lg border overflow-hidden bg-card transition-colors',
+                    picked ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-primary/40')}>
+                  <div className="relative aspect-square">
+                  <a href={file.url} target="_blank" rel="noopener noreferrer" className="block h-full bg-muted/40"
+                    title={file.originalName || file.filename}
+                    onClick={(e) => {
+                      // While picking, a click on the picture picks it instead of opening the file.
+                      if (canEdit && (selectionOn || e.shiftKey)) { e.preventDefault(); togglePick(index, e.shiftKey); }
+                    }}>
                     {isImage(file.filename) ? (
                       // A small square variant (cropped around the focal point) instead of the full original.
                       <img
@@ -576,12 +736,26 @@ export default function MediaPage() {
                       </span>
                     )}
                   </a>
+                  {canEdit && (
+                    <button type="button" role="checkbox" aria-checked={picked} data-testid="media-select"
+                      aria-label={t('library.selectFile', { name: file.originalName || file.filename })}
+                      title={t('library.selectFile', { name: file.originalName || file.filename })}
+                      onClick={(e) => togglePick(index, e.shiftKey)}
+                      className={cn(
+                        'absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-md border-2 shadow-sm transition-opacity',
+                        picked ? 'border-primary bg-primary text-primary-foreground' : 'border-white/90 bg-black/35 text-transparent hover:text-white/80',
+                        !picked && !selectionOn && 'md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100',
+                      )}>
+                      <Check className="h-4 w-4" strokeWidth={3} />
+                    </button>
+                  )}
                   {file.webpUrl && (
-                    <span className="pointer-events-none absolute top-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
+                    <span className="pointer-events-none absolute bottom-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
                       WebP
                     </span>
                   )}
                   {fileMenu(file, 'absolute top-2 right-2 bg-background/85 backdrop-blur-sm md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100')}
+                  </div>
                   <div className="px-2.5 py-2">
                     <p className="truncate text-sm font-medium" title={file.originalName || file.filename}>
                       {file.originalName || file.filename}
@@ -589,12 +763,20 @@ export default function MediaPage() {
                     <p className="text-xs text-muted-foreground">{formatSize(file.size)}</p>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <Table data-testid="media-list">
               <TableHeader>
                 <TableRow>
+                  {canEdit && (
+                    <TableHead className="w-10">
+                      <Checkbox checked={allSelected} indeterminate={selectionOn && !allSelected}
+                        onCheckedChange={(on) => (on ? selectAll() : clearSelection())}
+                        aria-label={t('library.selectAll')} data-testid="media-list-select-all" />
+                    </TableHead>
+                  )}
                   <TableHead className="w-14" />
                   <TableHead>{t('library.columns.name')}</TableHead>
                   <TableHead className="w-24">{t('library.columns.size')}</TableHead>
@@ -605,8 +787,15 @@ export default function MediaPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {files.map((file) => (
-                  <TableRow key={file.filename}>
+                {files.map((file, index) => (
+                  <TableRow key={file.filename} data-state={selected.has(file.filename) ? 'selected' : undefined}
+                    className={selected.has(file.filename) ? 'bg-primary/10 hover:bg-primary/10' : undefined}>
+                    {canEdit && (
+                      <TableCell className="py-2">
+                        <Checkbox checked={selected.has(file.filename)} onCheckedChange={() => togglePick(index, false)}
+                          aria-label={t('library.selectFile', { name: file.originalName || file.filename })} />
+                      </TableCell>
+                    )}
                     <TableCell className="py-2">
                       <a href={file.url} target="_blank" rel="noopener noreferrer"
                         className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-md border bg-muted/40">
@@ -687,6 +876,22 @@ export default function MediaPage() {
           </form>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={confirmBulkDelete} onOpenChange={(open) => !open && !bulkBusy && setConfirmBulkDelete(false)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('library.bulkDeleteTitle', { count: selectedFiles.length })}</AlertDialogTitle>
+            <AlertDialogDescription>{t('library.bulkDeleteDescription')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={bulkBusy}>{tc('cancel')}</AlertDialogCancel>
+            <Button variant="destructive" disabled={bulkBusy} onClick={handleBulkDelete} data-testid="media-bulk-delete-confirm">
+              {bulkBusy && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+              {t('library.deleteSelected', { count: selectedFiles.length })}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* ── Delete File / Folder ─────────────────────────────────────────────── */}
       <AlertDialog open={deletingFile !== null} onOpenChange={(open) => !open && setDeletingFile(null)}>

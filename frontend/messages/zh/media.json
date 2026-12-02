@@ -12,7 +12,10 @@
     "moveFileFailed": "移动文件失败",
     "urlCopied": "URL 已复制",
     "uploaded": "{name} 已上传",
-    "uploadFailed": "{name} 上传失败"
+    "uploadFailed": "{name} 上传失败",
+    "bulkDeleted": "{count, plural, other {已删除 # 个文件}}",
+    "bulkDeleteFailed": "{count, plural, other {# 个文件无法删除}}",
+    "bulkMoved": "{count, plural, other {已将 # 个文件移动到 {folder}}}"
   },
   "folders": {
     "title": "文件夹",
@@ -57,7 +60,15 @@
       "dimensions": "尺寸",
       "folder": "文件夹",
       "added": "添加时间"
-    }
+    },
+    "selectFile": "选择 {name}",
+    "selectAll": "全选",
+    "clearSelection": "取消选择",
+    "selectedCount": "已选择 {count} 个",
+    "moveSelected": "将 {count} 个移动到…",
+    "deleteSelected": "删除 {count} 个",
+    "bulkDeleteTitle": "{count, plural, other {删除 # 个文件?}}",
+    "bulkDeleteDescription": "这些文件及其 WebP 版本将被永久删除。使用它们的页面将显示损坏的文件。"
   },
   "renameDialog": {
     "title": "重命名文件夹",

@@ -12,7 +12,10 @@
     "moveFileFailed": "Bestand verplaatsen mislukt",
     "urlCopied": "URL gekopieerd",
     "uploaded": "{name} geüpload",
-    "uploadFailed": "Uploaden van {name} mislukt"
+    "uploadFailed": "Uploaden van {name} mislukt",
+    "bulkDeleted": "{count, plural, one {# bestand verwijderd} other {# bestanden verwijderd}}",
+    "bulkDeleteFailed": "{count, plural, one {# bestand kon niet worden verwijderd} other {# bestanden konden niet worden verwijderd}}",
+    "bulkMoved": "{count, plural, one {# bestand verplaatst naar {folder}} other {# bestanden verplaatst naar {folder}}}"
   },
   "folders": {
     "title": "Mappen",
@@ -57,7 +60,15 @@
       "dimensions": "Afmetingen",
       "folder": "Map",
       "added": "Toegevoegd"
-    }
+    },
+    "selectFile": "{name} selecteren",
+    "selectAll": "Alles selecteren",
+    "clearSelection": "Selectie wissen",
+    "selectedCount": "{count} geselecteerd",
+    "moveSelected": "{count} verplaatsen naar…",
+    "deleteSelected": "{count} verwijderen",
+    "bulkDeleteTitle": "{count, plural, one {# bestand verwijderen?} other {# bestanden verwijderen?}}",
+    "bulkDeleteDescription": "Ze worden definitief verwijderd, samen met hun WebP-versies. Pagina's die ze gebruiken tonen een ontbrekend bestand."
   },
   "renameDialog": {
     "title": "Map hernoemen",

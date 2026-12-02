@@ -156,6 +156,8 @@ See [Releases](/content/releases/).
 | GET | `/api/media/:filename/transform` | Public | Resized or converted image, cached. `/resize` is an alias. |
 | PUT | `/api/media/:filename/focal-point` | admin, editor | Set or clear the focal point for cover crops |
 | PUT | `/api/media/:filename/folder` | admin, editor | Move a file into a folder (`folderId: null` for the root) |
+| POST | `/api/media/bulk-delete` | admin, editor | Delete up to 500 files: `{ filenames }` → `{ deleted, failed }` |
+| PUT | `/api/media/bulk-folder` | admin, editor | Move up to 500 files: `{ filenames, folderId }` → `{ moved }` |
 | GET | `/api/media/folders` | Signed in | List folders (flat, with `parentId`) |
 | POST | `/api/media/folders` | admin, editor | Create a folder |
 | PUT | `/api/media/folders/:id` | admin, editor | Rename a folder |

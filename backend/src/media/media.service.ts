@@ -262,7 +262,7 @@ export class MediaService {
     });
   }
 
-  async remove(filename: string, actor?: { id: number; email: string; ip?: string }) {
+  async remove(filename: string, actor?: { id: number; email: string; ip?: string }, opts: { quiet?: boolean } = {}) {
     // Validate — no path traversal
     if (!filename || filename.includes('/') || filename.includes('\\') || filename.includes('..')) {
       throw new BadRequestException('Invalid filename');
@@ -302,9 +302,43 @@ export class MediaService {
 
     this.webhooks.fire('media.deleted', { filename: safe });
 
-    this.realtime.notifyMediaDeleted({ filename: safe });
+    // A bulk delete sends one event at the end, so open libraries reload once.
+    if (!opts.quiet) this.realtime.notifyMediaDeleted({ filename: safe });
 
     return { message: `File "${filename}" deleted` };
+  }
+
+  /**
+   * Delete several files. Each goes through remove() (storage, WebP sibling, audit, webhook);
+   * one that is missing or invalid is reported in `failed` and doesn't stop the rest.
+   */
+  async removeMany(filenames: string[], actor?: { id: number; email: string; ip?: string }) {
+    const deleted: string[] = [];
+    const failed: { filename: string; message: string }[] = [];
+    for (const name of [...new Set(filenames)]) {
+      try {
+        await this.remove(name, actor, { quiet: true });
+        deleted.push(basename(name));
+      } catch (err) {
+        failed.push({ filename: name, message: err instanceof Error ? err.message : String(err) });
+      }
+    }
+    if (deleted.length) this.realtime.notifyMediaDeleted({ filename: deleted[deleted.length - 1] });
+    return { deleted, failed };
+  }
+
+  /** Move several files into a folder (or out of every folder with null) in one update. */
+  async moveMany(filenames: string[], folderId: number | null) {
+    if (folderId !== null) {
+      const folder = await (this.prisma as any).mediaFolder.findUnique({ where: { id: folderId } });
+      if (!folder) throw new NotFoundException(`Folder #${folderId} not found`);
+    }
+    const names = [...new Set(filenames.map((f) => basename(f)))];
+    const { count } = await this.prisma.media.updateMany({
+      where: { filename: { in: names } },
+      data: { folderId },
+    });
+    return { moved: count };
   }
 
   /**

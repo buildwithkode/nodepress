@@ -12,7 +12,10 @@
     "moveFileFailed": "Falha ao mover o arquivo",
     "urlCopied": "URL copiada",
     "uploaded": "{name} enviado",
-    "uploadFailed": "Falha ao enviar {name}"
+    "uploadFailed": "Falha ao enviar {name}",
+    "bulkDeleted": "{count, plural, one {# arquivo excluído} other {# arquivos excluídos}}",
+    "bulkDeleteFailed": "{count, plural, one {Não foi possível excluir # arquivo} other {Não foi possível excluir # arquivos}}",
+    "bulkMoved": "{count, plural, one {# arquivo movido para {folder}} other {# arquivos movidos para {folder}}}"
   },
   "folders": {
     "title": "Pastas",
@@ -57,7 +60,15 @@
       "dimensions": "Dimensões",
       "folder": "Pasta",
       "added": "Adicionado"
-    }
+    },
+    "selectFile": "Selecionar {name}",
+    "selectAll": "Selecionar tudo",
+    "clearSelection": "Limpar seleção",
+    "selectedCount": "{count} selecionados",
+    "moveSelected": "Mover {count} para…",
+    "deleteSelected": "Excluir {count}",
+    "bulkDeleteTitle": "{count, plural, one {Excluir # arquivo?} other {Excluir # arquivos?}}",
+    "bulkDeleteDescription": "Eles serão excluídos permanentemente, junto com as versões WebP. As páginas que os usam mostrarão um arquivo quebrado."
   },
   "renameDialog": {
     "title": "Renomear pasta",

@@ -47,7 +47,7 @@ Folders are virtual: they organize the library but don't change file URLs.
 
 - **New Folder** creates a folder inside the one you're in. Folders can be nested.
 - Files uploaded while a folder is open go into it. **Move to Folder** moves a file later.
-- **All Files** shows everything; **Unfiled** shows files in no folder.
+- **All Files** shows everything. The folders inside the one you're in appear as buttons above the files, and the path above them leads back up.
 - Deleting a folder deletes its sub-folders. Their files become unfiled, not deleted.
 
 Admins and editors can manage folders.
@@ -101,6 +101,8 @@ Two variants are generated at a time and up to 50 requests wait for a turn. Beyo
 
 Admins and editors can delete a file from its menu in **Media**. The WebP copy is deleted with it. Deleting doesn't check whether entries still use the file, so entries that point at it show a broken image.
 
+To move or delete several files at once, tick the box in a file's top-left corner (shift-click picks a range). While files are picked, clicking a picture picks it too, **Move N to…** puts them all in one folder, and **Delete N** deletes them after one confirmation. **Select all** picks every file on screen; Escape clears the selection.
+
 ## Where files are stored
 
 By default, files are stored on the server's disk in `backend/uploads/` and served from `/uploads/<file>`. NodePress can store them elsewhere instead: S3-compatible storage (AWS S3, DigitalOcean Spaces, MinIO, Backblaze B2), Cloudflare R2 or ImageKit.
@@ -118,6 +120,8 @@ On most hosting platforms and containers, the local disk is wiped when you redep
 | `DELETE` | `/api/media/:filename` | Editors, admins | Delete a file and its WebP copy |
 | `PUT` | `/api/media/:filename/focal-point` | Editors, admins | `{ "x": 0.3, "y": 0.6 }` (0 to 1 from the left and top), or nulls to clear |
 | `PUT` | `/api/media/:filename/folder` | Editors, admins | `{ "folderId": 4 }`, or `null` for unfiled |
+| `POST` | `/api/media/bulk-delete` | Editors, admins | `{ "filenames": ["…"] }` (up to 500). Returns `{ deleted, failed }`; one file failing doesn't stop the rest |
+| `PUT` | `/api/media/bulk-folder` | Editors, admins | `{ "filenames": ["…"], "folderId": 4 }` (or `null`). Returns `{ moved }` |
 | `GET` | `/api/media/folders` | Any signed-in user | All folders as a flat list with `parentId` |
 | `POST` | `/api/media/folders` | Editors, admins | `{ "name": "Products", "parentId": 4 }` |
 | `PUT` | `/api/media/folders/:id` | Editors, admins | Rename: `{ "name": "…" }` |

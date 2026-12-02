@@ -12,7 +12,10 @@
     "moveFileFailed": "Failed to move file",
     "urlCopied": "URL copied",
     "uploaded": "{name} uploaded",
-    "uploadFailed": "{name} upload failed"
+    "uploadFailed": "{name} upload failed",
+    "bulkDeleted": "{count, plural, one {# file deleted} other {# files deleted}}",
+    "bulkDeleteFailed": "{count, plural, one {# file couldn't be deleted} other {# files couldn't be deleted}}",
+    "bulkMoved": "{count, plural, one {# file moved to {folder}} other {# files moved to {folder}}}"
   },
   "folders": {
     "title": "Folders",
@@ -57,7 +60,15 @@
       "dimensions": "Dimensions",
       "folder": "Folder",
       "added": "Added"
-    }
+    },
+    "selectFile": "Select {name}",
+    "selectAll": "Select all",
+    "clearSelection": "Clear selection",
+    "selectedCount": "{count} selected",
+    "moveSelected": "Move {count} to…",
+    "deleteSelected": "Delete {count}",
+    "bulkDeleteTitle": "{count, plural, one {Delete # file?} other {Delete # files?}}",
+    "bulkDeleteDescription": "They will be permanently deleted, along with their WebP versions. Pages that use them will show a broken file."
   },
   "renameDialog": {
     "title": "Rename Folder",

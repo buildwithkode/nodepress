@@ -12,7 +12,10 @@
     "moveFileFailed": "No se pudo mover el archivo",
     "urlCopied": "URL copiada",
     "uploaded": "{name} subido",
-    "uploadFailed": "Error al subir {name}"
+    "uploadFailed": "Error al subir {name}",
+    "bulkDeleted": "{count, plural, one {# archivo eliminado} other {# archivos eliminados}}",
+    "bulkDeleteFailed": "{count, plural, one {No se pudo eliminar # archivo} other {No se pudieron eliminar # archivos}}",
+    "bulkMoved": "{count, plural, one {# archivo movido a {folder}} other {# archivos movidos a {folder}}}"
   },
   "folders": {
     "title": "Carpetas",
@@ -57,7 +60,15 @@
       "dimensions": "Dimensiones",
       "folder": "Carpeta",
       "added": "Añadido"
-    }
+    },
+    "selectFile": "Seleccionar {name}",
+    "selectAll": "Seleccionar todo",
+    "clearSelection": "Quitar selección",
+    "selectedCount": "{count} seleccionados",
+    "moveSelected": "Mover {count} a…",
+    "deleteSelected": "Eliminar {count}",
+    "bulkDeleteTitle": "{count, plural, one {¿Eliminar # archivo?} other {¿Eliminar # archivos?}}",
+    "bulkDeleteDescription": "Se eliminarán para siempre, junto con sus versiones WebP. Las páginas que los usan mostrarán un archivo roto."
   },
   "renameDialog": {
     "title": "Renombrar carpeta",

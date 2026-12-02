@@ -12,7 +12,10 @@
     "moveFileFailed": "Impossibile spostare il file",
     "urlCopied": "URL copiato",
     "uploaded": "{name} caricato",
-    "uploadFailed": "Caricamento di {name} non riuscito"
+    "uploadFailed": "Caricamento di {name} non riuscito",
+    "bulkDeleted": "{count, plural, one {# file eliminato} other {# file eliminati}}",
+    "bulkDeleteFailed": "{count, plural, one {Impossibile eliminare # file} other {Impossibile eliminare # file}}",
+    "bulkMoved": "{count, plural, one {# file spostato in {folder}} other {# file spostati in {folder}}}"
   },
   "folders": {
     "title": "Cartelle",
@@ -57,7 +60,15 @@
       "dimensions": "Dimensioni",
       "folder": "Cartella",
       "added": "Aggiunto"
-    }
+    },
+    "selectFile": "Seleziona {name}",
+    "selectAll": "Seleziona tutto",
+    "clearSelection": "Annulla selezione",
+    "selectedCount": "{count} selezionati",
+    "moveSelected": "Sposta {count} in…",
+    "deleteSelected": "Elimina {count}",
+    "bulkDeleteTitle": "{count, plural, one {Eliminare # file?} other {Eliminare # file?}}",
+    "bulkDeleteDescription": "Verranno eliminati definitivamente, insieme alle versioni WebP. Le pagine che li usano mostreranno un file mancante."
   },
   "renameDialog": {
     "title": "Rinomina cartella",

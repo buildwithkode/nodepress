@@ -13,6 +13,7 @@ import { extname, join } from 'path';
 import { randomBytes } from 'crypto';
 import { readFileSync, unlinkSync, createReadStream } from 'fs';
 import { MediaService } from './media.service';
+import { BulkDeleteMediaDto, BulkMoveMediaDto } from './dto/bulk-media.dto';
 import { ImageTransformService } from './image-transform.service';
 import { looksLikeSvg } from './svg-sanitize';
 import { maxUploadBytes } from './upload-limits';
@@ -173,6 +174,27 @@ export class MediaController {
   @ApiParam({ name: 'id', type: Number })
   deleteFolder(@Param('id', ParseIntPipe) id: number) {
     return this.mediaService.deleteFolder(id);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Access('media', 'edit')
+  @Post('bulk-delete')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Delete several files at once (up to 500); returns { deleted, failed }' })
+  removeMany(@Body() dto: BulkDeleteMediaDto, @Request() req: any) {
+    const actor = req.user
+      ? { id: req.user.id, email: req.user.email, ip: req.ip }
+      : undefined;
+    return this.mediaService.removeMany(dto.filenames, actor);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Access('media', 'edit')
+  @Put('bulk-folder')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Move several files into a folder (or to root with folderId: null); returns { moved }' })
+  moveMany(@Body() dto: BulkMoveMediaDto) {
+    return this.mediaService.moveMany(dto.filenames, dto.folderId ?? null);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

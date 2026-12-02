@@ -12,7 +12,10 @@
     "moveFileFailed": "Impossible de déplacer le fichier",
     "urlCopied": "URL copiée",
     "uploaded": "{name} importé",
-    "uploadFailed": "Échec de l’import de {name}"
+    "uploadFailed": "Échec de l’import de {name}",
+    "bulkDeleted": "{count, plural, one {# fichier supprimé} other {# fichiers supprimés}}",
+    "bulkDeleteFailed": "{count, plural, one {# fichier n'a pas pu être supprimé} other {# fichiers n'ont pas pu être supprimés}}",
+    "bulkMoved": "{count, plural, one {# fichier déplacé vers {folder}} other {# fichiers déplacés vers {folder}}}"
   },
   "folders": {
     "title": "Dossiers",
@@ -57,7 +60,15 @@
       "dimensions": "Dimensions",
       "folder": "Dossier",
       "added": "Ajouté"
-    }
+    },
+    "selectFile": "Sélectionner {name}",
+    "selectAll": "Tout sélectionner",
+    "clearSelection": "Effacer la sélection",
+    "selectedCount": "{count} sélectionné(s)",
+    "moveSelected": "Déplacer {count} vers…",
+    "deleteSelected": "Supprimer {count}",
+    "bulkDeleteTitle": "{count, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}",
+    "bulkDeleteDescription": "Ils seront définitivement supprimés, avec leurs versions WebP. Les pages qui les utilisent afficheront un fichier manquant."
   },
   "renameDialog": {
     "title": "Renommer le dossier",
