@@ -274,7 +274,7 @@ export default function FormBuilder({
               {/* From lg: status above spam protection on the left, the success message beside both. Stacked below lg. */}
               <div className="grid gap-4 lg:grid-cols-2" data-testid="form-settings-cards">
               {/* Form Status */}
-              <div className="flex items-start justify-between gap-4 rounded-md border px-4 py-3">
+              <div className="flex items-start justify-between gap-4 rounded-md border bg-sidebar px-4 py-3">
                 <div>
                   <p className="text-sm font-medium">{t('builder.status.title')}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -295,7 +295,7 @@ export default function FormBuilder({
               </div>
 
               {/* Spam Protection */}
-              <div className="flex items-start justify-between gap-4 rounded-md border px-4 py-3">
+              <div className="flex items-start justify-between gap-4 rounded-md border bg-sidebar px-4 py-3">
                 <div>
                   <p className="text-sm font-medium">{t('builder.captcha.title')}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -317,7 +317,7 @@ export default function FormBuilder({
               </div>
 
               {/* Success message: the reply a successful submission gets */}
-              <div className="flex flex-col gap-1.5 rounded-md border px-4 py-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <div className="flex flex-col gap-1.5 rounded-md border bg-sidebar px-4 py-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                 <Label htmlFor="success-message" className="text-sm font-medium">{t('builder.successMessage.title')}</Label>
                 <p className="text-xs text-muted-foreground">{t('builder.successMessage.description')}</p>
                 <Textarea
