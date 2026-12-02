@@ -68,7 +68,8 @@
     "moveSelected": "{count} 件を移動…",
     "deleteSelected": "{count} 件を削除",
     "bulkDeleteTitle": "{count, plural, other {# 件のファイルを削除しますか?}}",
-    "bulkDeleteDescription": "WebP 版も含めて完全に削除されます。これらを使っているページではファイルが表示されなくなります。"
+    "bulkDeleteDescription": "WebP 版も含めて完全に削除されます。これらを使っているページではファイルが表示されなくなります。",
+    "openFile": "ファイルを開く"
   },
   "renameDialog": {
     "title": "フォルダー名の変更",

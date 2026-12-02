@@ -68,7 +68,8 @@
     "moveSelected": "Mover {count} a…",
     "deleteSelected": "Eliminar {count}",
     "bulkDeleteTitle": "{count, plural, one {¿Eliminar # archivo?} other {¿Eliminar # archivos?}}",
-    "bulkDeleteDescription": "Se eliminarán para siempre, junto con sus versiones WebP. Las páginas que los usan mostrarán un archivo roto."
+    "bulkDeleteDescription": "Se eliminarán para siempre, junto con sus versiones WebP. Las páginas que los usan mostrarán un archivo roto.",
+    "openFile": "Abrir archivo"
   },
   "renameDialog": {
     "title": "Renombrar carpeta",

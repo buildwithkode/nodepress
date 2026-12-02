@@ -68,7 +68,8 @@
     "moveSelected": "Move {count} to…",
     "deleteSelected": "Delete {count}",
     "bulkDeleteTitle": "{count, plural, one {Delete # file?} other {Delete # files?}}",
-    "bulkDeleteDescription": "They will be permanently deleted, along with their WebP versions. Pages that use them will show a broken file."
+    "bulkDeleteDescription": "They will be permanently deleted, along with their WebP versions. Pages that use them will show a broken file.",
+    "openFile": "Open file"
   },
   "renameDialog": {
     "title": "Rename Folder",

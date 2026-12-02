@@ -18,8 +18,8 @@ import {
   List,
   LayoutGrid,
   MoreHorizontal,
-  Check,
   X,
+  ExternalLink,
   ChevronDown,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -437,6 +437,8 @@ export default function MediaPage() {
     return names.join(' / ') || t('folders.folder');
   };
 
+  const openFile = (file: MediaFile) => window.open(file.url, '_blank', 'noopener,noreferrer');
+
   const handleCopyUrl = (url: string) => {
     navigator.clipboard.writeText(url);
     toast.success(t('toasts.urlCopied'));
@@ -495,6 +497,9 @@ export default function MediaPage() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem className="gap-2 text-sm" onSelect={() => openFile(file)} data-testid="media-open-file">
+          <ExternalLink className="h-4 w-4 text-muted-foreground" /> {t('library.openFile')}
+        </DropdownMenuItem>
         <DropdownMenuItem className="gap-2 text-sm" onSelect={() => handleCopyUrl(file.url)}>
           <Copy className="h-4 w-4 text-muted-foreground" /> {t('library.copyUrl')}
         </DropdownMenuItem>
@@ -714,15 +719,22 @@ export default function MediaPage() {
                 const picked = selected.has(file.filename);
                 return (
                 <div key={file.filename} data-testid="media-card" data-selected={picked || undefined}
-                  className={cn('group relative rounded-lg border overflow-hidden bg-card transition-colors',
+                  // Clicking a card picks it (shift-click picks a range); "Open file" is in its menu.
+                  // Roles that can't edit have nothing to pick, so for them a click opens the file.
+                  role={canEdit ? 'checkbox' : 'link'}
+                  aria-checked={canEdit ? picked : undefined}
+                  aria-label={file.originalName || file.filename}
+                  tabIndex={0}
+                  onClick={(e) => (canEdit ? togglePick(index, e.shiftKey) : openFile(file))}
+                  onKeyDown={(e) => {
+                    if (e.key !== ' ' && e.key !== 'Enter') return;
+                    e.preventDefault();
+                    if (canEdit) togglePick(index, e.shiftKey); else openFile(file);
+                  }}
+                  className={cn('group relative cursor-pointer select-none rounded-lg border overflow-hidden bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     picked ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-primary/40')}>
                   <div className="relative aspect-square">
-                  <a href={file.url} target="_blank" rel="noopener noreferrer" className="block h-full bg-muted/40"
-                    title={file.originalName || file.filename}
-                    onClick={(e) => {
-                      // While picking, a click on the picture picks it instead of opening the file.
-                      if (canEdit && (selectionOn || e.shiftKey)) { e.preventDefault(); togglePick(index, e.shiftKey); }
-                    }}>
+                  <div className="h-full bg-muted/40" title={file.originalName || file.filename}>
                     {isImage(file.filename) ? (
                       // A small square variant (cropped around the focal point) instead of the full original.
                       <img
@@ -735,26 +747,17 @@ export default function MediaPage() {
                         <File className="h-10 w-10 text-muted-foreground" />
                       </span>
                     )}
-                  </a>
-                  {canEdit && (
-                    <button type="button" role="checkbox" aria-checked={picked} data-testid="media-select"
-                      aria-label={t('library.selectFile', { name: file.originalName || file.filename })}
-                      title={t('library.selectFile', { name: file.originalName || file.filename })}
-                      onClick={(e) => togglePick(index, e.shiftKey)}
-                      className={cn(
-                        'absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-md border-2 shadow-sm transition-opacity',
-                        picked ? 'border-primary bg-primary text-primary-foreground' : 'border-white/90 bg-black/35 text-transparent hover:text-white/80',
-                        !picked && !selectionOn && 'md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100',
-                      )}>
-                      <Check className="h-4 w-4" strokeWidth={3} />
-                    </button>
-                  )}
+                  </div>
+                  {picked && <span className="pointer-events-none absolute inset-0 bg-primary/15" />}
                   {file.webpUrl && (
                     <span className="pointer-events-none absolute bottom-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
                       WebP
                     </span>
                   )}
-                  {fileMenu(file, 'absolute top-2 right-2 bg-background/85 backdrop-blur-sm md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100')}
+                  {/* The menu (and its portalled items) must not pick the card. */}
+                  <div className="absolute top-2 right-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }}>
+                    {fileMenu(file, 'bg-background/85 backdrop-blur-sm md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100')}
+                  </div>
                   </div>
                   <div className="px-2.5 py-2">
                     <p className="truncate text-sm font-medium" title={file.originalName || file.filename}>

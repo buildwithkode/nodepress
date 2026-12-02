@@ -68,7 +68,8 @@
     "moveSelected": "Sposta {count} in…",
     "deleteSelected": "Elimina {count}",
     "bulkDeleteTitle": "{count, plural, one {Eliminare # file?} other {Eliminare # file?}}",
-    "bulkDeleteDescription": "Verranno eliminati definitivamente, insieme alle versioni WebP. Le pagine che li usano mostreranno un file mancante."
+    "bulkDeleteDescription": "Verranno eliminati definitivamente, insieme alle versioni WebP. Le pagine che li usano mostreranno un file mancante.",
+    "openFile": "Apri file"
   },
   "renameDialog": {
     "title": "Rinomina cartella",

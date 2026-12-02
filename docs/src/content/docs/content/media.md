@@ -101,7 +101,7 @@ Two variants are generated at a time and up to 50 requests wait for a turn. Beyo
 
 Admins and editors can delete a file from its menu in **Media**. The WebP copy is deleted with it. Deleting doesn't check whether entries still use the file, so entries that point at it show a broken image.
 
-To move or delete several files at once, tick the box in a file's top-left corner (shift-click picks a range). While files are picked, clicking a picture picks it too, **Move N to…** puts them all in one folder, and **Delete N** deletes them after one confirmation. **Select all** picks every file on screen; Escape clears the selection.
+Clicking a file's card selects it; shift-click selects a range, and clicking again deselects it. With files selected, **Move N to…** puts them all in one folder and **Delete N** deletes them after one confirmation. **Select all** picks every file on screen; Escape clears the selection. To open a file, use **Open file** in its **⋯** menu. Roles that can't edit media open the file by clicking its card.
 
 ## Where files are stored
 

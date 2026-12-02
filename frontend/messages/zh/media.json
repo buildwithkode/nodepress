@@ -68,7 +68,8 @@
     "moveSelected": "将 {count} 个移动到…",
     "deleteSelected": "删除 {count} 个",
     "bulkDeleteTitle": "{count, plural, other {删除 # 个文件?}}",
-    "bulkDeleteDescription": "这些文件及其 WebP 版本将被永久删除。使用它们的页面将显示损坏的文件。"
+    "bulkDeleteDescription": "这些文件及其 WebP 版本将被永久删除。使用它们的页面将显示损坏的文件。",
+    "openFile": "打开文件"
   },
   "renameDialog": {
     "title": "重命名文件夹",

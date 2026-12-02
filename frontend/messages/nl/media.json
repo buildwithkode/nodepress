@@ -68,7 +68,8 @@
     "moveSelected": "{count} verplaatsen naar…",
     "deleteSelected": "{count} verwijderen",
     "bulkDeleteTitle": "{count, plural, one {# bestand verwijderen?} other {# bestanden verwijderen?}}",
-    "bulkDeleteDescription": "Ze worden definitief verwijderd, samen met hun WebP-versies. Pagina's die ze gebruiken tonen een ontbrekend bestand."
+    "bulkDeleteDescription": "Ze worden definitief verwijderd, samen met hun WebP-versies. Pagina's die ze gebruiken tonen een ontbrekend bestand.",
+    "openFile": "Bestand openen"
   },
   "renameDialog": {
     "title": "Map hernoemen",

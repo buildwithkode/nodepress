@@ -68,7 +68,8 @@
     "moveSelected": "Mover {count} para…",
     "deleteSelected": "Excluir {count}",
     "bulkDeleteTitle": "{count, plural, one {Excluir # arquivo?} other {Excluir # arquivos?}}",
-    "bulkDeleteDescription": "Eles serão excluídos permanentemente, junto com as versões WebP. As páginas que os usam mostrarão um arquivo quebrado."
+    "bulkDeleteDescription": "Eles serão excluídos permanentemente, junto com as versões WebP. As páginas que os usam mostrarão um arquivo quebrado.",
+    "openFile": "Abrir arquivo"
   },
   "renameDialog": {
     "title": "Renomear pasta",

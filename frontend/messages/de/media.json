@@ -68,7 +68,8 @@
     "moveSelected": "{count} verschieben nach…",
     "deleteSelected": "{count} löschen",
     "bulkDeleteTitle": "{count, plural, one {# Datei löschen?} other {# Dateien löschen?}}",
-    "bulkDeleteDescription": "Sie werden samt ihren WebP-Versionen endgültig gelöscht. Seiten, die sie verwenden, zeigen dann eine fehlende Datei."
+    "bulkDeleteDescription": "Sie werden samt ihren WebP-Versionen endgültig gelöscht. Seiten, die sie verwenden, zeigen dann eine fehlende Datei.",
+    "openFile": "Datei öffnen"
   },
   "renameDialog": {
     "title": "Ordner umbenennen",
