@@ -81,7 +81,7 @@
     "label": "Slug",
     "required": "El slug es obligatorio",
     "invalid": "Solo minúsculas, números y guiones",
-    "previewUrl": "URL de vista previa:",
+    "pageAddress": "Dirección de la página:",
     "helpNew": "Se genera automáticamente a partir del primer campo de texto, en minúsculas y con guiones.",
     "changeWarning": "Cambiar el slug rompe los enlaces existentes y el SEO que apuntan a la URL anterior.",
     "sharedByLanguages": "Compartido por todos los idiomas de esta página ({languages}): cambiarlo los renombra todos."

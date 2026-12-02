@@ -81,7 +81,7 @@
     "label": "Slug",
     "required": "Lo slug è obbligatorio",
     "invalid": "Solo lettere minuscole, numeri e trattini",
-    "previewUrl": "URL di anteprima:",
+    "pageAddress": "Indirizzo della pagina:",
     "helpNew": "Generato automaticamente dal primo campo di testo. Formattato in minuscolo con trattini.",
     "changeWarning": "Cambiare lo slug interrompe i link esistenti e la SEO che puntano al vecchio URL.",
     "sharedByLanguages": "Condiviso da tutte le lingue di questa pagina ({languages}): modificarlo le rinomina tutte."

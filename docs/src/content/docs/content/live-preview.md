@@ -7,19 +7,21 @@ sidebar:
 
 Live preview shows the entry you're editing on your real site, in a pane next to the editor. Your site gets the form's current values as you type, so editors see the page change before they save, and clicking an element on the page jumps to its field.
 
-It takes two things: a **Preview URL** on the content type, and a few lines on your site.
+It takes two things: your **Website address** on the SEO page, and a `/api/draft` route plus a few lines on your site.
 
 ![The page editor with the Live preview pane showing the page on the right](../../../assets/screenshots/live-preview.png)
 
-## 1. Set the Preview URL
+## 1. Set the website address
 
-Edit the content type and set its **Preview URL**: the page of your site that shows one entry. It can contain `{slug}`, `{locale}` and `{token}`, which the editor fills in. See [Preview URL](/content-modeling/content-types/#preview-url).
+Open **SEO → Settings** and set **Website address** to your site, such as `https://www.example.com` (see [Site settings](/content/seo/#site-settings)). The address is set once for the whole install: every content type previews through it, and if your site moves you change it in that one place.
+
+The pane loads your site's `/api/draft` route with the entry filled in:
 
 ```text
-https://www.example.com/api/draft?token={token}&slug={slug}&locale={locale}
+https://www.example.com/api/draft?token=<token>&slug=<slug>&locale=<locale>&type=<type>
 ```
 
-Once it's set, the page editor has a **Live** button in its toolbar. On a new entry, **Save draft & preview** saves a draft and opens the pane, because the preview needs a saved entry.
+`type` is the content type's API path (`blog-posts`), so one route can send each type to its own page. Until the website address is set, the **Live** button is greyed out. Once it's set, every page editor has a **Live** button in its toolbar. On a new entry, **Save draft & preview** saves a draft and opens the pane, because the preview needs a saved entry.
 
 ## 2. Show drafts on your site
 
@@ -77,10 +79,10 @@ If you render rich text from `update.data` in the browser, sanitize it first: it
 
 ## Requirements for your site
 
-- The page must be on the origin of the Preview URL. The editor only posts messages to that origin, and only accepts messages from it and from the frame.
+- The page must be on the origin of the website address. The editor only posts messages to that origin, and only accepts messages from it and from the frame.
 - Your site must allow being framed by the admin: don't send `X-Frame-Options: DENY`, and if you send a `Content-Security-Policy` with `frame-ancestors`, include the admin's origin.
 - When the admin and the site are on different sites, cookies set inside the frame (like a draft-mode cookie) need `SameSite=None; Secure`, so the site must use HTTPS.
 
 ## The pane
 
-The pane has **Mobile**, **Tablet** and **Desktop** widths, **Reload**, and **Open in new tab**. If the Preview URL isn't a valid `http(s)` address, the pane says so instead of loading it.
+The pane has **Mobile**, **Tablet** and **Desktop** widths, **Reload**, and **Open in new tab**. If the website address isn't a valid `http(s)` address, the pane says so instead of loading it.

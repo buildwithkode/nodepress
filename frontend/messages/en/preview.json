@@ -19,9 +19,5 @@
     "frameTitle": "Live preview of {slug}",
     "hint": "Your edits are sent to the page as you type. Pages using @nodepress-cms/client/preview update without reloading; click an outlined element to jump to its field."
   },
-  "settings": {
-    "label": "Preview URL",
-    "hint": "Optional. The address on your site that shows one page, opened in the editor's live preview pane. These placeholders are filled in:",
-    "invalid": "The preview URL must start with http:// or https://"
-  }
+  "needsWebsiteUrl": "Set the website address on the SEO page to use Live Preview."
 }

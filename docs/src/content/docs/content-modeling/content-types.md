@@ -1,13 +1,13 @@
 ---
 title: Content types
-description: Create content types, choose their API endpoints, set a preview URL, and export or import schemas.
+description: Create content types, choose their API endpoints, set where their pages live, and export or import schemas.
 sidebar:
   order: 1
 ---
 
 A content type is the template for one kind of content. It has a name, a list of [fields](/content-modeling/fields/) and a few settings. Create them under **Content Types → New Content Type** (admins only).
 
-![The content type editor with name, preview URL, API endpoints, fields and the JSON schema preview](../../../assets/screenshots/content-type-editor.png)
+![The content type editor with name, API endpoints, fields and the JSON schema preview](../../../assets/screenshots/content-type-editor.png)
 
 ## Names and URLs
 
@@ -37,20 +37,9 @@ Under **API Endpoints**, choose which public operations the content type offers:
 
 All five are on by default. Turn them all off to make the content type **private**: it disappears from `/api/:type`, GraphQL, the OpenAPI docs and the sitemap for every caller, while editors keep working on it in the admin. Use this for internal content such as settings or notes.
 
-## Preview URL
+## Preview URL (older installs)
 
-The **Preview URL** is the page on your site that shows one entry. It powers the page editor's live preview pane, and it's used when a slug change creates a redirect. It's an `http(s)` address with up to three placeholders:
-
-- `{slug}`: the entry's slug
-- `{locale}`: its language
-- `{token}`: a signed preview token, valid for one hour, so your site can show drafts
-
-```text
-https://www.example.com/blog/{slug}?preview={token}
-https://www.example.com/{locale}/docs/{slug}
-```
-
-Placeholders aren't allowed in the host name.
+Content types used to have their own **Preview URL**. [Live preview](/content/live-preview/) now builds its address from the site-wide **Website address** on the SEO page, so the field is gone from the editor. A value saved earlier stays in the database and still comes in and goes out with schema exports, but the editor doesn't use it. Without a [URL pattern](/content/seo/#page-addresses-url-patterns), a saved Preview URL whose path holds `{slug}` (and no `{token}`) still gives the page address.
 
 ## Pages on your website
 
@@ -79,7 +68,7 @@ The page lists every content type at once. Search results come in pages and can'
 | Action | What it does |
 |---|---|
 | **Duplicate** | Copies the schema to a new content type. |
-| **Export JSON** | Downloads the schema, the components and option lists it uses, and its preview URL. |
+| **Export JSON** | Downloads the schema and the components and option lists it uses. |
 | **Import JSON** | On the New Content Type page: creates or updates content types from an export, after a dry run. Components and option lists are imported first. |
 | **Start from a template** | Creates a ready-made blog, agency or docs setup, optionally with sample entries. |
 | **Delete** | Deletes the content type **and all its entries**. |
@@ -100,7 +89,6 @@ Admins can create content types with `POST /api/content-types`:
     { "name": "body", "type": "richtext" }
   ],
   "allowedMethods": ["list", "read"],
-  "previewUrl": "https://www.example.com/blog/{slug}?preview={token}",
   "urlPattern": "/blog/{slug}",
   "inSitemap": true,
   "jsonLd": null

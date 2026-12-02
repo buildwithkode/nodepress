@@ -81,7 +81,7 @@
     "label": "Slug",
     "required": "Slug is verplicht",
     "invalid": "Alleen kleine letters, cijfers en koppeltekens",
-    "previewUrl": "Voorbeeld-URL:",
+    "pageAddress": "Paginaadres:",
     "helpNew": "Automatisch gemaakt uit het eerste tekstveld. Opgemaakt met kleine letters en koppeltekens.",
     "changeWarning": "Als je de slug wijzigt, werken bestaande links en SEO die naar de oude URL wijzen niet meer.",
     "sharedByLanguages": "Gedeeld door alle talen van deze pagina ({languages}): wijzigen hernoemt ze allemaal."

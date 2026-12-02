@@ -46,7 +46,7 @@ NodePress refuses a redirect that would create a loop (`/a` → `/b` → `/a`) o
 
 When you change the slug of an entry that is published, or was published before, NodePress adds a 301 from its old path to the new one. It also points existing redirects that led to the old path straight at the new path, so no chain builds up, and removes any redirect away from the new path.
 
-The paths come from the content type's [URL pattern](/content/seo/#page-addresses-url-patterns), the same page addresses the sitemap uses. Without a pattern, they come from its [Preview URL](/content-modeling/content-types/#preview-url) when its path contains `{slug}` (and no `{token}`):
+The paths come from the content type's [URL pattern](/content/seo/#page-addresses-url-patterns), the same page addresses the sitemap uses. Without a pattern, they come from a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) when its path contains `{slug}` (older installs only):
 
 | URL pattern / Preview URL | Old slug → new slug | Redirect |
 |---|---|---|

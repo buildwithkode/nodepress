@@ -77,8 +77,9 @@ The [JS client](/apis/js-client/) can set `locale` and `fallback` once for every
 
 NodePress doesn't render your site, so how languages appear in your URLs is up to you (`/fr/blog/hello-world`, `fr.example.com`, …). Two features need to know:
 
-- The content type's [Preview URL](/content-modeling/content-types/#preview-url) can include `{locale}`.
-- [Automatic redirects](/content/redirects/#automatic-redirects-on-slug-change) put `/{locale}` in front of the path for entries that aren't in the default language, unless the Preview URL gives the path.
+- The content type's [URL pattern](/content/seo/#page-addresses-url-patterns) can include `{locale}` or `{localePrefix}`.
+- [Live preview](/content/live-preview/) sends the entry's language to your site's `/api/draft` route as `locale`.
+- [Automatic redirects](/content/redirects/#automatic-redirects-on-slug-change) put `/{locale}` in front of the path for entries that aren't in the default language, unless the URL pattern gives the path.
 
 ## Languages API
 

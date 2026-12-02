@@ -5,8 +5,6 @@ import { useTranslations } from 'use-intl';
 import { ExternalLink, Loader2, Monitor, MonitorPlay, RotateCw, Smartphone, Tablet, X } from 'lucide-react';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { OPEN_ROW_EVENT } from '@/components/OpenRows';
 
@@ -275,46 +273,6 @@ export function LivePreviewPane({ template, contentType, entryId, slug, liveSlug
         )}
       </div>
       <p className="text-[11px] text-muted-foreground">{tp('pane.hint')}</p>
-    </div>
-  );
-}
-
-/** True for an empty value or an http(s) URL template (the backend checks the same). */
-export function isPreviewUrlTemplate(value: string) {
-  const v = value.trim();
-  if (!v) return true;
-  if (/^https?:\/\/[^/?#]*\{/i.test(v)) return false; // no placeholders in the host
-  return fillPreviewUrl(v, { slug: 'x', locale: 'x', token: 'x' }) !== null;
-}
-
-/** The "Preview URL" input of the content type settings. */
-export function PreviewUrlSetting({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  const tp = useTranslations('preview');
-  const invalid = !isPreviewUrlTemplate(value);
-  return (
-    <div className="space-y-1.5">
-      <Label htmlFor="preview-url">{tp('settings.label')}</Label>
-      <Input
-        id="preview-url"
-        type="url"
-        inputMode="url"
-        maxLength={2048}
-        placeholder="https://site.example/api/draft?token={token}&slug={slug}"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-invalid={invalid}
-        className={cn('font-mono text-xs', invalid && 'border-destructive focus-visible:ring-destructive')}
-      />
-      {invalid ? (
-        <p className="text-xs text-destructive">{tp('settings.invalid')}</p>
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          {tp('settings.hint')}{' '}
-          {['{slug}', '{locale}', '{token}'].map((p) => (
-            <code key={p} className="mr-1 rounded bg-muted px-1 py-0.5 font-mono text-[11px]">{p}</code>
-          ))}
-        </p>
-      )}
     </div>
   );
 }

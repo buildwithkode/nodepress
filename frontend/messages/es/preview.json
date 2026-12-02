@@ -19,9 +19,5 @@
     "frameTitle": "Vista previa en vivo de {slug}",
     "hint": "Tus cambios se envían a la página mientras escribes. Las páginas que usan @nodepress-cms/client/preview se actualizan sin recargar; haz clic en un elemento resaltado para ir a su campo."
   },
-  "settings": {
-    "label": "URL de vista previa",
-    "hint": "Opcional. La dirección de tu sitio que muestra una página, abierta en el panel de vista previa en vivo del editor. Estos marcadores se reemplazan:",
-    "invalid": "La URL de vista previa debe empezar por http:// o https://"
-  }
+  "needsWebsiteUrl": "Indica la dirección del sitio en la página SEO para usar la vista previa en vivo."
 }

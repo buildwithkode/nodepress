@@ -76,10 +76,6 @@ Writes the site's model to `nodepress.schema.json` in the current folder, or to 
 
 The file is written for clean git diffs: no export timestamp, content types, components and option lists sorted by name, and object keys in a fixed order (`name`, `label`, `type` first, then alphabetical). Pulling an unchanged site gives an identical file.
 
-:::note
-The file doesn't include a content type's [preview URL](/content-modeling/content-types/#preview-url). Set it on each site.
-:::
-
 ## schema:diff
 
 ```bash

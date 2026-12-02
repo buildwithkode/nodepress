@@ -75,7 +75,7 @@ The starters read `title`, `excerpt`, `body` (rich text), `cover` (image) and `a
 
 The Next.js starter shows drafts and updates the page as an editor types:
 
-1. In NodePress, edit the content type and set **Preview URL** to `http://localhost:3002/api/draft?token={token}&slug={slug}&locale={locale}`.
+1. In NodePress, open **SEO → Settings** and set **Website address** to `http://localhost:3002`. Live preview loads the starter's `/api/draft` route from there.
 2. Set `NODEPRESS_ADMIN_URL` in the starter to the admin's origin.
 3. Open an entry and click **Live** in the editor toolbar.
 

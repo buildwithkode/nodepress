@@ -7,6 +7,7 @@ import { Loader2, SearchCheck } from 'lucide-react';
 import AdminGuard from '@/components/AdminGuard';
 import { ReadOnly } from '@/components/ReadOnly';
 import { MediaPickerModal } from '@/components/MediaPickerModal';
+import { forgetSiteAddress } from '@/lib/site-address';
 import api from '@/lib/axios';
 import { apiErrorMessage } from '@/lib/api-error';
 import { Button } from '@/components/ui/button';
@@ -55,6 +56,7 @@ export default function SeoPage() {
     setSaving(true);
     try {
       const res = await api.put<SeoSettings>('/seo/settings', form);
+      forgetSiteAddress(); // page editors build addresses and Live Preview on it
       const next = { ...res.data, envWebsiteUrl: saved?.envWebsiteUrl };
       setSaved(next);
       setForm(toForm(next));

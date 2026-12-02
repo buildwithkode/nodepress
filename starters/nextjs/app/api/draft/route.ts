@@ -4,8 +4,8 @@ import { NodePressError } from '@nodepress-cms/client';
 import { getPreview, PREVIEW_LOCALE_COOKIE, PREVIEW_TOKEN_COOKIE } from '@/lib/cms';
 
 /**
- * Entry point for previews: set the content type's Preview URL in NodePress to
- *   http://localhost:3002/api/draft?token={token}&slug={slug}&locale={locale}
+ * Entry point for previews. NodePress builds this address from the Website address on its
+ * SEO page: /api/draft?token=…&slug=…&locale=…&type=<content type path>.
  * The token is checked against NodePress before draft mode is turned on.
  */
 export async function GET(request: Request) {

@@ -19,9 +19,5 @@
     "frameTitle": "Anteprima live di {slug}",
     "hint": "Le tue modifiche vengono inviate alla pagina mentre scrivi. Le pagine che usano @nodepress-cms/client/preview si aggiornano senza ricaricare; fai clic su un elemento evidenziato per passare al suo campo."
   },
-  "settings": {
-    "label": "URL di anteprima",
-    "hint": "Facoltativo. L’indirizzo del tuo sito che mostra una pagina, aperto nel riquadro di anteprima live dell'editor. Questi segnaposto vengono compilati:",
-    "invalid": "L'URL di anteprima deve iniziare con http:// o https://"
-  }
+  "needsWebsiteUrl": "Imposta l'indirizzo del sito nella pagina SEO per usare l'anteprima dal vivo."
 }

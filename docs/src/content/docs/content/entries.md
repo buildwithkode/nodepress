@@ -25,7 +25,7 @@ Open **Pages**, pick a content type and click **New Page**. The form shows one i
 
 Required fields must have a value before the entry saves. The server checks every value against the schema, so the same rules apply when entries are written through the API.
 
-If the content type has a [Preview URL](/content-modeling/content-types/#preview-url), **Save draft & preview** saves the entry as a draft and opens it with the [live preview](/content/live-preview/) pane.
+Once the [website address](/content/seo/#site-settings) is set, **Save draft & preview** saves the entry as a draft and opens it with the [live preview](/content/live-preview/) pane.
 
 ## Slugs
 
@@ -166,7 +166,7 @@ The API returns them in the entry's `seo` object (or `seo: null`). Your site ren
 
 - **JSON** shows the entry's data as JSON while you edit.
 - **Reference** shows another language's translation next to the form. See [Languages](/content/languages/#translating-in-the-editor).
-- **Live** opens the [live preview](/content/live-preview/) pane, when the content type has a Preview URL.
+- **Live** opens the [live preview](/content/live-preview/) pane. It's greyed out until the [website address](/content/seo/#site-settings) is set.
 - **Release** adds the entry to a [release](/content/releases/) (editors and admins).
 - **Draft with AI** fills the fields from a description, when [AI help](/content/ai/) is turned on.
 - **Version History** lists earlier versions. See [Versions](/content/versions/).

@@ -19,9 +19,5 @@
     "frameTitle": "Live voorbeeld van {slug}",
     "hint": "Je wijzigingen worden naar de pagina gestuurd terwijl je typt. Pagina's die @nodepress-cms/client/preview gebruiken, worden bijgewerkt zonder te herladen; klik op een omlijnd element om naar het bijbehorende veld te gaan."
   },
-  "settings": {
-    "label": "Voorbeeld-URL",
-    "hint": "Optioneel. Het adres op je site dat één pagina toont, geopend in het live voorbeeldpaneel van de editor. Deze placeholders worden ingevuld:",
-    "invalid": "De voorbeeld-URL moet beginnen met http:// of https://"
-  }
+  "needsWebsiteUrl": "Stel het website-adres in op de SEO-pagina om Live-voorbeeld te gebruiken."
 }

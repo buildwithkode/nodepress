@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
+import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
 import { ArrowLeft, Braces, Copy, Check, PanelRight, Search, ChevronRight, WrapText, Rocket, Globe, Shield, Settings, X, Clock } from 'lucide-react';
 import { SeoPanel, cleanSeo, type EntrySeo } from '@/components/SeoPanel';
 import { useLocales, localeLabel } from '@/lib/locales';
@@ -40,11 +41,13 @@ import { FoldPanel } from '@/components/FoldPanel';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 interface Field { name: string; type: string; options?: any }
-interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null }
+interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null }
 
 export default function NewEntryPage() {
   const t = useTranslations('entryEditor');
   const tc = useTranslations('common');
+  // Page address and Live Preview are built on the website address from the SEO page.
+  const site = useSiteAddress();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user: me } = useAuth();
@@ -270,7 +273,7 @@ export default function NewEntryPage() {
                   </SelectContent>
                 </Select>
 
-                {selectedCT?.previewUrl && (
+                {selectedCT && livePreviewTemplate(site, selectedCT.name) && (
                   <Button
                     type="button"
                     variant="outline"
@@ -387,10 +390,10 @@ export default function NewEntryPage() {
                   })()}
                   <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground">
                     <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
-                      {t('slug.previewUrl')}
+                      {t('slug.pageAddress')}
                     </span>
-                    <span className="truncate text-foreground font-medium">
-                      /api/<span className="text-muted-foreground">{selectedCT ? selectedCT.name.replace(/_/g, '-') : 'content-type'}</span>/<span className="text-primary font-semibold">{previewSlug || '…'}</span>
+                    <span className="truncate text-foreground font-medium" data-testid="page-address">
+                      {site && selectedCT ? entryAddress(site, selectedCT, previewSlug || '…', locale) : '…'}
                     </span>
                   </div>
                   {errors.slug ? (

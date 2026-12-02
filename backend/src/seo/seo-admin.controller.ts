@@ -58,6 +58,14 @@ export class SeoAdminController {
     return this.visible(await this.seoAudit.run(req.user.id), req.user);
   }
 
+  /** For the page editors (any signed-in user): page addresses and Live Preview are built on this. */
+  @Get('site')
+  @ApiOperation({ summary: 'Website address (and whether it was set on the SEO page) and the default language' })
+  async site() {
+    const { settings, websiteUrl, defaultLocale } = await this.settings.context();
+    return { websiteUrl, websiteUrlSet: !!settings.websiteUrl, defaultLocale };
+  }
+
   @Get('settings')
   @Access('seo', 'view')
   @ApiOperation({ summary: 'Website address, default share image, title template and X handle' })

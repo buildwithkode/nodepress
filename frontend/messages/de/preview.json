@@ -19,9 +19,5 @@
     "frameTitle": "Live-Vorschau von {slug}",
     "hint": "Ihre Änderungen werden während der Eingabe an die Seite gesendet. Seiten mit @nodepress-cms/client/preview aktualisieren sich ohne Neuladen; klicken Sie auf ein umrandetes Element, um zu seinem Feld zu springen."
   },
-  "settings": {
-    "label": "Vorschau-URL",
-    "hint": "Optional. Die Adresse auf Ihrer Website, die eine Seite zeigt, geöffnet im Live-Vorschau-Bereich des Editors. Diese Platzhalter werden ersetzt:",
-    "invalid": "Die Vorschau-URL muss mit http:// oder https:// beginnen"
-  }
+  "needsWebsiteUrl": "Legen Sie auf der SEO-Seite die Website-Adresse fest, um die Live-Vorschau zu nutzen."
 }

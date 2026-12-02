@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
+import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
 import {
   ArrowLeft,
   ChevronRight,
@@ -82,7 +83,7 @@ import { apiErrorMessage } from '@/lib/api-error';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 interface Field { name: string; type: string; options?: any; label?: string }
-interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null }
+interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null }
 interface TranslationItem {
   id: number;
   locale: string;
@@ -178,6 +179,17 @@ export default function EditEntryPage() {
   }, [entry?.slug, entry?.locale, contentType?.name, contentType?.displayName]);
   useEffect(() => () => setPresenceDetail(null), []);
   const tp = useTranslations('preview');
+  // Page address and Live Preview are built on the website address from the SEO page.
+  const site = useSiteAddress();
+  const liveTemplate = contentType ? livePreviewTemplate(site, contentType.name) : null;
+  const openLiveOnLoad = useRef(false);
+  // Arriving from "Save draft & preview" on the new-page screen: open Live Preview once it's known.
+  useEffect(() => {
+    if (liveTemplate && openLiveOnLoad.current) {
+      openLiveOnLoad.current = false;
+      setSidePanel('live');
+    }
+  }, [liveTemplate]);
   const focusField = useCallback((field: string) => { focusEntryField(containerRef.current, field); }, []);
   const [baseLocale, setBaseLocale] = useState('en');
   const [baseEntry, setBaseEntry] = useState<Entry | null>(null);
@@ -278,7 +290,7 @@ export default function EditEntryPage() {
         const ctRes = await api.get(`/content-types/${e.contentTypeId}`);
         setContentType(ctRes.data);
         // Arriving from "Save draft & preview" on the new-entry page.
-        if (ctRes.data?.previewUrl && new URLSearchParams(window.location.search).get('live') === '1') setSidePanel('live');
+        if (new URLSearchParams(window.location.search).get('live') === '1') openLiveOnLoad.current = true;
         reset({ slug: e.slug, ...e.data });
         const loadedPublishAt = toLocalDatetimeString(e.publishAt);
         markSaved({
@@ -750,7 +762,15 @@ export default function EditEntryPage() {
                   <Languages className="h-3.5 w-3.5" />
                   {t('reference.toggle')}
                 </Button>
-                {contentType?.previewUrl && (
+                {!liveTemplate && site && (
+                  <span title={tp('needsWebsiteUrl')} data-testid="live-preview-unavailable">
+                    <Button type="button" variant="ghost" size="sm" disabled className="h-7 px-2.5 text-xs gap-1.5 font-medium text-muted-foreground">
+                      <MonitorPlay className="h-3.5 w-3.5" />
+                      {tp('toggle')}
+                    </Button>
+                  </span>
+                )}
+                {liveTemplate && (
                   <Button
                     type="button"
                     variant="ghost"
@@ -895,10 +915,10 @@ export default function EditEntryPage() {
               })()}
               <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground">
                 <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
-                  {t('slug.previewUrl')}
+                  {t('slug.pageAddress')}
                 </span>
-                <span className="truncate text-foreground font-medium">
-                  /api/<span className="text-muted-foreground">{contentType ? contentType.name.replace(/_/g, '-') : 'content-type'}</span>/<span className="text-primary font-semibold">{previewSlug || '…'}</span>
+                <span className="truncate text-foreground font-medium" data-testid="page-address">
+                  {site && contentType ? entryAddress(site, contentType, previewSlug || '…', locale) : '…'}
                 </span>
               </div>
               {errors.slug ? (
@@ -1064,12 +1084,12 @@ export default function EditEntryPage() {
 
           {/* Right pane: Translation Workspace or JSON Preview */}
           {sidePanel !== 'none' && (() => {
-            if (sidePanel === 'live' && contentType?.previewUrl) {
+            if (sidePanel === 'live' && contentType && liveTemplate) {
               const { slug: liveSlug, ...liveData } = watchedValues;
               return (
                 <div style={paneWidth(100 - leftPct)} className={SIDE_PANE}>
                   <LivePreviewPane
-                    template={contentType.previewUrl}
+                    template={liveTemplate}
                     contentType={contentType.name}
                     entryId={entry?.id}
                     slug={entry?.slug ?? ''}

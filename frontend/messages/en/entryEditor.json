@@ -81,7 +81,7 @@
     "label": "Slug",
     "required": "Slug is required",
     "invalid": "Lowercase letters, numbers and hyphens only",
-    "previewUrl": "Preview URL:",
+    "pageAddress": "Page address:",
     "helpNew": "Auto-generated from the first text field. Formatted with lowercase and hyphens.",
     "changeWarning": "Changing the slug breaks existing links and SEO pointing to the old URL.",
     "sharedByLanguages": "Shared by every language of this page ({languages}): changing it renames all of them."

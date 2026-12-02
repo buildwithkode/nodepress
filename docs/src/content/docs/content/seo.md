@@ -13,7 +13,7 @@ The **SEO** page in the admin (module access **SEO**, see [Permissions](/access-
 
 | Setting | Use |
 |---|---|
-| **Website address** | Your public website, such as `https://www.example.com`. Page addresses, `sitemap.xml`, canonical links and `robots.txt` are built on it. Empty: the `SITE_URL` environment variable. |
+| **Website address** | Your public website, such as `https://www.example.com`. Page addresses, `sitemap.xml`, canonical links, `robots.txt` and [live preview](/content/live-preview/) are built on it, so changing it here changes them everywhere. Empty: the `SITE_URL` environment variable (live preview stays off until it's set here). |
 | **Title template** | Added to every page title, such as `{title} \| Example`. Must contain `{title}`. |
 | **Default share image** | Used when a page has no image of its own. 1200×630 works best. |
 | **X (Twitter) handle** | Your site's account, such as `@example`, added to X cards. |
@@ -39,9 +39,9 @@ https://shop.example.com/p/{slug}
 
 A pattern is a path starting with `/` (or `{localePrefix}`), or a full `http(s)` address for a page on another site. It can't contain `?` or `#`, or placeholders in the host name.
 
-Without a pattern, NodePress uses the path of the [Preview URL](/content-modeling/content-types/#preview-url) when it contains `{slug}` (and no `{token}`), and otherwise `{localePrefix}/<type>/{slug}`, the same path as the public API, such as `/blog-posts/hello-world`.
+Without a pattern, NodePress uses `{localePrefix}/<type>/{slug}` (or, on older installs, the path of a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) that contains `{slug}`), the same path as the public API, such as `/blog-posts/hello-world`.
 
-The page editor shows the entry's address in its SEO preview, and `GET /api/entries/:id` returns it as `url`.
+The page editor shows the entry's full address under the slug and in its SEO preview, and `GET /api/entries/:id` returns it as `url`.
 
 Turn off **Include in sitemap.xml** for content types that aren't pages of their own, such as testimonials or FAQ items. Their entries are then left out of the sitemap and the audit.
 

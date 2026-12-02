@@ -19,9 +19,5 @@
     "frameTitle": "Pré-visualização ao vivo de {slug}",
     "hint": "Suas edições são enviadas à página enquanto você digita. Páginas que usam @nodepress-cms/client/preview são atualizadas sem recarregar; clique em um elemento destacado para ir até o campo dele."
   },
-  "settings": {
-    "label": "URL de pré-visualização",
-    "hint": "Opcional. O endereço do seu site que mostra uma página, aberto no painel de pré-visualização ao vivo do editor. Estes marcadores são preenchidos:",
-    "invalid": "A URL de pré-visualização deve começar com http:// ou https://"
-  }
+  "needsWebsiteUrl": "Defina o endereço do site na página SEO para usar a pré-visualização ao vivo."
 }

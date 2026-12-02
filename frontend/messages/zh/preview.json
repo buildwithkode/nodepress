@@ -19,9 +19,5 @@
     "frameTitle": "{slug} 的实时预览",
     "hint": "您的编辑会随输入实时发送到页面。使用 @nodepress-cms/client/preview 的页面无需重新加载即可更新；点击带轮廓的元素可跳转到对应字段。"
   },
-  "settings": {
-    "label": "预览 URL",
-    "hint": "可选。您网站上展示单个页面的地址，会在编辑器的实时预览面板中打开。以下占位符会被自动填充：",
-    "invalid": "预览 URL 必须以 http:// 或 https:// 开头"
-  }
+  "needsWebsiteUrl": "请在 SEO 页面设置网站地址后使用实时预览。"
 }

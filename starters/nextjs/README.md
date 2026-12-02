@@ -16,11 +16,8 @@ npm run dev                  # http://localhost:3002
 
 ## Draft mode and live preview
 
-1. In NodePress, edit the content type and set **Preview URL** to
-
-   ```
-   http://localhost:3002/api/draft?token={token}&slug={slug}&locale={locale}
-   ```
+1. In NodePress, open **SEO → Settings** and set **Website address** to `http://localhost:3002`.
+   Live preview then loads `http://localhost:3002/api/draft?token=…&slug=…&locale=…&type=…`.
 
 2. Set `NODEPRESS_ADMIN_URL` to the admin's origin (e.g. `http://localhost:5173`).
 3. Open an entry and click **Live** in the editor toolbar.
