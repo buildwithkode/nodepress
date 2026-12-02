@@ -33,7 +33,7 @@ import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { DndContext, closestCenter, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { SortableItem, useDragSensors } from '@/components/SortableItem';
-import { AddComponentButton, AddComponentLayoutButton, ComponentFieldCard, ComponentsSection, InlineComponentBlock, continuesInlineRun, inlineEditorField, moveWithInlineRuns, removeInlineRun } from '@/components/ComponentFieldControls';
+import { AddComponentDialog, AddComponentLayoutButton, ComponentFieldCard, InlineComponentBlock, continuesInlineRun, inlineEditorField, moveWithInlineRuns, removeInlineRun } from '@/components/ComponentFieldControls';
 import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
 import { AiContentModelButton } from '@/components/AiAssist';
 import { SeoTypeSettings } from '@/components/SeoTypeSettings';
@@ -98,6 +98,15 @@ const buildSchemaField = (f: { name: string; type: string; required: boolean; in
 
 /** Choices of a select field as typed in the editor (comma separated). */
 const choiceList = (choices?: string) => (choices ?? '').split(/[\n,]/).map((c) => c.trim()).filter(Boolean);
+
+/** The top level can also take a component (it opens the Add component dialog). */
+const TOP_LEVEL_TYPES = [...FIELD_TYPES, { value: 'component' }];
+
+/** Swap the row with id `id` for `rows` (a component picked as its type); appended when it's gone. */
+function replaceRow<T extends { _id: string }>(list: T[], id: string | null, rows: T[]): T[] {
+  const i = list.findIndex((f) => f._id === id);
+  return i === -1 ? [...list, ...rows] : [...list.slice(0, i), ...rows, ...list.slice(i + 1)];
+}
 
 function FieldTypeSelect({
   value, onChange, types = FIELD_TYPES, className,
@@ -176,10 +185,9 @@ export default function NewContentTypePage() {
 
   const computedName = toSnakeCase(name);
   const dupes = duplicateKeys(fields);
-  // Numbers shown on the field cards — fields only, components are listed separately.
+  // Row numbers: fields and components in schema order (an inline component's run counts once).
   const fieldNumbers: number[] = [];
-  fields.reduce((n, f, i) => (isComponentField(f) ? n : ((fieldNumbers[i] = n + 1), n + 1)), 0);
-  const componentCount = fields.filter((f, i) => isComponentField(f) && !continuesInlineRun(fields, i)).length;
+  fields.reduce((n, _f, i) => (continuesInlineRun(fields, i) ? n : ((fieldNumbers[i] = n + 1), n + 1)), 0);
 
   const toggleMethod = (key: string) =>
     setAllowedMethods((prev) => prev.includes(key) ? prev.filter((m) => m !== key) : [...prev, key]);
@@ -217,14 +225,14 @@ export default function NewContentTypePage() {
   };
 
   const addField = () => { rows.markAdding(); setFields([...fields, { _id: uid(), name: '', type: 'text', required: false }]); };
+  // The field whose type was set to "Component": the Add component dialog is open for it.
+  const [componentFor, setComponentFor] = useState<string | null>(null);
   const sensors = useDragSensors();
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return;
     setFields((prev) => {
       const from = prev.findIndex((f) => f._id === active.id);
       const to = prev.findIndex((f) => f._id === over.id);
-      // Fields and components are reordered within their own section.
-      if (isComponentField(prev[from]) !== isComponentField(prev[to])) return prev;
       // An inline component's fields move together.
       return prev.some((f) => f.component) ? moveWithInlineRuns(prev, from, to) : arrayMove(prev, from, to);
     });
@@ -381,9 +389,27 @@ export default function NewContentTypePage() {
               </div>
 
               <DndContext id="new-content-type-fields" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-              <SortableContext items={fields.filter((f) => !isComponentField(f)).map((f) => f._id)} strategy={verticalListSortingStrategy}>
+              <SortableContext items={fields.filter((_f, i) => !continuesInlineRun(fields, i)).map((f) => f._id)} strategy={verticalListSortingStrategy}>
               <div className="space-y-3">
-                {fields.map((field, fi) => isComponentField(field) ? null : (
+                {fields.map((field, fi) => continuesInlineRun(fields, fi) ? null : isComponentField(field) ? (
+                <SortableItem key={field._id} id={field._id}>
+                  {(dragHandle) => field.component ? (
+                    <InlineComponentBlock fields={fields} index={fi} duplicates={dupes} dragHandle={dragHandle} number={fieldNumbers[fi]}
+                      onRemove={() => setFields(removeInlineRun(fields, fi))} />
+                  ) : (
+                    <ComponentFieldCard
+                      field={field}
+                      number={fieldNumbers[fi]}
+                      duplicate={dupes.has(editorFieldKey(field))}
+                      dragHandle={dragHandle}
+                      onName={(v) => updateField(fi, 'name', v)}
+                      onRequired={(v) => updateField(fi, 'required', v)}
+                      onRemove={() => removeField(fi)}
+                      removeDisabled={fields.length === 1}
+                    />
+                  )}
+                </SortableItem>
+              ) : (
                   <SortableItem key={field._id} id={field._id}>
                   {(dragHandle) => (
                   <FieldCardRow
@@ -416,7 +442,7 @@ export default function NewContentTypePage() {
                           </p>
                         ))}
                       </div>
-                      <FieldTypeSelect value={field.type} onChange={(val) => updateField(fi, 'type', val)} className="w-40" />
+                      <FieldTypeSelect value={field.type} types={TOP_LEVEL_TYPES} onChange={(val) => val === 'component' ? setComponentFor(field._id) : updateField(fi, 'type', val)} className="w-40" />
                       <FieldWidthSelect value={field.width} onChange={(w) => updateField(fi, 'width', w)} />
                       <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none">
                         <Checkbox checked={!!field.required} onCheckedChange={(c) => updateField(fi, 'required', c === true)} />
@@ -502,40 +528,16 @@ export default function NewContentTypePage() {
                 </div>
               )}
 
-              {/* Fields from components — their own section */}
-              <div className="mt-8">
-                <ComponentsSection
-                  count={componentCount}
-                  addButton={
-                    <AddComponentButton
-                      taken={takenKeys(fields)}
-                      onAdd={(f) => setFields([...fields, { _id: uid(), ...f }])}
-                      onAddInline={(fs) => setFields([...fields, ...fs.map((f) => ({ _id: uid(), ...inlineEditorField(f) }))])}
-                    />
-                  }
-                >
-                  <SortableContext items={fields.filter((f, i) => isComponentField(f) && !continuesInlineRun(fields, i)).map((f) => f._id)} strategy={verticalListSortingStrategy}>
-                    {fields.map((field, fi) => !isComponentField(field) || continuesInlineRun(fields, fi) ? null : (
-                      <SortableItem key={field._id} id={field._id}>
-                        {(dragHandle) => field.component ? (
-                          <InlineComponentBlock fields={fields} index={fi} duplicates={dupes} dragHandle={dragHandle} onRemove={() => setFields(removeInlineRun(fields, fi))} />
-                        ) : (
-                          <ComponentFieldCard
-                            field={field}
-                            duplicate={dupes.has(editorFieldKey(field))}
-                            dragHandle={dragHandle}
-                            onName={(v) => updateField(fi, 'name', v)}
-                            onRequired={(v) => updateField(fi, 'required', v)}
-                            onRemove={() => removeField(fi)}
-                            removeDisabled={fields.length === 1}
-                          />
-                        )}
-                      </SortableItem>
-                    ))}
-                  </SortableContext>
-                </ComponentsSection>
-              </div>
               </DndContext>
+
+              {/* "Component" picked as a field's type: the component replaces that field */}
+              <AddComponentDialog
+                open={componentFor !== null}
+                onOpenChange={(open) => { if (!open) setComponentFor(null); }}
+                taken={takenKeys(fields.filter((f) => f._id !== componentFor))}
+                onAdd={(f) => setFields((prev) => replaceRow(prev, componentFor, [{ _id: uid(), ...f }]))}
+                onAddInline={(fs) => setFields((prev) => replaceRow(prev, componentFor, fs.map((f) => ({ _id: uid(), ...inlineEditorField(f) }))))}
+              />
             </div>
           </form>
           </div>

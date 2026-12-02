@@ -43,7 +43,8 @@ export function PageUrlField({ site, contentType, slug, locale, value, onChange 
   const t = useTranslations('entryEditor');
   const ok = isPagePath(value);
   const base = site?.websiteUrl.replace(/\/+$/, '') ?? '';
-  const fallback = site && contentType ? entryAddress(site, contentType, slug || '…', locale) : '';
+  // An empty slug shows as "…" (entryAddress would encode it).
+  const fallback = site && contentType ? entryAddress(site, contentType, slug || '…', locale).replace(/%E2%80%A6/g, '…') : '';
   const fallbackPath = fallback.startsWith(base) ? fallback.slice(base.length) || '/' : fallback;
   const full = !site ? '' : value.trim() && ok ? base + value.trim() : fallback;
 

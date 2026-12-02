@@ -127,6 +127,29 @@ export function AddComponentButton({ onAdd, onAddInline, disabled, taken = new S
 }) {
   const tcm = useTranslations('components');
   const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button type="button" variant="outline" onClick={() => setOpen(true)} disabled={disabled}>
+        <Blocks className="h-4 w-4 mr-1.5" /> {tcm('add.button')}
+      </Button>
+      <AddComponentDialog open={open} onOpenChange={setOpen} onAdd={onAdd} onAddInline={onAddInline} taken={taken} />
+    </>
+  );
+}
+
+/**
+ * The "Add component" dialog on its own: the content type editors open it when "Component" is
+ * picked as a field's type, and replace that field with the component.
+ */
+export function AddComponentDialog({ open, onOpenChange, onAdd, onAddInline, taken = new Set() }: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onAdd: (field: ComponentFieldDraft) => void;
+  onAddInline: (fields: InlineComponentField[]) => void;
+  taken?: Set<string>;
+}) {
+  const tcm = useTranslations('components');
+  const setOpen = onOpenChange;
   const components = useComponentList(open);
   const [selected, setSelected] = useState('');
   const [kind, setKind] = useState<'group' | 'repeater' | 'inline'>('group');
@@ -162,10 +185,6 @@ export function AddComponentButton({ onAdd, onAddInline, disabled, taken = new S
   };
 
   return (
-    <>
-      <Button type="button" variant="outline" onClick={() => setOpen(true)} disabled={disabled}>
-        <Blocks className="h-4 w-4 mr-1.5" /> {tcm('add.button')}
-      </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
@@ -222,7 +241,6 @@ export function AddComponentButton({ onAdd, onAddInline, disabled, taken = new S
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </>
   );
 }
 
@@ -348,9 +366,11 @@ const componentHref = (component: string) => `/components?edit=${encodeURICompon
  * The fields of an inline component, shown once at the first field of the
  * run as a read-only block (nothing for the rest of the run).
  */
-export function InlineComponentBlock({ fields, index, onRemove, removeDisabled, dragHandle, duplicates }: {
+export function InlineComponentBlock({ fields, index, onRemove, removeDisabled, dragHandle, duplicates, number }: {
   fields: Array<{ component?: string; inline?: InlineComponentField }>;
   index: number;
+  /** Its row number in the Fields list. */
+  number?: number;
   onRemove: () => void;
   removeDisabled?: boolean;
   dragHandle?: ReactNode;
@@ -367,6 +387,7 @@ export function InlineComponentBlock({ fields, index, onRemove, removeDisabled, 
     <div className="rounded-md border border-emerald-400/50 bg-emerald-500/5 p-4 space-y-2">
       <div className="flex items-center gap-2">
         {dragHandle}
+        {number !== undefined && <span className="w-5 shrink-0 text-right text-sm font-semibold text-foreground select-none">{number}</span>}
         <Blocks className="h-4 w-4 text-emerald-500 shrink-0" />
         <p className="flex-1 text-sm font-medium">
           {tcm('inline.from')} <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">{component}</code>
@@ -445,34 +466,13 @@ export function ComponentSubFields({ component, subFields, className = 'pl-7' }:
 }
 
 /**
- * The "Components" section of the content type editors: every field that comes
- * from a component, one card each, with "Add component". Display only — the
- * fields are saved as ordinary top-level fields under their own keys.
- */
-export function ComponentsSection({ count, addButton, children }: { count: number; addButton: ReactNode; children: ReactNode }) {
-  const tcm = useTranslations('components');
-  return (
-    <div className="space-y-3">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <Label>{tcm('section.title')}</Label>
-          <p className="text-xs text-muted-foreground mt-1">{tcm('section.hint')}</p>
-        </div>
-        {addButton}
-      </div>
-      {count === 0
-        ? <p className="rounded-md border border-dashed px-4 py-3 text-xs text-muted-foreground">{tcm('section.empty')}</p>
-        : <div className="space-y-3">{children}</div>}
-    </div>
-  );
-}
-
-/**
  * A group (one) or repeater (many) field using a component, in the Components
  * section: its name (the JSON key) and Required are editable, the component's
  * fields are shown read-only and folded away until opened.
  */
-export function ComponentFieldCard({ field, duplicate, onName, onRequired, onRemove, removeDisabled, dragHandle }: {
+export function ComponentFieldCard({ field, duplicate, onName, onRequired, onRemove, removeDisabled, dragHandle, number }: {
+  /** Its row number in the Fields list. */
+  number?: number;
   field: { name: string; type: string; required?: boolean; options?: { component?: string; subFields?: ComponentField[] } };
   /** Another field already uses this field's key. */
   duplicate?: boolean;
@@ -490,6 +490,7 @@ export function ComponentFieldCard({ field, duplicate, onName, onRequired, onRem
     <div className="rounded-md border border-emerald-400/50 bg-emerald-500/5 p-4 space-y-2">
       <div className="flex items-start gap-2">
         {dragHandle && <div className="pt-2.5">{dragHandle}</div>}
+        {number !== undefined && <span className="mt-2 w-5 shrink-0 text-right text-sm font-semibold text-foreground select-none">{number}</span>}
         <Button type="button" variant="ghost" size="icon-sm" className="mt-1 shrink-0" onClick={() => setOpen((o) => !o)} title={tcm('card.toggle')}>
           {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </Button>

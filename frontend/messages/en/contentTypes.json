@@ -14,7 +14,8 @@
     "relation": "Relation",
     "repeater": "Repeater",
     "flexible": "Flexible Content",
-    "group": "Group"
+    "group": "Group",
+    "component": "Component"
   },
   "methods": {
     "list": "List",

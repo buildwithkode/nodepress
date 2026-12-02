@@ -11,7 +11,7 @@ Create components under **Content → Components** (admins only). A component's 
 
 ## Four ways to use a component
 
-In the content type editor, click **Add component**, pick one and choose how to use it:
+In the content type editor, click **Add Field** and set the new field's type to **Component**, then pick one and choose how to use it:
 
 | Use | You get | Entry data |
 |---|---|---|
@@ -113,13 +113,11 @@ Renaming a field in the Components editor moves the stored values too, in every 
 
 This includes uses inside flexible layouts: a rename in the Review component above moves `sections[].items[].name` too. Fields you retype or remove keep their stored values. See [Schema changes](/content-modeling/schema-changes/) for how migrations work.
 
-## The Components section
+## Components in the Fields list
 
-The content type editor lists the component fields (group, repeater and inline uses) in their own **Components** section below the ordinary fields. The page editor shows each one as a titled box you can fold away.
+The content type editor lists component fields (group, repeater and inline uses) in the **Fields** list with the other fields, numbered and in schema order. Drag them like any field. The page editor shows each one as a titled box you can fold away, at the same place in the form.
 
-This only affects the display. The schema order and the entry JSON don't change: each component is still a top-level key like `"testimonial": { … }`.
-
-![The content type editor with a flexible field's layouts and the Components section with SEO and Testimonials](../../../assets/screenshots/components-section.png)
+The entry JSON doesn't change: each component is still a top-level key like `"testimonial": { … }`.
 
 Each field needs its own key, so a component can be used twice only under different names. Adding a component a second time suggests a free name (**Testimonial 2** → `testimonial_2`), and the editor won't save while two fields share a key.
 

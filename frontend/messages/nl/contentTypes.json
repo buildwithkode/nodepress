@@ -14,7 +14,8 @@
     "relation": "Relatie",
     "repeater": "Repeater",
     "flexible": "Flexibele content",
-    "group": "Groep"
+    "group": "Groep",
+    "component": "Component"
   },
   "methods": {
     "list": "Lijst",

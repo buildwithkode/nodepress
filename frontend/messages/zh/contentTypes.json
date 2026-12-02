@@ -14,7 +14,8 @@
     "relation": "关联",
     "repeater": "重复器",
     "flexible": "灵活内容",
-    "group": "分组"
+    "group": "分组",
+    "component": "组件"
   },
   "methods": {
     "list": "列表",

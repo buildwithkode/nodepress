@@ -14,7 +14,8 @@
     "relation": "リレーション",
     "repeater": "リピーター",
     "flexible": "フレキシブルコンテンツ",
-    "group": "グループ"
+    "group": "グループ",
+    "component": "コンポーネント"
   },
   "methods": {
     "list": "一覧",

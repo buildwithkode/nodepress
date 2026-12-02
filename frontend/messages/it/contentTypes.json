@@ -14,7 +14,8 @@
     "relation": "Relazione",
     "repeater": "Ripetitore",
     "flexible": "Contenuto flessibile",
-    "group": "Gruppo"
+    "group": "Gruppo",
+    "component": "Componente"
   },
   "methods": {
     "list": "Elenco",
