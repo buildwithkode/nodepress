@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
-import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
+import { useSiteAddress, entryAddress } from '@/lib/site-address';
 import { PageUrlField } from '@/components/PageUrlField';
 import { ArrowLeft, Braces, Copy, Check, PanelRight, Search, ChevronRight, WrapText, Rocket, Globe, Shield, Settings, X, Clock } from 'lucide-react';
 import { SeoPanel, cleanSeo, type EntrySeo } from '@/components/SeoPanel';
@@ -129,13 +129,9 @@ export default function NewEntryPage() {
     return () => sub.unsubscribe();
   }, [firstTextField, watch, setValue]);
 
-  // "Save draft & preview": a live preview needs a saved entry (its id and preview token).
-  const previewAfterSave = useRef(false);
   const onSubmit = async (values: Record<string, any>) => {
     if (!selectedCT) return;
-    const preview = previewAfterSave.current;
-    previewAfterSave.current = false;
-    const saveStatus = preview ? 'draft' : status;
+    const saveStatus = status;
     setSubmitting(true);
     try {
       const { slug, ...rest } = values;
@@ -150,7 +146,7 @@ export default function NewEntryPage() {
         publishAt: saveStatus === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
       });
       toast.success(t('toast.created'));
-      router.push(`/pages/${res.data.id}/edit${preview ? '?live=1' : ''}`);
+      router.push(`/pages/${res.data.id}/edit`);
     } catch (err: any) {
       toast.error(apiErrorMessage(err, tc('somethingWentWrong'), selectedCT?.schema, values));
     } finally {
@@ -274,19 +270,6 @@ export default function NewEntryPage() {
                   </SelectContent>
                 </Select>
 
-                {selectedCT && livePreviewTemplate(site, selectedCT.name) && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-8 text-xs font-medium"
-                    disabled={submitting}
-                    title={t('new.saveAndPreviewHint')}
-                    onClick={() => { previewAfterSave.current = true; void handleSubmit(onSubmit)(); }}
-                  >
-                    {t('new.saveAndPreview')}
-                  </Button>
-                )}
 
                 {/* Top Quick Create / Publish Button */}
                 <Button data-save-shortcut type="submit" form="entry-form" size="sm" className="h-8 text-xs font-medium gap-1.5" disabled={submitting}>

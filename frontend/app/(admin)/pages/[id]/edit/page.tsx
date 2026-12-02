@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
-import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
+import { useSiteAddress, entryAddress } from '@/lib/site-address';
 import { PageUrlField } from '@/components/PageUrlField';
 import {
   ArrowLeft,
@@ -39,8 +39,7 @@ import {
   Clock,
   CalendarOff,
   Package,
-  MonitorPlay,
-} from 'lucide-react';
+  } from 'lucide-react';
 import { useLeaveGuard } from '@/lib/useLeaveGuard';
 import { useEntryPresence } from '@/lib/useEntryPresence';
 import { setPresenceDetail } from '@/lib/presence-detail';
@@ -64,7 +63,6 @@ import { cn, ctLabel, formatSlugInput, cleanSlug } from '@/lib/utils';
 import DynamicFormField from '../../DynamicFormField';
 import { SchemaFormFields } from '../../SchemaFormFields';
 import { AiDraftButton } from '@/components/AiAssist';
-import { LivePreviewPane, focusEntryField } from '@/components/LivePreviewPane';
 import {
   Select,
   SelectContent,
@@ -157,7 +155,7 @@ export default function EditEntryPage() {
   // Multilingual translations and live reference state
   const [translations, setTranslations] = useState<TranslationItem[]>([]);
   const [creatingTranslation, setCreatingTranslation] = useState(false);
-  const [sidePanel, setSidePanel] = useState<'none' | 'reference' | 'json' | 'live'>('none');
+  const [sidePanel, setSidePanel] = useState<'none' | 'reference' | 'json'>('none');
   // Phones start with the side pane closed: the form comes first.
   // The JSON preview follows the choice shared by every editor (lib/json-preview.ts): closed until opened.
   const [jsonRemembered, setJsonRemembered] = useJsonPreviewOpen();
@@ -179,20 +177,8 @@ export default function EditEntryPage() {
       : null);
   }, [entry?.slug, entry?.locale, contentType?.name, contentType?.displayName]);
   useEffect(() => () => setPresenceDetail(null), []);
-  const tp = useTranslations('preview');
-  // Page address and Live Preview are built on the website address from the SEO page.
+  // Page addresses are built on the website address from the SEO page.
   const site = useSiteAddress();
-  const pageAddress = site && contentType && entry ? entryAddress(site, contentType, entry.slug, entry.locale ?? '', entry.seo?.path) : null; // saved values: the preview shows the saved page
-  const liveTemplate = contentType ? livePreviewTemplate(site, contentType.name, pageAddress) : null;
-  const openLiveOnLoad = useRef(false);
-  // Arriving from "Save draft & preview" on the new-page screen: open Live Preview once it's known.
-  useEffect(() => {
-    if (liveTemplate && openLiveOnLoad.current) {
-      openLiveOnLoad.current = false;
-      setSidePanel('live');
-    }
-  }, [liveTemplate]);
-  const focusField = useCallback((field: string) => { focusEntryField(containerRef.current, field); }, []);
   const [baseLocale, setBaseLocale] = useState('en');
   const [baseEntry, setBaseEntry] = useState<Entry | null>(null);
   const [loadingBase, setLoadingBase] = useState(false);
@@ -292,7 +278,6 @@ export default function EditEntryPage() {
         const ctRes = await api.get(`/content-types/${e.contentTypeId}`);
         setContentType(ctRes.data);
         // Arriving from "Save draft & preview" on the new-entry page.
-        if (new URLSearchParams(window.location.search).get('live') === '1') openLiveOnLoad.current = true;
         reset({ slug: e.slug, ...e.data });
         const loadedPublishAt = toLocalDatetimeString(e.publishAt);
         markSaved({
@@ -764,33 +749,6 @@ export default function EditEntryPage() {
                   <Languages className="h-3.5 w-3.5" />
                   {t('reference.toggle')}
                 </Button>
-                {!liveTemplate && site && (
-                  <span title={tp('needsWebsiteUrl')} data-testid="live-preview-unavailable">
-                    <Button type="button" variant="ghost" size="sm" disabled className="h-7 px-2.5 text-xs gap-1.5 font-medium text-muted-foreground">
-                      <MonitorPlay className="h-3.5 w-3.5" />
-                      {tp('toggle')}
-                    </Button>
-                  </span>
-                )}
-                {liveTemplate && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className={cn(
-                      "h-7 px-2.5 text-xs gap-1.5 transition-all font-medium",
-                      sidePanel === 'live'
-                        ? "bg-background text-emerald-500 shadow-xs border border-border/60"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                    onClick={() => setSidePanel((p) => (p === 'live' ? 'none' : 'live'))}
-                    title={tp('toggleTitle')}
-                    aria-pressed={sidePanel === 'live'}
-                  >
-                    <MonitorPlay className="h-3.5 w-3.5" />
-                    {tp('toggle')}
-                  </Button>
-                )}
               </div>
             </div>
           </div>
@@ -1080,24 +1038,6 @@ export default function EditEntryPage() {
 
           {/* Right pane: Translation Workspace or JSON Preview */}
           {sidePanel !== 'none' && (() => {
-            if (sidePanel === 'live' && contentType && liveTemplate) {
-              const { slug: liveSlug, ...liveData } = watchedValues;
-              return (
-                <div style={paneWidth(100 - leftPct)} className={SIDE_PANE}>
-                  <LivePreviewPane
-                    template={liveTemplate}
-                    contentType={contentType.name}
-                    entryId={entry?.id}
-                    slug={entry?.slug ?? ''}
-                    liveSlug={cleanSlug(liveSlug || '')}
-                    locale={locale}
-                    data={liveData}
-                    onFocusField={focusField}
-                    onClose={() => setSidePanel('none')}
-                  />
-                </div>
-              );
-            }
             if (sidePanel === 'reference') {
               return (
                 <div style={paneWidth(100 - leftPct)} className={`${SIDE_PANE} bg-muted/10`}>
