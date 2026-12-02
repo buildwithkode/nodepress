@@ -412,7 +412,7 @@ export default function FormBuilder({
                   </p>
                 )}
                 {actions.map((action, ai) => (
-                  <div key={ai} className="rounded-md border bg-muted/30 p-4 space-y-3">
+                  <div key={ai} className="rounded-md border bg-sidebar p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className={`text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded ${
                         action.type === 'email' ? 'bg-blue-500/10 text-blue-400' : 'bg-purple-500/10 text-purple-400'

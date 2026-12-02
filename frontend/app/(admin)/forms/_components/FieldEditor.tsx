@@ -75,7 +75,7 @@ export default function FieldEditor({ field, depth, canRemove, onChange, onRemov
   const typeOptions = canNest ? FIELD_TYPES : FIELD_TYPES.filter((ft) => !NESTED_TYPES.includes(ft.value));
 
   return (
-    <div ref={innerRef} className="rounded-md border bg-muted/30 p-4 space-y-3">
+    <div ref={innerRef} className="rounded-md border bg-sidebar p-4 space-y-3">
       <div className="flex items-start gap-2">
         {/* Label + Field Key */}
         <div className="flex-1 space-y-2">
