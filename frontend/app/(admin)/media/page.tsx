@@ -748,7 +748,6 @@ export default function MediaPage() {
                       </span>
                     )}
                   </div>
-                  {picked && <span className="pointer-events-none absolute inset-0 bg-red-500/10" />}
                   {file.webpUrl && (
                     <span className="pointer-events-none absolute bottom-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
                       WebP
