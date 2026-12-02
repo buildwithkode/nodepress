@@ -41,6 +41,19 @@ function DialogOverlay({
 const POPUP_MOTION =
   "transition-[opacity,transform] duration-200 ease-out data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[ending-style]:ease-in motion-reduce:transition-none"
 
+/** window.innerWidth (scrollbar space included), kept current on resize; only while `active`. */
+function useWindowWidth(active: boolean) {
+  const [width, setWidth] = React.useState<number | null>(null)
+  React.useEffect(() => {
+    if (!active) return
+    const update = () => setWidth(window.innerWidth)
+    update()
+    window.addEventListener("resize", update)
+    return () => window.removeEventListener("resize", update)
+  }, [active])
+  return active ? width : null
+}
+
 function DialogContent({
   className,
   children,
@@ -55,6 +68,7 @@ function DialogContent({
    */
   scrollBody?: boolean
 }) {
+  const windowWidth = useWindowWidth(scrollBody)
   const popup = (
       <DialogPrimitive.Popup
         data-slot="dialog-content"
@@ -90,9 +104,13 @@ function DialogContent({
     <DialogPortal>
       <DialogOverlay />
       {scrollBody ? (
+        // The window's full width, not inset-0 or 100vw: while a dialog is open Base UI keeps the
+        // page's scrollbar space reserved (scrollbar-gutter: stable), and both stop short of it,
+        // leaving an empty strip right of this layer's scrollbar. innerWidth includes it.
         <DialogPrimitive.Viewport
           data-slot="dialog-viewport"
-          className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain px-4 py-6 sm:py-10"
+          className="fixed inset-y-0 left-0 z-50 flex w-screen justify-center overflow-y-auto overscroll-contain px-4 py-6 sm:py-10"
+          style={windowWidth ? { width: windowWidth } : undefined}
         >
           {popup}
         </DialogPrimitive.Viewport>
