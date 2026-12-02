@@ -732,7 +732,7 @@ export default function MediaPage() {
                     if (canEdit) togglePick(index, e.shiftKey); else openFile(file);
                   }}
                   className={cn('group relative cursor-pointer select-none rounded-lg border overflow-hidden bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    picked ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-primary/40')}>
+                    picked ? 'border-red-500' : 'border-border hover:border-primary/40')}>
                   <div className="relative aspect-square">
                   <div className="h-full bg-muted/40" title={file.originalName || file.filename}>
                     {isImage(file.filename) ? (
@@ -748,7 +748,7 @@ export default function MediaPage() {
                       </span>
                     )}
                   </div>
-                  {picked && <span className="pointer-events-none absolute inset-0 bg-primary/15" />}
+                  {picked && <span className="pointer-events-none absolute inset-0 bg-red-500/10" />}
                   {file.webpUrl && (
                     <span className="pointer-events-none absolute bottom-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
                       WebP
