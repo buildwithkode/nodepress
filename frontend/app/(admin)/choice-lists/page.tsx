@@ -334,7 +334,7 @@ export default function ChoiceListsPage() {
 
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
-        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent scrollBody className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{draft?.id ? t('editor.editTitle') : t('editor.newTitle')}</DialogTitle>
             <DialogDescription>{t('editor.hint')}</DialogDescription>

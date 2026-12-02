@@ -37,21 +37,32 @@ function DialogOverlay({
   )
 }
 
+/** Zoom + fade in and out (Tailwind v3 here, so Base UI's starting/ending style attributes, not tw-animate). */
+const POPUP_MOTION =
+  "transition-[opacity,transform] duration-200 ease-out data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[ending-style]:ease-in motion-reduce:transition-none"
+
 function DialogContent({
   className,
   children,
   showCloseButton = true,
+  scrollBody = false,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  /**
+   * For long forms: the popup keeps its full height and the layer behind it scrolls (scrollbar at
+   * the window's edge), instead of the popup scrolling inside its own box. Clicking beside it closes it.
+   */
+  scrollBody?: boolean
 }) {
-  return (
-    <DialogPortal>
-      <DialogOverlay />
+  const popup = (
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-background p-6 shadow-lg outline-none sm:max-w-lg transition-[opacity,transform] duration-200 ease-out data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[ending-style]:ease-in motion-reduce:transition-none",
+          scrollBody
+            ? "relative z-50 my-auto grid w-full max-w-[calc(100%-2rem)] gap-4 rounded-lg border bg-background p-6 shadow-lg outline-none sm:max-w-lg"
+            : "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-background p-6 shadow-lg outline-none sm:max-w-lg",
+          POPUP_MOTION,
           className
         )}
         {...props}
@@ -74,6 +85,20 @@ function DialogContent({
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
+  )
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      {scrollBody ? (
+        <DialogPrimitive.Viewport
+          data-slot="dialog-viewport"
+          className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain px-4 py-6 sm:py-10"
+        >
+          {popup}
+        </DialogPrimitive.Viewport>
+      ) : (
+        popup
+      )}
     </DialogPortal>
   )
 }
