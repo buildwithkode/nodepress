@@ -45,7 +45,19 @@
     "searchPlaceholder": "Bestanden zoeken…",
     "noMatches": "Geen bestanden gevonden voor \"{query}\"",
     "fileCountOf": "{count} van {total} bestanden",
-    "loadMore": "Nog {count} laden"
+    "loadMore": "Nog {count} laden",
+    "title": "Mediabibliotheek",
+    "total": "{count, plural, one {# bestand} other {# bestanden}}",
+    "gridView": "Rasterweergave",
+    "listView": "Lijstweergave",
+    "actions": "Bestandsacties",
+    "columns": {
+      "name": "Naam",
+      "size": "Grootte",
+      "dimensions": "Afmetingen",
+      "folder": "Map",
+      "added": "Toegevoegd"
+    }
   },
   "renameDialog": {
     "title": "Map hernoemen",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {Nog # pagina} other {Nog # pagina's}} die je niet kunt openen.",
     "warn": "{count, plural, one {Gebruikt op # pagina} other {Gebruikt op # pagina's}} — daar ontbreekt het bestand dan.",
     "warnLogo": "Het is ook het merklogo."
+  },
+  "newFolderDialog": {
+    "title": "Nieuwe map",
+    "description": "Een map maken in {name}.",
+    "create": "Map maken"
   }
 }

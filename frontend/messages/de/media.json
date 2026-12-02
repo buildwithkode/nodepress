@@ -45,7 +45,19 @@
     "searchPlaceholder": "Dateien suchen…",
     "noMatches": "Keine Dateien zu „{query}“",
     "fileCountOf": "{count} von {total} Dateien",
-    "loadMore": "{count} weitere laden"
+    "loadMore": "{count} weitere laden",
+    "title": "Mediathek",
+    "total": "{count, plural, one {# Datei} other {# Dateien}}",
+    "gridView": "Rasteransicht",
+    "listView": "Listenansicht",
+    "actions": "Dateiaktionen",
+    "columns": {
+      "name": "Name",
+      "size": "Größe",
+      "dimensions": "Abmessungen",
+      "folder": "Ordner",
+      "added": "Hinzugefügt"
+    }
   },
   "renameDialog": {
     "title": "Ordner umbenennen",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {# weitere Seite} other {# weitere Seiten}}, die Sie nicht öffnen können.",
     "warn": "{count, plural, one {Auf # Seite verwendet} other {Auf # Seiten verwendet}} — dort fehlt die Datei dann.",
     "warnLogo": "Sie ist auch das Markenlogo."
+  },
+  "newFolderDialog": {
+    "title": "Neuer Ordner",
+    "description": "Einen Ordner in {name} erstellen.",
+    "create": "Ordner erstellen"
   }
 }

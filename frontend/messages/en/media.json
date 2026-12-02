@@ -45,7 +45,19 @@
     "searchPlaceholder": "Search files…",
     "noMatches": "No files match \"{query}\"",
     "fileCountOf": "Showing {count} of {total} files",
-    "loadMore": "Load {count} more"
+    "loadMore": "Load {count} more",
+    "title": "Media Library",
+    "total": "{count, plural, one {# file} other {# files}}",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "actions": "File actions",
+    "columns": {
+      "name": "Name",
+      "size": "Size",
+      "dimensions": "Dimensions",
+      "folder": "Folder",
+      "added": "Added"
+    }
   },
   "renameDialog": {
     "title": "Rename Folder",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {# more page} other {# more pages}} you can't open.",
     "warn": "{count, plural, one {Used on # page} other {Used on # pages}} — they will show a broken file.",
     "warnLogo": "It is also the brand logo."
+  },
+  "newFolderDialog": {
+    "title": "New Folder",
+    "description": "Create a folder in {name}.",
+    "create": "Create Folder"
   }
 }

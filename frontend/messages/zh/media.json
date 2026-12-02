@@ -45,7 +45,19 @@
     "searchPlaceholder": "搜索文件…",
     "noMatches": "没有与“{query}”匹配的文件",
     "fileCountOf": "显示 {total} 个文件中的 {count} 个",
-    "loadMore": "再加载 {count} 个"
+    "loadMore": "再加载 {count} 个",
+    "title": "媒体库",
+    "total": "{count, plural, other {# 个文件}}",
+    "gridView": "网格视图",
+    "listView": "列表视图",
+    "actions": "文件操作",
+    "columns": {
+      "name": "名称",
+      "size": "大小",
+      "dimensions": "尺寸",
+      "folder": "文件夹",
+      "added": "添加时间"
+    }
   },
   "renameDialog": {
     "title": "重命名文件夹",
@@ -116,5 +128,10 @@
     "hidden": "另有 {count} 个页面你无权打开。",
     "warn": "{count} 个页面使用了此文件——删除后这些页面会显示损坏的文件。",
     "warnLogo": "它也是品牌标志。"
+  },
+  "newFolderDialog": {
+    "title": "新建文件夹",
+    "description": "在 {name} 中新建文件夹。",
+    "create": "创建文件夹"
   }
 }

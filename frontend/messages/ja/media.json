@@ -45,7 +45,19 @@
     "searchPlaceholder": "ファイルを検索…",
     "noMatches": "「{query}」に一致するファイルはありません",
     "fileCountOf": "{total} 件中 {count} 件を表示",
-    "loadMore": "さらに {count} 件読み込む"
+    "loadMore": "さらに {count} 件読み込む",
+    "title": "メディアライブラリ",
+    "total": "{count, plural, other {# 件のファイル}}",
+    "gridView": "グリッド表示",
+    "listView": "リスト表示",
+    "actions": "ファイルの操作",
+    "columns": {
+      "name": "名前",
+      "size": "サイズ",
+      "dimensions": "寸法",
+      "folder": "フォルダ",
+      "added": "追加日"
+    }
   },
   "renameDialog": {
     "title": "フォルダー名の変更",
@@ -116,5 +128,10 @@
     "hidden": "ほかに開けないページが {count} 件あります。",
     "warn": "{count} ページで使われています。削除するとファイルが表示されなくなります。",
     "warnLogo": "ブランドロゴとしても使われています。"
+  },
+  "newFolderDialog": {
+    "title": "新しいフォルダ",
+    "description": "{name} にフォルダを作成します。",
+    "create": "フォルダを作成"
   }
 }

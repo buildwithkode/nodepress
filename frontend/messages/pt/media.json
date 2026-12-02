@@ -45,7 +45,19 @@
     "searchPlaceholder": "Pesquisar arquivos…",
     "noMatches": "Nenhum arquivo corresponde a \"{query}\"",
     "fileCountOf": "Mostrando {count} de {total} arquivos",
-    "loadMore": "Carregar mais {count}"
+    "loadMore": "Carregar mais {count}",
+    "title": "Biblioteca de mídia",
+    "total": "{count, plural, one {# arquivo} other {# arquivos}}",
+    "gridView": "Visualização em grade",
+    "listView": "Visualização em lista",
+    "actions": "Ações do arquivo",
+    "columns": {
+      "name": "Nome",
+      "size": "Tamanho",
+      "dimensions": "Dimensões",
+      "folder": "Pasta",
+      "added": "Adicionado"
+    }
   },
   "renameDialog": {
     "title": "Renomear pasta",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {Mais # página} other {Mais # páginas}} que você não pode abrir.",
     "warn": "{count, plural, one {Usado em # página} other {Usado em # páginas}} — elas mostrarão um arquivo quebrado.",
     "warnLogo": "Também é o logotipo da marca."
+  },
+  "newFolderDialog": {
+    "title": "Nova pasta",
+    "description": "Criar uma pasta em {name}.",
+    "create": "Criar pasta"
   }
 }

@@ -10,12 +10,14 @@ import {
   Loader2,
   Folder,
   FolderPlus,
-  FolderOpen,
   ChevronRight,
   Pencil,
   FolderInput,
   Crosshair,
   Link2,
+  List,
+  LayoutGrid,
+  MoreHorizontal,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -29,8 +31,15 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import {
   Dialog,
   DialogContent,
@@ -86,6 +95,10 @@ interface MediaFolder {
 const PAGE_SIZE = 100;
 const MAX_RELOAD = 1000;
 
+const VIEW_KEY = 'np_media_view';
+/** Square cards, as many per row as fit. */
+const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 sm:gap-4';
+
 const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
 const isImage = (filename: string) => IMAGE_EXTS.includes(filename.split('.').pop()?.toLowerCase() ?? '');
 const formatSize = (bytes: number) => {
@@ -123,6 +136,17 @@ export default function MediaPage() {
   const [movingFile, setMovingFile] = useState<MediaFile | null>(null);
   const [focalFile, setFocalFile] = useState<MediaFile | null>(null);
   const [usageFile, setUsageFile] = useState<MediaFile | null>(null);
+  const [deletingFile, setDeletingFile] = useState<MediaFile | null>(null);
+  const [deletingFolder, setDeletingFolder] = useState<MediaFolder | null>(null);
+  // Grid or list, remembered in this browser.
+  const [view, setView] = useState<'grid' | 'list'>('grid');
+  useEffect(() => {
+    try { if (localStorage.getItem(VIEW_KEY) === 'list') setView('list'); } catch { /* storage blocked */ }
+  }, []);
+  const changeView = (next: 'grid' | 'list') => {
+    setView(next);
+    try { localStorage.setItem(VIEW_KEY, next); } catch { /* storage blocked */ }
+  };
   // Search by file name or type, within the open folder ("All Files" = everywhere)
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -342,348 +366,371 @@ export default function MediaPage() {
     dropped.forEach(uploadFile);
   };
 
-  const rootFolders = folders.filter((f) => f.parentId === null);
+  const currentFolder = typeof activeFolderId === 'number' ? folders.find((f) => f.id === activeFolderId) ?? null : null;
+  // Children of the open folder ("All Files" shows the top-level folders).
+  const childFolders = activeFolderId === undefined
+    ? folders.filter((f) => f.parentId === null)
+    : typeof activeFolderId === 'number' ? folders.filter((f) => f.parentId === activeFolderId) : [];
+  // All Files › parent › … › open folder
+  const crumbs: { id: number | null | undefined; label: string }[] = [{ id: undefined, label: t('folders.allFiles') }];
+  if (activeFolderId === null) crumbs.push({ id: null, label: t('folders.unfiled') });
+  if (currentFolder) {
+    const chain: MediaFolder[] = [];
+    for (let f: MediaFolder | undefined = currentFolder; f && chain.length < 20; f = folders.find((x) => x.id === f!.parentId)) chain.unshift(f);
+    chain.forEach((f) => crumbs.push({ id: f.id, label: f.name }));
+  }
 
-  const activeFolderLabel =
-    activeFolderId === undefined  ? t('folders.allFiles') :
-    activeFolderId === null       ? t('folders.unfiled') :
-    folders.find((f) => f.id === activeFolderId)?.name ?? t('folders.folder');
+  const fileMenu = (file: MediaFile, className?: string) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="icon-xs" className={cn('h-7 w-7', className)}
+          aria-label={t('library.actions')} title={t('library.actions')} data-testid="media-file-menu">
+          <MoreHorizontal className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem className="gap-2 text-sm" onSelect={() => handleCopyUrl(file.url)}>
+          <Copy className="h-4 w-4 text-muted-foreground" /> {t('library.copyUrl')}
+        </DropdownMenuItem>
+        {file.webpUrl && (
+          <DropdownMenuItem className="gap-2 text-sm" onSelect={() => handleCopyUrl(file.webpUrl!)}>
+            <Copy className="h-4 w-4 text-blue-500" /> {t('library.copyWebpUrl')}
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem className="gap-2 text-sm" onSelect={() => setUsageFile(file)} data-testid="media-usage-button">
+          <Link2 className="h-4 w-4 text-muted-foreground" /> {t('usage.button')}
+        </DropdownMenuItem>
+        {canEdit && isImage(file.filename) && (
+          <DropdownMenuItem className="gap-2 text-sm" onSelect={() => setFocalFile(file)}>
+            <Crosshair className={cn('h-4 w-4', file.focalX != null ? 'text-indigo-400' : 'text-muted-foreground')} />
+            {file.focalX != null ? t('library.focalPointAt', { x: file.focalX, y: file.focalY ?? 0 }) : t('library.setFocalPoint')}
+          </DropdownMenuItem>
+        )}
+        {canEdit && (
+          <DropdownMenuItem className="gap-2 text-sm" onSelect={() => {
+            setMovingFile(file);
+            setTargetFolderId(file.folderId ? String(file.folderId) : 'unfiled');
+          }}>
+            <FolderInput className="h-4 w-4 text-muted-foreground" /> {t('library.moveToFolder')}
+          </DropdownMenuItem>
+        )}
+        {canEdit && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="gap-2 text-sm text-destructive focus:text-destructive" onSelect={() => setDeletingFile(file)}>
+              <Trash2 className="h-4 w-4" /> {tc('delete')}
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 
   return (
-    <div className="flex flex-col gap-6 md:flex-row h-full">
-      {/* ── Folder Sidebar ──────────────────────────────────────────────────── */}
-      <aside className="w-full md:w-48 shrink-0 space-y-0.5">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-2">{t('folders.title')}</p>
+    <div className="space-y-5">
+      {/* ── Header ───────────────────────────────────────────────────────────── */}
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-semibold tracking-tight">{t('library.title')}</h2>
+          <p className="mt-1 text-sm text-muted-foreground" data-testid="media-total">{t('library.total', { count: total })}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button variant="outline" size="icon" onClick={() => fetchFiles(activeFolderId)}
+            title={tc('refresh')} aria-label={tc('refresh')}>
+            <RefreshCw className="h-4 w-4" />
+          </Button>
+          {canEdit && (
+            <Button variant="outline" onClick={() => { setNewFolderName(''); setShowNewFolder(true); }} data-testid="media-new-folder"
+              title={t('folders.new')} aria-label={t('folders.new')}>
+              <FolderPlus className="h-4 w-4 sm:mr-1.5" />
+              <span className="hidden sm:inline">{t('folders.new')}</span>
+            </Button>
+          )}
+          <Button variant="outline" size="icon" onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
+            title={view === 'grid' ? t('library.listView') : t('library.gridView')}
+            aria-label={view === 'grid' ? t('library.listView') : t('library.gridView')}
+            data-testid="media-view-toggle">
+            {view === 'grid' ? <List className="h-4 w-4" /> : <LayoutGrid className="h-4 w-4" />}
+          </Button>
+        </div>
+      </div>
 
-        {/* All files */}
-        <button
-          onClick={() => setActiveFolderId(undefined)}
+      {/* ── Upload Zone ──────────────────────────────────────────────────────── */}
+      {canEdit && (
+        <div
+          onClick={() => !uploading && fileInputRef.current?.click()}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={handleDrop}
           className={cn(
-            'w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors text-left',
-            activeFolderId === undefined
-              ? 'bg-accent text-accent-foreground font-medium'
-              : 'hover:bg-muted text-muted-foreground hover:text-foreground',
+            'border-2 border-dashed rounded-lg flex flex-col items-center justify-center py-10 px-6 cursor-pointer transition-colors select-none text-center',
+            dragOver        ? 'border-blue-500 bg-blue-500/10' :
+            uploading       ? 'border-border bg-muted/30 cursor-not-allowed opacity-60' :
+                              'border-border bg-card hover:border-blue-500/50 hover:bg-blue-500/5',
           )}
         >
-          <Folder className="h-3.5 w-3.5 shrink-0" />
-          {t('folders.allFiles')}
-        </button>
+          <input ref={fileInputRef} type="file" multiple accept="image/*,.svg,.pdf,.mp4"
+            className="hidden" onChange={handleFileChange} disabled={uploading} />
+          {uploading
+            ? <Loader2 className="h-7 w-7 text-blue-400 animate-spin mb-2" />
+            : <Upload className="h-7 w-7 text-muted-foreground mb-2" />
+          }
+          <p className="text-sm font-medium">{uploading ? t('upload.uploading') : t('upload.prompt')}</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{t('upload.limits', { formats: 'JPG, PNG, GIF, WebP, SVG, PDF, MP4', size: `${uploadMb} MB` })}</p>
+        </div>
+      )}
 
-        {/* Unfiled */}
-        <button
-          onClick={() => setActiveFolderId(null)}
-          className={cn(
-            'w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors text-left',
-            activeFolderId === null
-              ? 'bg-accent text-accent-foreground font-medium'
-              : 'hover:bg-muted text-muted-foreground hover:text-foreground',
+      {/* ── Path + search ────────────────────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <nav className="flex min-w-0 flex-wrap items-center gap-1 text-sm" aria-label={t('folders.title')} data-testid="media-breadcrumb">
+          {crumbs.map((crumb, i) => {
+            const last = i === crumbs.length - 1;
+            return (
+              <span key={String(crumb.id)} className="flex min-w-0 items-center gap-1">
+                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
+                {last ? (
+                  <span className="truncate font-medium text-foreground">{crumb.label}</span>
+                ) : (
+                  <button type="button" onClick={() => setActiveFolderId(crumb.id)}
+                    className="truncate text-muted-foreground transition-colors hover:text-foreground">
+                    {crumb.label}
+                  </button>
+                )}
+              </span>
+            );
+          })}
+          {canEdit && currentFolder && (
+            <span className="ml-1 flex items-center gap-0.5">
+              <Button variant="ghost" size="icon-xs" title={t('folders.rename')} aria-label={t('folders.rename')}
+                onClick={() => { setEditingFolder(currentFolder); setEditFolderName(currentFolder.name); }}>
+                <Pencil className="h-3 w-3" />
+              </Button>
+              <Button variant="ghost" size="icon-xs" title={t('folders.delete')} aria-label={t('folders.delete')}
+                className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                onClick={() => setDeletingFolder(currentFolder)}>
+                <Trash2 className="h-3 w-3" />
+              </Button>
+            </span>
           )}
-        >
-          <Folder className="h-3.5 w-3.5 shrink-0 opacity-40" />
-          {t('folders.unfiled')}
-        </button>
+        </nav>
+        <div className="w-full sm:w-80">
+          <SearchInput
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') setSearch(''); }}
+            placeholder={t('library.searchPlaceholder')}
+            aria-label={t('library.searchPlaceholder')}
+            data-testid="media-search"
+          />
+        </div>
+      </div>
 
-        {rootFolders.length > 0 && <div className="my-1 border-t border-border" />}
-
-        {rootFolders.map((folder) => (
-          <div key={folder.id} className="group flex items-center gap-1">
-            <button
-              onClick={() => setActiveFolderId(folder.id)}
-              className={cn(
-                'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors text-left min-w-0',
-                activeFolderId === folder.id
-                  ? 'bg-accent text-accent-foreground font-medium'
-                  : 'hover:bg-muted text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {activeFolderId === folder.id
-                ? <FolderOpen className="h-3.5 w-3.5 shrink-0" />
-                : <Folder className="h-3.5 w-3.5 shrink-0" />
-              }
+      {/* ── Folders ──────────────────────────────────────────────────────────── */}
+      {(childFolders.length > 0 || activeFolderId === undefined) && (
+        <div className="flex flex-wrap gap-2" data-testid="media-folders">
+          {activeFolderId === undefined && (
+            <button type="button" onClick={() => setActiveFolderId(null)}
+              className="flex items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
+              <Folder className="h-4 w-4 opacity-50" />
+              {t('folders.unfiled')}
+            </button>
+          )}
+          {childFolders.map((folder) => (
+            <button key={folder.id} type="button" onClick={() => setActiveFolderId(folder.id)}
+              className="flex max-w-[16rem] items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm transition-colors hover:border-primary/50">
+              <Folder className="h-4 w-4 shrink-0 text-amber-500" />
               <span className="truncate">{folder.name}</span>
             </button>
-
-            {canEdit && (
-              <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                {/* Rename Folder Button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingFolder(folder);
-                    setEditFolderName(folder.name);
-                  }}
-                  title={t('folders.rename')}
-                  className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-all"
-                >
-                  <Pencil className="h-3 w-3" />
-                </button>
-
-                {/* Delete Folder Button */}
-                <AlertDialog>
-                  <AlertDialogTrigger render={
-                    <button className="p-1 rounded hover:bg-destructive/10 hover:text-destructive transition-all" title={t('folders.delete')} />
-                  }>
-                    <Trash2 className="h-3 w-3" />
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>{t('folders.deleteConfirmTitle', { name: folder.name })}</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        {t('folders.deleteConfirmDescription')}
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>{tc('cancel')}</AlertDialogCancel>
-                      <AlertDialogAction variant="destructive" onClick={() => handleDeleteFolder(folder.id)}>
-                        {tc('delete')}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            )}
-          </div>
-        ))}
-
-        {/* New folder form */}
-        {canEdit && (
-          <div className="pt-2">
-            {showNewFolder ? (
-              <form onSubmit={handleCreateFolder} className="flex gap-1">
-                <Input
-                  autoFocus
-                  value={newFolderName}
-                  onChange={(e) => setNewFolderName(e.target.value)}
-                  placeholder={t('folders.namePlaceholder')}
-                  className="h-7 text-xs"
-                  onKeyDown={(e) => e.key === 'Escape' && setShowNewFolder(false)}
-                />
-                <Button type="submit" size="sm" className="h-7 px-2 text-xs" disabled={creatingFolder}>
-                  {creatingFolder ? <Loader2 className="h-3 w-3 animate-spin" /> : <ChevronRight className="h-3 w-3" />}
-                </Button>
-              </form>
-            ) : (
-              <button
-                onClick={() => setShowNewFolder(true)}
-                className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              >
-                <FolderPlus className="h-3.5 w-3.5" />
-                {t('folders.new')}
-              </button>
-            )}
-          </div>
-        )}
-      </aside>
-
-      {/* ── Main Content ─────────────────────────────────────────────────────── */}
-      <div className="flex-1 min-w-0">
-        {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <h2 className="text-sm font-semibold text-foreground">{activeFolderLabel}</h2>
-          <div className="flex items-center gap-2">
-            <div className="w-44 sm:w-64">
-              <SearchInput
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Escape') setSearch(''); }}
-                placeholder={t('library.searchPlaceholder')}
-                aria-label={t('library.searchPlaceholder')}
-                data-testid="media-search"
-              />
-            </div>
-            <Button variant="outline" size="sm" onClick={() => fetchFiles(activeFolderId)}>
-              <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
-              {tc('refresh')}
-            </Button>
-          </div>
+          ))}
         </div>
+      )}
 
-        {/* Upload Zone */}
-        {canEdit && (
-          <div
-            onClick={() => !uploading && fileInputRef.current?.click()}
-            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={handleDrop}
-            className={cn(
-              'mb-6 border-2 border-dashed rounded-lg flex flex-col items-center justify-center py-10 px-6 cursor-pointer transition-colors select-none',
-              dragOver        ? 'border-blue-500 bg-blue-500/10' :
-              uploading       ? 'border-border bg-muted/30 cursor-not-allowed opacity-60' :
-                                'border-border bg-card hover:border-blue-500/50 hover:bg-blue-500/5',
-            )}
-          >
-            <input ref={fileInputRef} type="file" multiple accept="image/*,.svg,.pdf,.mp4"
-              className="hidden" onChange={handleFileChange} disabled={uploading} />
-            {uploading
-              ? <Loader2 className="h-8 w-8 text-blue-400 animate-spin mb-2" />
-              : <Upload className="h-8 w-8 text-muted-foreground mb-2" />
-            }
-            <p className="text-sm font-medium">{uploading ? t('upload.uploading') : t('upload.prompt')}</p>
-            <p className="text-xs text-muted-foreground mt-0.5">{t('upload.limits', { formats: 'JPG, PNG, GIF, WebP, SVG, PDF, MP4', size: `${uploadMb} MB` })}</p>
-          </div>
-        )}
-
-        {/* Grid */}
-        {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="rounded-lg border border-border overflow-hidden">
-                <Skeleton className="h-32 w-full rounded-none" />
-                <div className="p-2 space-y-1.5"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-3 w-1/2" /></div>
-              </div>
-            ))}
-          </div>
-        ) : files.length === 0 ? (
-          <div className="text-center py-16 text-muted-foreground">
-            <Upload className="h-10 w-10 mx-auto mb-3" />
-            <p className="text-sm">{query ? t('library.noMatches', { query }) : t('library.empty')}</p>
-          </div>
-        ) : (
-          <>
-            <p className="text-xs text-muted-foreground mb-4">{total > files.length
-              ? t('library.fileCountOf', { count: files.length, total })
-              : t('library.fileCount', { count: files.length })}</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+      {/* ── Files ────────────────────────────────────────────────────────────── */}
+      {loading ? (
+        <div className={GRID}>
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div key={i} className="rounded-lg border border-border overflow-hidden bg-card">
+              <Skeleton className="aspect-square w-full rounded-none" />
+              <div className="p-2.5 space-y-1.5"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-3 w-1/3" /></div>
+            </div>
+          ))}
+        </div>
+      ) : files.length === 0 ? (
+        <div className="text-center py-16 text-muted-foreground">
+          <Upload className="h-10 w-10 mx-auto mb-3" />
+          <p className="text-sm">{query ? t('library.noMatches', { query }) : t('library.empty')}</p>
+        </div>
+      ) : (
+        <>
+          {view === 'grid' ? (
+            <div className={GRID} data-testid="media-grid">
               {files.map((file) => (
-                <div key={file.filename}
-                  className="rounded-lg border border-border overflow-hidden bg-card hover:bg-muted/30 transition-colors">
-                  {/* Thumbnail */}
-                  {isImage(file.filename) ? (
-                    <a href={file.url} target="_blank" rel="noopener noreferrer" className="relative block">
-                      {/* A small square variant (cropped around the focal point) instead of the full original. */}
+                <div key={file.filename} data-testid="media-card"
+                  className="group relative rounded-lg border border-border overflow-hidden bg-card transition-colors hover:border-primary/40">
+                  <a href={file.url} target="_blank" rel="noopener noreferrer" className="block aspect-square bg-muted/40"
+                    title={file.originalName || file.filename}>
+                    {isImage(file.filename) ? (
+                      // A small square variant (cropped around the focal point) instead of the full original.
                       <img
-                        src={transformUrl(file.filename, { w: 256, h: 256, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
+                        src={transformUrl(file.filename, { w: 320, h: 320, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
                         alt={file.originalName || file.filename}
                         loading="lazy"
-                        className="w-full h-32 object-cover block" />
-                      {file.webpUrl && (
-                        <span className="absolute top-1.5 right-1.5 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
-                          WebP
-                        </span>
-                      )}
-                    </a>
-                  ) : (
-                    <div className="h-32 flex items-center justify-center bg-muted/50">
-                      <File className="h-10 w-10 text-muted-foreground" />
-                    </div>
+                        className="h-full w-full object-cover block" />
+                    ) : (
+                      <span className="flex h-full items-center justify-center">
+                        <File className="h-10 w-10 text-muted-foreground" />
+                      </span>
+                    )}
+                  </a>
+                  {file.webpUrl && (
+                    <span className="pointer-events-none absolute top-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
+                      WebP
+                    </span>
                   )}
-
-                  {/* Info */}
-                  <div className="p-2.5">
-                    <p className="text-xs text-foreground truncate mb-1" title={file.originalName || file.filename}>
+                  {fileMenu(file, 'absolute top-2 right-2 bg-background/85 backdrop-blur-sm md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100')}
+                  <div className="px-2.5 py-2">
+                    <p className="truncate text-sm font-medium" title={file.originalName || file.filename}>
                       {file.originalName || file.filename}
                     </p>
-                    <div className="flex flex-wrap gap-1 mb-2">
-                      <span className="inline-block text-[10px] bg-secondary text-muted-foreground rounded px-1.5 py-0.5">
-                        {formatSize(file.size)}
-                      </span>
-                      {file.width && file.height && (
-                        <span className="inline-block text-[10px] bg-secondary text-muted-foreground rounded px-1.5 py-0.5">
-                          {file.width}×{file.height}
-                        </span>
-                      )}
-                      {file.folderId && (
-                        <span className="inline-block text-[10px] bg-indigo-500/10 text-indigo-400 rounded px-1.5 py-0.5 truncate max-w-[90px]">
-                          📁 {folders.find((f) => f.id === file.folderId)?.name ?? t('folders.folder')}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 items-center">
-                      <Button type="button" variant="outline" size="sm"
-                        onClick={() => handleCopyUrl(file.webpUrl || file.url)}
-                        className="flex-1 min-w-[4.5rem] h-7 text-xs gap-1"
-                        title={file.webpUrl ? t('library.copyWebpUrl') : t('library.copyUrl')}>
-                        <Copy className="h-3 w-3" />{file.webpUrl ? 'WebP' : tc('copy')}
-                      </Button>
-
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setUsageFile(file)}
-                        className="h-7 text-xs px-2"
-                        title={t('usage.button')}
-                        aria-label={t('usage.button')}
-                        data-testid="media-usage-button"
-                      >
-                        <Link2 className="h-3 w-3 text-muted-foreground" />
-                      </Button>
-
-                      {canEdit && isImage(file.filename) && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setFocalFile(file)}
-                          className="h-7 text-xs px-2"
-                          title={file.focalX != null ? t('library.focalPointAt', { x: file.focalX, y: file.focalY ?? 0 }) : t('library.setFocalPoint')}
-                        >
-                          <Crosshair className={cn('h-3 w-3', file.focalX != null ? 'text-indigo-400' : 'text-muted-foreground')} />
-                        </Button>
-                      )}
-
-                      {/* Move to Folder Button */}
-                      {canEdit && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => {
-                            setMovingFile(file);
-                            setTargetFolderId(file.folderId ? String(file.folderId) : 'unfiled');
-                          }}
-                          className="h-7 text-xs px-2"
-                          title={t('library.moveToFolder')}
-                        >
-                          <FolderInput className="h-3 w-3 text-muted-foreground hover:text-foreground" />
-                        </Button>
-                      )}
-
-                      {canEdit && (
-                        <AlertDialog>
-                          <AlertDialogTrigger render={
-                            <Button variant="ghost" size="icon-xs" title={tc('delete')}
-                              className="text-destructive hover:text-destructive hover:bg-destructive/10 h-7 w-7" />
-                          }>
-                            <Trash2 className="h-3 w-3" />
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>{t('library.deleteConfirmTitle')}</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                {t.rich('library.deleteConfirmDescription', {
-                                  name: file.originalName || file.filename,
-                                  strong: (chunks) => <span className="font-medium">{chunks}</span>,
-                                })}{file.webpUrl && ` ${t('library.deleteConfirmWebp')}`}
-                                <MediaUsageWarning filename={file.filename} />
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>{tc('cancel')}</AlertDialogCancel>
-                              <AlertDialogAction variant="destructive" onClick={() => handleDelete(file.filename)}>
-                                {tc('delete')}
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      )}
-                    </div>
+                    <p className="text-xs text-muted-foreground">{formatSize(file.size)}</p>
                   </div>
                 </div>
               ))}
             </div>
-            {hasMore && (
-              <div ref={sentinelRef} className="mt-6 flex justify-center">
-                <Button variant="outline" size="sm" onClick={loadMore} disabled={loadingMore} data-testid="media-load-more">
-                  {loadingMore && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
-                  {t('library.loadMore', { count: Math.min(PAGE_SIZE, total - files.length) })}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+          ) : (
+            <Table data-testid="media-list">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-14" />
+                  <TableHead>{t('library.columns.name')}</TableHead>
+                  <TableHead className="w-24">{t('library.columns.size')}</TableHead>
+                  <TableHead className="hidden md:table-cell w-28">{t('library.columns.dimensions')}</TableHead>
+                  <TableHead className="hidden md:table-cell w-40">{t('library.columns.folder')}</TableHead>
+                  <TableHead className="hidden lg:table-cell w-28">{t('library.columns.added')}</TableHead>
+                  <TableHead className="w-12" />
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {files.map((file) => (
+                  <TableRow key={file.filename}>
+                    <TableCell className="py-2">
+                      <a href={file.url} target="_blank" rel="noopener noreferrer"
+                        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-md border bg-muted/40">
+                        {isImage(file.filename) ? (
+                          <img src={transformUrl(file.filename, { w: 96, h: 96, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
+                            alt="" loading="lazy" className="h-full w-full object-cover" />
+                        ) : <File className="h-4 w-4 text-muted-foreground" />}
+                      </a>
+                    </TableCell>
+                    <TableCell className="max-w-0">
+                      <p className="truncate font-medium" title={file.originalName || file.filename}>{file.originalName || file.filename}</p>
+                      {file.webpUrl && <span className="text-[10px] font-semibold text-blue-500">WebP</span>}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{formatSize(file.size)}</TableCell>
+                    <TableCell className="hidden md:table-cell text-muted-foreground">
+                      {file.width && file.height ? `${file.width}×${file.height}` : '—'}
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell text-muted-foreground">
+                      <span className="block truncate">
+                        {file.folderId ? folders.find((f) => f.id === file.folderId)?.name ?? t('folders.folder') : t('folders.unfiled')}
+                      </span>
+                    </TableCell>
+                    <TableCell className="hidden lg:table-cell text-muted-foreground">
+                      {new Date(file.createdAt).toLocaleDateString()}
+                    </TableCell>
+                    <TableCell className="text-right">{fileMenu(file)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+          {hasMore && (
+            <div ref={sentinelRef} className="flex justify-center">
+              <Button variant="outline" size="sm" onClick={loadMore} disabled={loadingMore} data-testid="media-load-more">
+                {loadingMore && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+                {t('library.loadMore', { count: Math.min(PAGE_SIZE, total - files.length) })}
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* ── New Folder Dialog ─────────────────────────────────────────────────── */}
+      <Dialog open={showNewFolder} onOpenChange={setShowNewFolder}>
+        <DialogContent className="sm:max-w-md">
+          <form onSubmit={handleCreateFolder}>
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2 text-base font-semibold">
+                <FolderPlus className="h-4 w-4 text-indigo-400" />
+                {t('newFolderDialog.title')}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {t('newFolderDialog.description', { name: crumbs[crumbs.length - 1].label })}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="py-4">
+              <Label htmlFor="new-folder-input" className="text-xs font-medium mb-1.5 block">
+                {t('renameDialog.label')}
+              </Label>
+              <Input
+                id="new-folder-input"
+                autoFocus
+                value={newFolderName}
+                onChange={(e) => setNewFolderName(e.target.value)}
+                placeholder={t('folders.namePlaceholder')}
+                className="h-9 text-sm"
+              />
+            </div>
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="ghost" size="sm" onClick={() => setShowNewFolder(false)}>
+                {tc('cancel')}
+              </Button>
+              <Button type="submit" size="sm" disabled={creatingFolder || !newFolderName.trim()}>
+                {creatingFolder && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+                {t('newFolderDialog.create')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Delete File / Folder ─────────────────────────────────────────────── */}
+      <AlertDialog open={deletingFile !== null} onOpenChange={(open) => !open && setDeletingFile(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('library.deleteConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {deletingFile && t.rich('library.deleteConfirmDescription', {
+                name: deletingFile.originalName || deletingFile.filename,
+                strong: (chunks) => <span className="font-medium">{chunks}</span>,
+              })}{deletingFile?.webpUrl && ` ${t('library.deleteConfirmWebp')}`}
+              {deletingFile && <MediaUsageWarning filename={deletingFile.filename} />}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{tc('cancel')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={() => { if (deletingFile) handleDelete(deletingFile.filename); setDeletingFile(null); }}>
+              {tc('delete')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={deletingFolder !== null} onOpenChange={(open) => !open && setDeletingFolder(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('folders.deleteConfirmTitle', { name: deletingFolder?.name ?? '' })}</AlertDialogTitle>
+            <AlertDialogDescription>{t('folders.deleteConfirmDescription')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{tc('cancel')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={() => { if (deletingFolder) handleDeleteFolder(deletingFolder.id); setDeletingFolder(null); }}>
+              {tc('delete')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* ── Rename Folder Dialog ──────────────────────────────────────────────── */}
       <Dialog open={editingFolder !== null} onOpenChange={(open) => !open && setEditingFolder(null)}>

@@ -45,7 +45,19 @@
     "searchPlaceholder": "Rechercher des fichiers…",
     "noMatches": "Aucun fichier ne correspond à « {query} »",
     "fileCountOf": "{count} fichiers affichés sur {total}",
-    "loadMore": "Charger {count} de plus"
+    "loadMore": "Charger {count} de plus",
+    "title": "Médiathèque",
+    "total": "{count, plural, one {# fichier} other {# fichiers}}",
+    "gridView": "Vue en grille",
+    "listView": "Vue en liste",
+    "actions": "Actions du fichier",
+    "columns": {
+      "name": "Nom",
+      "size": "Taille",
+      "dimensions": "Dimensions",
+      "folder": "Dossier",
+      "added": "Ajouté"
+    }
   },
   "renameDialog": {
     "title": "Renommer le dossier",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {# autre page} other {# autres pages}} que vous ne pouvez pas ouvrir.",
     "warn": "{count, plural, one {Utilisé sur # page} other {Utilisé sur # pages}} — elles afficheront un fichier manquant.",
     "warnLogo": "C’est aussi le logo de la marque."
+  },
+  "newFolderDialog": {
+    "title": "Nouveau dossier",
+    "description": "Créer un dossier dans {name}.",
+    "create": "Créer le dossier"
   }
 }

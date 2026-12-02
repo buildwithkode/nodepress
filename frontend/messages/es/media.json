@@ -45,7 +45,19 @@
     "searchPlaceholder": "Buscar archivos…",
     "noMatches": "Ningún archivo coincide con «{query}»",
     "fileCountOf": "Mostrando {count} de {total} archivos",
-    "loadMore": "Cargar {count} más"
+    "loadMore": "Cargar {count} más",
+    "title": "Biblioteca de medios",
+    "total": "{count, plural, one {# archivo} other {# archivos}}",
+    "gridView": "Vista de cuadrícula",
+    "listView": "Vista de lista",
+    "actions": "Acciones del archivo",
+    "columns": {
+      "name": "Nombre",
+      "size": "Tamaño",
+      "dimensions": "Dimensiones",
+      "folder": "Carpeta",
+      "added": "Añadido"
+    }
   },
   "renameDialog": {
     "title": "Renombrar carpeta",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {# página más} other {# páginas más}} que no puedes abrir.",
     "warn": "{count, plural, one {Se usa en # página} other {Se usa en # páginas}}: mostrarán un archivo roto.",
     "warnLogo": "También es el logotipo de la marca."
+  },
+  "newFolderDialog": {
+    "title": "Nueva carpeta",
+    "description": "Crear una carpeta en {name}.",
+    "create": "Crear carpeta"
   }
 }

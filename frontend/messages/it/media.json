@@ -45,7 +45,19 @@
     "searchPlaceholder": "Cerca file…",
     "noMatches": "Nessun file corrisponde a \"{query}\"",
     "fileCountOf": "{count} file su {total}",
-    "loadMore": "Carica altri {count}"
+    "loadMore": "Carica altri {count}",
+    "title": "Libreria media",
+    "total": "{count, plural, one {# file} other {# file}}",
+    "gridView": "Vista a griglia",
+    "listView": "Vista a elenco",
+    "actions": "Azioni sul file",
+    "columns": {
+      "name": "Nome",
+      "size": "Dimensione",
+      "dimensions": "Dimensioni",
+      "folder": "Cartella",
+      "added": "Aggiunto"
+    }
   },
   "renameDialog": {
     "title": "Rinomina cartella",
@@ -116,5 +128,10 @@
     "hidden": "{count, plural, one {Altra # pagina} other {Altre # pagine}} che non puoi aprire.",
     "warn": "{count, plural, one {Usato in # pagina} other {Usato in # pagine}}: mostreranno un file mancante.",
     "warnLogo": "È anche il logo del marchio."
+  },
+  "newFolderDialog": {
+    "title": "Nuova cartella",
+    "description": "Crea una cartella in {name}.",
+    "create": "Crea cartella"
   }
 }
