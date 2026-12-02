@@ -527,15 +527,8 @@ export default function MediaPage() {
       </div>
 
       {/* ── Folders ──────────────────────────────────────────────────────────── */}
-      {(childFolders.length > 0 || activeFolderId === undefined) && (
+      {childFolders.length > 0 && (
         <div className="flex flex-wrap gap-2" data-testid="media-folders">
-          {activeFolderId === undefined && (
-            <button type="button" onClick={() => setActiveFolderId(null)}
-              className="flex items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
-              <Folder className="h-4 w-4 opacity-50" />
-              {t('folders.unfiled')}
-            </button>
-          )}
           {childFolders.map((folder) => (
             <button key={folder.id} type="button" onClick={() => setActiveFolderId(folder.id)}
               className="flex max-w-[16rem] items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm transition-colors hover:border-primary/50">
