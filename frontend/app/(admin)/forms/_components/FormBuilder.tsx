@@ -271,15 +271,17 @@ export default function FormBuilder({
                 </div>
               </div>
 
+              {/* Status, spam protection and success message: side by side from lg, stacked below */}
+              <div className="grid gap-4 lg:grid-cols-3" data-testid="form-settings-cards">
               {/* Form Status */}
-              <div className="flex items-center justify-between rounded-md border px-4 py-3">
+              <div className="flex items-start justify-between gap-4 rounded-md border px-4 py-3">
                 <div>
                   <p className="text-sm font-medium">{t('builder.status.title')}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {isActive ? t('builder.status.accepting') : t('builder.status.blocked')}
                   </p>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex shrink-0 items-center gap-2.5">
                   <span className={`text-xs font-medium ${isActive ? 'text-emerald-500' : 'text-muted-foreground'}`}>
                     {isActive ? t('builder.status.active') : t('builder.status.inactive')}
                   </span>
@@ -293,8 +295,8 @@ export default function FormBuilder({
               </div>
 
               {/* Spam Protection */}
-              <div className="flex items-center justify-between rounded-md border px-4 py-3">
-                <div className="pr-4">
+              <div className="flex items-start justify-between gap-4 rounded-md border px-4 py-3">
+                <div>
                   <p className="text-sm font-medium">{t('builder.captcha.title')}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {captchaEnabled
@@ -310,12 +312,12 @@ export default function FormBuilder({
                   checked={captchaEnabled}
                   onCheckedChange={setCaptchaEnabled}
                   id="captcha-enabled"
-                  className="data-checked:bg-emerald-500"
+                  className="shrink-0 data-checked:bg-emerald-500"
                 />
               </div>
 
               {/* Success message: the reply a successful submission gets */}
-              <div className="space-y-1.5 rounded-md border px-4 py-3">
+              <div className="flex flex-col gap-1.5 rounded-md border px-4 py-3">
                 <Label htmlFor="success-message" className="text-sm font-medium">{t('builder.successMessage.title')}</Label>
                 <p className="text-xs text-muted-foreground">{t('builder.successMessage.description')}</p>
                 <Textarea
@@ -326,7 +328,9 @@ export default function FormBuilder({
                   placeholder="Your submission has been received."
                   maxLength={1000}
                   rows={2}
+                  className="min-h-16 flex-1"
                 />
+              </div>
               </div>
 
           </div>
