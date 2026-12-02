@@ -259,7 +259,7 @@ export default function ComponentsPage() {
               ) : (
                 <SortableContext items={shown.map((c) => c.id)} strategy={verticalListSortingStrategy}>
                 {shown.map((c) => (
-                <SortableTableRow key={c.id} id={c.id} number={components.indexOf(c) + 1} canDrag={canEditModel && !searching} handleLabel={t('dragToReorder')}>
+                <SortableTableRow key={c.id} id={c.id} number={components.indexOf(c) + 1} canDrag={canEditModel && !searching} handleLabel={t('dragToReorder')} onClick={canEditModel ? () => openEdit(c) : undefined}>
                   <TableCell className="align-top py-3">
                     <div className="font-medium">{c.displayName || humanizeName(c.name)}</div>
                     <code className="block text-xs text-muted-foreground font-mono break-all">{c.name}</code>

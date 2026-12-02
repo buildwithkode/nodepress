@@ -25,6 +25,7 @@ import {
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
 import { useAccess } from '@/lib/use-access';
 import { useAuth } from '@/context/AuthContext';
+import { rowClick } from '@/components/SortableTableRow';
 
 interface Usage {
   contentTypes: { contentTypeId: number; contentType: string; displayName: string | null; field: string }[];
@@ -243,7 +244,7 @@ export default function ChoiceListsPage() {
                   <TableCell colSpan={4} className="py-12 text-center text-muted-foreground">{t('empty')}</TableCell>
                 </TableRow>
               ) : lists.map((l) => (
-                <TableRow key={l.id}>
+                <TableRow key={l.id} onClick={editable ? rowClick(() => openEdit(l)) : undefined} className={editable ? 'cursor-pointer' : undefined}>
                   <TableCell className="align-top py-3">
                     <div className="font-medium">{l.label}</div>
                     <code className="text-xs text-muted-foreground font-mono">{l.name}</code>
