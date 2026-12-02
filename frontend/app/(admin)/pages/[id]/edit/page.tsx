@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import { useSiteAddress, entryAddress } from '@/lib/site-address';
-import { PageUrlField } from '@/components/PageUrlField';
+import { PageUrlField, isPagePath } from '@/components/PageUrlField';
 import {
   ArrowLeft,
   ChevronRight,
@@ -140,8 +140,6 @@ export default function EditEntryPage() {
   const localesConfig = useLocales();
   const defaultLocale = localesConfig?.defaultLocale ?? 'en';
   const SUPPORTED_LOCALES = (localesConfig?.locales ?? [locale]).map((code) => ({ code, label: localeLabel(code) }));
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewCopied, setPreviewCopied] = useState(false);
 
   // Real-time Collaborative Presence & Soft-Locking
   const {
@@ -715,6 +713,16 @@ export default function EditEntryPage() {
                 {submitting ? tc('saving') : status === 'published' ? t('edit.update') : tc('save')}
               </Button>
 
+              {/* Live Preview: the page on the website, once it has a Page URL */}
+              {site && seo.path?.trim() && isPagePath(seo.path) && (
+                <Button type="button" variant="outline" size="sm" className="h-8 text-xs font-medium gap-1.5"
+                  title={t('preview.openTitle')} data-testid="live-preview"
+                  onClick={() => window.open(site.websiteUrl.replace(/\/+$/, '') + (seo.path ?? '').trim(), '_blank', 'noopener,noreferrer')}>
+                  <Eye className="h-3.5 w-3.5" />
+                  {t('preview.live')}
+                </Button>
+              )}
+
               {/* Segmented Side Panel Toggle: JSON vs Reference */}
               <div className="inline-flex items-center rounded-md border border-border/80 p-0.5 bg-muted/40 shadow-xs">
                 <Button
@@ -1281,60 +1289,7 @@ export default function EditEntryPage() {
         </div>
 
         <CardFooter className="justify-between gap-2 flex-wrap">
-          {/* Preview URL panel */}
-          {previewUrl && (
-            <div className="flex items-center gap-2 flex-1 min-w-0 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs">
-              <span className="text-muted-foreground shrink-0 font-medium">{t('preview.draftView')}</span>
-              <span className="truncate font-mono text-foreground flex-1 min-w-0">{previewUrl}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  window.open(previewUrl, '_blank');
-                }}
-                className="shrink-0 text-primary hover:underline flex items-center gap-1 font-medium px-1.5 py-0.5 rounded hover:bg-primary/10 transition-colors"
-                title={t('preview.openTitle')}
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>{t('preview.open')}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText(window.location.origin + previewUrl);
-                  setPreviewCopied(true);
-                  setTimeout(() => setPreviewCopied(false), 2000);
-                }}
-                className="shrink-0 text-muted-foreground hover:text-foreground transition-colors p-1"
-                title={t('preview.copy')}
-                aria-label={t('preview.copy')}
-              >
-                {previewCopied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          )}
           <div className="flex items-center gap-2 ml-auto flex-wrap">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="gap-1.5"
-              disabled={!entry}
-              onClick={async () => {
-                if (!entry || !contentType) return;
-                try {
-                  const res = await api.post(`/entries/${entry.id}/preview-url`);
-                  const draftUrl = `/api/draft?secret=${encodeURIComponent(res.data.token)}&slug=${encodeURIComponent(entry.slug)}&type=${encodeURIComponent(contentType.name)}`;
-                  setPreviewUrl(draftUrl);
-                  window.open(draftUrl, '_blank');
-                  toast.success(t('preview.launched'));
-                } catch {
-                  toast.error(t('preview.failed'));
-                }
-              }}
-            >
-              <Eye className="h-3.5 w-3.5" />
-              {t('preview.live')}
-            </Button>
             <Button variant="outline" onClick={() => guard(() => router.push('/pages'))}>{tc('cancel')}</Button>
             <Button data-save-shortcut type="submit" form="entry-form" disabled={submitting}>
               {submitting ? tc('saving') : t('edit.submit')}
