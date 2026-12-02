@@ -48,6 +48,7 @@ export default function EditFormPage() {
       initialActions={form.actions as ActionDef[]}
       initialActive={form.isActive}
       initialCaptchaEnabled={form.captchaEnabled}
+      initialSuccessMessage={form.successMessage ?? ''}
     />
   );
 }

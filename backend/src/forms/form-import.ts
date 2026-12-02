@@ -14,6 +14,7 @@ export interface SiteFormWrite {
   actions: unknown[];
   isActive: boolean;
   captchaEnabled: boolean;
+  successMessage: string | null;
 }
 
 export interface FormPlan {
@@ -72,6 +73,11 @@ export function planForms(fileForms: unknown, existingSlugs: Set<string>, overwr
       plan.errors.push(`${label}: actions must be a list of objects`);
       return;
     }
+    const successMessage = row.successMessage ?? null;
+    if (successMessage !== null && (typeof successMessage !== 'string' || successMessage.length > 1000)) {
+      plan.errors.push(`${label}: successMessage must be text of at most 1000 characters`);
+      return;
+    }
     for (const flag of ['isActive', 'captchaEnabled']) {
       if (row[flag] !== undefined && typeof row[flag] !== 'boolean') {
         plan.errors.push(`${label}: ${flag} must be true or false`);
@@ -86,6 +92,8 @@ export function planForms(fileForms: unknown, existingSlugs: Set<string>, overwr
       actions,
       isActive: (row.isActive as boolean | undefined) ?? true,
       captchaEnabled: (row.captchaEnabled as boolean | undefined) ?? false,
+      // Files from before success messages: the form keeps the default.
+      successMessage: (successMessage as string | null)?.trim() || null,
     };
     if (!existingSlugs.has(slug)) {
       plan.toCreate++;

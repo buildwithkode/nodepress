@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsOptional, IsBoolean, IsArray } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsBoolean, IsArray, MaxLength } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateFormDto {
@@ -50,4 +50,14 @@ export class CreateFormDto {
   @IsOptional()
   @IsBoolean()
   captchaEnabled?: boolean;
+
+  @ApiPropertyOptional({
+    example: 'Thanks! We will reply within one working day.',
+    description: 'The `message` a successful submission gets back. Empty or null: "Your submission has been received."',
+    maxLength: 1000,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  successMessage?: string | null;
 }

@@ -126,6 +126,10 @@
       "off": "Le honeypot et la limitation de débit restent actifs. Activez pour vérifier un captcha.",
       "requires": "Nécessite <code>{env}</code> dans l’environnement du backend."
     },
+    "successMessage": {
+      "title": "Message de confirmation",
+      "description": "Renvoyé dans « message » après chaque envoi réussi. Laissez vide pour le message par défaut."
+    },
     "fields": {
       "title": "Champs",
       "description": "Définissez les champs que les utilisateurs rempliront. Utilisez Groupe / Répéteur pour les données imbriquées.",

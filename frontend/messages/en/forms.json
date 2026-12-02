@@ -126,6 +126,10 @@
       "off": "Honeypot + rate limiting still apply. Turn on for captcha verification.",
       "requires": "Requires <code>{env}</code> in the backend env."
     },
+    "successMessage": {
+      "title": "Success message",
+      "description": "Sent back as “message” after each successful submission. Leave it empty for the default."
+    },
     "fields": {
       "title": "Fields",
       "description": "Define the inputs users will fill in. Use Group / Repeater for nested data.",

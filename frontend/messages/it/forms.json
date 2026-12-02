@@ -126,6 +126,10 @@
       "off": "Honeypot e limitazione della frequenza restano attivi. Attiva per la verifica captcha.",
       "requires": "Richiede <code>{env}</code> nell'env del backend."
     },
+    "successMessage": {
+      "title": "Messaggio di conferma",
+      "description": "Restituito come «message» dopo ogni invio riuscito. Lascia vuoto per il messaggio predefinito."
+    },
     "fields": {
       "title": "Campi",
       "description": "Definisci gli input che gli utenti compileranno. Usa Gruppo / Ripetitore per dati annidati.",

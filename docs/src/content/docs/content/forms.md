@@ -86,6 +86,8 @@ curl -X POST https://cms.example.com/api/submit/contact-us \
 { "success": true, "submissionId": 42, "message": "Your submission has been received." }
 ```
 
+`message` is the form's **Success message** from the form builder (up to 1,000 characters), or "Your submission has been received." when it has none. Show it to the visitor as it is: every successful reply carries the same message, including the ones NodePress answers without saving (a repeat of a **No duplicates** value, or a bot caught by the honeypot).
+
 Values are checked and converted against the form's fields. Keys that aren't fields of the form are dropped, and empty optional fields are stored as `null`.
 
 | Status | When |

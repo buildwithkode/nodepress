@@ -126,6 +126,10 @@
       "off": "Honeypot en rate limiting blijven actief. Schakel in voor captcha-verificatie.",
       "requires": "Vereist <code>{env}</code> in de backend-env."
     },
+    "successMessage": {
+      "title": "Succesbericht",
+      "description": "Wordt na elke geslaagde inzending teruggegeven als ‘message’. Laat leeg voor het standaardbericht."
+    },
     "fields": {
       "title": "Velden",
       "description": "Definieer de invoervelden die gebruikers invullen. Gebruik Groep / Repeater voor geneste gegevens.",

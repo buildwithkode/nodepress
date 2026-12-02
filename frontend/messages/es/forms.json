@@ -126,6 +126,10 @@
       "off": "El honeypot y el límite de frecuencia siguen activos. Actívalo para verificar con captcha.",
       "requires": "Requiere <code>{env}</code> en el entorno del backend."
     },
+    "successMessage": {
+      "title": "Mensaje de éxito",
+      "description": "Se devuelve como «message» tras cada envío correcto. Déjalo vacío para usar el mensaje predeterminado."
+    },
     "fields": {
       "title": "Campos",
       "description": "Define los campos que rellenarán los usuarios. Usa Grupo / Repetidor para datos anidados.",

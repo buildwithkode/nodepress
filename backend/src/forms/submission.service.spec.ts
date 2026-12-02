@@ -2,12 +2,12 @@ import { SubmissionService } from './submission.service';
 
 const FIELDS = [{ name: 'email', type: 'email', label: 'Email', required: true, unique: true }];
 
-function setup(fields: unknown[] = FIELDS, existing: unknown[] = []) {
+function setup(fields: unknown[] = FIELDS, existing: unknown[] = [], successMessage: string | null = null) {
   const prisma = {
     $queryRaw: jest.fn().mockResolvedValue(existing),
     formSubmission: { create: jest.fn().mockResolvedValue({ id: 7 }) },
   };
-  const forms = { findBySlug: jest.fn().mockResolvedValue({ id: 1, fields, actions: [], captchaEnabled: false }) };
+  const forms = { findBySlug: jest.fn().mockResolvedValue({ id: 1, fields, actions: [], captchaEnabled: false, successMessage }) };
   const actions = { queue: jest.fn().mockResolvedValue(undefined) };
   const service = new SubmissionService(prisma as any, forms as any, actions as any, {} as any);
   return { service, prisma, actions };
@@ -42,5 +42,19 @@ describe('SubmissionService: unique fields', () => {
     const { service, prisma } = setup(fields, [{ '?column?': 1 }]);
     await service.submit('contact', { email: '' });
     expect(prisma.$queryRaw).not.toHaveBeenCalled();
+  });
+});
+
+describe('SubmissionService: success message', () => {
+  it('replies with the default when the form has none', async () => {
+    const { service } = setup(FIELDS, [], '  ');
+    expect(await service.submit('newsletter', { email: 'a@example.com' })).toMatchObject({ message: 'Your submission has been received.' });
+  });
+
+  it("replies with the form's own message, to repeats and the honeypot too", async () => {
+    const own = 'Thanks! We will be in touch.';
+    expect(await setup(FIELDS, [], own).service.submit('newsletter', { email: 'a@example.com' })).toMatchObject({ submissionId: 7, message: own });
+    expect(await setup(FIELDS, [{ '?column?': 1 }], own).service.submit('newsletter', { email: 'a@example.com' })).toMatchObject({ submissionId: null, message: own });
+    expect(await setup(FIELDS, [], own).service.submit('newsletter', { email: 'a@example.com', _honey: 'bot' })).toMatchObject({ submissionId: null, message: own });
   });
 });

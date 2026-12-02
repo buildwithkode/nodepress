@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -71,6 +72,7 @@ export interface FormBuilderProps {
   initialActions?: ActionDef[];
   initialActive?:  boolean;
   initialCaptchaEnabled?: boolean;
+  initialSuccessMessage?: string;
   formId?:         number;
 }
 
@@ -87,6 +89,7 @@ export default function FormBuilder({
   initialActions = [],
   initialActive  = true,
   initialCaptchaEnabled = false,
+  initialSuccessMessage = '',
   formId,
 }: FormBuilderProps) {
   const t = useTranslations('forms');
@@ -98,6 +101,7 @@ export default function FormBuilder({
   const [slugDirty,setSlugDirty]= useState(mode === 'edit');
   const [isActive, setIsActive] = useState(initialActive);
   const [captchaEnabled, setCaptchaEnabled] = useState(initialCaptchaEnabled);
+  const [successMessage, setSuccessMessage] = useState(initialSuccessMessage);
   const [fields,    setFields]    = useState<FormField[]>(initialFields);
   const [actions,  setActions]  = useState<ActionDef[]>(initialActions);
   const [submitting, setSubmitting] = useState(false);
@@ -177,6 +181,7 @@ export default function FormBuilder({
       }),
       isActive,
       captchaEnabled,
+      successMessage: successMessage.trim() || null,
     };
 
     setSubmitting(true);
@@ -306,6 +311,21 @@ export default function FormBuilder({
                   onCheckedChange={setCaptchaEnabled}
                   id="captcha-enabled"
                   className="data-checked:bg-emerald-500"
+                />
+              </div>
+
+              {/* Success message: the reply a successful submission gets */}
+              <div className="space-y-1.5 rounded-md border px-4 py-3">
+                <Label htmlFor="success-message" className="text-sm font-medium">{t('builder.successMessage.title')}</Label>
+                <p className="text-xs text-muted-foreground">{t('builder.successMessage.description')}</p>
+                <Textarea
+                  id="success-message"
+                  data-testid="form-success-message"
+                  value={successMessage}
+                  onChange={(e) => setSuccessMessage(e.target.value)}
+                  placeholder="Your submission has been received."
+                  maxLength={1000}
+                  rows={2}
                 />
               </div>
 

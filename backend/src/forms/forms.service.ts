@@ -11,6 +11,9 @@ import { UpdateFormDto } from './dto/update-form.dto';
 import { isReservedFormSlug, normalizeFormSlug } from './form-slug';
 import { FORMS_FILE_FORMAT, FORMS_FILE_VERSION, planForms, SiteFormWrite } from './form-import';
 
+/** A form's success message as stored: trimmed, and null when empty (the default then applies). */
+export const successMessageOf = (value?: string | null) => value?.trim() || null;
+
 @Injectable()
 export class FormsService {
   constructor(private prisma: PrismaService) {}
@@ -29,6 +32,7 @@ export class FormsService {
           actions:        (dto.actions ?? []) as Prisma.InputJsonValue,
           isActive:       dto.isActive       ?? true,
           captchaEnabled: dto.captchaEnabled ?? false,
+          successMessage: successMessageOf(dto.successMessage),
         },
       });
     } catch (err: any) {
@@ -69,6 +73,7 @@ export class FormsService {
     if (dto.name           !== undefined) data.name           = dto.name;
     if (dto.isActive       !== undefined) data.isActive       = dto.isActive;
     if (dto.captchaEnabled !== undefined) data.captchaEnabled = dto.captchaEnabled;
+    if (dto.successMessage !== undefined) data.successMessage = successMessageOf(dto.successMessage);
     if (dto.fields         !== undefined) data.fields         = dto.fields  as Prisma.InputJsonValue;
     if (dto.actions        !== undefined) data.actions        = dto.actions as Prisma.InputJsonValue;
     if (dto.slug           !== undefined) {
@@ -116,7 +121,7 @@ export class FormsService {
   exportRows() {
     return this.prisma.form.findMany({
       orderBy: { slug: 'asc' },
-      select: { name: true, slug: true, fields: true, actions: true, isActive: true, captchaEnabled: true },
+      select: { name: true, slug: true, fields: true, actions: true, isActive: true, captchaEnabled: true, successMessage: true },
     });
   }
 

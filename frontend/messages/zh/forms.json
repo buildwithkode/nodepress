@@ -126,6 +126,10 @@
       "off": "蜜罐和速率限制仍然生效。开启以启用验证码校验。",
       "requires": "需要在后端环境变量中设置 <code>{env}</code>。"
     },
+    "successMessage": {
+      "title": "提交成功提示",
+      "description": "每次提交成功后作为“message”返回。留空则使用默认提示。"
+    },
     "fields": {
       "title": "字段",
       "description": "定义用户需要填写的输入项。嵌套数据请使用分组 / 重复器。",

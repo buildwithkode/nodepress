@@ -126,6 +126,10 @@
       "off": "Honeypot e limite de taxa continuam valendo. Ative para verificação por captcha.",
       "requires": "Requer <code>{env}</code> no env do backend."
     },
+    "successMessage": {
+      "title": "Mensagem de sucesso",
+      "description": "Devolvida como «message» após cada envio bem-sucedido. Deixe em branco para usar a mensagem padrão."
+    },
     "fields": {
       "title": "Campos",
       "description": "Defina os campos que os usuários vão preencher. Use Grupo / Repetidor para dados aninhados.",

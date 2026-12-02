@@ -126,6 +126,10 @@
       "off": "Honeypot und Ratenbegrenzung gelten weiterhin. Einschalten für Captcha-Prüfung.",
       "requires": "Erfordert <code>{env}</code> in der Backend-Umgebung."
     },
+    "successMessage": {
+      "title": "Erfolgsmeldung",
+      "description": "Wird nach jeder erfolgreichen Übermittlung als „message“ zurückgegeben. Leer lassen für die Standardmeldung."
+    },
     "fields": {
       "title": "Felder",
       "description": "Legen Sie die Eingaben fest, die Nutzer ausfüllen. Verwenden Sie Gruppe / Wiederholung für verschachtelte Daten.",

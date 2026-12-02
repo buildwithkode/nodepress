@@ -16,6 +16,9 @@ const FORM_LIMITS: FormLimits = {
   maxPayloadBytes: env.FORM_MAX_PAYLOAD_BYTES,
 };
 
+/** The reply to a successful submission when the form has no success message of its own. */
+export const DEFAULT_SUCCESS_MESSAGE = 'Your submission has been received.';
+
 @Injectable()
 export class SubmissionService {
   private readonly logger = new Logger(SubmissionService.name);
@@ -38,13 +41,15 @@ export class SubmissionService {
     const form = await this.forms.findBySlug(slug);
     const fields  = form.fields  as unknown as FormField[];
     const actions = form.actions as unknown as ActionDef[];
+    // Every success reply, the silent ones below included, so a bot can't tell them apart.
+    const message = form.successMessage?.trim() || DEFAULT_SUCCESS_MESSAGE;
 
     // 2. Honeypot check — silent success, no DB write, no actions fired.
     //    Bots that auto-fill every field will hit this trap.
     //    Legitimate users never see or fill it (hidden via CSS on the frontend).
     if (rawData['_honey'] !== undefined && rawData['_honey'] !== '' && rawData['_honey'] !== null) {
       this.logger.debug(`Honeypot triggered for form "${slug}" from IP ${ip ?? 'unknown'}`);
-      return { success: true, submissionId: null, message: 'Your submission has been received.' };
+      return { success: true, submissionId: null, message };
     }
 
     // 3. Captcha verification — enforced when captchaEnabled=true on the form.
@@ -69,7 +74,7 @@ export class SubmissionService {
     // A repeat of a `unique` field gets the normal reply and fires no actions, so nobody can use
     // this endpoint to find out whether an address is already in the list.
     if (await this.isRepeat(form.id, fields, data)) {
-      return { success: true, submissionId: null, message: 'Your submission has been received.' };
+      return { success: true, submissionId: null, message };
     }
 
     // 5. Persist submission and its files together
@@ -93,7 +98,7 @@ export class SubmissionService {
     return {
       success: true,
       submissionId: submission.id,
-      message: 'Your submission has been received.',
+      message,
     };
   }
 
