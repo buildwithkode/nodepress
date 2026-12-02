@@ -259,9 +259,9 @@ export default function FormsPage() {
           <TableRow>
             <TableHead className="w-20 whitespace-nowrap">{t('list.columns.number')}</TableHead>
             <TableHead>{tc('name')}</TableHead>
-            <TableHead>{t('list.columns.slug')}</TableHead>
-            <TableHead className="w-20 text-center">{t('list.columns.fields')}</TableHead>
-            <TableHead className="w-24 text-center">{t('list.columns.submissions')}</TableHead>
+            <TableHead className="hidden md:table-cell">{t('list.columns.slug')}</TableHead>
+            <TableHead className="hidden md:table-cell w-20 text-center">{t('list.columns.fields')}</TableHead>
+            <TableHead className="hidden md:table-cell w-24 text-center">{t('list.columns.submissions')}</TableHead>
             <TableHead className="w-20 text-center">{tc('status')}</TableHead>
             <TableHead className="w-36 text-right">{tc('actions')}</TableHead>
           </TableRow>
@@ -271,7 +271,7 @@ export default function FormsPage() {
             Array.from({ length: 4 }).map((_, i) => (
               <TableRow key={i}>
                 {Array.from({ length: 7 }).map((__, j) => (
-                  <TableCell key={j}><Skeleton className="h-4 w-full" /></TableCell>
+                  <TableCell key={j} className={j >= 2 && j <= 4 ? 'hidden md:table-cell' : undefined}><Skeleton className="h-4 w-full" /></TableCell>
                 ))}
               </TableRow>
             ))
@@ -296,15 +296,15 @@ export default function FormsPage() {
               onClick={canEdit ? () => router.push(`/forms/${form.id}/edit`) : undefined}
             >
               <TableCell className="font-medium">{form.name}</TableCell>
-              <TableCell>
+              <TableCell className="hidden md:table-cell">
                 <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">
                   {form.slug}
                 </code>
               </TableCell>
-              <TableCell className="text-center">
+              <TableCell className="hidden md:table-cell text-center">
                 <Badge variant="secondary">{form.fields.length}</Badge>
               </TableCell>
-              <TableCell className="text-center">
+              <TableCell className="hidden md:table-cell text-center">
                 <button
                   className="text-sm font-medium text-primary hover:underline"
                   onClick={() => router.push(`/forms/${form.id}/submissions`)}

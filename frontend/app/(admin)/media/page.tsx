@@ -350,9 +350,9 @@ export default function MediaPage() {
     folders.find((f) => f.id === activeFolderId)?.name ?? t('folders.folder');
 
   return (
-    <div className="flex gap-6 h-full">
+    <div className="flex flex-col gap-6 md:flex-row h-full">
       {/* ── Folder Sidebar ──────────────────────────────────────────────────── */}
-      <aside className="w-48 shrink-0 space-y-0.5">
+      <aside className="w-full md:w-48 shrink-0 space-y-0.5">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-2">{t('folders.title')}</p>
 
         {/* All files */}
@@ -478,7 +478,7 @@ export default function MediaPage() {
       {/* ── Main Content ─────────────────────────────────────────────────────── */}
       <div className="flex-1 min-w-0">
         {/* Toolbar */}
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <h2 className="text-sm font-semibold text-foreground">{activeFolderLabel}</h2>
           <div className="flex items-center gap-2">
             <div className="w-44 sm:w-64">
@@ -589,10 +589,10 @@ export default function MediaPage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex gap-1.5 items-center">
+                    <div className="flex flex-wrap gap-1.5 items-center">
                       <Button type="button" variant="outline" size="sm"
                         onClick={() => handleCopyUrl(file.webpUrl || file.url)}
-                        className="flex-1 h-7 text-xs gap-1"
+                        className="flex-1 min-w-[4.5rem] h-7 text-xs gap-1"
                         title={file.webpUrl ? t('library.copyWebpUrl') : t('library.copyUrl')}>
                         <Copy className="h-3 w-3" />{file.webpUrl ? 'WebP' : tc('copy')}
                       </Button>

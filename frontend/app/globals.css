@@ -73,9 +73,10 @@
   }
   /* Dark mode: the content area (right of the sidebar) is a step lighter than the sidebar, and the
      surfaces inside it follow. --input, --ring and --primary are left alone: the brand theme sets them. */
+  /* Cards in the admin take the sidebar's colour, in both themes. */
+  .admin-main { --card: var(--sidebar); }
   .dark .admin-main {
     --background: 0 0% 15%;   /* ≈ #262626 */
-    --card:       0 0% 17%;
     --muted:      0 0% 19%;
     --secondary:  0 0% 20%;
     --accent:     0 0% 20%;

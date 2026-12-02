@@ -257,7 +257,8 @@ export default function EntriesPage() {
         setAllTypeIds(cts.map((ct) => ct.id));
 
         if (countsRes?.data?.totals) {
-          setEntryCounts(countsRes.data.totals);
+          // A type with no pages has no key in totals: show 0, not the loading mark.
+          setEntryCounts(Object.fromEntries(cts.map((ct) => [ct.id, countsRes.data.totals[ct.id] ?? 0])));
           setPendingCounts(countsRes.data.pending || {});
         } else {
           // Fallback to individual counts
