@@ -746,7 +746,7 @@ export class EntriesService {
         assertValidSlug(dto.slug);
         siblings = await this.prisma.entry.findMany({
           where: { contentTypeId: entry.contentTypeId, slug: entry.slug, id: { not: entry.id } },
-          select: { id: true, slug: true, status: true, locale: true },
+          select: { id: true, slug: true, status: true, locale: true, seo: true },
         });
         const locales = [entry.locale, ...siblings.map((s) => s.locale)];
         const conflict = await this.prisma.entry.findFirst({

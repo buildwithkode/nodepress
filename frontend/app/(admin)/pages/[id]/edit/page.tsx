@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
+import { PageUrlField } from '@/components/PageUrlField';
 import {
   ArrowLeft,
   ChevronRight,
@@ -181,7 +182,8 @@ export default function EditEntryPage() {
   const tp = useTranslations('preview');
   // Page address and Live Preview are built on the website address from the SEO page.
   const site = useSiteAddress();
-  const liveTemplate = contentType ? livePreviewTemplate(site, contentType.name) : null;
+  const pageAddress = site && contentType && entry ? entryAddress(site, contentType, entry.slug, entry.locale ?? '', entry.seo?.path) : null; // saved values: the preview shows the saved page
+  const liveTemplate = contentType ? livePreviewTemplate(site, contentType.name, pageAddress) : null;
   const openLiveOnLoad = useRef(false);
   // Arriving from "Save draft & preview" on the new-page screen: open Live Preview once it's known.
   useEffect(() => {
@@ -913,14 +915,8 @@ export default function EditEntryPage() {
                   />
                 );
               })()}
-              <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground">
-                <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
-                  {t('slug.pageAddress')}
-                </span>
-                <span className="truncate text-foreground font-medium" data-testid="page-address">
-                  {site && contentType ? entryAddress(site, contentType, previewSlug || '…', locale) : '…'}
-                </span>
-              </div>
+              <PageUrlField site={site} contentType={contentType} slug={previewSlug} locale={locale}
+                value={seo.path ?? ''} onChange={(path) => setSeo((s) => ({ ...s, path }))} />
               {errors.slug ? (
                 <p className="mt-1 text-xs text-destructive">{errors.slug.message as string}</p>
               ) : (
@@ -1067,7 +1063,7 @@ export default function EditEntryPage() {
                 <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
                 <Separator className="mt-2 bg-foreground/15" />
               </div>
-              <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={entry?.url} slug={watchedSlug} />
+              <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={site && contentType ? entryAddress(site, contentType, previewSlug, locale, seo.path) : entry?.url} slug={watchedSlug} />
             </div>
           </form>
           </div>

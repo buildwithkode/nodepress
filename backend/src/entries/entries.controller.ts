@@ -269,7 +269,7 @@ export class EntriesController {
     // The page's address on the website (URL pattern), for the editor's SEO panel.
     const { websiteUrl, defaultLocale } = await this.seoSettings.context();
     return entry?.contentType
-      ? { ...entry, url: entryUrl(websiteUrl, entry.contentType, entry.slug, entry.locale, defaultLocale) }
+      ? { ...entry, url: entryUrl(websiteUrl, entry.contentType, entry.slug, entry.locale, defaultLocale, entry.seo) }
       : entry;
   }
 

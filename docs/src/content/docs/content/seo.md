@@ -41,7 +41,11 @@ A pattern is a path starting with `/` (or `{localePrefix}`), or a full `http(s)`
 
 Without a pattern, NodePress uses `{localePrefix}/<type>/{slug}` (or, on older installs, the path of a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) that contains `{slug}`), the same path as the public API, such as `/blog-posts/hello-world`.
 
-The page editor shows the entry's full address under the slug and in its SEO preview, and `GET /api/entries/:id` returns it as `url`.
+### A page's own URL
+
+A page can also have its own address, typed by hand: the **Page URL** field under the slug in the page editor. Enter the path from your website, such as `/` for the home page or `/about-us`. The website address goes in front of it, so if the domain changes, every page follows. Paste a full link and only its path is kept. It's stored as `seo.path` and wins over the URL pattern for the sitemap, canonical links, `/api/seo/head`, the audit and live preview. A page with its own URL keeps it when its slug changes, so no redirect is added. Empty: the URL pattern.
+
+The page editor shows the entry's full address under the Page URL field and in its SEO preview, and `GET /api/entries/:id` returns it as `url`.
 
 Turn off **Include in sitemap.xml** for content types that aren't pages of their own, such as testimonials or FAQ items. Their entries are then left out of the sitemap and the audit.
 
@@ -55,6 +59,7 @@ Every entry has an **SEO & Open Graph** section in the editor, apart from the co
 | **Focus keyword** | `focusKeyword` | The phrase people search for to find the page (up to 100 characters). Not part of the page head; it drives the checks below and the audit |
 | **Meta Description** | `description` | The snippet search engines show |
 | **Share image** | `image` | The image for search and social shares |
+| **Page URL** | `path` | The page's own path on your website (`/about-us`), set under the slug. See [A page's own URL](#a-pages-own-url) |
 | **Canonical URL** | `canonical` | Only when this page copies another one. Empty: the page's own address |
 | **Exclude from search engines** | `noIndex` | `noindex, nofollow`; also keeps the page out of the sitemap and the audit |
 | **Don't follow links on this page** | `noFollow` | `index, nofollow`: the page is indexed, but search engines don't follow its links |

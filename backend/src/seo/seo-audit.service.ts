@@ -157,7 +157,7 @@ export class SeoAuditService {
           seo: e.seo,
           data: filterUnauthorizedReadFields(e.data as Record<string, any>, ct.schema as unknown as FieldDef[], undefined) ?? {},
           contentType: ct.name,
-          url: entryUrl(ctx.websiteUrl, ct, e.slug, e.locale, ctx.defaultLocale),
+          url: entryUrl(ctx.websiteUrl, ct, e.slug, e.locale, ctx.defaultLocale, e.seo),
         };
       });
 

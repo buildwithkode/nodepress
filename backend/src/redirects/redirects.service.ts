@@ -44,6 +44,8 @@ interface SlugChangeEntry {
   slug: string;
   status: string;
   locale?: string;
+  /** A page path set on the entry (`seo.path`) doesn't follow the slug, so a rename moves nothing. */
+  seo?: unknown;
   contentType?: UrlContentType | null;
 }
 
@@ -369,8 +371,8 @@ export class RedirectsService implements OnModuleInit, OnModuleDestroy {
 
       const { defaultLocale } = await this.locales.get();
       const locale = before.locale ?? defaultLocale;
-      const oldPath = publicEntryPath(before.contentType, before.slug, locale, defaultLocale);
-      const newPath = publicEntryPath(before.contentType, after.slug, locale, defaultLocale);
+      const oldPath = publicEntryPath(before.contentType, before.slug, locale, defaultLocale, before.seo);
+      const newPath = publicEntryPath(before.contentType, after.slug, locale, defaultLocale, before.seo);
       if (!oldPath || !newPath) return;
       await this.addMove(oldPath, newPath);
     } catch (err: any) {
@@ -409,8 +411,9 @@ export function publicEntryPath(
   slug: string,
   locale: string,
   defaultLocale: string,
+  seo?: unknown,
 ): string | null {
-  const path = entryPath(contentType, slug, locale, defaultLocale);
+  const path = entryPath(contentType, slug, locale, defaultLocale, seo);
   return path.replace(/^https?:\/\/[^/]*/i, '') || '/';
 }
 

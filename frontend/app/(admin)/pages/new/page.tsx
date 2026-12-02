@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import { useSiteAddress, livePreviewTemplate, entryAddress } from '@/lib/site-address';
+import { PageUrlField } from '@/components/PageUrlField';
 import { ArrowLeft, Braces, Copy, Check, PanelRight, Search, ChevronRight, WrapText, Rocket, Globe, Shield, Settings, X, Clock } from 'lucide-react';
 import { SeoPanel, cleanSeo, type EntrySeo } from '@/components/SeoPanel';
 import { useLocales, localeLabel } from '@/lib/locales';
@@ -388,14 +389,8 @@ export default function NewEntryPage() {
                       />
                     );
                   })()}
-                  <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground">
-                    <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
-                      {t('slug.pageAddress')}
-                    </span>
-                    <span className="truncate text-foreground font-medium" data-testid="page-address">
-                      {site && selectedCT ? entryAddress(site, selectedCT, previewSlug || '…', locale) : '…'}
-                    </span>
-                  </div>
+                  <PageUrlField site={site} contentType={selectedCT} slug={previewSlug} locale={locale}
+                    value={seo.path ?? ''} onChange={(path) => setSeo((s) => ({ ...s, path }))} />
                   {errors.slug ? (
                     <p className="mt-1 text-xs text-destructive">{errors.slug.message as string}</p>
                   ) : (
@@ -485,7 +480,7 @@ export default function NewEntryPage() {
                     <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
                     <Separator className="mt-1 mb-3 bg-border/70" />
                   </div>
-                  <SeoPanel value={seo} onChange={setSeo} data={watchedValues} slug={watchedSlug} />
+                  <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={site && selectedCT ? entryAddress(site, selectedCT, previewSlug, locale, seo.path) : undefined} slug={watchedSlug} />
                 </div>
               </form>
             )}

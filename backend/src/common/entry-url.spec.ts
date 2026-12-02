@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { entryPath, entryUrl, normalizeUrlPattern } from './entry-url';
+import { entryPath, entryUrl, normalizeUrlPattern, pagePathOf } from './entry-url';
 
 describe('normalizeUrlPattern', () => {
   it('keeps paths and http(s) URLs with known placeholders; blank clears', () => {
@@ -37,5 +37,26 @@ describe('entryPath / entryUrl', () => {
     expect(entryPath(ct({ previewUrl: 'https://s.example/news/{slug}' }), 'x', 'en', 'en')).toBe('/news/x');
     expect(entryPath(ct({ previewUrl: 'https://s.example/api/draft?token={token}&slug={slug}' }), 'x', 'de', 'en')).toBe('/de/blog-post/x');
     expect(entryPath(ct(), 'x', 'en', 'en')).toBe('/blog-post/x');
+  });
+});
+
+describe('page path set on the entry (seo.path)', () => {
+  const blog = { name: 'blog_post', urlPattern: '/blog/{slug}' };
+
+  it('wins over the URL pattern and the default, and follows the website address', () => {
+    expect(entryPath(blog, 'home', 'en', 'en', { path: '/' })).toBe('/');
+    expect(entryPath(blog, 'about', 'fr', 'en', { path: '/a-propos' })).toBe('/a-propos');
+    expect(entryUrl('https://www.example.com/', blog, 'about', 'en', 'en', { path: '/about-us' })).toBe('https://www.example.com/about-us');
+    expect(entryUrl('https://new.example.com', blog, 'about', 'en', 'en', { path: '/about-us' })).toBe('https://new.example.com/about-us');
+  });
+
+  it('is ignored when empty or not a plain path', () => {
+    expect(entryPath(blog, 'x', 'en', 'en', { path: '' })).toBe('/blog/x');
+    expect(entryPath(blog, 'x', 'en', 'en', { title: 'T' })).toBe('/blog/x');
+    expect(entryPath(blog, 'x', 'en', 'en', null)).toBe('/blog/x');
+    for (const bad of ['about', 'https://evil.example/x', '/a b', '/a?b=1', '/a#top', 42]) {
+      expect(pagePathOf({ path: bad })).toBeNull();
+    }
+    expect(pagePathOf({ path: '  /about-us ' })).toBe('/about-us');
   });
 });

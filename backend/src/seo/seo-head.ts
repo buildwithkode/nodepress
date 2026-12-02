@@ -5,6 +5,8 @@ import type { SeoContext } from './seo-settings';
 /** What an entry stores in `seo` (entries/dto/create-entry.dto.ts SeoDto). */
 export interface EntrySeo {
   title?: string; description?: string; image?: string; noIndex?: boolean; noFollow?: boolean; noSitemap?: boolean; canonical?: string;
+  /** The page's own path on the website ("/about-us"); empty = from the URL pattern. */
+  path?: string;
   /** For the editor's checks and the site audit; not part of the page head. */
   focusKeyword?: string;
   ogTitle?: string; ogDescription?: string; ogImage?: string;
@@ -101,11 +103,11 @@ export function buildHead(
   entry: HeadEntry,
   ct: HeadContentType,
   ctx: SeoContext & { siteName: string },
-  translations: Array<{ locale: string; slug: string }> = [],
+  translations: Array<{ locale: string; slug: string; seo?: unknown }> = [],
 ): PageHead {
   const r = resolvePageSeo(entry, ctx);
   const { seo } = r;
-  const url = entryUrl(ctx.websiteUrl, ct, entry.slug, entry.locale, ctx.defaultLocale);
+  const url = entryUrl(ctx.websiteUrl, ct, entry.slug, entry.locale, ctx.defaultLocale, entry.seo);
   const rawTitle = r.title || entry.slug;
   const title = ctx.settings.titleTemplate ? ctx.settings.titleTemplate.replace('{title}', rawTitle) : rawTitle;
   const description = r.description || null;
@@ -117,8 +119,8 @@ export function buildHead(
 
   // Translations at their own addresses point at each other; one shared address needs none.
   const urls = new Map<string, string>();
-  for (const t of [{ locale: entry.locale, slug: entry.slug }, ...translations]) {
-    urls.set(t.locale, entryUrl(ctx.websiteUrl, ct, t.slug, t.locale, ctx.defaultLocale));
+  for (const t of [{ locale: entry.locale, slug: entry.slug, seo: entry.seo }, ...translations]) {
+    urls.set(t.locale, entryUrl(ctx.websiteUrl, ct, t.slug, t.locale, ctx.defaultLocale, t.seo));
   }
   const alternates = new Set(urls.values()).size > 1
     ? [

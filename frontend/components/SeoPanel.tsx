@@ -18,6 +18,8 @@ export interface EntrySeo {
   noFollow?: boolean;
   noSitemap?: boolean;
   canonical?: string;
+  /** The page's own path on the website ("/about-us"), set under the slug. */
+  path?: string;
   /** The phrase the page should rank for: drives the checks below and the site audit. */
   focusKeyword?: string;
   ogTitle?: string;
@@ -29,7 +31,7 @@ export interface EntrySeo {
   twitterCard?: 'summary' | 'summary_large_image';
 }
 
-const TEXT_KEYS = ['title', 'description', 'focusKeyword', 'image', 'canonical', 'ogTitle', 'ogDescription', 'ogImage', 'twitterTitle', 'twitterDescription', 'twitterImage'] as const;
+const TEXT_KEYS = ['title', 'description', 'focusKeyword', 'image', 'canonical', 'path', 'ogTitle', 'ogDescription', 'ogImage', 'twitterTitle', 'twitterDescription', 'twitterImage'] as const;
 
 /** What Save sends: trimmed, empty values left out; null when nothing is set. */
 export function cleanSeo(v: EntrySeo | null | undefined): EntrySeo | null {

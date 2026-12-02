@@ -53,7 +53,7 @@ export class SeoService {
     for (const e of ordered) {
       if (!inSitemap(e.seo)) continue;
       const ct = byId.get(e.contentTypeId)!;
-      const loc = entryUrl(websiteUrl, ct, e.slug, e.locale, defaultLocale);
+      const loc = entryUrl(websiteUrl, ct, e.slug, e.locale, defaultLocale, e.seo);
       if (rows.has(loc)) continue;
       rows.set(loc, { loc, lastmod: e.updatedAt.toISOString().split('T')[0], group: `${e.contentTypeId}:${e.slug}`, locale: e.locale });
     }

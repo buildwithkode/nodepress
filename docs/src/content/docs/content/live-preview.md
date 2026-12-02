@@ -18,10 +18,10 @@ Open **SEO → Settings** and set **Website address** to your site, such as `htt
 The pane loads your site's `/api/draft` route with the entry filled in:
 
 ```text
-https://www.example.com/api/draft?token=<token>&slug=<slug>&locale=<locale>&type=<type>
+https://www.example.com/api/draft?token=<token>&slug=<slug>&locale=<locale>&type=<type>&path=<path>
 ```
 
-`type` is the content type's API path (`blog-posts`), so one route can send each type to its own page. Until the website address is set, the **Live** button is greyed out. Once it's set, every page editor has a **Live** button in its toolbar. On a new entry, **Save draft & preview** saves a draft and opens the pane, because the preview needs a saved entry.
+`path` is the page's address on your site: its own [Page URL](/content/seo/#a-pages-own-url), or the one built from the URL pattern. Send the editor there after turning on draft mode (only ever to a path on your own site). `type` is the content type's API path (`blog-posts`). Until the website address is set, the **Live** button is greyed out. Once it's set, every page editor has a **Live** button in its toolbar. On a new entry, **Save draft & preview** saves a draft and opens the pane, because the preview needs a saved entry.
 
 ## 2. Show drafts on your site
 

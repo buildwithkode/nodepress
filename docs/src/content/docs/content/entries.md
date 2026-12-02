@@ -36,6 +36,8 @@ The slug is the entry's address: `/api/blog/hello-world`.
 - It must be unique within its content type **and language**. The English and French translations of an entry share one slug.
 - You can change the slug of an existing entry. The editor warns you, because links to the old address stop working.
 
+Under the slug, **Page URL** is the page's address on your website, after the website address (`/about-us`). Leave it empty to use the content type's URL pattern. See [A page's own URL](/content/seo/#a-pages-own-url).
+
 When the slug of a published entry changes, NodePress adds a 301 redirect from the old path to the new one. See [Redirects](/content/redirects/#automatic-redirects-on-slug-change).
 
 :::note

@@ -57,12 +57,27 @@ export interface UrlContentType {
   previewUrl?: string | null;
 }
 
+/** Longest page path an entry may store (`seo.path`). */
+export const PAGE_PATH_MAX_LENGTH = 500;
+/** A page path typed on the entry: "/" or "/about-us" — no host, query, fragment or spaces. */
+export const PAGE_PATH_SHAPE = /^\/[^\s?#]*$/;
+
+/** The entry's own page path (`seo.path`, set in the page editor), or null when it has none. */
+export function pagePathOf(seo: unknown): string | null {
+  const v = seo && typeof seo === 'object' ? (seo as { path?: unknown }).path : null;
+  if (typeof v !== 'string') return null;
+  const t = v.trim();
+  return t && t.length <= PAGE_PATH_MAX_LENGTH && PAGE_PATH_SHAPE.test(t) ? t : null;
+}
+
 /**
  * An entry's address on the site: a path ("/blog/hello") or, for an absolute
- * pattern, a full URL. Without a pattern: a previewUrl whose path holds {slug}
+ * pattern, a full URL. The entry's own page path (`seo.path`) wins. Without a pattern: a previewUrl whose path holds {slug}
  * (and no {token}), else "{localePrefix}/{type}/{slug}" like the public API path.
  */
-export function entryPath(ct: UrlContentType, slug: string, locale: string, defaultLocale: string): string {
+export function entryPath(ct: UrlContentType, slug: string, locale: string, defaultLocale: string, seo?: unknown): string {
+  const own = pagePathOf(seo);
+  if (own) return own;
   const localePrefix = locale && locale !== defaultLocale ? `/${encodeURIComponent(locale)}` : '';
   const s = encodeURIComponent(slug);
   const pattern = ct.urlPattern?.trim();
@@ -82,7 +97,7 @@ export function entryPath(ct: UrlContentType, slug: string, locale: string, defa
 }
 
 /** Absolute URL of an entry: `entryPath` on top of the website address (no trailing slash). */
-export function entryUrl(websiteUrl: string, ct: UrlContentType, slug: string, locale: string, defaultLocale: string): string {
-  const path = entryPath(ct, slug, locale, defaultLocale);
+export function entryUrl(websiteUrl: string, ct: UrlContentType, slug: string, locale: string, defaultLocale: string, seo?: unknown): string {
+  const path = entryPath(ct, slug, locale, defaultLocale, seo);
   return /^https?:\/\//i.test(path) ? path : `${websiteUrl.replace(/\/+$/, '')}${path}`;
 }

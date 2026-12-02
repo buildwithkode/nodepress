@@ -46,7 +46,10 @@ const typePath = (name: string) => name.toLowerCase().replace(/_/g, '-');
 interface UrlType { name: string; urlPattern?: string | null; previewUrl?: string | null }
 
 /** An entry's address on the website. Mirrors entryPath/entryUrl in backend/src/common/entry-url.ts — keep them in step. */
-export function entryAddress(site: SiteAddress, ct: UrlType, slug: string, locale: string): string {
+export function entryAddress(site: SiteAddress, ct: UrlType, slug: string, locale: string, pagePath?: string | null): string {
+  // The page's own path, typed in the editor (seo.path), wins.
+  const own = pagePath?.trim();
+  if (own && /^\/[^\s?#]*$/.test(own)) return site.websiteUrl.replace(/\/+$/, '') + own;
   const localePrefix = locale && locale !== site.defaultLocale ? `/${encodeURIComponent(locale)}` : '';
   const s = encodeURIComponent(slug);
   const base = site.websiteUrl.replace(/\/+$/, '');
@@ -68,9 +71,13 @@ export function entryAddress(site: SiteAddress, ct: UrlType, slug: string, local
 /**
  * Live Preview address: the website's /api/draft route, which checks the token, turns on draft
  * mode and shows the page ({token}, {slug} and {locale} are filled in by LivePreviewPane).
- * Null until a website address is set on the SEO page.
+ * `path` is the page's address on the site (its own page URL, or the one built from the URL
+ * pattern), so the route knows which page to show. Null until a website address is set.
  */
-export function livePreviewTemplate(site: SiteAddress | null, contentTypeName: string): string | null {
+export function livePreviewTemplate(site: SiteAddress | null, contentTypeName: string, path?: string | null): string | null {
   if (!site?.websiteUrlSet) return null;
-  return `${site.websiteUrl.replace(/\/+$/, '')}/api/draft?token={token}&slug={slug}&locale={locale}&type=${encodeURIComponent(typePath(contentTypeName))}`;
+  const base = site.websiteUrl.replace(/\/+$/, '');
+  const p = path && path.startsWith(base) ? path.slice(base.length) || '/' : path;
+  const pathParam = p && p.startsWith('/') ? `&path=${encodeURIComponent(p)}` : '';
+  return `${base}/api/draft?token={token}&slug={slug}&locale={locale}&type=${encodeURIComponent(typePath(contentTypeName))}${pathParam}`;
 }

@@ -81,10 +81,13 @@
     "label": "Slug",
     "required": "Le slug est obligatoire",
     "invalid": "Lettres minuscules, chiffres et tirets uniquement",
-    "pageAddress": "Adresse de la page :",
     "helpNew": "Généré automatiquement à partir du premier champ texte, en minuscules avec des tirets.",
     "changeWarning": "Modifier le slug casse les liens existants et le référencement pointant vers l’ancienne URL.",
-    "sharedByLanguages": "Partagé par toutes les langues de cette page ({languages}) : le modifier les renomme toutes."
+    "sharedByLanguages": "Partagé par toutes les langues de cette page ({languages}) : le modifier les renomme toutes.",
+    "pageUrl": "URL de la page",
+    "pageUrlOpen": "Ouvrir la page sur votre site",
+    "pageUrlEmpty": "Chemin après l'adresse du site, par ex. /a-propos. Vide : {address}",
+    "pageUrlInvalid": "Utilisez un chemin commençant par / (sans domaine, ? ni #)"
   },
   "schedule": {
     "title": "Publication programmée",

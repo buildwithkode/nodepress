@@ -1,7 +1,8 @@
 import {
   IsString, IsNotEmpty, IsInt, IsObject,
-  IsOptional, IsIn, IsBoolean, IsDateString, ValidateNested, MaxLength,
+  IsOptional, IsIn, IsBoolean, IsDateString, ValidateNested, MaxLength, Matches,
 } from 'class-validator';
+import { PAGE_PATH_MAX_LENGTH, PAGE_PATH_SHAPE } from '../../common/entry-url';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -50,6 +51,13 @@ export class SeoDto {
   @IsString()
   @MaxLength(2048)
   canonical?: string;
+
+  @ApiPropertyOptional({ example: '/about-us', description: 'The page\'s own path on the website, from "/"; empty = built from the content type\'s URL pattern. The website address (SEO settings) goes in front of it' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(PAGE_PATH_MAX_LENGTH)
+  @Matches(/^(\/[^\s?#]*)?$/, { message: 'seo.path must be a path starting with / (no domain, ? or #)' })
+  path?: string;
 
   @ApiPropertyOptional({ description: 'Open Graph title (Facebook, LinkedIn…); empty = the SEO title' })
   @IsOptional()

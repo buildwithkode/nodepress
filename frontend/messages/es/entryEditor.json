@@ -81,10 +81,13 @@
     "label": "Slug",
     "required": "El slug es obligatorio",
     "invalid": "Solo minúsculas, números y guiones",
-    "pageAddress": "Dirección de la página:",
     "helpNew": "Se genera automáticamente a partir del primer campo de texto, en minúsculas y con guiones.",
     "changeWarning": "Cambiar el slug rompe los enlaces existentes y el SEO que apuntan a la URL anterior.",
-    "sharedByLanguages": "Compartido por todos los idiomas de esta página ({languages}): cambiarlo los renombra todos."
+    "sharedByLanguages": "Compartido por todos los idiomas de esta página ({languages}): cambiarlo los renombra todos.",
+    "pageUrl": "URL de la página",
+    "pageUrlOpen": "Abrir la página en tu sitio",
+    "pageUrlEmpty": "Ruta después de la dirección del sitio, p. ej. /sobre-nosotros. Vacío: {address}",
+    "pageUrlInvalid": "Usa una ruta que empiece por / (sin dominio, ? ni #)"
   },
   "schedule": {
     "title": "Publicación programada",
