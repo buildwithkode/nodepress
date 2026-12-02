@@ -229,7 +229,7 @@ export default function FormBuilder({
         <ArrowLeft className="h-4 w-4" /> {t('submissions.backToForms')}
       </Button>
 
-      <Card>
+      <Card className="bg-sidebar">
         <CardHeader>
           <CardTitle>{mode === 'new' ? t('builder.newTitle') : t('builder.editTitle')}</CardTitle>
           <CardDescription>
