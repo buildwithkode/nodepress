@@ -334,7 +334,7 @@ export default function ChoiceListsPage() {
 
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
-        <DialogContent scrollBody className="sm:max-w-2xl">
+        <DialogContent scrollBody className="bg-sidebar sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{draft?.id ? t('editor.editTitle') : t('editor.newTitle')}</DialogTitle>
             <DialogDescription>{t('editor.hint')}</DialogDescription>
@@ -417,7 +417,7 @@ export default function ChoiceListsPage() {
                 </Button>
               </div>
 
-              <div className="space-y-1.5 rounded-md border bg-muted/30 p-3">
+              <div className="space-y-1.5 rounded-md border bg-sidebar p-3">
                 <Label className="text-xs">{t('editor.bulkTitle')}</Label>
                 <p className="text-xs text-muted-foreground">{t('editor.bulkHint')}</p>
                 <Textarea rows={3} className="font-mono text-xs" value={bulk} onChange={(e) => setBulk(e.target.value)} placeholder={t('editor.bulkPlaceholder')} />

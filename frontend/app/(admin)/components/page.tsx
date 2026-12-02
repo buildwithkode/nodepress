@@ -334,7 +334,7 @@ export default function ComponentsPage() {
 
       {/* Create / edit */}
       <Dialog open={!!draft} onOpenChange={(o) => { if (!o) setDraft(null); }}>
-        <DialogContent scrollBody className="sm:max-w-3xl">
+        <DialogContent scrollBody className="bg-sidebar sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{draft?.id ? t('editor.editTitle') : t('editor.newTitle')}</DialogTitle>
             <DialogDescription>{t('editor.hint')}</DialogDescription>
@@ -368,7 +368,7 @@ export default function ComponentsPage() {
               <div className="space-y-2">
                 <Label>{t('editor.fields')}</Label>
                 {draft.fields.map((f, i) => (
-                  <div key={i} className="rounded-md border bg-muted/30 p-3 space-y-2">
+                  <div key={i} className="rounded-md border bg-sidebar p-3 space-y-2">
                     <div className="flex flex-wrap items-start gap-2">
                       <div className="min-w-40 flex-1 space-y-1">
                         <Input placeholder={t('editor.fieldNamePlaceholder')} value={f.label} onChange={(e) => patchField(i, { label: e.target.value })} />

@@ -642,7 +642,7 @@ export default function EditEntryPage() {
 
       {leaveDialog}
 
-      <Card>
+      <Card className="bg-sidebar">
         {/* Sticks below the top bar (h-14) from lg up; on small screens its controls wrap too tall to keep in view.
             The negative margins take over the card's top padding and gap, so nothing shows above or below it. */}
         <div ref={stickyHeaderRef} className={STICKY_HEADER}>

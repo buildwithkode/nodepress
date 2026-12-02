@@ -38,7 +38,7 @@ export function FieldCardRow({ open, onOpenChange, dragHandle, number, name, fie
   return (
     <AnimatedRow appear={appear}>
     {(leave) => (
-    <div className="rounded-md border bg-muted/30 p-3">
+    <div className="rounded-md border bg-sidebar p-3">
       <div className="flex items-center gap-2">
         {dragHandle}
         <button

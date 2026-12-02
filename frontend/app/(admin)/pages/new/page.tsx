@@ -198,7 +198,7 @@ export default function NewEntryPage() {
         )}
       </div>
 
-      <Card>
+      <Card className="bg-sidebar">
         <div ref={stickyHeaderRef} className={STICKY_HEADER}>
         <CardHeader>
           <div className="flex items-start justify-between gap-4 flex-wrap">

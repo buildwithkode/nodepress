@@ -282,7 +282,7 @@ export default function NewContentTypePage() {
         <input ref={importRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImport} />
       </div>
 
-      <Card>
+      <Card className="bg-sidebar">
         <div ref={stickyHeaderRef} className={STICKY_HEADER}>
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-2">
