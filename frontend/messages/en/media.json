@@ -69,7 +69,9 @@
     "deleteSelected": "Delete {count}",
     "bulkDeleteTitle": "{count, plural, one {Delete # file?} other {Delete # files?}}",
     "bulkDeleteDescription": "They will be permanently deleted, along with their WebP versions. Pages that use them will show a broken file.",
-    "openFile": "Open file"
+    "openFile": "Open file",
+    "noFolders": "No folders yet",
+    "newFolderAndMove": "Create a folder…"
   },
   "renameDialog": {
     "title": "Rename Folder",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "New Folder",
     "description": "Create a folder in {name}.",
-    "create": "Create Folder"
+    "create": "Create Folder",
+    "moveDescription": "{count, plural, one {The file goes into it.} other {The # files go into it.}}",
+    "createAndMove": "Create and move"
   }
 }

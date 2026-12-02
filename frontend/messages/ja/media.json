@@ -69,7 +69,9 @@
     "deleteSelected": "{count} 件を削除",
     "bulkDeleteTitle": "{count, plural, other {# 件のファイルを削除しますか?}}",
     "bulkDeleteDescription": "WebP 版も含めて完全に削除されます。これらを使っているページではファイルが表示されなくなります。",
-    "openFile": "ファイルを開く"
+    "openFile": "ファイルを開く",
+    "noFolders": "フォルダはまだありません",
+    "newFolderAndMove": "フォルダを作成…"
   },
   "renameDialog": {
     "title": "フォルダー名の変更",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "新しいフォルダ",
     "description": "{name} にフォルダを作成します。",
-    "create": "フォルダを作成"
+    "create": "フォルダを作成",
+    "moveDescription": "{count, plural, other {# 件のファイルをこのフォルダに移動します。}}",
+    "createAndMove": "作成して移動"
   }
 }

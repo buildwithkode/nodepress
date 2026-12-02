@@ -69,7 +69,9 @@
     "deleteSelected": "Supprimer {count}",
     "bulkDeleteTitle": "{count, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}",
     "bulkDeleteDescription": "Ils seront définitivement supprimés, avec leurs versions WebP. Les pages qui les utilisent afficheront un fichier manquant.",
-    "openFile": "Ouvrir le fichier"
+    "openFile": "Ouvrir le fichier",
+    "noFolders": "Aucun dossier pour l'instant",
+    "newFolderAndMove": "Créer un dossier…"
   },
   "renameDialog": {
     "title": "Renommer le dossier",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Nouveau dossier",
     "description": "Créer un dossier dans {name}.",
-    "create": "Créer le dossier"
+    "create": "Créer le dossier",
+    "moveDescription": "{count, plural, one {Le fichier y sera placé.} other {Les # fichiers y seront placés.}}",
+    "createAndMove": "Créer et déplacer"
   }
 }

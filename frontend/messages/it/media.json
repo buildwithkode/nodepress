@@ -69,7 +69,9 @@
     "deleteSelected": "Elimina {count}",
     "bulkDeleteTitle": "{count, plural, one {Eliminare # file?} other {Eliminare # file?}}",
     "bulkDeleteDescription": "Verranno eliminati definitivamente, insieme alle versioni WebP. Le pagine che li usano mostreranno un file mancante.",
-    "openFile": "Apri file"
+    "openFile": "Apri file",
+    "noFolders": "Ancora nessuna cartella",
+    "newFolderAndMove": "Crea una cartella…"
   },
   "renameDialog": {
     "title": "Rinomina cartella",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Nuova cartella",
     "description": "Crea una cartella in {name}.",
-    "create": "Crea cartella"
+    "create": "Crea cartella",
+    "moveDescription": "{count, plural, one {Il file verrà spostato al suo interno.} other {I # file verranno spostati al suo interno.}}",
+    "createAndMove": "Crea e sposta"
   }
 }

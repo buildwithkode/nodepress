@@ -69,7 +69,9 @@
     "deleteSelected": "删除 {count} 个",
     "bulkDeleteTitle": "{count, plural, other {删除 # 个文件?}}",
     "bulkDeleteDescription": "这些文件及其 WebP 版本将被永久删除。使用它们的页面将显示损坏的文件。",
-    "openFile": "打开文件"
+    "openFile": "打开文件",
+    "noFolders": "还没有文件夹",
+    "newFolderAndMove": "新建文件夹…"
   },
   "renameDialog": {
     "title": "重命名文件夹",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "新建文件夹",
     "description": "在 {name} 中新建文件夹。",
-    "create": "创建文件夹"
+    "create": "创建文件夹",
+    "moveDescription": "{count, plural, other {这 # 个文件将移入其中。}}",
+    "createAndMove": "创建并移动"
   }
 }

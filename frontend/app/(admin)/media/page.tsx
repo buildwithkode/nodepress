@@ -169,7 +169,14 @@ export default function MediaPage() {
     const id = setTimeout(() => setQuery(search.trim()), 300);
     return () => clearTimeout(id);
   }, [search]);
-  const [targetFolderId, setTargetFolderId] = useState<string>('unfiled');
+  const [targetFolderId, setTargetFolderId] = useState<string>('');
+  // Files to move into the folder the New Folder dialog creates (from a move menu with no folders).
+  const [moveAfterCreate, setMoveAfterCreate] = useState<string[] | null>(null);
+  const openCreateFolder = (moveNames: string[] | null = null) => {
+    setNewFolderName('');
+    setMoveAfterCreate(moveNames);
+    setShowNewFolder(true);
+  };
   const [movingLoading, setMovingLoading] = useState(false);
 
   const fetchFolders = async () => {
@@ -315,14 +322,16 @@ export default function MediaPage() {
     if (!newFolderName.trim()) return;
     setCreatingFolder(true);
     try {
-      await api.post('/media/folders', {
+      const res = await api.post('/media/folders', {
         name: newFolderName.trim(),
         parentId: typeof activeFolderId === 'number' ? activeFolderId : undefined,
       });
       toast.success(t('toasts.folderCreated'));
       setNewFolderName('');
       setShowNewFolder(false);
-      fetchFolders();
+      await fetchFolders();
+      if (moveAfterCreate?.length && res.data?.id) await moveFiles(moveAfterCreate, res.data.id, res.data.name);
+      setMoveAfterCreate(null);
     } catch (err: any) {
       toast.error(err.response?.data?.message || t('toasts.createFolderFailed'));
     } finally {
@@ -334,7 +343,7 @@ export default function MediaPage() {
     if (!movingFile) return;
     setMovingLoading(true);
     try {
-      const folderId = targetFolderId === 'unfiled' ? null : Number(targetFolderId);
+      const folderId = Number(targetFolderId);
       await api.put(`/media/${movingFile.filename}/folder`, { folderId });
       toast.success(t('toasts.fileMoved'));
       setMovingFile(null);
@@ -411,16 +420,18 @@ export default function MediaPage() {
     }
   };
 
-  const handleBulkMove = async (folderId: number | null) => {
+  const handleBulkMove = (folderId: number) => moveFiles(selectedFiles.map((f) => f.filename), folderId);
+
+  /** Move files into a folder; `name` is passed when the folder list hasn't reloaded yet. */
+  const moveFiles = async (names: string[], folderId: number, name?: string) => {
     setBulkBusy(true);
     let moved = 0;
     try {
-      for (const filenames of chunks(selectedFiles.map((f) => f.filename))) {
+      for (const filenames of chunks(names)) {
         const res = await api.put('/media/bulk-folder', { filenames, folderId });
         moved += res.data?.moved ?? 0;
       }
-      const folder = folderId === null ? t('folders.unfiled') : folderPath(folderId);
-      toast.success(t('toasts.bulkMoved', { count: moved, folder }));
+      toast.success(t('toasts.bulkMoved', { count: moved, folder: name ?? folderPath(folderId) }));
       clearSelection();
     } catch (err: any) {
       toast.error(err.response?.data?.message || t('toasts.moveFileFailed'));
@@ -519,8 +530,10 @@ export default function MediaPage() {
         )}
         {canEdit && (
           <DropdownMenuItem className="gap-2 text-sm" onSelect={() => {
+            // No folders yet: create one and move the file into it.
+            if (folders.length === 0) { openCreateFolder([file.filename]); return; }
             setMovingFile(file);
-            setTargetFolderId(file.folderId ? String(file.folderId) : 'unfiled');
+            setTargetFolderId(file.folderId ? String(file.folderId) : '');
           }}>
             <FolderInput className="h-4 w-4 text-muted-foreground" /> {t('library.moveToFolder')}
           </DropdownMenuItem>
@@ -567,10 +580,9 @@ export default function MediaPage() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="max-h-80 w-56 overflow-y-auto">
-                  <DropdownMenuItem className="gap-2 text-sm" onSelect={() => handleBulkMove(null)}>
-                    <Folder className="h-4 w-4 opacity-50" /> {t('moveDialog.unfiledRoot')}
-                  </DropdownMenuItem>
-                  {folders.length > 0 && <DropdownMenuSeparator />}
+                  {folders.length === 0 && (
+                    <p className="px-2 py-1.5 text-xs text-muted-foreground">{t('library.noFolders')}</p>
+                  )}
                   {folders
                     .map((f) => ({ id: f.id, label: folderPath(f.id) }))
                     .sort((a, b) => a.label.localeCompare(b.label))
@@ -581,6 +593,11 @@ export default function MediaPage() {
                         <span className="truncate">{f.label}</span>
                       </DropdownMenuItem>
                     ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="gap-2 text-sm" data-testid="media-bulk-move-new-folder"
+                    onSelect={() => openCreateFolder(selectedFiles.map((f) => f.filename))}>
+                    <FolderPlus className="h-4 w-4 text-muted-foreground" /> {t('library.newFolderAndMove')}
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Button variant="outline" disabled={bulkBusy} onClick={() => setConfirmBulkDelete(true)} data-testid="media-bulk-delete"
@@ -597,7 +614,7 @@ export default function MediaPage() {
           </Button>
           )}
           {canEdit && !selectionOn && (
-            <Button variant="outline" onClick={() => { setNewFolderName(''); setShowNewFolder(true); }} data-testid="media-new-folder"
+            <Button variant="outline" onClick={() => openCreateFolder()} data-testid="media-new-folder"
               title={t('folders.new')} aria-label={t('folders.new')}>
               <FolderPlus className="h-4 w-4 sm:mr-1.5" />
               <span className="hidden sm:inline">{t('folders.new')}</span>
@@ -841,7 +858,7 @@ export default function MediaPage() {
       )}
 
       {/* ── New Folder Dialog ─────────────────────────────────────────────────── */}
-      <Dialog open={showNewFolder} onOpenChange={setShowNewFolder}>
+      <Dialog open={showNewFolder} onOpenChange={(open) => { setShowNewFolder(open); if (!open) setMoveAfterCreate(null); }}>
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleCreateFolder}>
             <DialogHeader>
@@ -851,6 +868,7 @@ export default function MediaPage() {
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
                 {t('newFolderDialog.description', { name: crumbs[crumbs.length - 1].label })}
+                {moveAfterCreate?.length ? ` ${t('newFolderDialog.moveDescription', { count: moveAfterCreate.length })}` : ''}
               </DialogDescription>
             </DialogHeader>
             <div className="py-4">
@@ -872,7 +890,7 @@ export default function MediaPage() {
               </Button>
               <Button type="submit" size="sm" disabled={creatingFolder || !newFolderName.trim()}>
                 {creatingFolder && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
-                {t('newFolderDialog.create')}
+                {moveAfterCreate?.length ? t('newFolderDialog.createAndMove') : t('newFolderDialog.create')}
               </Button>
             </DialogFooter>
           </form>
@@ -1015,12 +1033,11 @@ export default function MediaPage() {
 
           <div className="py-4 space-y-3">
             <Label className="text-xs font-medium block">{t('moveDialog.destination')}</Label>
-            <Select value={targetFolderId} onValueChange={(val) => setTargetFolderId(val ?? 'unfiled')}>
+            <Select value={targetFolderId} onValueChange={(val) => setTargetFolderId(val ?? '')}>
               <SelectTrigger className="w-full h-9 text-xs">
                 <SelectValue placeholder={t('moveDialog.selectFolder')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="unfiled">📁 {t('moveDialog.unfiledRoot')}</SelectItem>
                 {folders.map((f) => (
                   <SelectItem key={f.id} value={String(f.id)}>
                     📁 {f.name}
@@ -1034,7 +1051,7 @@ export default function MediaPage() {
             <Button type="button" variant="ghost" size="sm" onClick={() => setMovingFile(null)}>
               {tc('cancel')}
             </Button>
-            <Button type="button" size="sm" onClick={handleMoveFile} disabled={movingLoading}>
+            <Button type="button" size="sm" onClick={handleMoveFile} disabled={movingLoading || !targetFolderId}>
               {movingLoading && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
               {t('moveDialog.submit')}
             </Button>

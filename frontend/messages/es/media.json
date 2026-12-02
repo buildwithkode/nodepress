@@ -69,7 +69,9 @@
     "deleteSelected": "Eliminar {count}",
     "bulkDeleteTitle": "{count, plural, one {¿Eliminar # archivo?} other {¿Eliminar # archivos?}}",
     "bulkDeleteDescription": "Se eliminarán para siempre, junto con sus versiones WebP. Las páginas que los usan mostrarán un archivo roto.",
-    "openFile": "Abrir archivo"
+    "openFile": "Abrir archivo",
+    "noFolders": "Aún no hay carpetas",
+    "newFolderAndMove": "Crear una carpeta…"
   },
   "renameDialog": {
     "title": "Renombrar carpeta",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Nueva carpeta",
     "description": "Crear una carpeta en {name}.",
-    "create": "Crear carpeta"
+    "create": "Crear carpeta",
+    "moveDescription": "{count, plural, one {El archivo se moverá a ella.} other {Los # archivos se moverán a ella.}}",
+    "createAndMove": "Crear y mover"
   }
 }

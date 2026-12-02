@@ -69,7 +69,9 @@
     "deleteSelected": "{count} löschen",
     "bulkDeleteTitle": "{count, plural, one {# Datei löschen?} other {# Dateien löschen?}}",
     "bulkDeleteDescription": "Sie werden samt ihren WebP-Versionen endgültig gelöscht. Seiten, die sie verwenden, zeigen dann eine fehlende Datei.",
-    "openFile": "Datei öffnen"
+    "openFile": "Datei öffnen",
+    "noFolders": "Noch keine Ordner",
+    "newFolderAndMove": "Ordner erstellen…"
   },
   "renameDialog": {
     "title": "Ordner umbenennen",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Neuer Ordner",
     "description": "Einen Ordner in {name} erstellen.",
-    "create": "Ordner erstellen"
+    "create": "Ordner erstellen",
+    "moveDescription": "{count, plural, one {Die Datei wird hineinverschoben.} other {Die # Dateien werden hineinverschoben.}}",
+    "createAndMove": "Erstellen und verschieben"
   }
 }

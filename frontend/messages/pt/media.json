@@ -69,7 +69,9 @@
     "deleteSelected": "Excluir {count}",
     "bulkDeleteTitle": "{count, plural, one {Excluir # arquivo?} other {Excluir # arquivos?}}",
     "bulkDeleteDescription": "Eles serão excluídos permanentemente, junto com as versões WebP. As páginas que os usam mostrarão um arquivo quebrado.",
-    "openFile": "Abrir arquivo"
+    "openFile": "Abrir arquivo",
+    "noFolders": "Ainda não há pastas",
+    "newFolderAndMove": "Criar uma pasta…"
   },
   "renameDialog": {
     "title": "Renomear pasta",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Nova pasta",
     "description": "Criar uma pasta em {name}.",
-    "create": "Criar pasta"
+    "create": "Criar pasta",
+    "moveDescription": "{count, plural, one {O arquivo será movido para ela.} other {Os # arquivos serão movidos para ela.}}",
+    "createAndMove": "Criar e mover"
   }
 }

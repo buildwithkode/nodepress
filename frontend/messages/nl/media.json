@@ -69,7 +69,9 @@
     "deleteSelected": "{count} verwijderen",
     "bulkDeleteTitle": "{count, plural, one {# bestand verwijderen?} other {# bestanden verwijderen?}}",
     "bulkDeleteDescription": "Ze worden definitief verwijderd, samen met hun WebP-versies. Pagina's die ze gebruiken tonen een ontbrekend bestand.",
-    "openFile": "Bestand openen"
+    "openFile": "Bestand openen",
+    "noFolders": "Nog geen mappen",
+    "newFolderAndMove": "Map maken…"
   },
   "renameDialog": {
     "title": "Map hernoemen",
@@ -144,6 +146,8 @@
   "newFolderDialog": {
     "title": "Nieuwe map",
     "description": "Een map maken in {name}.",
-    "create": "Map maken"
+    "create": "Map maken",
+    "moveDescription": "{count, plural, one {Het bestand gaat erin.} other {De # bestanden gaan erin.}}",
+    "createAndMove": "Maken en verplaatsen"
   }
 }
