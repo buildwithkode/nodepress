@@ -26,7 +26,7 @@ function StatCard({ label, sub, value, icon: Icon, loading, href }: {
 }) {
   const router = useRouter();
   return (
-    <Card className="cursor-pointer hover:border-primary/50 transition-colors" onClick={() => router.push(href)}>
+    <Card className="cursor-pointer bg-sidebar hover:border-primary/50 transition-colors" onClick={() => router.push(href)}>
       <CardContent className="flex flex-col gap-3">
         <div className="flex items-start justify-between">
           <p className="text-sm text-muted-foreground font-medium">{label}</p>
@@ -174,7 +174,7 @@ export default function DashboardPage() {
       {/* ── Content Types + Recent Entries ── */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <LayoutGrid className="h-4 w-4 text-muted-foreground" /> {t('contentTypes.title')}
@@ -225,7 +225,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Clock className="h-4 w-4 text-muted-foreground" /> {t('recentEntries.title')}
@@ -272,7 +272,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
         {/* Forms breakdown */}
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <ClipboardList className="h-4 w-4 text-muted-foreground" /> {t('forms.title')}
@@ -313,7 +313,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Recent Submissions */}
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Inbox className="h-4 w-4 text-muted-foreground" /> {t('recentSubmissions.title')}
@@ -357,7 +357,7 @@ export default function DashboardPage() {
 
       {/* ── API Endpoints ── */}
       {(loading || contentTypes.length > 0) && (
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Globe className="h-4 w-4 text-muted-foreground" /> {t('endpoints.title')}
@@ -440,7 +440,7 @@ export default function DashboardPage() {
 
       {/* ── Recent Media ── */}
       {(loading || recentMedia.length > 0) && (
-        <Card>
+        <Card className="bg-sidebar">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Image className="h-4 w-4 text-muted-foreground" /> {t('recentMedia.title')}
