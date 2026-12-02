@@ -293,6 +293,7 @@ export default function FormsPage() {
               canDrag={canEdit && !searching}
               handleLabel={t('list.dragToReorder')}
               numberCellClassName="align-middle"
+              onClick={canEdit ? () => router.push(`/forms/${form.id}/edit`) : undefined}
             >
               <TableCell className="font-medium">{form.name}</TableCell>
               <TableCell>
