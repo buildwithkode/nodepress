@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Upload, ImageIcon, Check, Loader2, Crop, RefreshCw, Pencil, Trash2 } from 'lucide-react';
+import { Upload, ImageIcon, Check, Loader2, Crop, RefreshCw, Pencil, Trash2, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { ImageCropModal } from '@/components/ImageCropModal';
 import { useTranslations } from 'use-intl';
@@ -27,6 +28,32 @@ interface MediaFile {
   originalName: string;
   mimetype: string;
 }
+
+interface MediaFolder { id: number; name: string; parentId: number | null }
+
+/** Files per request in the library; "Load more" fetches the next page. */
+const PAGE_SIZE = 60;
+
+/** Each folder with its full path ("Projects / Apollo"), in tree order. */
+function folderPaths(folders: MediaFolder[]) {
+  const byParent = new Map<number | null, MediaFolder[]>();
+  for (const f of folders) byParent.set(f.parentId, [...(byParent.get(f.parentId) ?? []), f]);
+  const out: { id: number; path: string }[] = [];
+  const walk = (parent: number | null, prefix: string, depth: number) => {
+    if (depth > 20) return;
+    for (const f of (byParent.get(parent) ?? []).sort((a, b) => a.name.localeCompare(b.name))) {
+      const path = prefix ? `${prefix} / ${f.name}` : f.name;
+      out.push({ id: f.id, path });
+      walk(f.id, path, depth + 1);
+    }
+  };
+  walk(null, '', 0);
+  return out;
+}
+
+/** The underlined tabs of the library window. */
+const TAB_LIST = 'h-auto w-full justify-start gap-6 rounded-none border-b border-border bg-transparent p-0';
+const TAB = 'rounded-none border-b-2 border-transparent px-0.5 pb-2.5 pt-0 -mb-px text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:bg-transparent aria-selected:text-foreground aria-selected:shadow-none';
 
 export interface ImageValue {
   url: string;
@@ -64,17 +91,33 @@ export function MediaPickerModal({ value, onChange }: Props) {
   const [tab, setTab]                 = useState('browse');
   const [linkUrl, setLinkUrl]         = useState('');
   const [linkBroken, setLinkBroken]   = useState(false);
+  const [search, setSearch]           = useState('');
+  const [folder, setFolder]           = useState('all');
+  const [folders, setFolders]         = useState<{ id: number; path: string }[]>([]);
+  const [total, setTotal]             = useState(0);
+  const [page, setPage]               = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const requestRef = useRef(0);
 
-  const fetchFiles = async () => {
-    setLoading(true);
+  /** Page 1 replaces the grid; later pages add to it. Answers to an older search are dropped. */
+  const fetchFiles = async (nextPage = 1) => {
+    const request = ++requestRef.current;
+    if (nextPage === 1) setLoading(true); else setLoadingMore(true);
     try {
-      const res = await api.get('/media?limit=100');
-      setFiles(Array.isArray(res.data) ? res.data : (res.data.data ?? []));
+      const params: Record<string, string | number> = { page: nextPage, limit: PAGE_SIZE };
+      if (search.trim()) params.search = search.trim();
+      if (folder !== 'all') params.folderId = folder;
+      const res = await api.get('/media', { params });
+      if (request !== requestRef.current) return;
+      const rows: MediaFile[] = Array.isArray(res.data) ? res.data : (res.data.data ?? []);
+      setFiles((prev) => (nextPage === 1 ? rows : [...prev, ...rows]));
+      setTotal(res.data?.meta?.total ?? rows.length);
+      setPage(nextPage);
     } catch {
-      toast.error(t('toasts.loadFailed'));
+      if (request === requestRef.current) toast.error(t('toasts.loadFailed'));
     } finally {
-      setLoading(false);
+      if (request === requestRef.current) { setLoading(false); setLoadingMore(false); }
     }
   };
 
@@ -83,9 +126,18 @@ export function MediaPickerModal({ value, onChange }: Props) {
       setSelectedUrl(value?.url ?? '');
       setAlt(value?.alt ?? '');
       setTab('browse');
-      fetchFiles();
+      setSearch('');
+      setFolder('all');
+      api.get('/media/folders').then((res) => setFolders(folderPaths(Array.isArray(res.data) ? res.data : []))).catch(() => setFolders([]));
     }
   }, [open]);
+
+  // (Re)load the grid when the window opens and as the search or folder changes (search waits for typing to pause).
+  useEffect(() => {
+    if (!open) return;
+    const id = setTimeout(() => fetchFiles(1), search ? 250 : 0);
+    return () => clearTimeout(id);
+  }, [open, search, folder]);
 
   const changeTab = (next: string) => {
     // The link tab shows whatever is selected, so it can be read or edited there.
@@ -113,7 +165,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
     try {
       const uploaded = await uploadMedia(file);
       toast.success(t('toasts.uploaded', { name: file.name }));
-      await fetchFiles();
+      await fetchFiles(1);
       const targetUrl = uploaded.url || uploaded.webpUrl;
       setSelectedUrl(targetUrl);
       setAlt('');
@@ -186,74 +238,118 @@ export function MediaPickerModal({ value, onChange }: Props) {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="flex h-[92vh] flex-col gap-4 sm:h-[85vh] sm:max-w-5xl">
           <DialogHeader>
             <DialogTitle>{t('picker.title')}</DialogTitle>
           </DialogHeader>
 
-          <Tabs value={tab} onValueChange={changeTab}>
-            <TabsList>
-              <TabsTrigger value="browse">{t('picker.browse')}</TabsTrigger>
-              <TabsTrigger value="upload">{t('picker.upload')}</TabsTrigger>
-              <TabsTrigger value="link">{t('picker.link')}</TabsTrigger>
+          <Tabs value={tab} onValueChange={changeTab} className="min-h-0 flex-1 gap-4">
+            <TabsList className={TAB_LIST}>
+              <TabsTrigger value="browse" className={TAB}>{t('picker.browse')}</TabsTrigger>
+              <TabsTrigger value="upload" className={TAB}>{t('picker.upload')}</TabsTrigger>
+              <TabsTrigger value="link" className={TAB}>{t('picker.link')}</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="browse">
-              {loading ? (
-                <div className="grid grid-cols-4 gap-3 mt-3">
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <div key={i} className="aspect-square rounded-md bg-muted animate-pulse" />
-                  ))}
+            <TabsContent value="browse" className="flex min-h-0 flex-1 flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative w-full min-w-0 sm:w-auto sm:max-w-sm sm:flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={t('picker.searchPlaceholder')}
+                    aria-label={t('picker.searchPlaceholder')}
+                    className="pl-9"
+                    data-testid="media-picker-search"
+                  />
                 </div>
-              ) : files.length === 0 ? (
-                <div className="py-16 text-center text-sm text-muted-foreground">
-                  {t('picker.empty')}
-                </div>
-              ) : (
-                <div className="mt-3 grid grid-cols-4 gap-3 max-h-64 overflow-y-auto pr-1">
-                  {files.map((file) => {
-                    const isImg = file.mimetype?.startsWith('image/');
-                    const isSelected = selectedUrl === file.url;
-                    return (
-                      <button
-                        key={file.filename}
-                        type="button"
-                        onClick={() => setSelectedUrl(file.url)}
-                        className={cn(
-                          'relative aspect-square rounded-md border-2 overflow-hidden bg-muted transition-all',
-                          isSelected
-                            ? 'border-primary ring-2 ring-primary/30'
-                            : 'border-transparent hover:border-muted-foreground/30',
-                        )}
-                      >
-                        {isImg ? (
-                          <img
-                            src={file.url}
-                            alt={file.originalName}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground font-mono">
-                            {file.filename.split('.').pop()?.toUpperCase()}
-                          </div>
-                        )}
-                        {isSelected && (
-                          <div className="absolute top-1 right-1 bg-primary rounded-full p-0.5">
-                            <Check className="h-3 w-3 text-primary-foreground" />
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+                {folders.length > 0 && (
+                  <Select value={folder} onValueChange={(v) => setFolder(v ?? 'all')}>
+                    <SelectTrigger className="w-44" aria-label={t('picker.folder')} data-testid="media-picker-folder">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">{t('picker.allFolders')}</SelectItem>
+                      <SelectItem value="null">{t('picker.noFolder')}</SelectItem>
+                      {folders.map((f) => (
+                        <SelectItem key={f.id} value={String(f.id)}>{f.path}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+                <span className="ml-auto text-xs tabular-nums text-muted-foreground" data-testid="media-picker-count">
+                  {!loading && t('picker.count', { shown: files.length, total })}
+                </span>
+              </div>
 
+              <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+                {loading ? (
+                  <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+                    {Array.from({ length: 18 }).map((_, i) => (
+                      <div key={i} className="aspect-square rounded-md bg-muted animate-pulse" />
+                    ))}
+                  </div>
+                ) : files.length === 0 ? (
+                  <div className="py-16 text-center text-sm text-muted-foreground">
+                    {search.trim() || folder !== 'all' ? t('picker.noMatches') : t('picker.empty')}
+                  </div>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6" data-testid="media-picker-grid">
+                      {files.map((file) => {
+                        const isImg = file.mimetype?.startsWith('image/');
+                        const isSelected = selectedUrl === file.url;
+                        return (
+                          <button
+                            key={file.filename}
+                            type="button"
+                            onClick={() => setSelectedUrl(file.url)}
+                            title={file.originalName}
+                            className={cn(
+                              'relative aspect-square rounded-md border-2 overflow-hidden bg-muted transition-all',
+                              isSelected
+                                ? 'border-primary ring-2 ring-primary/30'
+                                : 'border-transparent hover:border-muted-foreground/30',
+                            )}
+                          >
+                            {isImg ? (
+                              <img
+                                src={file.url}
+                                alt={file.originalName}
+                                loading="lazy"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground font-mono">
+                                {file.filename.split('.').pop()?.toUpperCase()}
+                              </div>
+                            )}
+                            {isSelected && (
+                              <div className="absolute top-1 right-1 bg-primary rounded-full p-0.5">
+                                <Check className="h-3 w-3 text-primary-foreground" />
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {files.length < total && (
+                      <div className="flex justify-center pt-4">
+                        <Button type="button" variant="outline" size="sm" disabled={loadingMore} onClick={() => fetchFiles(page + 1)}>
+                          {loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                          {t('picker.loadMore')}
+                        </Button>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
             </TabsContent>
 
-            <TabsContent value="upload">
+            <TabsContent value="upload" className="min-h-0 flex-1">
               <div
                 className={cn(
-                  'mt-3 flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 cursor-pointer transition-colors',
+                  'flex h-full min-h-48 flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 cursor-pointer transition-colors',
                   dragOver ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
                   uploading && 'pointer-events-none opacity-60',
                 )}
@@ -291,7 +387,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
             </TabsContent>
 
             <TabsContent value="link">
-              <div className="mt-3 space-y-1.5">
+              <div className="space-y-1.5">
                 <Label htmlFor="media-link" className="text-sm">{t('picker.linkLabel')}</Label>
                 <Input
                   id="media-link"
@@ -324,7 +420,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
 
             {/* Alt text input — shown once an image is selected */}
             {selectedUrl && tab !== 'upload' && (
-              <div className="mt-4 space-y-1.5">
+              <div className="space-y-1.5">
                 <Label htmlFor="media-alt" className="text-sm">
                   {t('picker.altText')} <span className="text-muted-foreground font-normal">{t('picker.optionalHint')}</span>
                 </Label>

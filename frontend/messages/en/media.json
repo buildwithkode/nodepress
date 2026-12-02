@@ -95,7 +95,14 @@
     "linkLabel": "Image link",
     "linkHint": "Paste a full link from ImageKit or another image service. The image stays there and is not copied to Media.",
     "linkInvalid": "Enter a full link starting with http:// or https://.",
-    "linkBroken": "This image couldn't be loaded. Check the link."
+    "linkBroken": "This image couldn't be loaded. Check the link.",
+    "searchPlaceholder": "Search media…",
+    "folder": "Folder",
+    "allFolders": "All folders",
+    "noFolder": "No folder",
+    "count": "{shown} of {total}",
+    "noMatches": "No files match your search.",
+    "loadMore": "Load more"
   },
   "usage": {
     "button": "Where used",

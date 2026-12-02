@@ -95,7 +95,14 @@
     "linkLabel": "图片链接",
     "linkHint": "粘贴来自 ImageKit 或其他图片服务的完整链接。图片保留在原处，不会复制到媒体库。",
     "linkInvalid": "请输入以 http:// 或 https:// 开头的完整链接。",
-    "linkBroken": "无法加载此图片。请检查链接。"
+    "linkBroken": "无法加载此图片。请检查链接。",
+    "searchPlaceholder": "搜索媒体…",
+    "folder": "文件夹",
+    "allFolders": "所有文件夹",
+    "noFolder": "无文件夹",
+    "count": "{shown} / {total}",
+    "noMatches": "没有与搜索匹配的文件。",
+    "loadMore": "加载更多"
   },
   "usage": {
     "button": "使用位置",

@@ -95,7 +95,14 @@
     "linkLabel": "画像リンク",
     "linkHint": "ImageKit などの画像サービスの完全なリンクを貼り付けます。画像はそのサービスに置かれたままで、メディアにはコピーされません。",
     "linkInvalid": "http:// または https:// で始まる完全なリンクを入力してください。",
-    "linkBroken": "この画像を読み込めませんでした。リンクを確認してください。"
+    "linkBroken": "この画像を読み込めませんでした。リンクを確認してください。",
+    "searchPlaceholder": "メディアを検索…",
+    "folder": "フォルダー",
+    "allFolders": "すべてのフォルダー",
+    "noFolder": "フォルダーなし",
+    "count": "{total} 件中 {shown} 件",
+    "noMatches": "検索に一致するファイルはありません。",
+    "loadMore": "さらに読み込む"
   },
   "usage": {
     "button": "使用箇所",

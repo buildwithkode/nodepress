@@ -95,7 +95,14 @@
     "linkLabel": "Lien de l’image",
     "linkHint": "Collez un lien complet depuis ImageKit ou un autre service d’images. L’image y reste et n’est pas copiée dans les médias.",
     "linkInvalid": "Saisissez un lien complet commençant par http:// ou https://.",
-    "linkBroken": "Impossible de charger cette image. Vérifiez le lien."
+    "linkBroken": "Impossible de charger cette image. Vérifiez le lien.",
+    "searchPlaceholder": "Rechercher des médias…",
+    "folder": "Dossier",
+    "allFolders": "Tous les dossiers",
+    "noFolder": "Sans dossier",
+    "count": "{shown} sur {total}",
+    "noMatches": "Aucun fichier ne correspond à votre recherche.",
+    "loadMore": "Charger plus"
   },
   "usage": {
     "button": "Où est-il utilisé",

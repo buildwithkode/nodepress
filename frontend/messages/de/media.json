@@ -95,7 +95,14 @@
     "linkLabel": "Bildlink",
     "linkHint": "Füge einen vollständigen Link von ImageKit oder einem anderen Bilddienst ein. Das Bild bleibt dort und wird nicht in die Medien kopiert.",
     "linkInvalid": "Gib einen vollständigen Link ein, der mit http:// oder https:// beginnt.",
-    "linkBroken": "Dieses Bild konnte nicht geladen werden. Prüfe den Link."
+    "linkBroken": "Dieses Bild konnte nicht geladen werden. Prüfe den Link.",
+    "searchPlaceholder": "Medien suchen…",
+    "folder": "Ordner",
+    "allFolders": "Alle Ordner",
+    "noFolder": "Ohne Ordner",
+    "count": "{shown} von {total}",
+    "noMatches": "Keine Dateien passen zu Ihrer Suche.",
+    "loadMore": "Mehr laden"
   },
   "usage": {
     "button": "Verwendung",

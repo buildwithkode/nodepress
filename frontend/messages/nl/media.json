@@ -95,7 +95,14 @@
     "linkLabel": "Afbeeldingslink",
     "linkHint": "Plak een volledige link van ImageKit of een andere afbeeldingsdienst. De afbeelding blijft daar staan en wordt niet naar Media gekopieerd.",
     "linkInvalid": "Voer een volledige link in die begint met http:// of https://.",
-    "linkBroken": "Deze afbeelding kon niet worden geladen. Controleer de link."
+    "linkBroken": "Deze afbeelding kon niet worden geladen. Controleer de link.",
+    "searchPlaceholder": "Media zoeken…",
+    "folder": "Map",
+    "allFolders": "Alle mappen",
+    "noFolder": "Geen map",
+    "count": "{shown} van {total}",
+    "noMatches": "Geen bestanden komen overeen met je zoekopdracht.",
+    "loadMore": "Meer laden"
   },
   "usage": {
     "button": "Waar gebruikt",
