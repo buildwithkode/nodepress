@@ -40,7 +40,7 @@ describe('Forms export / import (e2e)', () => {
     expect(res.headers['cache-control']).toBe('private, no-store');
     file = res.body;
     expect(file).toMatchObject({ format: 'nodepress-forms', version: 1 });
-    expect(file.forms).toEqual([contact]);
+    expect(file.forms).toEqual([{ ...contact, successMessage: null }]);
   });
 
   it('previews without writing, then recreates a deleted form', async () => {

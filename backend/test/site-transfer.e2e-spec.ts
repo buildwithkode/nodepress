@@ -123,7 +123,7 @@ describe('Site export / import (e2e)', () => {
     expect(bundle.entries.author).toEqual([expect.objectContaining({ publicId: authorId, slug: 'asha', locale: 'en', status: 'published' })]);
     expect(bundle.entries.post.map((e: any) => `${e.slug}/${e.locale}/${e.status}`)).toEqual(['hello/en/published', 'hello/fr/draft']);
     // No credentials in the file: form webhook headers and webhook secrets stay behind.
-    expect(bundle.forms).toEqual([{ ...contactForm, actions: [{ type: 'webhook', url: 'https://example.test/hook', headersRemoved: true }] }]);
+    expect(bundle.forms).toEqual([{ ...contactForm, successMessage: null, actions: [{ type: 'webhook', url: 'https://example.test/hook', headersRemoved: true }] }]);
     expect(bundle.webhooks[0]).not.toHaveProperty('secret');
     const { secret: _secret, ...hookInFile } = signHook;
     expect(bundle.webhooks).toEqual([hookInFile]);
