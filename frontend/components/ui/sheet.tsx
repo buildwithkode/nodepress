@@ -27,7 +27,7 @@ function SheetContent({
     <SheetPrimitive.Portal data-slot="sheet-portal">
       <SheetPrimitive.Backdrop
         data-slot="sheet-overlay"
-        className="fixed inset-0 z-50 bg-black/50 opacity-100 transition-opacity duration-300 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-200 motion-reduce:transition-none"
+        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[6px] opacity-100 transition-opacity duration-300 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-200 motion-reduce:transition-none"
       />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
