@@ -61,6 +61,9 @@
     "deepmerge-ts": "8.0.2",
     "@nestjs/platform-express": {
       "multer": "^2.5.0"
+    },
+    "subscriptions-transport-ws": {
+      "ws": "^7.5.14"
     }
   }
 }

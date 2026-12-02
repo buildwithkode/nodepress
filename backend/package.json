@@ -147,6 +147,9 @@
       "js-yaml": "^5.5.0"
     },
     "deepmerge-ts": "8.0.2",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "subscriptions-transport-ws": {
+      "ws": "^7.5.14"
+    }
   }
 }

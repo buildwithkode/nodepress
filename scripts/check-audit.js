@@ -31,6 +31,13 @@ const REVIEWED = {
   // to 3.21.0, to read prisma.config.ts when the Prisma CLI runs; the server
   // never loads it, so no request can reach the regex.
   'GHSA-7589-6fvf-x4pw': 'effect ReDoS: only the Prisma CLI config loader, never at runtime',
+  // ws pong flood (fixed in 8.23.0 / 7.5.14). The WebSocket server NodePress runs is Socket.io's
+  // engine.io, which has its own patched ws 8.23+. The 8.21.3 copy is pinned exactly by
+  // @nestjs/graphql for GraphQL subscriptions, which NodePress never enables, and is otherwise only
+  // used by socket.io-client/socket.io-adapter as a client or for constants. npm can't override an
+  // exact pin here (it drops ws). subscriptions-transport-ws gets 7.5.14 through overrides.
+  // Remove once @nestjs/graphql ships ws >= 8.23.
+  'GHSA-37g9-w4hg-h9qr': 'ws pong flood: patched in the Socket.io server; the 8.21.3 copy runs no WebSocket server (GraphQL subscriptions are off)',
 };
 
 const DIR = process.argv[2] ? path.resolve(process.argv[2]) : ROOT;
