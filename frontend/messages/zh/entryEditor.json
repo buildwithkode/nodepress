@@ -84,6 +84,7 @@
     "helpNew": "根据第一个文本字段自动生成。格式为小写字母和连字符。",
     "changeWarning": "更改别名会导致指向旧 URL 的现有链接和 SEO 失效。",
     "sharedByLanguages": "此页面的所有语言（{languages}）共用：修改后将全部更名。",
+    "apiUrl": "API URL：",
     "pageUrl": "页面 URL",
     "pageUrlOpen": "在网站上打开页面",
     "pageUrlEmpty": "网站地址后的路径，例如 /about-us。留空：{address}",

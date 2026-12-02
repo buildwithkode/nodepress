@@ -84,6 +84,7 @@
     "helpNew": "最初のテキストフィールドから自動生成され、小文字とハイフンで整形されます。",
     "changeWarning": "スラッグを変更すると、古い URL を指している既存のリンクや SEO が無効になります。",
     "sharedByLanguages": "このページのすべての言語（{languages}）で共通です。変更するとすべて変わります。",
+    "apiUrl": "API URL:",
     "pageUrl": "ページ URL",
     "pageUrlOpen": "ウェブサイトでページを開く",
     "pageUrlEmpty": "ウェブサイトのアドレスの後のパス（例: /about-us）。空欄: {address}",

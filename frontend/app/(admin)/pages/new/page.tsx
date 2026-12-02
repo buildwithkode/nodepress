@@ -372,6 +372,14 @@ export default function NewEntryPage() {
                       />
                     );
                   })()}
+                  <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground" data-testid="api-url">
+                    <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
+                      {t('slug.apiUrl')}
+                    </span>
+                    <span className="truncate text-foreground font-medium">
+                      /api/<span className="text-muted-foreground">{selectedCT ? selectedCT.name.replace(/_/g, '-') : 'content-type'}</span>/<span className="text-primary font-semibold">{previewSlug || '…'}</span>
+                    </span>
+                  </div>
                   <PageUrlField site={site} contentType={selectedCT} slug={previewSlug} locale={locale}
                     value={seo.path ?? ''} onChange={(path) => setSeo((s) => ({ ...s, path }))} />
                   {errors.slug ? (

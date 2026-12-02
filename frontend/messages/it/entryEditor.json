@@ -84,6 +84,7 @@
     "helpNew": "Generato automaticamente dal primo campo di testo. Formattato in minuscolo con trattini.",
     "changeWarning": "Cambiare lo slug interrompe i link esistenti e la SEO che puntano al vecchio URL.",
     "sharedByLanguages": "Condiviso da tutte le lingue di questa pagina ({languages}): modificarlo le rinomina tutte.",
+    "apiUrl": "URL dell’API:",
     "pageUrl": "URL della pagina",
     "pageUrlOpen": "Apri la pagina sul tuo sito",
     "pageUrlEmpty": "Percorso dopo l'indirizzo del sito, ad es. /chi-siamo. Vuoto: {address}",

@@ -84,6 +84,7 @@
     "helpNew": "Auto-generated from the first text field. Formatted with lowercase and hyphens.",
     "changeWarning": "Changing the slug breaks existing links and SEO pointing to the old URL.",
     "sharedByLanguages": "Shared by every language of this page ({languages}): changing it renames all of them.",
+    "apiUrl": "API URL:",
     "pageUrl": "Page URL",
     "pageUrlOpen": "Open the page on your website",
     "pageUrlEmpty": "Path after the website address, such as /about-us. Empty: {address}",

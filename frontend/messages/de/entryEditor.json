@@ -84,6 +84,7 @@
     "helpNew": "Wird automatisch aus dem ersten Textfeld erzeugt – in Kleinbuchstaben mit Bindestrichen.",
     "changeWarning": "Eine Änderung des Slugs macht bestehende Links und SEO für die alte URL ungültig.",
     "sharedByLanguages": "Gilt für alle Sprachen dieser Seite ({languages}): eine Änderung benennt alle um.",
+    "apiUrl": "API-URL:",
     "pageUrl": "Seiten-URL",
     "pageUrlOpen": "Seite auf Ihrer Website öffnen",
     "pageUrlEmpty": "Pfad nach der Website-Adresse, z. B. /ueber-uns. Leer: {address}",

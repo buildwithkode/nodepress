@@ -84,6 +84,7 @@
     "helpNew": "Automatisch gemaakt uit het eerste tekstveld. Opgemaakt met kleine letters en koppeltekens.",
     "changeWarning": "Als je de slug wijzigt, werken bestaande links en SEO die naar de oude URL wijzen niet meer.",
     "sharedByLanguages": "Gedeeld door alle talen van deze pagina ({languages}): wijzigen hernoemt ze allemaal.",
+    "apiUrl": "API-URL:",
     "pageUrl": "Pagina-URL",
     "pageUrlOpen": "Pagina op je website openen",
     "pageUrlEmpty": "Pad na het website-adres, zoals /over-ons. Leeg: {address}",
