@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "ステータスを選ぶと予約公開は取り消されます",
     "number": "番号",
     "dragToReorder": "ドラッグして並べ替え",
-    "openNotes": "{count, plural, other {未対応の修正依頼 # 件}}",
-    "ends": "{date} 終了",
-    "endsTitle": "{date} にサイトから外れます"
+    "openNotes": "{count, plural, other {未対応の修正依頼 # 件}}"
   },
   "actions": {
     "restore": "復元",

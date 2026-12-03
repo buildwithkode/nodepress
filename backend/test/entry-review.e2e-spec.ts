@@ -1,10 +1,9 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { createTestApp, cleanDatabase, registerAdmin, inviteUser } from './helpers';
-import { SchedulerService } from '../src/scheduler/scheduler.service';
 
-/** Review notes, share links and scheduled unpublish, against the real database. */
-describe('Entry review: notes, share links, unpublish (e2e)', () => {
+/** Review notes and share links, against the real database. */
+describe('Entry review: notes and share links (e2e)', () => {
   let app: INestApplication;
   let admin: string;
   let editor: string;
@@ -121,30 +120,4 @@ describe('Entry review: notes, share links, unpublish (e2e)', () => {
     });
   });
 
-  describe('scheduled unpublish', () => {
-    it('takes a published entry off the site when its time passes, and keeps future ones', async () => {
-      const due = await newEntry('flash-sale', 'published', { unpublishAt: new Date(Date.now() - 60_000).toISOString() });
-      const later = await newEntry('long-sale', 'published', { unpublishAt: new Date(Date.now() + 86_400_000).toISOString() });
-      await request(server()).get('/api/offers/flash-sale').expect(200);
-
-      await app.get(SchedulerService).unpublishScheduledEntries();
-
-      const dueNow = (await request(server()).get(`/api/entries/${due.id}`).set(as(admin)).expect(200)).body;
-      expect(dueNow).toEqual(expect.objectContaining({ status: 'draft', unpublishAt: null }));
-      await request(server()).get('/api/offers/flash-sale').expect(404);
-
-      const laterNow = (await request(server()).get(`/api/entries/${later.id}`).set(as(admin)).expect(200)).body;
-      expect(laterNow.status).toBe('published');
-      expect(laterNow.unpublishAt).not.toBeNull();
-    });
-
-    it('sets and clears the date through the entries API', async () => {
-      const entry = await newEntry('weekend-sale', 'published');
-      const at = new Date(Date.now() + 3_600_000).toISOString();
-      let res = await request(server()).put(`/api/entries/${entry.id}`).set(as(admin)).send({ unpublishAt: at }).expect(200);
-      expect(res.body.unpublishAt).toBe(at);
-      res = await request(server()).put(`/api/entries/${entry.id}`).set(as(admin)).send({ unpublishAt: null }).expect(200);
-      expect(res.body.unpublishAt).toBeNull();
-    });
-  });
 });

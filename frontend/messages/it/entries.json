@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Scegliere uno stato annulla la pubblicazione programmata",
     "number": "N.",
     "dragToReorder": "Trascina per riordinare",
-    "openNotes": "{count, plural, one {# richiesta di modifica aperta} other {# richieste di modifica aperte}}",
-    "ends": "Termina il {date}",
-    "endsTitle": "Esce dal sito il {date}"
+    "openNotes": "{count, plural, one {# richiesta di modifica aperta} other {# richieste di modifica aperte}}"
   },
   "actions": {
     "restore": "Ripristina",

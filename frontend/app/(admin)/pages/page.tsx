@@ -44,7 +44,6 @@ import {
   Languages,
   Settings2,
   MessageSquare,
-  CalendarOff,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -135,7 +134,6 @@ interface Entry {
   data: Record<string, any>; createdAt: string; updatedAt: string;
   publishAt?: string | null;
   /** When a published entry comes off the site by itself. */
-  unpublishAt?: string | null;
   /** Open change requests (review notes). */
   openNotes?: number;
   /** Locales this entry exists in (same content type + slug). */
@@ -1363,15 +1361,6 @@ export default function EntriesPage() {
                     </DropdownMenu>
                   );
                 })()}
-                {entry.status === 'published' && entry.unpublishAt && (
-                  <p
-                    className="mt-1 flex items-center gap-1 whitespace-nowrap text-[11px] text-amber-600 dark:text-amber-400"
-                    title={t('table.endsTitle', { date: new Date(entry.unpublishAt).toLocaleString() })}
-                  >
-                    <CalendarOff className="h-3 w-3" aria-hidden="true" />
-                    {t('table.ends', { date: new Date(entry.unpublishAt).toLocaleDateString([], { month: 'short', day: 'numeric' }) })}
-                  </p>
-                )}
               </TableCell>
               {schemaColumns.map((col) => {
                 const val = entry.data[col.name];

@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Choisir un statut annule la publication programmée",
     "number": "N°",
     "dragToReorder": "Glisser pour réordonner",
-    "openNotes": "{count, plural, one {# demande de modification ouverte} other {# demandes de modification ouvertes}}",
-    "ends": "Fin le {date}",
-    "endsTitle": "Retiré du site le {date}"
+    "openNotes": "{count, plural, one {# demande de modification ouverte} other {# demandes de modification ouvertes}}"
   },
   "actions": {
     "restore": "Restaurer",

@@ -96,18 +96,7 @@ NodePress checks every minute and publishes drafts whose time has passed. The pa
 
 Through the API, send `publishAt` (an ISO date-time) with `status: "draft"` to `POST /api/entries` or `PUT /api/entries/:id`, and `publishAt: null` to clear it.
 
-To publish several entries together at one moment, use a [release](/content/releases/) instead.
-
-## Scheduled unpublishing
-
-An entry can take itself off the site at a set time, for an offer, an event or a notice that should end on a date.
-
-1. Open the entry and pick a date and time in **Unpublish on**.
-2. Save.
-
-NodePress checks every minute. When the time passes, a published entry goes back to **Draft**, the date is cleared, and the `entry.updated` webhook fires with `scheduledUnpublish: true`. The pages list shows **Ends** and the date under the status of a published entry that has one. To cancel, clear the field and save. An entry that isn't published when the time comes is left alone.
-
-Through the API, send `unpublishAt` (an ISO date-time) to `POST /api/entries` or `PUT /api/entries/:id`, and `unpublishAt: null` to clear it. It works together with `publishAt`: a draft can publish on Monday and unpublish on Friday.
+To publish several entries together at one moment, or to take entries off the site at a set time, use a [release](/content/releases/) instead.
 
 ## Sharing a preview
 
@@ -234,8 +223,8 @@ The admin uses these endpoints. They all need a login token (`Authorization: Bea
 |---|---|---|---|
 | `GET` | `/api/entries` | Any signed-in user | List entries. `?contentTypeId=`, `?status=`, `?locale=`, `?search=`, `?deleted=true`, `?page=`, `?limit=` (default 20, max 100) |
 | `GET` | `/api/entries/:id` | Any signed-in user | One entry, with its `translations` |
-| `POST` | `/api/entries` | Contributors, editors, admins | Create: `contentTypeId`, `slug`, `data`, optional `locale`, `status` (default `published`), `seo`, `publishAt`, `unpublishAt` |
-| `PUT` | `/api/entries/:id` | Contributors, editors, admins | Update any of `slug`, `status`, `data`, `seo`, `publishAt`, `unpublishAt` |
+| `POST` | `/api/entries` | Contributors, editors, admins | Create: `contentTypeId`, `slug`, `data`, optional `locale`, `status` (default `published`), `seo`, `publishAt` |
+| `PUT` | `/api/entries/:id` | Contributors, editors, admins | Update any of `slug`, `status`, `data`, `seo`, `publishAt` |
 | `DELETE` | `/api/entries/:id` | Editors, admins | Move to the trash |
 | `POST` | `/api/entries/:id/restore` | Editors, admins | Restore from the trash |
 | `DELETE` | `/api/entries/:id/purge` | Admins | Delete for good |

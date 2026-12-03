@@ -73,7 +73,6 @@ export interface SiteEntryWrite {
   data: Record<string, any>;
   seo?: any;
   publishAt?: string | null;
-  unpublishAt?: string | null;
   /** Order in the admin list; left alone when the file has none (new ones then go first). */
   position?: number;
   createdAt?: string;
@@ -235,7 +234,6 @@ export class EntriesService {
         contentTypeId: dto.contentTypeId,
         seo: dto.seo ? { ...dto.seo } : null,
         publishAt: dto.publishAt ? new Date(dto.publishAt) : null,
-        unpublishAt: dto.unpublishAt ? new Date(dto.unpublishAt) : null,
       },
       include: { contentType: true },
     });
@@ -785,9 +783,6 @@ export class EntriesService {
     if (dto.publishAt !== undefined) {
       updateData.publishAt = dto.publishAt ? new Date(dto.publishAt) : null;
     }
-    if (dto.unpublishAt !== undefined) {
-      updateData.unpublishAt = dto.unpublishAt ? new Date(dto.unpublishAt) : null;
-    }
 
     const [updated] = await this.prisma.$transaction([
       this.prisma.entry.update({
@@ -1133,7 +1128,6 @@ export class EntriesService {
         data,
         seo: row.seo ?? Prisma.DbNull,
         publishAt: row.publishAt ? new Date(row.publishAt) : null,
-        unpublishAt: row.unpublishAt ? new Date(row.unpublishAt) : null,
         ...(Number.isInteger(row.position) && row.position !== 0 ? { position: row.position } : {}),
       };
       try {

@@ -62,7 +62,7 @@ export class SiteTransferService {
       this.prisma.contentType.findMany({ select: { id: true, name: true }, orderBy: { name: 'asc' } }),
       this.prisma.entry.findMany({
         orderBy: [{ contentTypeId: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
-        select: { contentTypeId: true, publicId: true, slug: true, locale: true, status: true, data: true, seo: true, publishAt: true, unpublishAt: true, position: true, createdAt: true, deletedAt: true },
+        select: { contentTypeId: true, publicId: true, slug: true, locale: true, status: true, data: true, seo: true, publishAt: true, position: true, createdAt: true, deletedAt: true },
       }),
       this.forms.exportRows(),
       this.prisma.webhook.findMany({

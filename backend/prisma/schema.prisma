@@ -56,7 +56,6 @@ model Entry {
   contentTypeId Int
   seo           Json? // { title?, description?, image?, noIndex? }
   publishAt     DateTime? // if set and in the past → auto-published by cron
-  unpublishAt   DateTime? // if set and in the past → a published entry goes back to draft (cron)
   // Order in the admin list and ?sort=position:asc; shared by a page's languages.
   // 0 on insert = filled by the entries_default_position trigger (page's languages, else first).
   position      Int                      @default(0)
@@ -80,7 +79,6 @@ model Entry {
   @@index([status])
   @@index([deletedAt])
   @@index([publishAt])
-  @@index([unpublishAt])
   @@index([createdAt])
   @@index([contentTypeId, status, deletedAt]) // public API: WHERE contentTypeId=? AND status='published' AND deletedAt IS NULL
   @@index([contentTypeId, createdAt, id]) // list order + keyset ?cursor= paging

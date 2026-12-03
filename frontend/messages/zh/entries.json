@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "选择状态将取消定时发布",
     "number": "序号",
     "dragToReorder": "拖动以重新排序",
-    "openNotes": "{count, plural, other {# 项未处理的修改请求}}",
-    "ends": "{date} 结束",
-    "endsTitle": "将于 {date} 从网站下线"
+    "openNotes": "{count, plural, other {# 项未处理的修改请求}}"
   },
   "actions": {
     "restore": "恢复",

@@ -12,6 +12,10 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+### Removed
+
+- **Scheduled unpublishing.** The entry editor's **Unpublish on**, the pages list's **Ends** date, and `unpublishAt` in the entries API and site export are gone. API calls that still send `unpublishAt` get a 400. Use a [release](https://nodepress-docs.vercel.app/content/releases/) with an **Unpublish** action to take pages off the site at a set time. Migration `20261204090000_drop_entry_unpublish_at` drops the column; a site export from 1.10 still imports, without the dates.
+
 ---
 
 ## [1.10.0] — 2026-11-23

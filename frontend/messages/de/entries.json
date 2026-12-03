@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Ein neuer Status hebt die geplante Veröffentlichung auf",
     "number": "Nr.",
     "dragToReorder": "Zum Sortieren ziehen",
-    "openNotes": "{count, plural, one {# offener Änderungswunsch} other {# offene Änderungswünsche}}",
-    "ends": "Endet am {date}",
-    "endsTitle": "Wird am {date} von der Website genommen"
+    "openNotes": "{count, plural, one {# offener Änderungswunsch} other {# offene Änderungswünsche}}"
   },
   "actions": {
     "restore": "Wiederherstellen",

@@ -37,7 +37,6 @@ import {
   Plus,
   X,
   Clock,
-  CalendarOff,
   Package,
   } from 'lucide-react';
 import { useLeaveGuard } from '@/lib/useLeaveGuard';
@@ -100,7 +99,6 @@ interface Entry {
   /** The page's address on the website (content type URL pattern). */
   url?: string;
   publishAt?: string | null;
-  unpublishAt?: string | null;
   translations?: TranslationItem[];
 }
 
@@ -213,10 +211,6 @@ export default function EditEntryPage() {
   // SEO fields
   const [seo, setSeo] = useState<EntrySeo>({});
   const [publishAt, setPublishAt] = useState('');
-  const [unpublishAt, setUnpublishAt] = useState('');
-  // Unpublish on is optional: a small link until it is opened or the page already has a date.
-  const [unpublishOpen, setUnpublishOpen] = useState(false);
-  const showUnpublish = !!unpublishAt || unpublishOpen;
 
   const { register, control, handleSubmit, reset, setValue, watch, getValues, formState: { errors } } = useForm<Record<string, any>>();
 
@@ -228,7 +222,7 @@ export default function EditEntryPage() {
   const watchedSlug = watch('slug') || '';
   const previewSlug = cleanSlug(watchedSlug);
 
-  type SavedState = { slug: string; status: string; data: unknown; seo: unknown; publishAt: string | null; unpublishAt: string | null };
+  type SavedState = { slug: string; status: string; data: unknown; seo: unknown; publishAt: string | null };
   const saved = useRef<{ payload: SavedState; snapshot: string } | null>(null);
   const [, setSavedVersion] = useState(0);
   const markSaved = (payload: SavedState) => {
@@ -244,7 +238,6 @@ export default function EditEntryPage() {
       data: rest,
       seo: cleanSeo(seo),
       publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
-      unpublishAt: status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null,
     };
   };
   const isDirty = () => !!entry && !!saved.current && entrySnapshot(currentState()) !== saved.current.snapshot;
@@ -275,7 +268,6 @@ export default function EditEntryPage() {
         setBaseLocale(defaultRef);
         setSeo(e.seo ?? {});
         setPublishAt(toLocalDatetimeString(e.publishAt));
-        setUnpublishAt(toLocalDatetimeString(e.unpublishAt));
         const ctRes = await api.get(`/content-types/${e.contentTypeId}`);
         setContentType(ctRes.data);
         // Arriving from "Save draft & preview" on the new-entry page.
@@ -287,7 +279,6 @@ export default function EditEntryPage() {
           data: e.data,
           seo: e.seo ?? null,
           publishAt: e.status === 'draft' && loadedPublishAt ? new Date(loadedPublishAt).toISOString() : null,
-          unpublishAt: e.status !== 'archived' && e.unpublishAt ? new Date(toLocalDatetimeString(e.unpublishAt)).toISOString() : null,
         });
       })
       .catch(() => { toast.error(t('toast.loadEntryFailed')); router.push('/pages'); })
@@ -304,14 +295,12 @@ export default function EditEntryPage() {
       const seoToSave = cleanSeo(seo);
 
       const publishAtIso = status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null;
-      const unpublishAtIso = status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null;
       const res = await api.put(`/entries/${entry.id}`, {
         slug: cleanFinalSlug,
         status,
         data: pruneEntryData(rest, contentType?.schema ?? []),
         seo: seoToSave,
         publishAt: publishAtIso,
-        unpublishAt: unpublishAtIso,
       });
       // Stay on the page. The form keeps its values, so nothing remounts and the scroll position
       // holds; what was sent becomes the saved state, so "Unsaved changes" clears.
@@ -323,7 +312,6 @@ export default function EditEntryPage() {
         data: rest,
         seo: seoToSave,
         publishAt: publishAtIso,
-        unpublishAt: unpublishAtIso,
       });
       setTranslations((list) => list.map((item) => item.id === entry.id ? { ...item, status } : item));
       if (versionsOpen) void loadVersions();
@@ -912,11 +900,9 @@ export default function EditEntryPage() {
               )}
             </div>
 
-            {/* Publish / unpublish schedule: one box, a row each */}
-            {status !== 'archived' && (status === 'draft' || showUnpublish) && (
-            <div className="mb-4 divide-y divide-border/60 rounded-lg border border-border/60" data-testid="entry-schedule">
+            {/* Scheduled publish */}
             {status === 'draft' && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-publish">
+              <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border/60 px-3 py-2.5" data-testid="schedule-publish">
                 <Label className="flex w-36 shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/90">
                   <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                   {t('schedule.title')}
@@ -949,48 +935,6 @@ export default function EditEntryPage() {
                   )}
                 </p>
               </div>
-            )}
-
-            {/* Scheduled unpublish: takes a live entry off the site (back to Draft) */}
-            {status !== 'archived' && showUnpublish && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-unpublish">
-                <Label className="flex w-36 shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/90">
-                  <CalendarOff className="h-3.5 w-3.5 text-muted-foreground" />
-                  {t('unpublish.title')}
-                </Label>
-                <div className="w-full sm:w-72">
-                  <DateTimePicker
-                    value={unpublishAt}
-                    onChange={setUnpublishAt}
-                    placeholder={t('unpublish.placeholder')}
-                  />
-                </div>
-                <p className="min-w-[12rem] flex-1 text-xs text-muted-foreground">
-                  {unpublishAt ? (
-                    <span className="text-foreground/90 font-medium">
-                      {t.rich('unpublish.willUnpublish', {
-                        date: new Date(unpublishAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
-                        time: new Date(unpublishAt).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }),
-                        b: (chunks) => <span className="text-primary font-semibold">{chunks}</span>,
-                      })}
-                    </span>
-                  ) : (
-                    t('unpublish.help')
-                  )}
-                </p>
-                {unpublishAt && status === 'draft' && publishAt && new Date(unpublishAt) <= new Date(publishAt) && (
-                  <p className="w-full text-xs text-destructive">{t('unpublish.beforePublish')}</p>
-                )}
-              </div>
-            )}
-            </div>
-            )}
-            {status !== 'archived' && !showUnpublish && (
-              <button type="button" onClick={() => setUnpublishOpen(true)} title={t('unpublish.help')} data-testid="add-unpublish"
-                className="mb-4 inline-flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
-                <Plus className="h-3.5 w-3.5" />
-                {t('unpublish.title')}
-              </button>
             )}
 
             {contentType && contentType.schema.length > 0 && (
@@ -1185,7 +1129,6 @@ export default function EditEntryPage() {
               data: pruneEntryData(fieldData, contentType?.schema ?? []),
               seo: cleanSeo(seo),
               publishAt: status === 'draft' && publishAt ? new Date(publishAt).toISOString() : null,
-              unpublishAt: status !== 'archived' && unpublishAt ? new Date(unpublishAt).toISOString() : null,
             };
             const jsonStr = JSON.stringify(liveJson, null, 2);
             return (

@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Escolher um status cancela a publicação agendada",
     "number": "Nº",
     "dragToReorder": "Arraste para reordenar",
-    "openNotes": "{count, plural, one {# pedido de alteração aberto} other {# pedidos de alteração abertos}}",
-    "ends": "Termina a {date}",
-    "endsTitle": "Sai do site a {date}"
+    "openNotes": "{count, plural, one {# pedido de alteração aberto} other {# pedidos de alteração abertos}}"
   },
   "actions": {
     "restore": "Restaurar",

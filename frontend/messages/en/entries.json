@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Picking a status cancels the scheduled publish",
     "number": "Sr. No.",
     "dragToReorder": "Drag to reorder",
-    "openNotes": "{count, plural, one {# change request open} other {# change requests open}}",
-    "ends": "Ends {date}",
-    "endsTitle": "Comes off the site on {date}"
+    "openNotes": "{count, plural, one {# change request open} other {# change requests open}}"
   },
   "actions": {
     "restore": "Restore",

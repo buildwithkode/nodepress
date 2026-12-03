@@ -83,9 +83,7 @@
     "statusCancelsSchedule": "Een status kiezen annuleert de geplande publicatie",
     "number": "Nr.",
     "dragToReorder": "Sleep om te herschikken",
-    "openNotes": "{count, plural, one {# open wijzigingsverzoek} other {# open wijzigingsverzoeken}}",
-    "ends": "Eindigt {date}",
-    "endsTitle": "Gaat van de site op {date}"
+    "openNotes": "{count, plural, one {# open wijzigingsverzoek} other {# open wijzigingsverzoeken}}"
   },
   "actions": {
     "restore": "Terugzetten",
