@@ -214,6 +214,9 @@ export default function EditEntryPage() {
   const [seo, setSeo] = useState<EntrySeo>({});
   const [publishAt, setPublishAt] = useState('');
   const [unpublishAt, setUnpublishAt] = useState('');
+  // Unpublish on is optional: a small link until it is opened or the page already has a date.
+  const [unpublishOpen, setUnpublishOpen] = useState(false);
+  const showUnpublish = !!unpublishAt || unpublishOpen;
 
   const { register, control, handleSubmit, reset, setValue, watch, getValues, formState: { errors } } = useForm<Record<string, any>>();
 
@@ -910,7 +913,7 @@ export default function EditEntryPage() {
             </div>
 
             {/* Publish / unpublish schedule: one box, a row each */}
-            {status !== 'archived' && (
+            {status !== 'archived' && (status === 'draft' || showUnpublish) && (
             <div className="mb-4 divide-y divide-border/60 rounded-lg border border-border/60" data-testid="entry-schedule">
             {status === 'draft' && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-publish">
@@ -949,7 +952,7 @@ export default function EditEntryPage() {
             )}
 
             {/* Scheduled unpublish: takes a live entry off the site (back to Draft) */}
-            {status !== 'archived' && (
+            {status !== 'archived' && showUnpublish && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-unpublish">
                 <Label className="flex w-36 shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/90">
                   <CalendarOff className="h-3.5 w-3.5 text-muted-foreground" />
@@ -981,6 +984,13 @@ export default function EditEntryPage() {
               </div>
             )}
             </div>
+            )}
+            {status !== 'archived' && !showUnpublish && (
+              <button type="button" onClick={() => setUnpublishOpen(true)} title={t('unpublish.help')} data-testid="add-unpublish"
+                className="mb-4 inline-flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                <Plus className="h-3.5 w-3.5" />
+                {t('unpublish.title')}
+              </button>
             )}
 
             {contentType && contentType.schema.length > 0 && (
