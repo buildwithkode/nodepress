@@ -49,11 +49,12 @@ export function PageUrlField({ site, contentType, slug, locale, value, onChange 
   const full = !site ? '' : value.trim() && ok ? base + value.trim() : fallback;
 
   return (
-    <div className="mt-1.5 space-y-1" data-testid="page-url-field">
-      <label htmlFor="page-url" className="text-[11px] font-medium text-muted-foreground">{t('slug.pageUrl')}</label>
-      <div className={cn('flex items-stretch overflow-hidden rounded-md border border-input bg-background font-mono text-xs focus-within:ring-1 focus-within:ring-ring',
+    <div className="min-w-0 space-y-1.5" data-testid="page-url-field">
+      <label htmlFor="page-url" className="block text-xs font-semibold text-foreground/90">{t('slug.pageUrl')}</label>
+      <div title={t('slug.pageUrlEmpty', { address: fallback || '…' })}
+        className={cn('flex h-9 items-stretch overflow-hidden rounded-md border border-input bg-background font-mono text-xs focus-within:ring-1 focus-within:ring-ring',
         !ok && 'border-destructive focus-within:ring-destructive')}>
-        <span className="flex max-w-[45%] shrink-0 items-center truncate border-r border-input bg-muted/40 px-2.5 text-muted-foreground" title={base}>
+        <span className="flex max-w-[40%] shrink-0 items-center truncate border-r border-input bg-muted/40 px-2.5 text-muted-foreground" title={base}>
           {base || '…'}
         </span>
         <input
@@ -73,7 +74,7 @@ export function PageUrlField({ site, contentType, slug, locale, value, onChange 
           spellCheck={false}
           aria-invalid={!ok}
           data-testid="page-url"
-          className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 outline-none placeholder:text-muted-foreground/60"
+          className="min-w-0 flex-1 bg-transparent px-2.5 outline-none placeholder:text-muted-foreground/60"
         />
         {full && ok && (
           <a href={full} target="_blank" rel="noopener noreferrer" title={t('slug.pageUrlOpen')} aria-label={t('slug.pageUrlOpen')}
@@ -82,13 +83,7 @@ export function PageUrlField({ site, contentType, slug, locale, value, onChange 
           </a>
         )}
       </div>
-      {ok ? (
-        <p className="truncate text-[11px] text-muted-foreground" data-testid="page-address" title={full}>
-          {value.trim() ? full : t('slug.pageUrlEmpty', { address: full || '…' })}
-        </p>
-      ) : (
-        <p className="text-[11px] text-destructive">{t('slug.pageUrlInvalid')}</p>
-      )}
+      {!ok && <p className="text-[11px] text-destructive">{t('slug.pageUrlInvalid')}</p>}
     </div>
   );
 }

@@ -839,8 +839,10 @@ export default function EditEntryPage() {
               />
             )}
 
-            {/* Slug (editable — changing it breaks existing links/SEO) */}
-            <div className="space-y-1.5 mb-4.5">
+            {/* Address: slug (API path) beside the page's own URL on the website */}
+            <div className="mb-4 space-y-2" data-testid="entry-address">
+            <div className="grid gap-x-4 gap-y-3 lg:grid-cols-2">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="slug" className="text-xs font-semibold text-foreground/90 block">{t('slug.label')}</Label>
               {(() => {
                 const slugReg = register('slug', {
@@ -881,16 +883,16 @@ export default function EditEntryPage() {
                   />
                 );
               })()}
-              <div className="flex items-center gap-2 text-xs bg-muted/30 px-3 py-1.5 rounded-md border border-border/50 font-mono mt-1.5 text-muted-foreground" data-testid="api-url">
-                <span className="text-[11px] font-sans font-medium text-muted-foreground/70 select-none shrink-0">
-                  {t('slug.apiUrl')}
+              <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground" data-testid="api-url">
+                <span className="shrink-0 select-none">{t('slug.apiUrl')}</span>
+                <span className="truncate font-mono" title={`/api/${contentType ? contentType.name.replace(/_/g, '-') : 'content-type'}/${previewSlug}`}>
+                  /api/{contentType ? contentType.name.replace(/_/g, '-') : 'content-type'}/<span className="text-foreground">{previewSlug || '…'}</span>
                 </span>
-                <span className="truncate text-foreground font-medium">
-                  /api/<span className="text-muted-foreground">{contentType ? contentType.name.replace(/_/g, '-') : 'content-type'}</span>/<span className="text-primary font-semibold">{previewSlug || '…'}</span>
-                </span>
-              </div>
+              </p>
+            </div>
               <PageUrlField site={site} contentType={contentType} slug={previewSlug} locale={locale}
                 value={seo.path ?? ''} onChange={(path) => setSeo((s) => ({ ...s, path }))} />
+            </div>
               {errors.slug ? (
                 <p className="mt-1 text-xs text-destructive">{errors.slug.message as string}</p>
               ) : (
@@ -900,31 +902,30 @@ export default function EditEntryPage() {
                       {t('slug.sharedByLanguages', { languages: sharedSlugLanguages.join(', ') })}
                     </p>
                   )}
-                  <p className="text-[11px] text-amber-500">{t('slug.changeWarning')}</p>
+                  {entry && previewSlug && previewSlug !== entry.slug && (
+                    <p className="text-[11px] text-amber-500" data-testid="slug-change-warning">{t('slug.changeWarning')}</p>
+                  )}
                 </>
               )}
             </div>
 
-            {/* Scheduled publish */}
+            {/* Publish / unpublish schedule: one box, a row each */}
+            {status !== 'archived' && (
+            <div className="mb-4 divide-y divide-border/60 rounded-lg border border-border/60" data-testid="entry-schedule">
             {status === 'draft' && (
-              <div className="mb-4 p-3.5 rounded-xl border border-border/80 bg-muted/20 backdrop-blur-xs">
-                <div className="flex items-center justify-between mb-2">
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-primary" />
-                    {t('schedule.title')}
-                  </Label>
-                  {publishAt && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 font-medium">
-                      {t('schedule.active')}
-                    </span>
-                  )}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-publish">
+                <Label className="flex w-36 shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/90">
+                  <Clock className="h-3.5 w-3.5 text-muted-foreground" />
+                  {t('schedule.title')}
+                </Label>
+                <div className="w-full sm:w-72">
+                  <DateTimePicker
+                    value={publishAt}
+                    onChange={setPublishAt}
+                    placeholder={t('schedule.placeholder')}
+                  />
                 </div>
-                <DateTimePicker
-                  value={publishAt}
-                  onChange={setPublishAt}
-                  placeholder={t('schedule.placeholder')}
-                />
-                <p className="mt-2 text-xs text-muted-foreground">
+                <p className="min-w-[12rem] flex-1 text-xs text-muted-foreground">
                   {publishAt ? (
                     <span className="text-foreground/90 font-medium">
                       {t.rich('schedule.willPublish', {
@@ -949,24 +950,19 @@ export default function EditEntryPage() {
 
             {/* Scheduled unpublish: takes a live entry off the site (back to Draft) */}
             {status !== 'archived' && (
-              <div className="mb-4 p-3.5 rounded-xl border border-border/80 bg-muted/20 backdrop-blur-xs">
-                <div className="flex items-center justify-between mb-2">
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <CalendarOff className="h-3.5 w-3.5 text-primary" />
-                    {t('unpublish.title')}
-                  </Label>
-                  {unpublishAt && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">
-                      {t('schedule.active')}
-                    </span>
-                  )}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="schedule-unpublish">
+                <Label className="flex w-36 shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/90">
+                  <CalendarOff className="h-3.5 w-3.5 text-muted-foreground" />
+                  {t('unpublish.title')}
+                </Label>
+                <div className="w-full sm:w-72">
+                  <DateTimePicker
+                    value={unpublishAt}
+                    onChange={setUnpublishAt}
+                    placeholder={t('unpublish.placeholder')}
+                  />
                 </div>
-                <DateTimePicker
-                  value={unpublishAt}
-                  onChange={setUnpublishAt}
-                  placeholder={t('unpublish.placeholder')}
-                />
-                <p className="mt-2 text-xs text-muted-foreground">
+                <p className="min-w-[12rem] flex-1 text-xs text-muted-foreground">
                   {unpublishAt ? (
                     <span className="text-foreground/90 font-medium">
                       {t.rich('unpublish.willUnpublish', {
@@ -980,9 +976,11 @@ export default function EditEntryPage() {
                   )}
                 </p>
                 {unpublishAt && status === 'draft' && publishAt && new Date(unpublishAt) <= new Date(publishAt) && (
-                  <p className="mt-1 text-xs text-destructive">{t('unpublish.beforePublish')}</p>
+                  <p className="w-full text-xs text-destructive">{t('unpublish.beforePublish')}</p>
                 )}
               </div>
+            )}
+            </div>
             )}
 
             {contentType && contentType.schema.length > 0 && (
