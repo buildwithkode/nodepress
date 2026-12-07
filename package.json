@@ -27,7 +27,7 @@
     "@sentry/cli": true,
     "@sentry/node-cpu-profiler": true,
     "@parcel/watcher": true,
-    "prisma": false,
+    "prisma": true,
     "@prisma/client": false,
     "@prisma/engines": false,
     "fsevents": false,

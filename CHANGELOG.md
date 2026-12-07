@@ -15,6 +15,7 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 ### Fixed
 
 - **Site imports over 10 MB hung in the admin.** The admin's `/api` proxy passed on only the first 10 MB of an upload, so a larger site export (entry history makes them grow fast), WordPress export or plugin never reached the API in full and the import waited until it timed out. The proxy now lets through as much as the API accepts: `SITE_IMPORT_MAX_MB`, `MEDIA_MAX_MB` or `PLUGIN_MAX_UPLOAD_MB`, whichever is largest, and at least 50 MB. Restart the admin after changing one of them.
+- **`npm install` failed on npm 11.16.** That npm already reads `allowScripts` and, for a package set to `false`, also leaves out its command, so `prisma` was missing and the `postinstall` step (`prisma generate`) failed. `prisma` is now allowed: its only install script checks the Node.js version.
 
 ### Removed
 
