@@ -151,3 +151,16 @@
   height: 0;
   pointer-events: none;
 }
+/* Date fields: the browser's calendar button sits right after the date; put it at the field's right edge. */
+input[type='date'], input[type='datetime-local'] {
+  position: relative;
+  padding-right: 2.5rem;
+}
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='datetime-local']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
