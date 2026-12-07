@@ -106,6 +106,8 @@
     "widthHint": "Largura no formulário",
     "indexed": "Indexado",
     "indexedHint": "Indexe este campo para que os filtros da API sobre ele (?where[field][eq]=…) continuem rápidos com muitas páginas. Adiciona um pequeno custo nas gravações.",
+    "showInList": "Mostrar na lista",
+    "showInListHint": "Mostra este campo como coluna na lista de páginas. Se nenhum estiver marcado, a lista mostra os três primeiros campos.",
     "deleteField": "Excluir campo",
     "choices": "Opções (separadas por vírgula)",
     "choicesPlaceholder": "opcao1, opcao2, opcao3",

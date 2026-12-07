@@ -57,6 +57,8 @@ interface BaseField {
    * Top-level scalar fields only — see INDEXABLE_FIELD_TYPES.
    */
   indexed?: boolean;
+  /** A column in the admin's pages list. Top-level fields only; with none marked, the first three are shown. */
+  showInList?: boolean;
   /** Show the field only when a sibling field matches — see field-condition.ts. */
   condition?: FieldCondition;
   /** Top-level field inserted inline from this reusable component (server-managed copy — see ComponentsService). */

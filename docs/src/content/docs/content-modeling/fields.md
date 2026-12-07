@@ -47,6 +47,7 @@ A content type's schema is a list of fields. Each field has a **name**, a **type
 | `required` | The entry can't be saved without a value. |
 | `description` | Help text under the input. |
 | `indexed` | Adds a database index so filters on this field stay fast. See [Indexed fields](#indexed-fields). |
+| `showInList` | Makes the field a column in the admin's pages list. See [List columns](#list-columns). |
 | `condition` | Shows the field only when another field matches. See [Conditional fields](/content-modeling/conditional-fields/). |
 | `readRoles` / `writeRoles` | Restricts who can read or change the field, for example `["admin", "editor"]`. Others don't see it in API responses, and their writes to it are refused. |
 
@@ -124,6 +125,16 @@ GET /api/blog?where[category][eq]=news
 - Available on top-level `text`, `textarea`, `number`, `boolean`, `select`, `date`, `datetime`, `color` and `relation` fields.
 - The index is built in the background when you save, so writes are never blocked. Unticking the box drops it.
 - Each index adds a little work to every save, so index only the fields you filter on.
+
+## List columns
+
+Tick **Show in list** on the fields you want as columns when you open a content type under **Pages** (or send `"showInList": true`). The columns follow the fields' order. With no field ticked, the list shows the first three fields.
+
+- Top-level fields only, including a component placed as a group.
+- A group shows its first text, select, number or date field, and the column is named after that field: a Card group holding an image and categories shows a **Categories** column.
+- Select fields show their choices' labels rather than their stored values.
+
+The setting only changes the admin list, not saved content or API responses for entries.
 
 ## Field keys must be unique
 

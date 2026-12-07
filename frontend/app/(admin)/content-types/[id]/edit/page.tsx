@@ -84,6 +84,7 @@ interface Field {
   type:        string;
   required:    boolean;
   indexed?:    boolean;
+  showInList?: boolean;
   readRoles?:  string[];
   writeRoles?: string[];
   options?:    { subFields?: SubField[]; layouts?: Layout[]; choices?: string; relatedContentType?: string; cardinality?: string; mappedBy?: string; component?: string };
@@ -104,12 +105,13 @@ const toSnakeCase = (name: string) =>
 
 // Turn an editor field into the saved schema object: `name` is the snake_case
 // field key, `label` preserves the human wording the user typed.
-const buildSchemaField = (f: { name: string; type: string; required: boolean; indexed?: boolean; readRoles?: string[]; writeRoles?: string[]; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
+const buildSchemaField = (f: { name: string; type: string; required: boolean; indexed?: boolean; showInList?: boolean; readRoles?: string[]; writeRoles?: string[]; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
   name: toSnakeCase(f.name),
   type: f.type,
   label: f.name.trim(),
   required: f.required,
   ...(f.indexed && INDEXABLE_FIELD_TYPES.has(f.type) ? { indexed: true } : {}),
+  ...(f.showInList ? { showInList: true } : {}),
   ...(f.readRoles ? { readRoles: f.readRoles } : {}),
   ...(f.writeRoles ? { writeRoles: f.writeRoles } : {}),
   ...(f.options ? { options: optionsForSave(withoutLoadedKeys(f.options)) } : {}),
@@ -522,6 +524,7 @@ export default function EditContentTypePage() {
                       dragHandle={dragHandle}
                       onName={(v) => updateField(fi, 'name', v)}
                       onRequired={(v) => updateField(fi, 'required', v)}
+                      onShowInList={(v) => updateField(fi, 'showInList', v)}
                       onRemove={() => removeField(fi)}
                       removeDisabled={fields.length === 1}
                     />
@@ -573,6 +576,16 @@ export default function EditContentTypePage() {
                         onCheckedChange={(c) => updateField(fi, 'required', c === true)}
                       />
                       {t('editor.required')}
+                    </label>
+                    <label
+                      className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none"
+                      title={t('editor.showInListHint')}
+                    >
+                      <Checkbox
+                        checked={!!field.showInList}
+                        onCheckedChange={(c) => updateField(fi, 'showInList', c === true)}
+                      />
+                      {t('editor.showInList')}
                     </label>
                     {INDEXABLE_FIELD_TYPES.has(field.type) && (
                       <label

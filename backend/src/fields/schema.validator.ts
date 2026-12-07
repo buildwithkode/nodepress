@@ -128,6 +128,14 @@ export class SchemaValidator {
       }
     }
 
+    if (field.showInList !== undefined) {
+      if (typeof field.showInList !== 'boolean') {
+        errors.push(`${path}.showInList: must be boolean`);
+      } else if (field.showInList && isSubField) {
+        errors.push(`${path}.showInList: only top-level fields can be list columns`);
+      }
+    }
+
     // type-specific option validation
     switch (field.type as string) {
       case 'text':

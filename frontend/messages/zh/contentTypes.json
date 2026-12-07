@@ -106,6 +106,8 @@
     "widthHint": "在页面表单中的宽度",
     "indexed": "索引",
     "indexedHint": "为此字段建立索引，使基于它的 API 过滤（?where[field][eq]=…）在页面很多时依然快速。会略微增加写入开销。",
+    "showInList": "在列表中显示",
+    "showInListHint": "将此字段作为页面列表中的一列显示。若都未勾选，列表显示前三个字段。",
     "deleteField": "删除字段",
     "choices": "选项（以逗号分隔）",
     "choicesPlaceholder": "option1, option2, option3",

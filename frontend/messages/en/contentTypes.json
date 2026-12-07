@@ -106,6 +106,8 @@
     "widthHint": "Width in the page form",
     "indexed": "Indexed",
     "indexedHint": "Index this field so API filters on it (?where[field][eq]=…) stay fast with many pages. Adds a little write overhead.",
+    "showInList": "Show in list",
+    "showInListHint": "Show this field as a column in the pages list. With none ticked, the list shows the first three fields.",
     "deleteField": "Delete field",
     "choices": "Choices (comma-separated)",
     "choicesPlaceholder": "option1, option2, option3",

@@ -107,6 +107,8 @@
     "toggle": "Show or hide the component's fields",
     "duplicate": "Another field already uses the key {key}. Rename one of them.",
     "required": "Required",
+    "showInList": "Show in list",
+    "showInListHint": "Show this field as a column in the pages list. With none ticked, the list shows the first three fields.",
     "remove": "Remove this component"
   },
   "reorderFailed": "Failed to save the order",

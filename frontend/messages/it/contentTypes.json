@@ -106,6 +106,8 @@
     "widthHint": "Larghezza nel modulo",
     "indexed": "Indicizzato",
     "indexedHint": "Indicizza questo campo in modo che i filtri API su di esso (?where[field][eq]=…) restino veloci con molte pagine. Aggiunge un piccolo costo in scrittura.",
+    "showInList": "Mostra in elenco",
+    "showInListHint": "Mostra questo campo come colonna nell'elenco delle pagine. Se nessuno è selezionato, l'elenco mostra i primi tre campi.",
     "deleteField": "Elimina campo",
     "choices": "Opzioni (separate da virgole)",
     "choicesPlaceholder": "option1, option2, option3",

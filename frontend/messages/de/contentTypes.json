@@ -106,6 +106,8 @@
     "widthHint": "Breite im Seitenformular",
     "indexed": "Indiziert",
     "indexedHint": "Indizieren Sie dieses Feld, damit API-Filter darauf (?where[field][eq]=…) auch bei vielen Seiten schnell bleiben. Verursacht etwas Mehraufwand beim Schreiben.",
+    "showInList": "In Liste zeigen",
+    "showInListHint": "Dieses Feld als Spalte in der Seitenliste zeigen. Ist keines angehakt, zeigt die Liste die ersten drei Felder.",
     "deleteField": "Feld löschen",
     "choices": "Auswahlwerte (kommagetrennt)",
     "choicesPlaceholder": "option1, option2, option3",

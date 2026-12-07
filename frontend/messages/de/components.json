@@ -107,6 +107,8 @@
     "toggle": "Felder der Komponente ein- oder ausblenden",
     "duplicate": "Ein anderes Feld verwendet bereits den Schlüssel {key}. Benenne eines davon um.",
     "required": "Pflichtfeld",
+    "showInList": "In Liste zeigen",
+    "showInListHint": "Dieses Feld als Spalte in der Seitenliste zeigen. Ist keines angehakt, zeigt die Liste die ersten drei Felder.",
     "remove": "Diese Komponente entfernen"
   },
   "reorderFailed": "Reihenfolge konnte nicht gespeichert werden",

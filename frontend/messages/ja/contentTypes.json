@@ -106,6 +106,8 @@
     "widthHint": "入力フォームでの幅",
     "indexed": "インデックス",
     "indexedHint": "このフィールドにインデックスを作成し、ページが多くても API のフィルター (?where[field][eq]=…) を高速に保ちます。書き込みの負荷がわずかに増えます。",
+    "showInList": "一覧に表示",
+    "showInListHint": "このフィールドをページ一覧の列として表示します。どれもチェックしない場合、一覧には最初の3つのフィールドが表示されます。",
     "deleteField": "フィールドを削除",
     "choices": "選択肢 (カンマ区切り)",
     "choicesPlaceholder": "option1, option2, option3",

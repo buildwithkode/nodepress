@@ -106,6 +106,8 @@
     "widthHint": "Largeur dans le formulaire",
     "indexed": "Indexé",
     "indexedHint": "Indexez ce champ pour que les filtres de l’API (?where[field][eq]=…) restent rapides avec beaucoup de pages. Ajoute un léger coût en écriture.",
+    "showInList": "Afficher dans la liste",
+    "showInListHint": "Affiche ce champ en colonne dans la liste des pages. Si aucun n'est coché, la liste affiche les trois premiers champs.",
     "deleteField": "Supprimer le champ",
     "choices": "Choix (séparés par des virgules)",
     "choicesPlaceholder": "option1, option2, option3",

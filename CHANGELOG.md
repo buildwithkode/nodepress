@@ -12,12 +12,17 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+### Added
+
+- **Show in list.** A field setting in the content type editor that picks the columns of the pages list, instead of always the first three fields (still the default when none is ticked). In a schema it's `"showInList": true`, on top-level fields.
+
 ### Fixed
 
 - **Site imports over 10 MB hung in the admin.** The admin's `/api` proxy passed on only the first 10 MB of an upload, so a larger site export (entry history makes them grow fast), WordPress export or plugin never reached the API in full and the import waited until it timed out. The proxy now lets through as much as the API accepts: `SITE_IMPORT_MAX_MB`, `MEDIA_MAX_MB` or `PLUGIN_MAX_UPLOAD_MB`, whichever is largest, and at least 50 MB. Restart the admin after changing one of them.
 - **`npm install` failed on npm 11.16.** That npm already reads `allowScripts` and, for a package set to `false`, also leaves out its command, so `prisma` was missing and the `postinstall` step (`prisma generate`) failed. `prisma` is now allowed: its only install script checks the Node.js version.
 - **The sidebar lost its highlight** on any page below a section, such as a page's editor (`/pages/23/edit`) or a content type's (`/content-types/1/edit`). The section the page is in now stays highlighted.
 - **Date fields' calendar button** sat right after the date in the page editor; it is now at the right edge of the field, like other inputs' icons.
+- **A group column in the pages list** was headed with the group's name (Card) while it showed one of its fields (the categories), as stored keys. The column is now named after the field it shows, and choices show their labels.
 
 ### Removed
 

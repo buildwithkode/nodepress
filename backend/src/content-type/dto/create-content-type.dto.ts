@@ -58,6 +58,14 @@ export class FieldDto {
   width?: string;
 
   @ApiPropertyOptional({
+    example: true,
+    description: 'Show the field as a column in the admin\'s pages list (top-level fields). When no field has it, the list shows the first three.',
+  })
+  @IsOptional()
+  @IsBoolean()
+  showInList?: boolean;
+
+  @ApiPropertyOptional({
     example: { field: 'kind', op: 'eq', value: 'video' },
     description: 'Show the field only when a field next to it matches (op: eq, ne, in, notIn, set, notSet). A hidden field is never required.',
   })

@@ -106,6 +106,8 @@
     "widthHint": "Breedte in het formulier",
     "indexed": "Geïndexeerd",
     "indexedHint": "Indexeer dit veld zodat API-filters erop (?where[field][eq]=…) snel blijven bij veel pagina's. Geeft iets meer overhead bij schrijven.",
+    "showInList": "Tonen in lijst",
+    "showInListHint": "Toon dit veld als kolom in de paginalijst. Is er geen aangevinkt, dan toont de lijst de eerste drie velden.",
     "deleteField": "Veld verwijderen",
     "choices": "Keuzes (kommagescheiden)",
     "choicesPlaceholder": "optie1, optie2, optie3",

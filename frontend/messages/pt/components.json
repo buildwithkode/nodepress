@@ -107,6 +107,8 @@
     "toggle": "Mostrar ou ocultar os campos do componente",
     "duplicate": "Outro campo já usa a chave {key}. Renomeie um deles.",
     "required": "Obrigatório",
+    "showInList": "Mostrar na lista",
+    "showInListHint": "Mostra este campo como coluna na lista de páginas. Se nenhum estiver marcado, a lista mostra os três primeiros campos.",
     "remove": "Remover este componente"
   },
   "reorderFailed": "Não foi possível guardar a ordem",

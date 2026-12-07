@@ -107,6 +107,8 @@
     "toggle": "显示或隐藏组件的字段",
     "duplicate": "另一个字段已在使用键 {key}。请重命名其中一个。",
     "required": "必填",
+    "showInList": "在列表中显示",
+    "showInListHint": "将此字段作为页面列表中的一列显示。若都未勾选，列表显示前三个字段。",
     "remove": "移除此组件"
   },
   "reorderFailed": "无法保存顺序",

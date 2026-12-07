@@ -127,7 +127,30 @@ const STATUS_LABELS: Record<string, { labelKey?: string; commonKey?: string; cla
   archived:       { commonKey: 'statuses.archived',   className: 'bg-muted text-muted-foreground border border-border' },
 };
 
-interface Field { name: string; label?: string; type: string; options?: any }
+interface Field { name: string; label?: string; type: string; options?: any; showInList?: boolean }
+
+/** A column of the entries list: a field, or for a group the one sub-field it shows. */
+interface ListColumn extends Field { key: string; path: string[] }
+
+const SUMMARY_TYPES = new Set(['text', 'textarea', 'select', 'number', 'date', 'datetime', 'email', 'url', 'color', 'slug']);
+
+/** A group reads as its first text-like sub-field (Card shows its Categories), named after it. */
+function listColumn(field: Field): ListColumn {
+  const sub = field.type === 'group'
+    ? (field.options?.subFields as Field[] | undefined)?.find((f) => SUMMARY_TYPES.has(f.type))
+    : undefined;
+  return sub
+    ? { ...sub, key: `${field.name}.${sub.name}`, path: [field.name, sub.name] }
+    : { ...field, key: field.name, path: [field.name] };
+}
+
+/** A select's stored keys as the labels editors picked them by. */
+function choiceText(val: unknown, options: any): unknown {
+  const labels = options?.choiceLabels as Record<string, string> | undefined;
+  if (!labels) return val;
+  const label = (v: unknown) => (typeof v === 'string' && labels[v]) || v;
+  return Array.isArray(val) ? val.map(label).join(', ') : label(val);
+}
 interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[] }
 interface Entry {
   id: number; slug: string; status: string; locale?: string; contentTypeId: number;
@@ -862,7 +885,9 @@ export default function EntriesPage() {
   }
 
   /* ── Entries table view ─────────────────────────────────────────────────── */
-  const schemaColumns = selectedCT?.schema.slice(0, 3) ?? [];
+  // The fields ticked "Show in list"; with none ticked, the first three.
+  const listed = selectedCT?.schema.filter((f) => f.showInList) ?? [];
+  const schemaColumns = (listed.length ? listed : selectedCT?.schema.slice(0, 3) ?? []).map(listColumn);
   // The server returns just this page, already searched and filtered
   const paginatedEntries = entries;
 
@@ -1199,7 +1224,7 @@ export default function EntriesPage() {
               )}
             </TableHead>
             {schemaColumns.map((col) => (
-              <TableHead key={col.name} className="whitespace-nowrap">
+              <TableHead key={col.key} className="whitespace-nowrap">
                 {col.label?.trim() || col.name.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
               </TableHead>
             ))}
@@ -1217,7 +1242,7 @@ export default function EntriesPage() {
                 {multiLanguage && <TableCell><Skeleton className="h-4 w-20" /></TableCell>}
                 <TableCell><Skeleton className="h-4 w-16" /></TableCell>
                 {schemaColumns.map((col) => (
-                  <TableCell key={col.name}><Skeleton className="h-4 w-24" /></TableCell>
+                  <TableCell key={col.key}><Skeleton className="h-4 w-24" /></TableCell>
                 ))}
                 <TableCell><Skeleton className="h-4 w-20" /></TableCell>
                 <TableCell><Skeleton className="h-4 w-16 ml-auto" /></TableCell>
@@ -1363,12 +1388,13 @@ export default function EntriesPage() {
                 })()}
               </TableCell>
               {schemaColumns.map((col) => {
-                const val = entry.data[col.name];
+                const raw = col.path.reduce<any>((v, k) => (v && typeof v === 'object' ? v[k] : undefined), entry.data);
+                const val = col.type === 'select' ? choiceText(raw, col.options) : raw;
                 const imgSrc = col.type === 'image' && val
                   ? (typeof val === 'object' && val.url ? val.url : typeof val === 'string' ? val : null)
                   : null;
                 return (
-                  <TableCell key={col.name} className="max-w-64 truncate whitespace-nowrap text-muted-foreground">
+                  <TableCell key={col.key} className="max-w-64 truncate whitespace-nowrap text-muted-foreground">
                     {val === undefined || val === null ? (
                       <span className="text-muted-foreground/40">—</span>
                     ) : imgSrc ? (

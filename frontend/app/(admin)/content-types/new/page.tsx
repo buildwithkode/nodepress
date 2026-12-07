@@ -69,6 +69,7 @@ interface Field {
   type:     string;
   required: boolean;
   indexed?: boolean;
+  showInList?: boolean;
   options?: { subFields?: SubField[]; layouts?: Layout[]; choices?: string; relatedContentType?: string; cardinality?: string; mappedBy?: string; component?: string };
   condition?: FieldCondition;
   width?: FieldWidth;
@@ -85,12 +86,13 @@ const toSnakeCase = (name: string) =>
 
 // Turn an editor field into the saved schema object: `name` is the snake_case
 // field key, `label` preserves the human wording the user typed.
-const buildSchemaField = (f: { name: string; type: string; required: boolean; indexed?: boolean; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
+const buildSchemaField = (f: { name: string; type: string; required: boolean; indexed?: boolean; showInList?: boolean; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
   name: toSnakeCase(f.name),
   type: f.type,
   label: f.name.trim(),
   required: f.required,
   ...(f.indexed && INDEXABLE_FIELD_TYPES.has(f.type) ? { indexed: true } : {}),
+  ...(f.showInList ? { showInList: true } : {}),
   ...(f.options ? { options: optionsForSave(f.options) } : {}),
   ...(f.condition ? { condition: f.condition } : {}),
   ...(f.width ? { width: f.width } : {}),
@@ -207,7 +209,7 @@ export default function NewContentTypePage() {
         setName(ct.displayName || ct.name);
         setFields(
           ct.schema.length > 0
-            ? ct.schema.map((f: any) => f.component ? { _id: uid(), ...inlineEditorField(f) } : ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, width: f.width, options: optionsForEditor(f.options) }))
+            ? ct.schema.map((f: any) => f.component ? { _id: uid(), ...inlineEditorField(f) } : ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) }))
             : [{ _id: uid(), name: '', type: 'text', required: false }],
         );
         if (Array.isArray(ct.allowedMethods)) setAllowedMethods(ct.allowedMethods);
@@ -322,7 +324,7 @@ export default function NewContentTypePage() {
             <AiContentModelButton
               onSuggested={(ct) => {
                 setName(ct.displayName || ct.name);
-                setFields(ct.schema.map((f: any) => ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, width: f.width, options: optionsForEditor(f.options) })));
+                setFields(ct.schema.map((f: any) => ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) })));
               }}
             />
             {/* Name */}
@@ -404,6 +406,7 @@ export default function NewContentTypePage() {
                       dragHandle={dragHandle}
                       onName={(v) => updateField(fi, 'name', v)}
                       onRequired={(v) => updateField(fi, 'required', v)}
+                      onShowInList={(v) => updateField(fi, 'showInList', v)}
                       onRemove={() => removeField(fi)}
                       removeDisabled={fields.length === 1}
                     />
@@ -447,6 +450,10 @@ export default function NewContentTypePage() {
                       <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none">
                         <Checkbox checked={!!field.required} onCheckedChange={(c) => updateField(fi, 'required', c === true)} />
                         {t('editor.required')}
+                      </label>
+                      <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none" title={t('editor.showInListHint')}>
+                        <Checkbox checked={!!field.showInList} onCheckedChange={(c) => updateField(fi, 'showInList', c === true)} />
+                        {t('editor.showInList')}
                       </label>
                       {INDEXABLE_FIELD_TYPES.has(field.type) && (
                         <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none" title={t('editor.indexedHint')}>

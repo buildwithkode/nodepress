@@ -107,6 +107,8 @@
     "toggle": "Velden van het component tonen of verbergen",
     "duplicate": "Een ander veld gebruikt de sleutel {key} al. Hernoem een van beide.",
     "required": "Verplicht",
+    "showInList": "Tonen in lijst",
+    "showInListHint": "Toon dit veld als kolom in de paginalijst. Is er geen aangevinkt, dan toont de lijst de eerste drie velden.",
     "remove": "Dit component verwijderen"
   },
   "reorderFailed": "De volgorde kon niet worden opgeslagen",

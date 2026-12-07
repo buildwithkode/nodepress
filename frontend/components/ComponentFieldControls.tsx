@@ -470,14 +470,16 @@ export function ComponentSubFields({ component, subFields, className = 'pl-7' }:
  * section: its name (the JSON key) and Required are editable, the component's
  * fields are shown read-only and folded away until opened.
  */
-export function ComponentFieldCard({ field, duplicate, onName, onRequired, onRemove, removeDisabled, dragHandle, number }: {
+export function ComponentFieldCard({ field, duplicate, onName, onRequired, onShowInList, onRemove, removeDisabled, dragHandle, number }: {
   /** Its row number in the Fields list. */
   number?: number;
-  field: { name: string; type: string; required?: boolean; options?: { component?: string; subFields?: ComponentField[] } };
+  field: { name: string; type: string; required?: boolean; showInList?: boolean; options?: { component?: string; subFields?: ComponentField[] } };
   /** Another field already uses this field's key. */
   duplicate?: boolean;
   onName: (name: string) => void;
   onRequired: (required: boolean) => void;
+  /** A column in the pages list; left out where the field can't be one. */
+  onShowInList?: (show: boolean) => void;
   onRemove: () => void;
   removeDisabled?: boolean;
   dragHandle?: ReactNode;
@@ -507,6 +509,12 @@ export function ComponentFieldCard({ field, duplicate, onName, onRequired, onRem
           <Checkbox checked={!!field.required} onCheckedChange={(c) => onRequired(c === true)} />
           {tcm('card.required')}
         </label>
+        {onShowInList && (
+          <label className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none" title={tcm('card.showInListHint')}>
+            <Checkbox checked={!!field.showInList} onCheckedChange={(c) => onShowInList(c === true)} />
+            {tcm('card.showInList')}
+          </label>
+        )}
         <Button
           type="button"
           variant="ghost"

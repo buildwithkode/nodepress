@@ -107,6 +107,8 @@
     "toggle": "Afficher ou masquer les champs du composant",
     "duplicate": "Un autre champ utilise déjà la clé {key}. Renommez l'un des deux.",
     "required": "Obligatoire",
+    "showInList": "Afficher dans la liste",
+    "showInListHint": "Affiche ce champ en colonne dans la liste des pages. Si aucun n'est coché, la liste affiche les trois premiers champs.",
     "remove": "Retirer ce composant"
   },
   "reorderFailed": "Impossible d’enregistrer l’ordre",
