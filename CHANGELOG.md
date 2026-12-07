@@ -12,6 +12,10 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+### Fixed
+
+- **Site imports over 10 MB hung in the admin.** The admin's `/api` proxy passed on only the first 10 MB of an upload, so a larger site export (entry history makes them grow fast), WordPress export or plugin never reached the API in full and the import waited until it timed out. The proxy now lets through as much as the API accepts: `SITE_IMPORT_MAX_MB`, `MEDIA_MAX_MB` or `PLUGIN_MAX_UPLOAD_MB`, whichever is largest, and at least 50 MB. Restart the admin after changing one of them.
+
 ### Removed
 
 - **Scheduled unpublishing.** The entry editor's **Unpublish on**, the pages list's **Ends** date, and `unpublishAt` in the entries API and site export are gone. API calls that still send `unpublishAt` get a 400. Use a [release](https://nodepress-docs.vercel.app/content/releases/) with an **Unpublish** action to take pages off the site at a set time. Migration `20261204090000_drop_entry_unpublish_at` drops the column; a site export from 1.10 still imports, without the dates.

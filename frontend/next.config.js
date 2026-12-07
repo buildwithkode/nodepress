@@ -30,6 +30,28 @@ function resolveBackendUrl() {
 
 const BACKEND_URL = resolveBackendUrl();
 
+// The /api rewrite passes on only the first 10 MB of a request body unless told
+// otherwise (Next's middlewareClientMaxBodySize, which applies because the admin
+// has a middleware.ts); the API then waits for the rest and the upload hangs.
+// Let through the largest body the API accepts: a site import (SITE_IMPORT_MAX_MB,
+// default 50), a WordPress import (50), a media file (MEDIA_MAX_MB) or a plugin
+// (PLUGIN_MAX_UPLOAD_MB), plus 1 MB for the multipart wrapping. Read from the
+// environment, or from ../backend/.env in local dev like PORT above.
+function apiBodyLimitMb() {
+  let fileEnv = '';
+  try {
+    fileEnv = fs.readFileSync(path.resolve(__dirname, '../backend/.env'), 'utf8');
+  } catch {
+    // no backend/.env (Docker, a separate admin server): the environment only
+  }
+  const mb = (name) => {
+    const m = fileEnv.match(new RegExp(`^\\s*${name}\\s*=\\s*["']?([\\d.]+)`, 'm'));
+    const n = Number(process.env[name] ?? m?.[1]);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  return Math.ceil(Math.max(50, mb('SITE_IMPORT_MAX_MB'), mb('MEDIA_MAX_MB'), mb('PLUGIN_MAX_UPLOAD_MB'))) + 1;
+}
+
 // `env` values are inlined into the client bundle at build time. Only do that for a
 // local backend: a remote BACKEND_URL may be an internal hostname (e.g. http://backend:3000
 // in Docker) that browsers can't reach, so NEXT_PUBLIC_* must then be set explicitly.
@@ -60,7 +82,7 @@ const nextConfig = {
   // The /api rewrite below is a proxy that gives up after 30 s by default, so a
   // long export (whole site, all entries) failed on a slow database even though
   // the browser would wait 5 minutes (lib/download.ts EXPORT_REQUEST).
-  experimental: { proxyTimeout: 300_000 },
+  experimental: { proxyTimeout: 300_000, middlewareClientMaxBodySize: `${apiBodyLimitMb()}mb` },
   // Don't advertise the framework (the API's Express header is already off via Helmet).
   poweredByHeader: false,
   env: isLocalBackend

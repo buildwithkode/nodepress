@@ -80,7 +80,9 @@ Relation fields store the related entry's public id. A new entry keeps the id it
 
 ### Size
 
-The admin and the API accept files up to 50 MB. Set `SITE_IMPORT_MAX_MB` on the backend for larger ones, and raise any limit in front of it, such as nginx's `client_max_body_size`. For very large sites, use the CLI.
+The admin and the API accept files up to 50 MB. Set `SITE_IMPORT_MAX_MB` on the backend for larger ones and restart both the API and the admin: the admin reads the same setting. Raise any limit in front of them too, such as nginx's `client_max_body_size`. For very large sites, use the CLI.
+
+Most of a large export is history: entry versions, form submissions and the activity log. The content itself is usually a small part of it.
 
 ## From the command line
 
