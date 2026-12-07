@@ -181,6 +181,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       ?.label ?? (path === '/profile' ? t('profile') : t('items.dashboard'));
   };
   const pageTitle = titleFor(pathname);
+  // The section the page is in: a page's editor (/pages/23/edit) keeps Pages lit. The longest
+  // match wins, so /users/roles lights Roles rather than Users; the dashboard only on itself.
+  const activeHref = allNavItems
+    .map((item) => item.href)
+    .filter((href) => pathname === href || (href !== '/' && pathname.startsWith(href + '/')))
+    .sort((a, b) => b.length - a.length)[0];
 
   return (
     <div className="flex min-h-screen bg-background relative">
@@ -232,7 +238,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </p>
               <div className="space-y-0.5">
                 {group.items.map(({ href, label, icon: Icon }) => {
-                  const isActive = pathname === href;
+                  const isActive = href === activeHref;
                   return (
                     <Link
                       key={href}
