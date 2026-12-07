@@ -21,13 +21,18 @@ export class ConsentPublicController {
 
   /** `<script src="…/api/consent/script.js" defer></script>` on every page of the site. */
   @Get('script.js')
-  @ApiOperation({ summary: 'The cookie banner script for your website (?locale= picks the language; default: the page\'s <html lang>)' })
-  async script(@Query('locale') locale: string | undefined, @Query('preview') preview: string | undefined, @Res() res: Response) {
+  @ApiOperation({ summary: 'The cookie banner script for your website (?locale= picks the language; default: the page\'s <html lang>. ?ui=none: no built-in banner, for a site that draws its own)' })
+  async script(@Query('locale') locale: string | undefined, @Query('preview') preview: string | undefined, @Query('ui') ui: string | undefined, @Res() res: Response) {
     const config = await this.settings.publicConfig();
     const isPreview = preview === '1' || preview === 'true';
     res.type('application/javascript');
     res.setHeader('Cache-Control', isPreview ? 'no-store' : 'public, max-age=300');
-    res.send(consentScript(config, { preview: isPreview, locale: typeof locale === 'string' && LOCALE.test(locale) ? locale : null }));
+    res.send(consentScript(config, {
+      preview: isPreview,
+      locale: typeof locale === 'string' && LOCALE.test(locale) ? locale : null,
+      // The admin's preview always shows the built-in banner.
+      ui: isPreview || ui !== 'none',
+    }));
   }
 
   /** For sites that draw their own banner: the same settings as JSON. */

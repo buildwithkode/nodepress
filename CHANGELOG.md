@@ -14,6 +14,7 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ### Added
 
+- **Cookie banner in your site's own design.** `/api/consent/script.js?ui=none` draws no banner but still keeps the choice, loads what's allowed and sends Consent Mode; it tells the site when to show its own banner (`np:consent-show` / `np:consent-hide`) and gives it the wording, categories and policy link on `window.NodePressConsent`. See Cookie consent → Your own banner design.
 - **Show in list.** A field setting in the content type editor that picks the columns of the pages list, instead of always the first three fields (still the default when none is ticked). In a schema it's `"showInList": true`, on top-level fields.
 
 ### Fixed

@@ -5,6 +5,12 @@ export interface BannerOptions {
   preview: boolean;
   /** Language to use; otherwise the page's <html lang>, then the default language. */
   locale: string | null;
+  /**
+   * Draw the built-in banner. Off (`script.js?ui=none`) for a site that draws its own: the
+   * script still keeps the choice, loads what's allowed and sends Consent Mode, and tells the
+   * site when to show or hide its banner (`np:consent-show` / `np:consent-hide`).
+   */
+  ui?: boolean;
 }
 
 /**
@@ -22,6 +28,10 @@ export interface BannerOptions {
  * - Any element with `data-np-consent-open` reopens the choices (a footer link).
  * - `window.NodePressConsent`: get(), open(), acceptAll(), rejectAll(), set(),
  *   reset(), onChange(); every change also fires `np:consent` on window.
+ * - With `ui: false` nothing is drawn: `np:consent-show` (detail `{ choices }`: true
+ *   when the visitor asked to change them) and `np:consent-hide` tell the site's own
+ *   banner when to appear, and `NodePressConsent.texts`, `categories` and `policyUrl`
+ *   give it the wording and settings. `np:consent-ready` fires once the API is there.
  */
 export function bannerMain(C: PublicConsentConfig, opts: BannerOptions): void {
   const w = window as any;
@@ -181,8 +191,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.ghost{border-color:#30363d}
 }`;
 
-  const hide = () => { if (host) host.style.display = 'none'; };
+  const drawn = opts.ui !== false;
+  const emit = (name: string, detail?: unknown) => w.dispatchEvent(new CustomEvent(name, { detail }));
+  const hide = () => {
+    if (!drawn) { emit('np:consent-hide'); return; }
+    if (host) host.style.display = 'none';
+  };
   const show = (withChoices: boolean) => {
+    if (!drawn) { emit('np:consent-show', { choices: withChoices }); return; }
     const mount = () => {
       if (!host) {
         host = el('div', { 'data-np-consent-banner': '' });
@@ -252,7 +268,6 @@ button.ghost{border-color:#30363d}
 
   // ── Start ──
   if (current) apply(current);
-  if (!current || opts.preview) show(false);
 
   d.addEventListener('click', (e) => {
     const t = e.target as Element | null;
@@ -277,7 +292,15 @@ button.ghost{border-color:#30363d}
     },
     reset: () => { clear(); current = null; show(false); },
     onChange: (fn: (c: Choice | null) => void) => { listeners.push(fn); },
+    /** For a banner of the site's own: whether the built-in one is drawn, and what to show. */
+    ui: drawn,
+    texts: { ...T },
+    categories: C.categories.slice(),
+    policyUrl: C.policyUrl,
   };
+  // A banner of the site's own may be listening already; it can also check get() === null.
+  if (!current || opts.preview) show(false);
+  emit('np:consent-ready');
 }
 
 /** The script a website includes: the banner code called with this site's settings. */

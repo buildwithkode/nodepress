@@ -96,6 +96,32 @@ window.addEventListener('np:consent', (e) => {
 });
 ```
 
+## Your own banner design
+
+The built-in banner has its own look, so that no site's styles can break it. To make the banner part of your site's design, load the script with `?ui=none`:
+
+```html
+<script src="https://api.example.com/api/consent/script.js?ui=none" defer></script>
+```
+
+It then draws nothing, but still does everything else: it keeps the visitor's choice, loads Google Analytics, Tag Manager and your scripts only once they're allowed, sends Google Consent Mode, and opens on `data-np-consent-open` links. Your banner shows the wording and settings from the admin, and reports the visitor's choice:
+
+| Event on `window` | Means |
+|---|---|
+| `np:consent-show` | Show your banner. `event.detail.choices` is `true` when the visitor asked to change their choices (Cookie settings), so open it with the categories showing |
+| `np:consent-hide` | A choice was made: hide it |
+| `np:consent-ready` | `window.NodePressConsent` is there. If your banner mounts later, show it when `get()` is `null` |
+
+| `window.NodePressConsent` | |
+|---|---|
+| `texts` | The wording in the page's language: `title`, `message`, `acceptAll`, `rejectAll`, `customize`, `save`, `policyLink`, and `<category>Label` / `<category>Description` for `necessary`, `analytics`, `marketing`, `preferences` |
+| `categories` | The optional categories to offer, e.g. `["analytics", "marketing"]` |
+| `policyUrl` | Your cookie policy page, or `null` |
+| `acceptAll()`, `rejectAll()`, `set({ analytics: true })` | Save the visitor's choice |
+| `ui` | `false` in this mode |
+
+Keep refusing as easy as accepting: show **Reject all** next to **Accept all**, the same size. When the banner is turned off in the admin, `enabled` is `false` and no event fires. The admin's **Preview banner** always shows the built-in banner.
+
 ## Preview
 
 **Preview banner** opens a blank page with your saved banner. The preview never sets a cookie or loads a script, so you can click through it as often as you like.
