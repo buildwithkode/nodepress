@@ -61,7 +61,7 @@ So on the public APIs:
 
 `writeRoles` is checked against what you send:
 
-- Fields you don't send are never a problem.
+- Fields you don't send are never a problem. On an update, a field you can't read or can't write keeps its stored value when you leave it out: a save by someone who never saw it doesn't erase it.
 - On an update, sending a restricted field with its **current** value is allowed, so a form that posts back the whole entry still works.
 - Sending a changed value is refused with `403`:
 

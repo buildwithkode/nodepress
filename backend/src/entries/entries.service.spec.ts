@@ -285,6 +285,51 @@ describe('EntriesService', () => {
       expect(mockDataValidator.validate).toHaveBeenLastCalledWith({ cost: 40, title: 'New Title' }, schema);
     });
 
+    it("keeps fields the role can't read or can't write when the save leaves them out", async () => {
+      const schema = [
+        { name: 'title', type: 'text' },
+        { name: 'cost', type: 'number', readRoles: ['admin'] },
+        { name: 'sku', type: 'text', writeRoles: ['admin'] },
+      ];
+      const entry = { ...mockEntry, data: { title: 'Hello', cost: 40, sku: 'A-1' }, contentType: { ...mockContentType, schema } };
+      mockPrisma.entry.findUnique.mockResolvedValue(entry);
+      mockPrisma.entryVersion.create.mockResolvedValue({});
+      mockPrisma.entry.update.mockResolvedValue(entry);
+
+      await service.update(10, { data: { title: 'New Title' } } as any, 1, 'editor');
+
+      const saved = mockPrisma.entry.update.mock.calls.at(-1)[0].data.data;
+      expect(saved).toEqual(expect.objectContaining({ title: 'New Title', cost: 40, sku: 'A-1' }));
+    });
+
+    it('lets an admin remove any field', async () => {
+      const schema = [{ name: 'title', type: 'text' }, { name: 'cost', type: 'number', readRoles: ['admin'] }];
+      const entry = { ...mockEntry, data: { title: 'Hello', cost: 40 }, contentType: { ...mockContentType, schema } };
+      mockPrisma.entry.findUnique.mockResolvedValue(entry);
+      mockPrisma.entryVersion.create.mockResolvedValue({});
+      mockPrisma.entry.update.mockResolvedValue(entry);
+
+      await service.update(10, { data: { title: 'New Title' } } as any, 1, 'admin');
+
+      expect(mockPrisma.entry.update.mock.calls.at(-1)[0].data.data).not.toHaveProperty('cost');
+    });
+
+    it('keeps restricted fields in the version it saves, and keeps them on restore', async () => {
+      const schema = [{ name: 'title', type: 'text' }, { name: 'cost', type: 'number', readRoles: ['admin'] }];
+      const entry = { ...mockEntry, data: { title: 'Hello', cost: 40 }, contentType: { ...mockContentType, schema } };
+      mockPrisma.entry.findUnique.mockResolvedValue(entry);
+      mockPrisma.entryVersion.create.mockResolvedValue({});
+      mockPrisma.entry.update.mockResolvedValue(entry);
+
+      await service.update(10, { data: { title: 'New Title', cost: 40 } } as any, 1, 'admin');
+      expect(mockPrisma.entryVersion.create.mock.calls.at(-1)[0].data.data).toEqual({ title: 'Hello', cost: 40 });
+
+      // An older version, saved without the restricted field
+      mockPrisma.entryVersion.findUnique.mockResolvedValue({ id: 5, entryId: 10, data: { title: 'Old' }, status: 'draft', slug: 'hello-world' });
+      await service.restoreVersion(10, 5, 1);
+      expect(mockPrisma.entry.update.mock.calls.at(-1)[0].data.data).toEqual({ cost: 40, title: 'Old' });
+    });
+
     it('snapshots a version before saving', async () => {
       mockPrisma.entry.findUnique.mockResolvedValue(mockEntry);
       mockPrisma.entryVersion.create.mockResolvedValue({});

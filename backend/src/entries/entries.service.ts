@@ -22,7 +22,7 @@ import { normalizeDataKeys, injectRepeaterIds, needsRepeaterIds } from '../commo
 import { sanitizeEntryData } from '../common/sanitize';
 import { populateDeep } from '../common/populate.util';
 import {
-  FieldAccessRole, baseRoleName, filterUnauthorizedReadFields, validateFieldWritePermissions,
+  FieldAccessRole, baseRoleName, filterUnauthorizedReadFields, protectedStoredFields, validateFieldWritePermissions,
 } from '../common/field-security.util';
 import { entriesToCsv, parseCsvToEntries } from '../common/csv.util';
 import { PluginHookBus } from '../plugin/plugin-hook-bus';
@@ -722,12 +722,14 @@ export class EntriesService {
       validateFieldWritePermissions(dto.data as Record<string, any>, entry.data as Record<string, any>, schema, role);
     }
 
-    // Snapshot current state as a version before applying changes
+    // Snapshot current state as a version before applying changes. `entry` came through findOne,
+    // which leaves out restricted fields: the version keeps the stored data whole.
+    const raw = await this.prisma.entry.findUnique({ where: { id }, select: { data: true } });
     await this.prisma.entryVersion.create({
       data: {
         entryId: entry.id,
         slug: entry.slug,
-        data: entry.data,
+        data: (raw?.data ?? entry.data) as any,
         status: entry.status,
         createdBy: actorId ?? null,
       },
@@ -763,22 +765,17 @@ export class EntriesService {
     }
 
     if (dto.data !== undefined) {
-      // An update replaces the whole data, so it's checked in full: required fields and list
-      // minimums included. Fields this role can't read count with their stored values — the
-      // editor never saw them, so they can't be held to them.
+      // An update replaces the whole data, except the fields this role can't read or write: the
+      // editor never saw them (findOne leaves them out) or may not change them, so a save that
+      // leaves them out keeps their stored values. The result is checked in full: required
+      // fields and list minimums included.
       const updateSchema = entry.contentType.schema as unknown as FieldDef[];
-      // `entry` came through findOne, which leaves out restricted fields: read the stored data itself.
-      const raw = await this.prisma.entry.findUnique({ where: { id }, select: { data: true } });
-      const stored = (raw?.data as Record<string, any> | null) ?? {};
-      const readable = filterUnauthorizedReadFields(stored, updateSchema, role);
-      const unreadable = Object.fromEntries(Object.entries(stored).filter(([k]) => !(k in readable)));
-      this.dataValidator.validate(
-        { ...unreadable, ...(dto.data as Record<string, unknown>) },
-        updateSchema,
-      );
+      const kept = protectedStoredFields(raw?.data as Record<string, any> | null, updateSchema, role);
+      const nextData = { ...kept, ...(dto.data as Record<string, any>) };
+      this.dataValidator.validate(nextData, updateSchema);
       updateData.data = normalizeDataKeys(
         sanitizeEntryData(
-          injectRepeaterIds(dto.data as Record<string, any>),
+          injectRepeaterIds(nextData),
           entry.contentType.schema as unknown as FieldDef[],
         ),
       );
@@ -1414,20 +1411,26 @@ export class EntriesService {
       throw new NotFoundException(`Version #${versionId} not found for entry #${entryId}`);
     }
 
-    // Snapshot current state before overwriting
+    // Snapshot current state before overwriting: the stored data whole (findOne leaves out restricted fields)
+    const raw = await this.prisma.entry.findUnique({ where: { id: entryId }, select: { data: true } });
     await this.prisma.entryVersion.create({
       data: {
         entryId: entry.id,
         slug: entry.slug,
-        data: entry.data,
+        data: (raw?.data ?? entry.data) as any,
         status: entry.status,
         createdBy: actorId ?? null,
       },
     });
 
+    // Versions saved before restricted fields were kept in them lack those fields: a restore keeps
+    // their current values instead of erasing them.
+    const schema = (entry.contentType?.schema ?? []) as unknown as FieldDef[];
+    const restored = { ...protectedStoredFields(raw?.data as Record<string, any> | null, schema), ...(version.data as Record<string, any>) };
+
     const updated = await this.prisma.entry.update({
       where: { id: entryId },
-      data: { data: version.data, status: version.status, slug: version.slug },
+      data: { data: restored, status: version.status, slug: version.slug },
       include: { contentType: true },
     });
 

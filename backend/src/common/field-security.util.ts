@@ -31,6 +31,30 @@ function matchesAny(allowed: string[], names: string[]): boolean {
 }
 
 /**
+ * The stored values a save by `role` can't touch: fields it may not read (it never saw them) or
+ * may not write. A save that leaves them out keeps these, rather than erasing them.
+ */
+export function protectedStoredFields(
+  stored: Record<string, any> | undefined | null,
+  schema: FieldDef[],
+  role?: FieldAccessRole,
+): Record<string, any> {
+  if (!stored || typeof stored !== 'object') return {};
+  const names = fieldRoleNames(role);
+  if (names.includes('admin')) return {};
+  const kept: Record<string, any> = {};
+  for (const field of schema) {
+    if (!field?.name || !(field.name in stored)) continue;
+    const readRoles: string[] = (field as any).readRoles || (field as any).options?.readRoles;
+    const writeRoles: string[] = (field as any).writeRoles || (field as any).options?.writeRoles;
+    const unreadable = Array.isArray(readRoles) && readRoles.length > 0 && !matchesAny(readRoles, names);
+    const unwritable = Array.isArray(writeRoles) && writeRoles.length > 0 && !matchesAny(writeRoles, names);
+    if (unreadable || unwritable) kept[field.name] = stored[field.name];
+  }
+  return kept;
+}
+
+/**
  * Filter out fields from entry data that the user's role is not authorized to read.
  *
  * @param data - Raw entry data payload

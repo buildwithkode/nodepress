@@ -26,6 +26,7 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ### Fixed
 
+- **Saving erased restricted fields.** A field with `readRoles` was left out of the entry the admin loads, and an update replaces the whole data, so an editor's save erased it; one with `writeRoles` was erased whenever a save left it out. Such fields now keep their stored values when a save leaves them out (an admin can still remove anything). The version kept before each save and restore was also missing every `readRoles` field, so restoring one erased them; versions now hold the whole data, and restoring an older version keeps the current values of fields it lacks.
 - **A long option list name in a sub-field row** ran into the "Select several" box next to it. It now ends in "…" inside its picker, with the whole name on hover.
 - **The page editor's actions** (status, Release, Share, Save, JSON) dropped below the title on wide screens, because the title's description wouldn't wrap. They now sit on the right of the title, and go below it only on narrower screens.
 - **Site imports over 10 MB hung in the admin.** The admin's `/api` proxy passed on only the first 10 MB of an upload, so a larger site export (entry history makes them grow fast), WordPress export or plugin never reached the API in full and the import waited until it timed out. The proxy now lets through as much as the API accepts: `SITE_IMPORT_MAX_MB`, `MEDIA_MAX_MB` or `PLUGIN_MAX_UPLOAD_MB`, whichever is largest, and at least 50 MB. Restart the admin after changing one of them.
