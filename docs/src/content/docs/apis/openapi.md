@@ -31,7 +31,7 @@ For each content type, the document has:
   | `BlogPostData` | its `data` object |
   | `BlogPostList` | a list response with `data` and `meta` |
   | `BlogPostInput` | `data` for a create, with required fields marked |
-  | `BlogPostUpdateInput` | `data` for an update, nothing required |
+  | `BlogPostUpdateInput` | `data` for an update, nothing required (fields left out keep their values; the result must still be complete) |
 
 - **Responses** with their error codes (`400`, `401`, `403`, `404`, `409`, `422`).
 - **Security schemes**: `ApiKey` (the `X-API-Key` header) and `bearerAuth` (a JWT). Reads list "no credentials" as an option; writes need one of the two.

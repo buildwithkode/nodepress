@@ -263,6 +263,28 @@ describe('EntriesService', () => {
   // ── update ────────────────────────────────────────────────────────────────
 
   describe('update()', () => {
+    it('checks the new data in full, as it replaces the stored data', async () => {
+      mockPrisma.entry.findUnique.mockResolvedValue(mockEntry);
+      mockPrisma.entryVersion.create.mockResolvedValue({});
+      mockPrisma.entry.update.mockResolvedValue(mockEntry);
+
+      await service.update(10, { data: { title: 'New Title' } } as any, 1);
+
+      expect(mockDataValidator.validate).toHaveBeenLastCalledWith({ title: 'New Title' }, mockContentType.schema);
+    });
+
+    it("counts fields the role can't read with their stored values", async () => {
+      const schema = [{ name: 'title', type: 'text', required: true }, { name: 'cost', type: 'number', required: true, readRoles: ['admin'] }];
+      const entry = { ...mockEntry, data: { title: 'Hello', cost: 40 }, contentType: { ...mockContentType, schema } };
+      mockPrisma.entry.findUnique.mockResolvedValue(entry);
+      mockPrisma.entryVersion.create.mockResolvedValue({});
+      mockPrisma.entry.update.mockResolvedValue(entry);
+
+      await service.update(10, { data: { title: 'New Title' } } as any, 1, 'editor');
+
+      expect(mockDataValidator.validate).toHaveBeenLastCalledWith({ cost: 40, title: 'New Title' }, schema);
+    });
+
     it('snapshots a version before saving', async () => {
       mockPrisma.entry.findUnique.mockResolvedValue(mockEntry);
       mockPrisma.entryVersion.create.mockResolvedValue({});

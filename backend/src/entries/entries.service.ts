@@ -763,10 +763,18 @@ export class EntriesService {
     }
 
     if (dto.data !== undefined) {
+      // An update replaces the whole data, so it's checked in full: required fields and list
+      // minimums included. Fields this role can't read count with their stored values — the
+      // editor never saw them, so they can't be held to them.
+      const updateSchema = entry.contentType.schema as unknown as FieldDef[];
+      // `entry` came through findOne, which leaves out restricted fields: read the stored data itself.
+      const raw = await this.prisma.entry.findUnique({ where: { id }, select: { data: true } });
+      const stored = (raw?.data as Record<string, any> | null) ?? {};
+      const readable = filterUnauthorizedReadFields(stored, updateSchema, role);
+      const unreadable = Object.fromEntries(Object.entries(stored).filter(([k]) => !(k in readable)));
       this.dataValidator.validate(
-        dto.data as Record<string, unknown>,
-        entry.contentType.schema as unknown as FieldDef[],
-        { partial: true },
+        { ...unreadable, ...(dto.data as Record<string, unknown>) },
+        updateSchema,
       );
       updateData.data = normalizeDataKeys(
         sanitizeEntryData(

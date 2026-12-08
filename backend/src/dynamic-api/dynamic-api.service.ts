@@ -749,11 +749,10 @@ export class DynamicApiService implements OnModuleInit {
     }
 
     validateFieldWritePermissions(data, entry.data as Record<string, any>, schema, undefined);
-    this.dataValidator?.validate(data, schema, { partial: true });
-
     // A partial update: fields that aren't sent keep their stored values
-    // (including fields this caller may not write), as the partial validation implies.
+    // (including fields this caller may not write). The result is checked in full.
     const merged = { ...(entry.data as Record<string, any> | null ?? {}), ...data };
+    this.dataValidator?.validate(merged, schema);
     const before = {
       id: entry.id, slug, status: entry.status, contentType: contentType.name, locale, data: merged, source: 'api' as const,
     };

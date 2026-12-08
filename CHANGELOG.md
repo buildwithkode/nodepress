@@ -14,6 +14,13 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ### Added
 
+- **Multiple images.** An image field setting for a list of images instead of one (galleries, slides): pick or upload several at once, drag them into order, alt text on each. Optional minimum and maximum. In a schema it's `"options": { "multiple": true, "minItems": 1, "maxItems": 12 }`, and the value is an array of `{ url, alt }`. OpenAPI, GraphQL and generated types describe it as a list.
+- **Repeater limits in the editors.** Min and max items (`minItems` / `maxItems`, which the API already enforced) can now be set on the repeater's Sub Fields line. The page editor shows "3 of 6", stops adding at the max and says how many more a short list needs.
+
+### Changed
+
+- **A list's minimum makes it mandatory.** A repeater, flexible field or multiple image field with `minItems` above 0 is now refused when it's missing or empty, not only when it's short, as with ACF. Fields hidden by their condition are exempt, as with Required. The page editor marks these fields with the required `*`. Entries saved earlier with an empty list are refused the next time they're saved, until the list is filled in.
+- **Updates are checked in full.** Saving an entry used to skip required fields (only the values sent were checked), so an update could empty a required field. The admin's update, which replaces the data, is now checked like a create; the REST API's `PUT`, which merges what's sent into the stored data, checks the merged result. Fields the saving role can't read count with their stored values. An entry already missing a required value is refused the next time it's saved, until it's filled in.
 - **Cookie banner in your site's own design.** `/api/consent/script.js?ui=none` draws no banner but still keeps the choice, loads what's allowed and sends Consent Mode; it tells the site when to show its own banner (`np:consent-show` / `np:consent-hide`) and gives it the wording, categories and policy link on `window.NodePressConsent`. See Cookie consent → Your own banner design.
 - **Show in list.** A field setting in the content type editor that picks the columns of the pages list, instead of always the first three fields (still the default when none is ticked). In a schema it's `"showInList": true`, on top-level fields.
 

@@ -155,7 +155,7 @@ curl -X PUT http://localhost:3000/api/blog/my-first-post \
 `PUT` takes `data` and an optional `locale` (default `en`). It returns `200` with the updated entry.
 
 :::note[`data` is merged]
-The fields you send replace those fields; fields you leave out keep their values. Send `null` to clear a field. The merge is top-level: a group, repeater or flexible field you send is replaced as a whole. Required fields aren't enforced on update.
+The fields you send replace those fields; fields you leave out keep their values. Send `null` to clear a field. The merge is top-level: a group, repeater or flexible field you send is replaced as a whole. The merged result is then checked in full: an update that would leave a required field, or a list below its minimum, empty is refused with `422`, so sending `null` for one doesn't work.
 
 Before NodePress 1.7.2, `PUT` replaced the whole `data` and fields you left out were removed.
 :::
