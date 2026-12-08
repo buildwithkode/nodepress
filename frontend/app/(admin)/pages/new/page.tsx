@@ -201,13 +201,14 @@ export default function NewEntryPage() {
       <Card className="bg-sidebar">
         <div ref={stickyHeaderRef} className={STICKY_HEADER}>
         <CardHeader>
-          <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div>
+          {/* Wide screens: title on the left (its description wraps), actions on the right. Narrower: actions below. */}
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+            <div className="min-w-0 xl:flex-1">
               <CardTitle>{selectedCT ? t('new.titleWithType', { type: ctLabel(selectedCT) }) : t('new.title')}</CardTitle>
               <CardDescription>{t('new.description')}</CardDescription>
             </div>
             {selectedCT && (
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2 xl:shrink-0 xl:justify-end">
                 {/* Language Selector */}
                 <Select value={locale} onValueChange={(v) => { if (v) { localeTouched.current = true; setLocale(v); } }}>
                   <SelectTrigger className="h-8 w-36 text-xs font-medium border-border/80 bg-background/80">

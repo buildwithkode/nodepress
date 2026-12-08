@@ -635,12 +635,13 @@ export default function EditEntryPage() {
             The negative margins take over the card's top padding and gap, so nothing shows above or below it. */}
         <div ref={stickyHeaderRef} className={STICKY_HEADER}>
         <CardHeader>
-          <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div>
+          {/* Wide screens: title on the left (its description wraps), actions on the right. Narrower: actions below. */}
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+            <div className="min-w-0 xl:flex-1">
               <CardTitle>{contentType ? t('edit.titleWithType', { type: ctLabel(contentType) }) : t('edit.title')}</CardTitle>
               <CardDescription>{t('edit.description')}</CardDescription>
             </div>
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 xl:shrink-0 xl:justify-end">
               {dirty && (
                 <span data-testid="unsaved-changes" className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 mr-1">
                   <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden />
