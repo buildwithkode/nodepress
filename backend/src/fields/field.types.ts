@@ -113,7 +113,13 @@ export interface SelectFieldDef extends BaseField {
 
 export interface ImageFieldDef extends BaseField {
   type: 'image';
-  options?: Record<string, never>;
+  options?: {
+    /** A list of images (an array of ImageValue) instead of one. */
+    multiple?: boolean;
+    /** With `multiple`: at least / at most this many images. */
+    minItems?: number;
+    maxItems?: number;
+  };
 }
 
 /** Runtime value for an image field */

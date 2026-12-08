@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SubFieldChoiceList } from '@/components/ChoiceListField';
+import { ImageFieldOptions, ItemLimits } from '@/components/ItemLimits';
 import { ComponentSubFields } from '@/components/ComponentFieldControls';
 import { FieldWidthSelect } from '@/components/FieldWidth';
 import { SortableItem, useDragSensors } from '@/components/SortableItem';
@@ -71,12 +72,15 @@ function TypeSelect({ value, onChange, depth }: { value: string; onChange: (v: s
  * may be a repeater, group or flexible field again — up to MAX_NESTING levels.
  * `depth` is how many containers these fields are inside.
  */
-export function NestedFields({ fields, onChange, depth, kind = 'group', bordered = true }: {
+export function NestedFields({ fields, onChange, depth, kind = 'group', bordered = true, options, onOptionsChange }: {
   fields: NestedField[];
   onChange: (fields: NestedField[]) => void;
   depth: number;
   kind?: 'repeater' | 'group' | 'layout';
   bordered?: boolean;
+  /** A repeater's options and their setter: its Min / Max items sit on the Sub Fields line. */
+  options?: any;
+  onOptionsChange?: (options: any) => void;
 }) {
   const t = useTranslations('contentTypes');
   const set = (i: number, patch: Partial<NestedField>) => onChange(fields.map((f, idx) => (idx === i ? { ...f, ...patch } : f)));
@@ -90,7 +94,12 @@ export function NestedFields({ fields, onChange, depth, kind = 'group', bordered
   return (
     <div className={cn(bordered && 'border-l-2 pl-3', bordered && BORDER[kind === 'layout' ? 'flexible' : kind], 'space-y-2')}>
       {kind !== 'layout' && (
-        <p className="text-xs font-medium text-muted-foreground">{kind === 'repeater' ? t('editor.subFields') : t('editor.fields')}</p>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <p className="text-xs font-medium text-muted-foreground">{kind === 'repeater' ? t('editor.subFields') : t('editor.fields')}</p>
+          {kind === 'repeater' && onOptionsChange && (
+            <ItemLimits options={options} onChange={onOptionsChange} label={t('editor.items')} hint={t('editor.itemLimitsHint')} />
+          )}
+        </div>
       )}
       {fields.map((sf, i) => (
         <div key={i} className="space-y-2">
@@ -106,6 +115,7 @@ export function NestedFields({ fields, onChange, depth, kind = 'group', bordered
               ? <span className="w-32 text-xs text-muted-foreground">{t(`fieldTypes.${sf.type}`)}</span>
               : <TypeSelect value={sf.type} onChange={(v) => setType(i, v)} depth={depth} />}
             {sf.type === 'select' && <SubFieldChoiceList options={sf.options} onChange={(o) => set(i, { options: o })} />}
+            {sf.type === 'image' && <ImageFieldOptions part="toggle" options={sf.options} onChange={(o) => set(i, { options: o })} />}
             <FieldWidthSelect value={sf.width} onChange={(width) => set(i, { width })} />
             <Button
               variant="ghost"
@@ -117,6 +127,7 @@ export function NestedFields({ fields, onChange, depth, kind = 'group', bordered
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           </div>
+          {sf.type === 'image' && <ImageFieldOptions part="limits" options={sf.options} onChange={(o) => set(i, { options: o })} className="pl-1" />}
           {dupes.has(toFieldKey(sf.name)) && (
             <p className="text-xs text-destructive px-0.5">{t('editor.duplicateKey', { key: toFieldKey(sf.name) })}</p>
           )}
@@ -130,6 +141,8 @@ export function NestedFields({ fields, onChange, depth, kind = 'group', bordered
                 fields={sf.options?.subFields ?? []}
                 depth={depth + 1}
                 onChange={(subFields) => set(i, { options: { ...sf.options, subFields } })}
+                options={sf.options}
+                onOptionsChange={(o) => set(i, { options: o })}
               />
             </div>
           )}

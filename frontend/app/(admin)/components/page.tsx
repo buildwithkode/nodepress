@@ -18,6 +18,7 @@ import { canEdit } from '@/lib/access';
 import { optionsForEditor, optionsForSave } from '@/lib/field-options';
 import { nestedRenames, withLoadedKeys, withoutLoadedKeys } from '@/lib/schema-editor-keys';
 import { NestedFields, NestedLayouts, defaultOptionsFor } from '@/components/NestedFieldsEditor';
+import { ImageFieldOptions } from '@/components/ItemLimits';
 import { SelectChoicesSource } from '@/components/ChoiceListField';
 import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { cn, ctLabel, humanizeName } from '@/lib/utils';
@@ -412,6 +413,8 @@ export default function ComponentsPage() {
                         fields={f.options?.subFields ?? []}
                         depth={2}
                         onChange={(subFields) => patchField(i, { options: { ...f.options, subFields } })}
+                        options={f.options}
+                        onOptionsChange={(o) => patchField(i, { options: o })}
                       />
                     )}
                     {f.type === 'flexible' && (
@@ -422,6 +425,9 @@ export default function ComponentsPage() {
                       />
                     )}
 
+                    {f.type === 'image' && (
+                      <ImageFieldOptions options={f.options} onChange={(o) => patchField(i, { options: o })} />
+                    )}
                     {f.type === 'select' && (
                       <SelectChoicesSource options={f.options} onChange={(o) => patchField(i, { options: o })}>
                         <div className="space-y-1">

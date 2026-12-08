@@ -29,6 +29,7 @@ import { RelationFieldOptions } from '@/components/RelationFieldOptions';
 import { optionsForEditor, optionsForSave } from '@/lib/field-options';
 import { SelectChoicesSource } from '@/components/ChoiceListField';
 import { NestedFields, NestedLayouts, defaultOptionsFor } from '@/components/NestedFieldsEditor';
+import { ImageFieldOptions } from '@/components/ItemLimits';
 import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { DndContext, closestCenter, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -473,6 +474,9 @@ export default function NewContentTypePage() {
                       />
                     </div>
 
+                    {field.type === 'image' && (
+                      <ImageFieldOptions className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)} />
+                    )}
                     {field.type === 'select' && (
                       <SelectChoicesSource className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)}>
                         <div className="space-y-1">
@@ -499,6 +503,8 @@ export default function NewContentTypePage() {
                           fields={field.options.subFields}
                           depth={1}
                           onChange={(subFields) => updateField(fi, 'options', { ...field.options, subFields })}
+                          options={field.options}
+                          onOptionsChange={(o) => updateField(fi, 'options', o)}
                         />
                       </div>
                     )}

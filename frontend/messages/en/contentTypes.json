@@ -136,7 +136,15 @@
     "parseFailed": "Failed to parse JSON file",
     "duplicateKey": "Another field already uses the key {key}. Rename one of them.",
     "duplicateKeys": "Two fields can't share a key. Rename the duplicates: {keys}",
-    "duplicateLayout": "Another layout already uses the name {name}. Rename one of them."
+    "duplicateLayout": "Another layout already uses the name {name}. Rename one of them.",
+    "items": "Items",
+    "minItems": "Min",
+    "maxItems": "Max",
+    "itemLimitsHint": "How many items an entry can have. A minimum makes the list mandatory. Leave empty for no limit.",
+    "imageLimitsHint": "How many images an entry can have. A minimum makes the field mandatory. Leave empty for no limit.",
+    "limitsInvalid": "Min is more than max.",
+    "multipleImages": "Multiple images",
+    "multipleImagesHint": "A list of images instead of one: editors pick or upload several at once and drag them into order."
   },
   "relation": {
     "relatedType": "Related Content Type",

@@ -169,15 +169,20 @@ export function buildContentSchema(
         return field.options?.multiple
           ? { type: new GraphQLList(new GraphQLNonNull(GraphQLString)), description, resolve: (p) => asStringList(get(p)) }
           : { type: GraphQLString, description, resolve: (p) => asString(get(p)) };
-      case 'image':
-        return {
-          type: Image,
-          description,
-          resolve: (p) => {
-            const v = get(p) as any;
-            return typeof v === 'string' ? { url: v } : v && typeof v === 'object' ? v : null;
-          },
-        };
+      case 'image': {
+        const one = (v: any) => (typeof v === 'string' ? { url: v } : v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+        if (field.options?.multiple) {
+          return {
+            type: new GraphQLList(new GraphQLNonNull(Image)),
+            description,
+            resolve: (p) => {
+              const v = get(p) as any;
+              return Array.isArray(v) ? v.map(one).filter(Boolean) : [];
+            },
+          };
+        }
+        return { type: Image, description, resolve: (p) => one(get(p)) };
+      }
       case 'relation':
         // Inside groups/repeaters/blocks relations stay ids; only top-level ones resolve.
         return field.options?.cardinality === 'many'

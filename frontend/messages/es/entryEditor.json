@@ -201,7 +201,10 @@
   "repeater": {
     "item": "Elemento {number}",
     "removeItem": "Eliminar elemento",
-    "addItem": "Añadir elemento"
+    "addItem": "Añadir elemento",
+    "countOfMax": "{count} de {max}",
+    "atLeast": "Añade al menos {min}",
+    "full": "Esta lista admite como máximo {max}."
   },
   "rows": {
     "expandAll": "Expandir todo",
@@ -354,5 +357,9 @@
     "drafting": "Redactando…",
     "placeholder": "¿Qué debe decir esta página? p. ej. «Una publicación cercana de 300 palabras anunciando nuestro nuevo horario»",
     "drafted": "{count, plural, one {# campo completado} other {# campos completados}} — revisa antes de guardar"
+  },
+  "images": {
+    "empty": "Aún no hay imágenes.",
+    "dragHint": "Arrastra para reordenar"
   }
 }

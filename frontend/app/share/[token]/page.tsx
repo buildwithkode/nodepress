@@ -33,6 +33,17 @@ function Value({ field, value }: { field: Field; value: any }) {
       // Rich text is sanitized when it is saved, as on the public site
       return <div className="space-y-2 text-sm leading-relaxed [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-lg [&_h3]:font-semibold [&_img]:rounded-lg [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-muted/50 [&_pre]:p-3 [&_td]:border [&_td]:border-border [&_td]:px-2 [&_th]:border [&_th]:border-border [&_th]:px-2 [&_ul]:list-disc [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: String(value) }} />;
     case 'image': {
+      if (Array.isArray(value)) {
+        // A multiple image field: every image, in order.
+        return (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {value.map((img: any, i: number) => {
+              const src = imageUrl(img);
+              return src ? <img key={i} src={src} alt={isObj(img) ? img.alt ?? '' : ''} className="aspect-video w-full rounded-lg border border-border/60 object-cover" /> : null;
+            })}
+          </div>
+        );
+      }
       const url = imageUrl(value);
       return url ? <img src={url} alt={isObj(value) ? value.alt ?? '' : ''} className="max-h-96 rounded-lg border border-border/60" /> : null;
     }

@@ -63,6 +63,7 @@ export function clip(text: string, max = 160): string {
 }
 
 const imageUrl = (v: unknown): string => {
+  if (Array.isArray(v)) return v.map(imageUrl).find(Boolean) ?? ''; // a multiple image field: its first image
   if (typeof v === 'string') return v.trim();
   if (v && typeof v === 'object' && typeof (v as any).url === 'string') return (v as any).url.trim();
   return '';

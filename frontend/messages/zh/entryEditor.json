@@ -201,7 +201,10 @@
   "repeater": {
     "item": "第 {number} 项",
     "removeItem": "移除项目",
-    "addItem": "添加项目"
+    "addItem": "添加项目",
+    "countOfMax": "{count} / {max}",
+    "atLeast": "至少添加 {min} 项",
+    "full": "此列表最多 {max} 项。"
   },
   "rows": {
     "expandAll": "全部展开",
@@ -354,5 +357,9 @@
     "drafting": "正在撰写…",
     "placeholder": "这个页面应该写些什么？例如“一篇约 300 字、语气友好的文章，宣布我们新的营业时间”",
     "drafted": "已填写 {count, plural, other {# 个字段}}——保存前请检查"
+  },
+  "images": {
+    "empty": "还没有图片。",
+    "dragHint": "拖动以排序"
   }
 }

@@ -197,8 +197,13 @@ export function buildOpenApiDocument(contentTypes: OpenApiContentType[], opts: O
         const one: Schema = choices.length ? { type: 'string', enum: choices } : { type: 'string' };
         return withDesc(opts.multiple ? { type: 'array', items: one } : one);
       }
-      case 'image':
-        return withDesc(ref('NodePressImage'));
+      case 'image': {
+        if (!opts.multiple) return withDesc(ref('NodePressImage'));
+        const list: Schema = { type: 'array', items: ref('NodePressImage') };
+        if (typeof opts.minItems === 'number') list.minItems = opts.minItems;
+        if (typeof opts.maxItems === 'number') list.maxItems = opts.maxItems;
+        return withDesc(list);
+      }
       case 'color':
         return withDesc({ type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' });
       case 'date':

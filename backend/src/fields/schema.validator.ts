@@ -153,7 +153,7 @@ export class SchemaValidator {
         this.validateSelectOptions(field.options, path, errors);
         break;
       case 'image':
-        // no structured options
+        this.validateImageOptions(field.options, path, errors);
         break;
       case 'relation':
         this.validateRelationOptions(field, path, errors, isSubField);
@@ -294,6 +294,40 @@ export class SchemaValidator {
     if (field.indexed) errors.push(`${path}.indexed: index the forward field instead`);
   }
 
+  /** `minItems` / `maxItems` of a list: whole numbers, min ≥ 0, max ≥ 1, min ≤ max. */
+  private validateItemLimits(options: any, path: string, errors: string[]): void {
+    if (options.minItems !== undefined && (!Number.isInteger(options.minItems) || options.minItems < 0)) {
+      errors.push(`${path}.options.minItems: must be a non-negative integer`);
+    }
+    if (options.maxItems !== undefined && (!Number.isInteger(options.maxItems) || options.maxItems < 1)) {
+      errors.push(`${path}.options.maxItems: must be a positive integer`);
+    }
+    if (
+      typeof options.minItems === 'number' &&
+      typeof options.maxItems === 'number' &&
+      options.minItems > options.maxItems
+    ) {
+      errors.push(`${path}.options: minItems must not exceed maxItems`);
+    }
+  }
+
+  /** `multiple` (a list of images), with optional `minItems` / `maxItems` for the list. */
+  private validateImageOptions(options: any, path: string, errors: string[]): void {
+    if (options === undefined || options === null) return;
+    if (typeof options !== 'object' || Array.isArray(options)) {
+      errors.push(`${path}.options: must be an object`);
+      return;
+    }
+    if (options.multiple !== undefined && typeof options.multiple !== 'boolean') {
+      errors.push(`${path}.options.multiple: must be a boolean`);
+    }
+    if (!options.multiple && (options.minItems !== undefined || options.maxItems !== undefined)) {
+      errors.push(`${path}.options: minItems and maxItems need multiple: true`);
+      return;
+    }
+    this.validateItemLimits(options, path, errors);
+  }
+
   private validateRepeaterOptions(options: any, path: string, errors: string[], depth: number): void {
     if (!options || typeof options !== 'object') {
       errors.push(`${path}.options: required for repeater fields`);
@@ -309,19 +343,7 @@ export class SchemaValidator {
       });
       errors.push(...conditionErrors(options.subFields, (i) => `${path}.options.subFields[${i}]`));
     }
-    if (options.minItems !== undefined && (!Number.isInteger(options.minItems) || options.minItems < 0)) {
-      errors.push(`${path}.options.minItems: must be a non-negative integer`);
-    }
-    if (options.maxItems !== undefined && (!Number.isInteger(options.maxItems) || options.maxItems < 1)) {
-      errors.push(`${path}.options.maxItems: must be a positive integer`);
-    }
-    if (
-      typeof options.minItems === 'number' &&
-      typeof options.maxItems === 'number' &&
-      options.minItems > options.maxItems
-    ) {
-      errors.push(`${path}.options: minItems must not exceed maxItems`);
-    }
+    this.validateItemLimits(options, path, errors);
   }
 
   /**

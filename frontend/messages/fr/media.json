@@ -128,7 +128,12 @@
     "noFolder": "Sans dossier",
     "count": "{shown} sur {total}",
     "noMatches": "Aucun fichier ne correspond à votre recherche.",
-    "loadMore": "Charger plus"
+    "loadMore": "Charger plus",
+    "useImages": "Utiliser {count, plural, one {# image} other {# images}}",
+    "selectUpTo": "Sélectionnez jusqu’à {count}",
+    "selectedCount": "{count} sélectionnée(s)",
+    "dropPromptMany": "Déposez des fichiers ou cliquez pour parcourir",
+    "addImages": "Ajouter des images"
   },
   "usage": {
     "button": "Où est-il utilisé",

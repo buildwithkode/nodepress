@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Upload, ImageIcon, Check, Loader2, Crop, RefreshCw, Pencil, Trash2, Search } from 'lucide-react';
+import { Upload, ImageIcon, Check, Loader2, Crop, RefreshCw, Pencil, Trash2, Search, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -63,6 +63,11 @@ export interface ImageValue {
 interface Props {
   value: ImageValue | null;
   onChange: (val: ImageValue | null) => void;
+  /**
+   * Choose several images at once (a multiple image field). The picker is then just its
+   * "Add images" button and window: the field shows the list. `remaining` caps the selection.
+   */
+  selectMany?: { remaining?: number; onPick: (images: ImageValue[]) => void; disabled?: boolean };
 }
 
 /** A link pasted from a CDN (ImageKit and the like) — web addresses only. */
@@ -74,7 +79,7 @@ function isWebUrl(value: string) {
   }
 }
 
-export function MediaPickerModal({ value, onChange }: Props) {
+export function MediaPickerModal({ value, onChange, selectMany }: Props) {
   const t = useTranslations('media');
   const uploadMb = useUploadLimitMb();
   const tc = useTranslations('common');
@@ -97,7 +102,15 @@ export function MediaPickerModal({ value, onChange }: Props) {
   const [total, setTotal]             = useState(0);
   const [page, setPage]               = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [picked, setPicked]           = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const many = !!selectMany;
+  const room = selectMany?.remaining;
+  const full = room !== undefined && picked.length >= room;
+
+  /** Select several: tick or untick an image, up to the room left. */
+  const togglePicked = (url: string) =>
+    setPicked((prev) => (prev.includes(url) ? prev.filter((u) => u !== url) : room !== undefined && prev.length >= room ? prev : [...prev, url]));
   const requestRef = useRef(0);
 
   /** Page 1 replaces the grid; later pages add to it. Answers to an older search are dropped. */
@@ -125,6 +138,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
     if (open) {
       setSelectedUrl(value?.url ?? '');
       setAlt(value?.alt ?? '');
+      setPicked([]);
       setTab('browse');
       setSearch('');
       setFolder('all');
@@ -156,9 +170,14 @@ export function MediaPickerModal({ value, onChange }: Props) {
   };
 
   const confirm = () => {
-    if (selectedUrl) onChange({ url: selectedUrl, alt });
+    if (many) {
+      // On the link tab the link is the pick; elsewhere the ticked images, in the order they were ticked.
+      const urls = tab === 'link' ? (selectedUrl ? [selectedUrl] : []) : picked;
+      if (urls.length) selectMany!.onPick(urls.map((url) => ({ url, alt: '' })));
+    } else if (selectedUrl) onChange({ url: selectedUrl, alt });
     setOpen(false);
   };
+  const canConfirm = many ? (tab === 'link' ? !!selectedUrl : picked.length > 0) : !!selectedUrl;
 
   const uploadFile = async (file: File) => {
     setUploading(true);
@@ -167,8 +186,11 @@ export function MediaPickerModal({ value, onChange }: Props) {
       toast.success(t('toasts.uploaded', { name: file.name }));
       await fetchFiles(1);
       const targetUrl = uploaded.url || uploaded.webpUrl;
-      setSelectedUrl(targetUrl);
-      setAlt('');
+      if (many) togglePicked(targetUrl);
+      else {
+        setSelectedUrl(targetUrl);
+        setAlt('');
+      }
       setTab('browse');
     } catch (err) {
       toast.error(t('toasts.uploadFailed', { name: file.name }), { description: err instanceof Error ? err.message : undefined });
@@ -177,8 +199,20 @@ export function MediaPickerModal({ value, onChange }: Props) {
     }
   };
 
+  /** Several files (select many), one after the other; each is ticked as it arrives. */
+  const uploadFiles = async (list: FileList | File[]) => {
+    const all = Array.from(list);
+    for (const file of many ? all : all.slice(0, 1)) await uploadFile(file);
+  };
+
   return (
     <>
+      {many ? (
+        <Button type="button" variant="outline" size="sm" className="w-full border-dashed" disabled={selectMany!.disabled} onClick={() => setOpen(true)} data-testid="media-picker-add-many">
+          <Plus className="mr-1.5 h-3.5 w-3.5" />
+          {t('picker.addImages')}
+        </Button>
+      ) : (
       <div className="space-y-2">
         {/* Empty: an input-style button that opens the library. Once an image is chosen, the card below has every action. */}
         {!value?.url && (
@@ -236,6 +270,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
           </div>
         )}
       </div>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="flex h-[92vh] flex-col gap-4 sm:h-[85vh] sm:max-w-5xl">
@@ -278,6 +313,8 @@ export function MediaPickerModal({ value, onChange }: Props) {
                   </Select>
                 )}
                 <span className="ml-auto text-xs tabular-nums text-muted-foreground" data-testid="media-picker-count">
+                  {many && (room !== undefined ? t('picker.selectUpTo', { count: room }) + ' · ' : '')}
+                  {many && picked.length > 0 && t('picker.selectedCount', { count: picked.length }) + ' · '}
                   {!loading && t('picker.count', { shown: files.length, total })}
                 </span>
               </div>
@@ -298,15 +335,17 @@ export function MediaPickerModal({ value, onChange }: Props) {
                     <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6" data-testid="media-picker-grid">
                       {files.map((file) => {
                         const isImg = file.mimetype?.startsWith('image/');
-                        const isSelected = selectedUrl === file.url;
+                        const isSelected = many ? picked.includes(file.url) : selectedUrl === file.url;
+                        const order = many ? picked.indexOf(file.url) + 1 : 0;
                         return (
                           <button
                             key={file.filename}
                             type="button"
-                            onClick={() => setSelectedUrl(file.url)}
+                            onClick={() => (many ? togglePicked(file.url) : setSelectedUrl(file.url))}
+                            disabled={many && !isSelected && full}
                             title={file.originalName}
                             className={cn(
-                              'relative aspect-square rounded-md border-2 overflow-hidden bg-muted transition-all',
+                              'relative aspect-square rounded-md border-2 overflow-hidden bg-muted transition-all disabled:cursor-not-allowed disabled:opacity-40',
                               isSelected
                                 ? 'border-primary ring-2 ring-primary/30'
                                 : 'border-transparent hover:border-muted-foreground/30',
@@ -325,9 +364,15 @@ export function MediaPickerModal({ value, onChange }: Props) {
                               </div>
                             )}
                             {isSelected && (
-                              <div className="absolute top-1 right-1 bg-primary rounded-full p-0.5">
-                                <Check className="h-3 w-3 text-primary-foreground" />
-                              </div>
+                              many ? (
+                                <div className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
+                                  {order}
+                                </div>
+                              ) : (
+                                <div className="absolute top-1 right-1 bg-primary rounded-full p-0.5">
+                                  <Check className="h-3 w-3 text-primary-foreground" />
+                                </div>
+                              )
                             )}
                           </button>
                         );
@@ -359,8 +404,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
                 onDrop={(e) => {
                   e.preventDefault();
                   setDragOver(false);
-                  const file = e.dataTransfer.files[0];
-                  if (file) uploadFile(file);
+                  if (e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files);
                 }}
               >
                 {uploading ? (
@@ -368,7 +412,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
                 ) : (
                   <>
                     <Upload className="h-8 w-8 text-muted-foreground mb-3" />
-                    <p className="text-sm font-medium">{t('picker.dropPrompt')}</p>
+                    <p className="text-sm font-medium">{many ? t('picker.dropPromptMany') : t('picker.dropPrompt')}</p>
                     <p className="text-xs text-muted-foreground mt-1">{t('upload.limits', { formats: 'JPG, PNG, GIF, WebP, SVG', size: `${uploadMb} MB` })}</p>
                   </>
                 )}
@@ -377,10 +421,10 @@ export function MediaPickerModal({ value, onChange }: Props) {
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
+                multiple={many}
                 className="hidden"
                 onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) uploadFile(file);
+                  if (e.target.files?.length) uploadFiles(e.target.files);
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
               />
@@ -419,7 +463,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
           </Tabs>
 
             {/* Alt text input — shown once an image is selected */}
-            {selectedUrl && tab !== 'upload' && (
+            {selectedUrl && tab !== 'upload' && !many && (
               <div className="space-y-1.5">
                 <Label htmlFor="media-alt" className="text-sm">
                   {t('picker.altText')} <span className="text-muted-foreground font-normal">{t('picker.optionalHint')}</span>
@@ -438,7 +482,7 @@ export function MediaPickerModal({ value, onChange }: Props) {
               {tc('cancel')}
             </Button>
             <div className="flex items-center gap-2">
-              <Button
+              {!many && <Button
                 type="button"
                 variant="outline"
                 onClick={() => {
@@ -451,9 +495,9 @@ export function MediaPickerModal({ value, onChange }: Props) {
               >
                 <Crop className="h-3.5 w-3.5" />
                 {t('picker.cropZoom')}
-              </Button>
-              <Button type="button" onClick={confirm} disabled={!selectedUrl}>
-                {t('picker.useImage')}
+              </Button>}
+              <Button type="button" onClick={confirm} disabled={!canConfirm} data-testid="media-picker-confirm">
+                {many ? t('picker.useImages', { count: tab === 'link' ? 1 : picked.length }) : t('picker.useImage')}
               </Button>
             </div>
           </DialogFooter>

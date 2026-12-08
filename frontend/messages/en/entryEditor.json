@@ -201,7 +201,10 @@
   "repeater": {
     "item": "Item {number}",
     "removeItem": "Remove item",
-    "addItem": "Add Item"
+    "addItem": "Add Item",
+    "countOfMax": "{count} of {max}",
+    "atLeast": "Add at least {min}",
+    "full": "This list holds at most {max}."
   },
   "rows": {
     "expandAll": "Expand all",
@@ -354,5 +357,9 @@
     "drafting": "Writing…",
     "placeholder": "What should this page say? e.g. “A friendly 300-word post announcing our new opening hours”",
     "drafted": "Filled {count, plural, one {# field} other {# fields}} — review before saving"
+  },
+  "images": {
+    "empty": "No images yet.",
+    "dragHint": "Drag to reorder"
   }
 }

@@ -136,7 +136,15 @@
     "parseFailed": "Falha ao interpretar o arquivo JSON",
     "duplicateKey": "Outro campo já usa a chave {key}. Renomeie um deles.",
     "duplicateKeys": "Dois campos não podem compartilhar uma chave. Renomeie os duplicados: {keys}",
-    "duplicateLayout": "Outro layout já usa o nome {name}. Renomeie um deles."
+    "duplicateLayout": "Outro layout já usa o nome {name}. Renomeie um deles.",
+    "items": "Itens",
+    "minItems": "Mín.",
+    "maxItems": "Máx.",
+    "itemLimitsHint": "Quantos itens uma entrada pode ter. Um mínimo torna a lista obrigatória. Deixe vazio para não ter limite.",
+    "imageLimitsHint": "Quantas imagens uma entrada pode ter. Um mínimo torna o campo obrigatório. Deixe vazio para não ter limite.",
+    "limitsInvalid": "O mínimo é maior que o máximo.",
+    "multipleImages": "Várias imagens",
+    "multipleImagesHint": "Uma lista de imagens em vez de uma: escolha ou envie várias de uma vez e arraste para ordenar."
   },
   "relation": {
     "relatedType": "Tipo de conteúdo relacionado",

@@ -19,6 +19,29 @@ interface Props {
   register: any;
   errors: any;
   watch?: any;
+  /** The field's limits: Add stops at the max, and a short list says how many more it needs. */
+  minItems?: number;
+  maxItems?: number;
+}
+
+/**
+ * "3 of 6" and "Add at least 2" for a list with limits; nothing for one without. Once a save has
+ * been refused, `error` takes the note's place, in red.
+ */
+export function ListLimits({ count, minItems, maxItems, error }: { count: number; minItems?: number; maxItems?: number; error?: string }) {
+  const t = useTranslations('entryEditor');
+  if (minItems === undefined && maxItems === undefined && !error) return null;
+  const short = minItems !== undefined && count < minItems;
+  return (
+    <div className="flex items-center justify-between gap-2 text-xs" data-testid="list-limits">
+      <span className={error ? 'text-destructive' : short ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'} role={error ? 'alert' : undefined}>
+        {error ?? (short ? t('repeater.atLeast', { min: minItems }) : '')}
+      </span>
+      {maxItems !== undefined && (
+        <span className="tabular-nums text-muted-foreground">{t('repeater.countOfMax', { count, max: maxItems })}</span>
+      )}
+    </div>
+  );
 }
 
 function RepeaterRow({ path, index, subFields, control, register, errors, watch, open, onOpenChange, onRemove, appear, dragHandle }: {
@@ -64,9 +87,24 @@ export default function RepeaterField({
   register,
   errors,
   watch,
+  minItems,
+  maxItems,
 }: Props) {
   const t = useTranslations('entryEditor');
-  const { fields, append, remove, move } = useFieldArray({ control, name: fieldName });
+  const { fields, append, remove, move } = useFieldArray({
+    control,
+    name: fieldName,
+    // The same count the server checks: a minimum makes the list mandatory, empty included.
+    rules: {
+      validate: (rows: unknown[]) => {
+        const count = rows?.length ?? 0;
+        if (minItems !== undefined && count < minItems) return t('repeater.atLeast', { min: minItems });
+        if (maxItems !== undefined && count > maxItems) return t('repeater.full', { max: maxItems });
+        return true;
+      },
+    },
+  });
+  const listError: string | undefined = fieldName.split('.').reduce((e: any, k) => e?.[k], errors)?.root?.message;
   const rows = useOpenRows(fields.map((f) => f.id));
   const dndId = useId();
   const sensors = useDragSensors();
@@ -74,6 +112,8 @@ export default function RepeaterField({
     if (!over || active.id === over.id) return;
     move(fields.findIndex((f) => f.id === active.id), fields.findIndex((f) => f.id === over.id));
   };
+
+  const full = maxItems !== undefined && fields.length >= maxItems;
 
   return (
     <div className="space-y-2">
@@ -105,16 +145,21 @@ export default function RepeaterField({
       </SortableContext>
       </DndContext>
 
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        className="mt-1 w-full border-dashed"
-        onClick={() => { rows.markAdding(); append({}); }}
-      >
-        <Plus className="mr-1.5 h-3.5 w-3.5" />
-        {t('repeater.addItem')}
-      </Button>
+      {/* A disabled button gets no hover, so its reason sits on the wrapper. */}
+      <span className="block" title={full ? t('repeater.full', { max: maxItems }) : undefined}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="mt-1 w-full border-dashed"
+          disabled={full}
+          onClick={() => { rows.markAdding(); append({}); }}
+        >
+          <Plus className="mr-1.5 h-3.5 w-3.5" />
+          {t('repeater.addItem')}
+        </Button>
+      </span>
+      <ListLimits count={fields.length} minItems={minItems} maxItems={maxItems} error={listError} />
     </div>
   );
 }

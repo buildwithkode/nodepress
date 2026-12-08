@@ -5,6 +5,7 @@ import {
   TextFieldDef,
   NumberFieldDef,
   SelectFieldDef,
+  ImageFieldDef,
   RepeaterFieldDef,
   FlexibleFieldDef,
   GroupFieldDef,
@@ -27,6 +28,16 @@ import { sectionKeyErrors } from '../common/section-keys';
  *    subset of all fields) pass `partial: true` to skip required-field checks
  *    for absent keys.
  */
+/** A list field's minimum (repeater, flexible, multiple image), or 0 when it has none. */
+function listMinimum(field: FieldDef): number {
+  const options = (field as any).options;
+  const isList = field.type === 'repeater' || field.type === 'flexible' || (field.type === 'image' && options?.multiple);
+  return isList && typeof options?.minItems === 'number' && options.minItems > 0 ? options.minItems : 0;
+}
+
+/** What a list holds, for its messages. */
+const listNoun = (field: FieldDef) => (field.type === 'flexible' ? 'block' : field.type === 'image' ? 'image' : 'item');
+
 @Injectable()
 export class DataValidator {
 
@@ -56,17 +67,23 @@ export class DataValidator {
   ): void {
     // Fields hidden by their condition are never required.
     const hidden = hiddenFields(schema, data);
-    for (const field of schema) {
+    for (let field of schema) {
       const path = pathPrefix ? `${pathPrefix}.${field.name}` : field.name;
       const value = data[field.name];
       const absent = value === undefined || value === null || value === '';
 
+      const min = listMinimum(field);
       if (absent) {
-        if (field.required && !partial && !hidden.has(field.name)) {
-          errors.push(`${path}: required`);
+        if (!partial && !hidden.has(field.name)) {
+          // A list's minimum makes it mandatory too: empty is fewer than the minimum.
+          if (field.required) errors.push(`${path}: required`);
+          else if (min) errors.push(`${path}: must have at least ${min} ${listNoun(field)}(s)`);
         }
         continue; // nothing more to validate for absent values
       }
+
+      // A list hidden by its condition isn't held to its minimum (nor is any hidden field to required).
+      if (hidden.has(field.name) && min) field = { ...field, options: { ...(field as any).options, minItems: undefined } } as FieldDef;
 
       switch (field.type) {
         case 'text':
@@ -84,7 +101,11 @@ export class DataValidator {
           this.validateSelect(value, field as SelectFieldDef, path, errors);
           break;
         case 'image':
-          this.validateImage(value, path, errors);
+          if ((field as ImageFieldDef).options?.multiple) {
+            this.validateImageList(value, field as ImageFieldDef, path, errors, partial);
+          } else {
+            this.validateImage(value, path, errors);
+          }
           break;
         case 'relation':
           if (isReverseRelation(field)) {
@@ -210,6 +231,23 @@ export class DataValidator {
         errors.push(`${path}: "${value}" is not a valid choice (${choices.join(', ')})`);
       }
     }
+  }
+
+  /** A multiple image field: a list of images, within its min/max. Required means at least one. */
+  private validateImageList(value: unknown, field: ImageFieldDef, path: string, errors: string[], partial: boolean): void {
+    if (!Array.isArray(value)) {
+      errors.push(`${path}: must be an array of images ({ url, alt } objects)`);
+      return;
+    }
+    const { minItems, maxItems } = field.options ?? {};
+    if (field.required && !partial && value.length === 0) errors.push(`${path}: required`);
+    if (minItems !== undefined && value.length < minItems) {
+      errors.push(`${path}: must have at least ${minItems} image(s)`);
+    }
+    if (maxItems !== undefined && value.length > maxItems) {
+      errors.push(`${path}: must have at most ${maxItems} image(s)`);
+    }
+    value.forEach((item, i) => this.validateImage(item, `${path}[${i}]`, errors));
   }
 
   private validateImage(value: unknown, path: string, errors: string[]): void {

@@ -128,7 +128,12 @@
     "noFolder": "Geen map",
     "count": "{shown} van {total}",
     "noMatches": "Geen bestanden komen overeen met je zoekopdracht.",
-    "loadMore": "Meer laden"
+    "loadMore": "Meer laden",
+    "useImages": "{count, plural, one {# afbeelding} other {# afbeeldingen}} gebruiken",
+    "selectUpTo": "Selecteer er maximaal {count}",
+    "selectedCount": "{count} geselecteerd",
+    "dropPromptMany": "Sleep bestanden hierheen of klik om te bladeren",
+    "addImages": "Afbeeldingen toevoegen"
   },
   "usage": {
     "button": "Waar gebruikt",

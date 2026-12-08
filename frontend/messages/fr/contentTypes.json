@@ -136,7 +136,15 @@
     "parseFailed": "Impossible d’analyser le fichier JSON",
     "duplicateKey": "Un autre champ utilise déjà la clé {key}. Renommez l'un des deux.",
     "duplicateKeys": "Deux champs ne peuvent pas avoir la même clé. Renommez les doublons : {keys}",
-    "duplicateLayout": "Une autre disposition utilise déjà le nom {name}. Renommez l’une d’elles."
+    "duplicateLayout": "Une autre disposition utilise déjà le nom {name}. Renommez l’une d’elles.",
+    "items": "Éléments",
+    "minItems": "Min.",
+    "maxItems": "Max.",
+    "itemLimitsHint": "Nombre d’éléments qu’une entrée peut avoir. Un minimum rend la liste obligatoire. Laissez vide pour aucune limite.",
+    "imageLimitsHint": "Nombre d’images qu’une entrée peut avoir. Un minimum rend le champ obligatoire. Laissez vide pour aucune limite.",
+    "limitsInvalid": "Le minimum dépasse le maximum.",
+    "multipleImages": "Plusieurs images",
+    "multipleImagesHint": "Une liste d’images au lieu d’une seule : on en choisit ou téléverse plusieurs à la fois, puis on les ordonne par glisser-déposer."
   },
   "relation": {
     "relatedType": "Type de contenu lié",

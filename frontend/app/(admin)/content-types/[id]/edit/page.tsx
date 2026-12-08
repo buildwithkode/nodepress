@@ -52,6 +52,7 @@ import { detectFieldChanges, useSchemaChangeCheck, FieldMigrations } from '@/com
 import type { FieldCondition } from '@/lib/field-condition';
 import { nestedRenames, withLoadedKeys, withoutLoadedKeys } from '@/lib/schema-editor-keys';
 import { NestedFields, NestedLayouts, defaultOptionsFor } from '@/components/NestedFieldsEditor';
+import { ImageFieldOptions } from '@/components/ItemLimits';
 import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { downloadBlob } from '@/lib/download';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
@@ -631,6 +632,9 @@ export default function EditContentTypePage() {
                   </div>
 
                   {/* Select choices */}
+                  {field.type === 'image' && (
+                    <ImageFieldOptions className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)} />
+                  )}
                   {field.type === 'select' && (
                     <SelectChoicesSource className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)}>
                       <div className="space-y-1">
@@ -663,6 +667,8 @@ export default function EditContentTypePage() {
                         fields={field.options.subFields}
                         depth={1}
                         onChange={(subFields) => updateField(fi, 'options', { ...field.options, subFields })}
+                        options={field.options}
+                        onOptionsChange={(o) => updateField(fi, 'options', o)}
                       />
                     </div>
                   )}

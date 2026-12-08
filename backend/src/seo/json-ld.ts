@@ -55,7 +55,8 @@ function lookup(vars: Record<string, unknown>, name: string): unknown {
     if (cur === null || typeof cur !== 'object') return undefined;
     cur = (cur as Record<string, unknown>)[part];
   }
-  // An image field stores { url, alt } — use the address.
+  // An image field stores { url, alt } — use the address; a multiple image field, its first image's.
+  if (Array.isArray(cur) && cur[0] && typeof cur[0] === 'object' && typeof (cur[0] as any).url === 'string') return (cur[0] as any).url;
   if (cur && typeof cur === 'object' && !Array.isArray(cur) && typeof (cur as any).url === 'string') return (cur as any).url;
   return cur;
 }

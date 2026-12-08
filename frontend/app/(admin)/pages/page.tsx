@@ -1390,8 +1390,10 @@ export default function EntriesPage() {
               {schemaColumns.map((col) => {
                 const raw = col.path.reduce<any>((v, k) => (v && typeof v === 'object' ? v[k] : undefined), entry.data);
                 const val = col.type === 'select' ? choiceText(raw, col.options) : raw;
-                const imgSrc = col.type === 'image' && val
-                  ? (typeof val === 'object' && val.url ? val.url : typeof val === 'string' ? val : null)
+                // A multiple image field shows its first image.
+                const img = col.type === 'image' && Array.isArray(val) ? val[0] : val;
+                const imgSrc = col.type === 'image' && img
+                  ? (typeof img === 'object' && img.url ? img.url : typeof img === 'string' ? img : null)
                   : null;
                 return (
                   <TableCell key={col.key} className="max-w-64 truncate whitespace-nowrap text-muted-foreground">

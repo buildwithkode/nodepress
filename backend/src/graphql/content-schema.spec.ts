@@ -46,4 +46,13 @@ describe('buildContentSchema', () => {
     ], resolvers);
     expect(printSchema(schema)).toMatch(/author: \[ID!\]/);
   });
+
+  it('types a multiple image field as a list of images', () => {
+    const { schema } = buildContentSchema(base, [
+      { name: 'gallery', schema: [{ name: 'photos', type: 'image', options: { multiple: true } }, { name: 'cover', type: 'image' }] },
+    ], resolvers);
+    const sdl = printSchema(schema);
+    expect(sdl).toMatch(/photos: \[\w*Image!\]/);
+    expect(sdl).toMatch(/cover: \w*Image\n/);
+  });
 });

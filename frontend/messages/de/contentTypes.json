@@ -136,7 +136,15 @@
     "parseFailed": "JSON-Datei konnte nicht gelesen werden",
     "duplicateKey": "Ein anderes Feld verwendet bereits den Schlüssel {key}. Benenne eines davon um.",
     "duplicateKeys": "Zwei Felder können keinen Schlüssel teilen. Benenne die Duplikate um: {keys}",
-    "duplicateLayout": "Ein anderes Layout verwendet bereits den Namen {name}. Benennen Sie eines davon um."
+    "duplicateLayout": "Ein anderes Layout verwendet bereits den Namen {name}. Benennen Sie eines davon um.",
+    "items": "Einträge",
+    "minItems": "Min.",
+    "maxItems": "Max.",
+    "itemLimitsHint": "Wie viele Einträge ein Inhalt haben darf. Ein Minimum macht die Liste zum Pflichtfeld. Leer lassen für keine Grenze.",
+    "imageLimitsHint": "Wie viele Bilder ein Inhalt haben darf. Ein Minimum macht das Feld zum Pflichtfeld. Leer lassen für keine Grenze.",
+    "limitsInvalid": "Min. ist größer als Max.",
+    "multipleImages": "Mehrere Bilder",
+    "multipleImagesHint": "Eine Liste von Bildern statt eines einzelnen: mehrere auf einmal auswählen oder hochladen und per Ziehen sortieren."
   },
   "relation": {
     "relatedType": "Verknüpfter Inhaltstyp",

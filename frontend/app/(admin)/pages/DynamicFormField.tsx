@@ -12,6 +12,7 @@ import RepeaterField from './RepeaterField';
 import FlexibleField from './FlexibleField';
 import GroupField from './GroupField';
 import { MediaPickerModal } from '@/components/MediaPickerModal';
+import { MultiImageField, asImageList } from '@/components/MultiImageField';
 import { RelationPicker } from '@/components/RelationPicker';
 import { ReverseRelationList } from '@/components/ReverseRelationList';
 import { ChoiceSelect, type ChoiceOptions } from '@/components/ChoiceSelect';
@@ -84,6 +85,9 @@ export default function DynamicFormField({
   const path = name ?? field.name;
   const label = field.label?.trim() || toLabel(field.name);
   const error = errorAt(errors, path);
+  // Required, or a list with a minimum (which makes it mandatory, as the server checks).
+  const mandatory = !!field.required || (Number((field.options as any)?.minItems) > 0 && (field.type !== 'image' || !!(field.options as any)?.multiple));
+  const requiredMark = mandatory ? <span className="text-destructive font-normal" title={tc('required')}>*</span> : null;
 
   // --- Repeater ---
   if (field.type === 'repeater') {
@@ -94,6 +98,7 @@ export default function DynamicFormField({
         {!bare && (
           <div className="mb-2 flex items-center gap-2">
             <span className="text-sm font-medium">{label}</span>
+            {requiredMark}
             <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-medium text-orange-600">
               repeater
             </span>
@@ -106,6 +111,8 @@ export default function DynamicFormField({
           register={register}
           errors={errors}
           watch={watch}
+          minItems={(field.options as any)?.minItems}
+          maxItems={(field.options as any)?.maxItems}
         />
       </div>
     );
@@ -145,6 +152,7 @@ export default function DynamicFormField({
       <div className="mb-5">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-sm font-medium">{label}</span>
+          {requiredMark}
           <span className="rounded bg-pink-100 px-1.5 py-0.5 text-[11px] font-medium text-pink-600">
             flexible
           </span>
@@ -247,9 +255,30 @@ export default function DynamicFormField({
           <Controller
             control={control}
             name={path}
-            render={({ field: f }) => (
-              <MediaPickerModal value={f.value ?? null} onChange={f.onChange} />
-            )}
+            rules={(field.options as any)?.multiple ? {
+              // The same count the server checks: a minimum makes the list mandatory, empty included.
+              validate: (v) => {
+                const { minItems, maxItems } = (field.options as any) ?? {};
+                const count = asImageList(v).length;
+                if (field.required && count === 0) return t('form.fieldRequired', { field: label });
+                if (typeof minItems === 'number' && count < minItems) return t('repeater.atLeast', { min: minItems });
+                if (typeof maxItems === 'number' && count > maxItems) return t('repeater.full', { max: maxItems });
+                return true;
+              },
+            } : undefined}
+            render={({ field: f }) =>
+              (field.options as any)?.multiple ? (
+                <MultiImageField
+                  error={error?.message}
+                  value={f.value}
+                  onChange={f.onChange}
+                  minItems={(field.options as any)?.minItems}
+                  maxItems={(field.options as any)?.maxItems}
+                />
+              ) : (
+                <MediaPickerModal value={f.value ?? null} onChange={f.onChange} />
+              )
+            }
           />
         );
 
@@ -379,10 +408,10 @@ export default function DynamicFormField({
         className="text-xs font-semibold text-foreground/90 flex items-center gap-1"
       >
         <span>{label}</span>
-        {field.required && <span className="text-destructive font-normal" title={tc('required')}>*</span>}
+        {requiredMark}
       </Label>
       {renderControl()}
-      {error && (
+      {error && !(field.type === 'image' && (field.options as any)?.multiple) && (
         <p className="mt-1 text-xs text-destructive">
           {error.message || t('form.required')}
         </p>

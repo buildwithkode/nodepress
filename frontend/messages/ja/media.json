@@ -128,7 +128,12 @@
     "noFolder": "フォルダーなし",
     "count": "{total} 件中 {shown} 件",
     "noMatches": "検索に一致するファイルはありません。",
-    "loadMore": "さらに読み込む"
+    "loadMore": "さらに読み込む",
+    "useImages": "{count, plural, other {#枚の画像}}を使用",
+    "selectUpTo": "{count}枚まで選択できます",
+    "selectedCount": "{count}枚選択中",
+    "dropPromptMany": "ファイルをドロップ、またはクリックして選択",
+    "addImages": "画像を追加"
   },
   "usage": {
     "button": "使用箇所",

@@ -64,7 +64,7 @@ A repeater is a list. Editors add, remove and drag rows; every row has the same 
 ]
 ```
 
-`minItems` and `maxItems` are optional. Each row gets a stable `_id`, which works well as a React `key`.
+`minItems` and `maxItems` are optional. In the content type editor they're the **Items Min / Max** boxes on the right of the repeater's Sub Fields heading; leave them empty for no limit. A minimum makes the repeater mandatory: a missing or empty list counts as too few (not while the field's condition hides it). This holds for flexible fields' `minItems` too. The page editor then shows "3 of 6" under the list, turns off **Add Item** at the maximum, and says "Add at least 2" while it's short. Each row gets a stable `_id`, which works well as a React `key`.
 
 ## Flexible
 

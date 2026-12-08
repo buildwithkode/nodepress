@@ -17,7 +17,7 @@ A content type's schema is a list of fields. Each field has a **name**, a **type
 | `number` | number input | `42` or `9.99` |
 | `boolean` | switch | `true` |
 | `select` | dropdown | `"news"`, or `["news", "guides"]` when multiple |
-| `image` | media picker | `{ "url": "https://…/photo.jpg", "alt": "A photo" }` |
+| `image` | media picker | `{ "url": "https://…/photo.jpg", "alt": "A photo" }`, or a list of them when multiple |
 | `color` | color picker | `"#ff6b35"` |
 | `date` | date picker | `"2026-12-25"` |
 | `datetime` | date and time picker | `"2026-12-25T10:30:00.000Z"` |
@@ -96,6 +96,27 @@ Stores the URL of a file from the media library, or any external URL, plus alt t
 ```
 
 Entries created before alt text existed may hold a plain URL string, so read both forms. To get resized versions, use the media transform endpoint, or the JavaScript client's `imageUrl()` helper.
+
+#### Multiple images
+
+Tick **Multiple images** on an image field for a list of images instead of one, such as a gallery or a carousel's slides. In the page editor, **Add images** opens the media library, where several can be ticked or uploaded at once. The images show as a grid: drag to reorder, and each has its own alt text.
+
+```json
+{ "name": "photos", "type": "image", "options": { "multiple": true, "minItems": 1, "maxItems": 12 } }
+```
+
+```json
+"photos": [
+  { "url": "https://cms.example.com/uploads/beach.webp", "alt": "The beach at dawn" },
+  { "url": "https://cms.example.com/uploads/pool.webp", "alt": "The pool" }
+]
+```
+
+Like repeater rows, each image in the list is given a stable `_id` when it's saved, handy as a React `key`.
+
+`minItems` and `maxItems` are optional, and only allowed with `multiple`. Min 3 and max 5 takes 3, 4 or 5 images; min 3 and max 3, exactly three. A minimum makes the field mandatory: an empty field counts as too few. Once the maximum is reached, **Add images** is turned off; the API refuses a list that's too short or too long. **Required** with no minimum means at least one image. The OpenAPI document describes the field as an array of `NodePressImage`, GraphQL as `[Image!]`, and generated TypeScript as `Array<{ url: string; alt?: string }>`. SEO and JSON-LD use the first image.
+
+An image field can be switched to multiple later, but entries keep their single image until they're saved again: read both forms, or move the data with a script.
 
 ### Date and datetime
 

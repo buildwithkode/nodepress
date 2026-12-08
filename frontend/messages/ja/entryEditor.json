@@ -201,7 +201,10 @@
   "repeater": {
     "item": "項目 {number}",
     "removeItem": "項目を削除",
-    "addItem": "項目を追加"
+    "addItem": "項目を追加",
+    "countOfMax": "{count} / {max}",
+    "atLeast": "{min}件以上追加してください",
+    "full": "このリストは最大{max}件です。"
   },
   "rows": {
     "expandAll": "すべて展開",
@@ -354,5 +357,9 @@
     "drafting": "作成中…",
     "placeholder": "このページの内容を入力してください。例:「新しい営業時間をお知らせする、300 語程度の親しみやすい投稿」",
     "drafted": "{count, plural, other {# 個のフィールド}}を入力しました。保存前に確認してください"
+  },
+  "images": {
+    "empty": "まだ画像はありません。",
+    "dragHint": "ドラッグで並べ替え"
   }
 }

@@ -128,7 +128,12 @@
     "noFolder": "No folder",
     "count": "{shown} of {total}",
     "noMatches": "No files match your search.",
-    "loadMore": "Load more"
+    "loadMore": "Load more",
+    "useImages": "Use {count, plural, one {# image} other {# images}}",
+    "selectUpTo": "Select up to {count}",
+    "selectedCount": "{count} selected",
+    "dropPromptMany": "Drop files or click to browse",
+    "addImages": "Add images"
   },
   "usage": {
     "button": "Where used",

@@ -201,7 +201,10 @@
   "repeater": {
     "item": "Item {number}",
     "removeItem": "Item verwijderen",
-    "addItem": "Item toevoegen"
+    "addItem": "Item toevoegen",
+    "countOfMax": "{count} van {max}",
+    "atLeast": "Voeg er minstens {min} toe",
+    "full": "Deze lijst bevat er maximaal {max}."
   },
   "rows": {
     "expandAll": "Alles uitklappen",
@@ -354,5 +357,9 @@
     "drafting": "Schrijven…",
     "placeholder": "Wat moet er op deze pagina staan? bijv. “Een vriendelijk bericht van 300 woorden over onze nieuwe openingstijden”",
     "drafted": "{count, plural, one {# veld} other {# velden}} ingevuld — controleer voordat je opslaat"
+  },
+  "images": {
+    "empty": "Nog geen afbeeldingen.",
+    "dragHint": "Sleep om te ordenen"
   }
 }

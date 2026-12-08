@@ -28,7 +28,7 @@ function mapSimpleFieldType(field: SimpleFieldDef): string {
     case 'boolean':
       return 'boolean';
     case 'image':
-      return '{ url: string; alt?: string }';
+      return (field as any).options?.multiple ? 'Array<{ url: string; alt?: string }>' : '{ url: string; alt?: string }';
     case 'select': {
       const choices = (field as any).options?.choices;
       const isMultiple = (field as any).options?.multiple;

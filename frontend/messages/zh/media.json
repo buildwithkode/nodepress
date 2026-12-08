@@ -128,7 +128,12 @@
     "noFolder": "无文件夹",
     "count": "{shown} / {total}",
     "noMatches": "没有与搜索匹配的文件。",
-    "loadMore": "加载更多"
+    "loadMore": "加载更多",
+    "useImages": "使用 {count, plural, other {# 张图片}}",
+    "selectUpTo": "最多选择 {count} 张",
+    "selectedCount": "已选 {count} 张",
+    "dropPromptMany": "拖放文件或点击浏览",
+    "addImages": "添加图片"
   },
   "usage": {
     "button": "使用位置",

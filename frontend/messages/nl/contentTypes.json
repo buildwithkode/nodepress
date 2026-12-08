@@ -136,7 +136,15 @@
     "parseFailed": "JSON-bestand verwerken mislukt",
     "duplicateKey": "Een ander veld gebruikt de sleutel {key} al. Hernoem een van beide.",
     "duplicateKeys": "Twee velden kunnen geen sleutel delen. Hernoem de dubbele: {keys}",
-    "duplicateLayout": "Een andere lay-out gebruikt de naam {name} al. Hernoem er één."
+    "duplicateLayout": "Een andere lay-out gebruikt de naam {name} al. Hernoem er één.",
+    "items": "Items",
+    "minItems": "Min.",
+    "maxItems": "Max.",
+    "itemLimitsHint": "Hoeveel items een item mag hebben. Een minimum maakt de lijst verplicht. Leeg laten voor geen limiet.",
+    "imageLimitsHint": "Hoeveel afbeeldingen een item mag hebben. Een minimum maakt het veld verplicht. Leeg laten voor geen limiet.",
+    "limitsInvalid": "Min. is groter dan max.",
+    "multipleImages": "Meerdere afbeeldingen",
+    "multipleImagesHint": "Een lijst afbeeldingen in plaats van één: kies of upload er meerdere tegelijk en sleep ze op volgorde."
   },
   "relation": {
     "relatedType": "Gerelateerd contenttype",
