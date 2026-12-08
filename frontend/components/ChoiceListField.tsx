@@ -187,9 +187,16 @@ export function SubFieldChoiceList({ options, onChange }: { options: any; onChan
         if (list) onChange(withList(options, list, false));
       }}
     >
-      <SelectTrigger className="w-40" title={t('picker.subFieldHint')}>
+      {/* Fixed width: a long list name ends in "…", with the whole name on hover. */}
+      <SelectTrigger
+        className="w-44 min-w-0 shrink-0 overflow-hidden"
+        title={[lists?.find((l) => l.name === value)?.label, t('picker.subFieldHint')].filter(Boolean).join(' · ')}
+      >
         <ListChecks className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-        <SelectValue placeholder={typed ? t('picker.typedChoices', { count: options.choices.length }) : t('picker.choose')} />
+        <SelectValue
+          className="block min-w-0 flex-1 truncate text-left"
+          placeholder={typed ? t('picker.typedChoices', { count: options.choices.length }) : t('picker.choose')}
+        />
       </SelectTrigger>
       <SelectContent>
         {(lists ?? []).map((l) => (
