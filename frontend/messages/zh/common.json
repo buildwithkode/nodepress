@@ -70,5 +70,6 @@
     "stay": "留在此页",
     "discard": "不保存离开",
     "saveAndLeave": "保存并离开"
-  }
+  },
+  "rowsPerPage": "每页行数"
 }

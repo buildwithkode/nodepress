@@ -70,5 +70,6 @@
     "stay": "Op pagina blijven",
     "discard": "Verlaten zonder opslaan",
     "saveAndLeave": "Opslaan en verlaten"
-  }
+  },
+  "rowsPerPage": "Rijen per pagina"
 }

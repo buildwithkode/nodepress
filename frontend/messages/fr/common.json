@@ -70,5 +70,6 @@
     "stay": "Rester sur la page",
     "discard": "Quitter sans enregistrer",
     "saveAndLeave": "Enregistrer et quitter"
-  }
+  },
+  "rowsPerPage": "Lignes par page"
 }

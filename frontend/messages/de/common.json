@@ -70,5 +70,6 @@
     "stay": "Auf der Seite bleiben",
     "discard": "Ohne Speichern verlassen",
     "saveAndLeave": "Speichern und verlassen"
-  }
+  },
+  "rowsPerPage": "Zeilen pro Seite"
 }

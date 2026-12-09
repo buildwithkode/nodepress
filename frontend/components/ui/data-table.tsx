@@ -5,6 +5,7 @@ import { useTranslations } from 'use-intl'
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   Table,
   TableHeader,
@@ -51,9 +52,12 @@ interface PaginationProps {
   page: number
   pageSize: number
   onPage: (p: number) => void
+  /** With these, a "Rows per page" picker sits next to the page buttons. */
+  pageSizes?: number[]
+  onPageSize?: (size: number) => void
 }
 
-export function Pagination({ total, page, pageSize, onPage }: PaginationProps) {
+export function Pagination({ total, page, pageSize, onPage, pageSizes, onPageSize }: PaginationProps) {
   const tc = useTranslations('common');
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1
@@ -64,6 +68,20 @@ export function Pagination({ total, page, pageSize, onPage }: PaginationProps) {
       <p className="text-sm text-muted-foreground">
         {total === 0 ? tc('noResults') : tc('showingRange', { from, to, total })}
       </p>
+      <div className="flex flex-wrap items-center gap-3">
+      {pageSizes && onPageSize && (
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          {tc('rowsPerPage')}
+          <Select value={String(pageSize)} onValueChange={(v) => v && onPageSize(Number(v))}>
+            <SelectTrigger size="sm" className="h-8 w-20" aria-label={tc('rowsPerPage')} data-testid="rows-per-page">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {pageSizes.map((n) => <SelectItem key={n} value={String(n)}>{n}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </label>
+      )}
       <div className="flex items-center rounded-md border border-border overflow-hidden">
         <Button
           variant="ghost"
@@ -86,6 +104,7 @@ export function Pagination({ total, page, pageSize, onPage }: PaginationProps) {
         >
           {tc('next')}
         </Button>
+      </div>
       </div>
     </div>
   )

@@ -70,5 +70,6 @@
     "stay": "このページに留まる",
     "discard": "保存せずに移動",
     "saveAndLeave": "保存して移動"
-  }
+  },
+  "rowsPerPage": "1ページの行数"
 }
