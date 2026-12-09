@@ -33,6 +33,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useTranslations } from 'use-intl';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
+import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 
 interface FormRow {
   id: number;
@@ -53,7 +54,6 @@ interface ImportPreview {
   toSkip: number;
 }
 
-const PAGE_SIZE = 10;
 
 const apiError = (err: any, fallback: string): string => {
   const m = err?.response?.data?.message;
@@ -70,6 +70,7 @@ export default function FormsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch]   = useState('');
   const [page, setPage]       = useState(1);
+  const [PAGE_SIZE, setPageSize] = usePageSize('forms_page_size');
   const fileRef = useRef<HTMLInputElement>(null);
   const [exporting, setExporting] = useState(false);
   const [importFile, setImportFile] = useState<{ name: string; data: unknown } | null>(null);
@@ -391,7 +392,7 @@ export default function FormsPage() {
       </Table>
       </DndContext>
 
-      {searching && <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} />}
+      {searching && <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} pageSizes={PAGE_SIZES} onPageSize={(n) => { setPageSize(n); setPage(1); }} />}
 
       <Dialog open={!!importFile} onOpenChange={(open) => { if (!open && !importing) setImportFile(null); }}>
         <DialogContent>

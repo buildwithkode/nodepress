@@ -67,6 +67,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { SearchInput } from '@/components/ui/search-input';
 import { Textarea } from '@/components/ui/textarea';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
+import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -114,7 +115,7 @@ export default function ContentTypesPage() {
   const [duplicating, setDuplicating]   = useState<number | null>(null);
   const [search, setSearch]             = useState('');
   const [page, setPage]                 = useState(1);
-  const PAGE_SIZE = 10;
+  const [PAGE_SIZE, setPageSize] = usePageSize('content_types_page_size');
 
   // Schema Export / Import state
   const [exportingAll, setExportingAll] = useState(false);
@@ -513,7 +514,7 @@ export default function ContentTypesPage() {
         </TableBody>
       </Table>
       </DndContext>
-      {searching && <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} />}
+      {searching && <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} pageSizes={PAGE_SIZES} onPageSize={(n) => { setPageSize(n); setPage(1); }} />}
 
       {/* Schema Import Dialog with Dry-Run Preflight */}
       <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>

@@ -14,7 +14,7 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ### Added
 
-- **Rows per page in the pages list.** 10, 25, 50 or 100, remembered for each content type in the browser; the default is now 25 (was a fixed 10), so a small type like Pages fits on one page and can be reordered in one go.
+- **Rows per page in the admin's lists.** 10, 25, 50 or 100 under the pages list (remembered for each content type), form submissions and API keys, and under the search results of Forms and Content types; the choice is remembered in the browser. The default is now 25 everywhere (was 10, or 15 for submissions), so a small type like Pages fits on one page and can be reordered in one go.
 - **Multiple images.** An image field setting for a list of images instead of one (galleries, slides): pick or upload several at once, drag them into order, alt text on each. Optional minimum and maximum. In a schema it's `"options": { "multiple": true, "minItems": 1, "maxItems": 12 }`, and the value is an array of `{ url, alt }`. OpenAPI, GraphQL and generated types describe it as a list.
 - **Repeater limits in the editors.** Min and max items (`minItems` / `maxItems`, which the API already enforced) can now be set on the repeater's Sub Fields line. The page editor shows "3 of 6", stops adding at the max and says how many more a short list needs.
 

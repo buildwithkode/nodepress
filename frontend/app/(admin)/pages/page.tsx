@@ -80,6 +80,7 @@ import { useAccess } from '@/lib/use-access';
 import { useRealtimeEvents } from '@/lib/useRealtimeEvents';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { apiErrorMessage } from '@/lib/api-error';
+import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString();
@@ -110,16 +111,6 @@ function truncate(val: any, itemsLabel: (count: number) => string, max = 60): st
 /** Status colour in the list's status menu (same as the editor's language tabs). */
 /** The entries list remembers the language picked last (per browser). */
 const LIST_LOCALE_KEY = 'np_entries_locale';
-/** Rows per page of the list, remembered for each content type (`np_entries_page_size:<type>`). */
-const PAGE_SIZE_KEY = 'np_entries_page_size';
-const PAGE_SIZES = [10, 25, 50, 100];
-const DEFAULT_PAGE_SIZE = 25;
-const savedPageSize = (type: string | null): number => {
-  try {
-    const n = Number(localStorage.getItem(`${PAGE_SIZE_KEY}:${type}`));
-    return PAGE_SIZES.includes(n) ? n : DEFAULT_PAGE_SIZE;
-  } catch { return DEFAULT_PAGE_SIZE; } // storage blocked
-};
 
 const STATUS_DOT: Record<string, string> = {
   published: 'bg-emerald-500',
@@ -211,14 +202,9 @@ export default function EntriesPage() {
   const localesConfig = useLocales();
   const SUPPORTED_LOCALES = (localesConfig?.locales ?? []).map((code) => ({ code, label: localeLabel(code) }));
   const [page, setPage] = useState(1);
-  const [PAGE_SIZE, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  // Each content type opens at the size last picked for it.
-  useEffect(() => { setPageSize(savedPageSize(ctParam)); }, [ctParam]);
-  const changePageSize = (size: number) => {
-    setPageSize(size);
-    setPage(1);
-    try { localStorage.setItem(`${PAGE_SIZE_KEY}:${ctParam}`, String(size)); } catch { /* storage blocked */ }
-  };
+  // Rows per page, remembered for each content type.
+  const [PAGE_SIZE, setPageSize] = usePageSize(`entries_page_size:${ctParam}`);
+  const changePageSize = (size: number) => { setPageSize(size); setPage(1); };
 
   // Bulk selection
   const [selected, setSelected] = useState<Set<number>>(new Set());

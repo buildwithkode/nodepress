@@ -15,6 +15,7 @@ import { useTranslations } from 'use-intl';
 import { FoldPanel } from '@/components/FoldPanel';
 import { cn } from '@/lib/utils';
 import { downloadBlob } from '@/lib/download';
+import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 
 interface Submission {
   id: number;
@@ -94,7 +95,6 @@ function FileDownload({ formId, submissionId, file }: { formId: string; submissi
   );
 }
 
-const PAGE_SIZE = 15;
 
 export default function SubmissionsPage() {
   const t = useTranslations('forms');
@@ -108,6 +108,7 @@ export default function SubmissionsPage() {
   const [expanded, setExpanded] = useState<number | null>(null);
   const [search,  setSearch]  = useState('');
   const [page,    setPage]    = useState(1);
+  const [PAGE_SIZE, setPageSize] = usePageSize('submissions_page_size');
 
   useEffect(() => {
     Promise.allSettled([
@@ -275,7 +276,7 @@ export default function SubmissionsPage() {
         </div>
       )}
 
-      <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} />
+      <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} pageSizes={PAGE_SIZES} onPageSize={(n) => { setPageSize(n); setPage(1); }} />
     </div>
   );
 }

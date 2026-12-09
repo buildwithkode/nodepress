@@ -33,6 +33,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { Pagination } from '@/components/ui/data-table';
 import { useTranslations } from 'use-intl';
 import { useAccess } from '@/lib/use-access';
+import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -65,7 +66,7 @@ export default function ApiKeysPage() {
   const [loading, setLoading]         = useState(false);
   const [search, setSearch]           = useState('');
   const [page, setPage] = useState(1);
-  const PAGE_SIZE = 10;
+  const [PAGE_SIZE, setPageSize] = usePageSize('api_keys_page_size');
 
   useEffect(() => { setPage(1); }, [search]);
 
@@ -245,7 +246,7 @@ export default function ApiKeysPage() {
             ))}
           </TableBody>
         </Table>
-        <Pagination total={filteredKeys.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} />
+        <Pagination total={filteredKeys.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} pageSizes={PAGE_SIZES} onPageSize={(n) => { setPageSize(n); setPage(1); }} />
       </div>
     </TooltipProvider>
     </AdminGuard>

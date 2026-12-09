@@ -161,7 +161,7 @@ The API returns them in the entry's `seo` object (or `seo: null`). Your site ren
 
 ## The pages list
 
-The list shows the entries of one content type, 25 per page, numbered (**Sr. No.**), loading each page from the server, so a content type can hold any number of entries. **Rows per page** below the list switches between 10, 25, 50 and 100; the admin remembers the choice for each content type in your browser. A small type fits on one page, so its rows can be dragged anywhere. The bar above it searches the slug (any part of it, so `serv` finds `services`) and whole words in field values, and filters by language and status; occasional tasks (export, import, schema, permissions) are in the tools menu beside **New Entry**. On a narrow screen the table keeps every column and scrolls sideways.
+The list shows the entries of one content type, 25 per page, numbered (**Sr. No.**), loading each page from the server, so a content type can hold any number of entries. **Rows per page** below the list switches between 10, 25, 50 and 100; the admin remembers the choice for each content type in your browser. Form submissions, API keys, and the search results of Forms and Content types have the same picker. A small type fits on one page, so its rows can be dragged anywhere. The bar above it searches the slug (any part of it, so `serv` finds `services`) and whole words in field values, and filters by language and status; occasional tasks (export, import, schema, permissions) are in the tools menu beside **New Entry**. On a narrow screen the table keeps every column and scrolls sideways.
 
 ![The pages list of a Guides content type: toolbar, Sr. No. with drag handles, language chips, status badges and paging](../../../assets/screenshots/entries-list.png)
 
