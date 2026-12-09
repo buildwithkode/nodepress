@@ -12,7 +12,7 @@ Open source · Free forever · Production ready in 10 minutes</p>
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
 [![Tests](https://img.shields.io/badge/e2e%20tests-173%20passing-brightgreen)](#)
-[![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/buildwithkode)
+<!-- Ko-fi hidden for now: [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/buildwithkode) -->
 
 **[nodepress.buildwithkode.com](https://nodepress.buildwithkode.com)**
 
@@ -691,7 +691,7 @@ NodePress is open source and contributions are welcome.
 - **GitHub:** [github.com/buildwithkode/nodepress](https://github.com/buildwithkode/nodepress)
 - **Issues:** [github.com/buildwithkode/nodepress/issues](https://github.com/buildwithkode/nodepress/issues)
 - **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
-- **Support:** [ko-fi.com/buildwithkode](https://ko-fi.com/buildwithkode)
+<!-- Ko-fi hidden for now: - **Support:** [ko-fi.com/buildwithkode](https://ko-fi.com/buildwithkode) -->
 
 ---
 
