@@ -1,16 +1,17 @@
 {
   "groups": {
     "content": "Content",
-    "assets": "Bestanden",
     "developer": "Ontwikkelaar",
     "team": "Team",
     "settings": "Instellingen",
-    "help": "Help",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "siteLayout": "Site-indeling",
+    "website": "Website",
+    "setup": "Inrichting"
   },
   "items": {
     "dashboard": "Dashboard",
-    "contentTypes": "Contenttypes",
+    "contentTypes": "Contenttypen",
     "components": "Componenten",
     "entries": "Pagina's",
     "releases": "Releases",
@@ -21,13 +22,13 @@
     "plugins": "Plugins",
     "apiKeys": "API-sleutels",
     "webhooks": "Webhooks",
-    "jobs": "Taken",
-    "auditLog": "Auditlog",
-    "graphql": "GraphQL Playground",
+    "jobs": "Achtergrondtaken",
+    "auditLog": "Activiteitenlog",
+    "graphql": "GraphQL-speeltuin",
     "users": "Gebruikers",
-    "roles": "Rollen",
-    "brand": "Huisstijl",
-    "consent": "Cookietoestemming",
+    "roles": "Rollen en rechten",
+    "brand": "Huisstijl van de beheeromgeving",
+    "consent": "Cookiebanner",
     "languages": "Talen",
     "serverSettings": "E-mail & opslag",
     "choiceLists": "Optielijsten",
@@ -59,5 +60,6 @@
     "navigate": "om te bewegen",
     "select": "om te openen",
     "close": "om te sluiten"
-  }
+  },
+  "siteLayoutMissing": "Dit deel van de site-indeling kon niet worden geopend. Misschien is het verwijderd."
 }

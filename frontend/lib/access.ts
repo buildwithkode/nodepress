@@ -24,6 +24,7 @@ export const ADMIN_ONLY = 'admin';
 /** Admin pages → the module they belong to. Longest prefix wins. */
 const PATH_MODULES: Array<[string, string]> = [
   ['/pages', 'content'],
+  ['/site-layout', 'content'],
   ['/content-types', 'content_model'],
   ['/components', 'content_model'],
   ['/choice-lists', 'option_lists'],

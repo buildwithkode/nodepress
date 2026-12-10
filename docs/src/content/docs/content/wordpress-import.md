@@ -109,7 +109,7 @@ WordPress internals are skipped: revisions, menu items, block patterns and templ
 
 ## Running it again
 
-An import isn't retried automatically. If one stops halfway, for example because the server restarted, run it again from **Developer → Jobs**, or upload the file again: entries that were already imported are skipped (or updated, with **Overwrite existing entries**), and media imported before is reused.
+An import isn't retried automatically. If one stops halfway, for example because the server restarted, run it again from **Developer → Background jobs**, or upload the file again: entries that were already imported are skipped (or updated, with **Overwrite existing entries**), and media imported before is reused.
 
 An entry whose slug is taken by an entry in the trash fails with a message. Restore or purge the trashed entry, then import again.
 

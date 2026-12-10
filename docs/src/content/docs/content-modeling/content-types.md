@@ -51,6 +51,16 @@ The **Pages on your website** section sets where the content type's entries live
 
 See [SEO](/content/seo/#page-addresses-url-patterns).
 
+## Single entry (Header, Footer)
+
+Turn on **Single entry** for a content type that holds one page only, such as a site's header, footer, announcement bar or contact details. The type then:
+
+- is listed by name under **Site layout** in the sidebar, and opens straight into its page (or a new page, if it has none yet);
+- isn't listed on the **Pages** screen;
+- refuses a second page, from the admin, the API or an import. Translations of the page are fine.
+
+A type that already has more than one page can't be switched to single entry; delete the extra pages first. Your website reads the page like any other, for example `GET /api/footer/footer`.
+
 ## Changing a content type
 
 You can rename a content type, and add, remove, reorder or retype fields at any time. Every change saves a schema version.
@@ -91,6 +101,7 @@ Admins can create content types with `POST /api/content-types`:
   "allowedMethods": ["list", "read"],
   "urlPattern": "/blog/{slug}",
   "inSitemap": true,
+  "singleEntry": false,
   "jsonLd": null
 }
 ```

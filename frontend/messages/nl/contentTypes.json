@@ -232,5 +232,7 @@
     "jsonLdHint": "Ingevuld per pagina en teruggegeven door /api/seo/head. Plaatshouders:",
     "summaryInSitemap": "In sitemap",
     "summaryNotInSitemap": "Niet in sitemap"
-  }
+  },
+  "singleEntry": "Eén item",
+  "singleEntryHint": "Maar één pagina, zoals de header of footer van een site. Staat in de zijbalk onder Site-indeling en opent meteen die pagina; een tweede pagina kan niet worden toegevoegd."
 }

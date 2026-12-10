@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "内容",
-    "assets": "资源",
     "developer": "开发者",
     "team": "团队",
     "settings": "设置",
-    "help": "帮助",
-    "plugins": "插件"
+    "plugins": "插件",
+    "siteLayout": "网站布局",
+    "website": "网站",
+    "setup": "设置"
   },
   "items": {
     "dashboard": "仪表盘",
@@ -22,12 +23,12 @@
     "apiKeys": "API 密钥",
     "webhooks": "Webhook",
     "jobs": "后台任务",
-    "auditLog": "审计日志",
+    "auditLog": "活动日志",
     "graphql": "GraphQL 调试台",
     "users": "用户",
-    "roles": "角色",
-    "brand": "品牌",
-    "consent": "Cookie 同意",
+    "roles": "角色与权限",
+    "brand": "后台品牌",
+    "consent": "Cookie 横幅",
     "languages": "语言",
     "serverSettings": "邮件与存储",
     "choiceLists": "选项列表",
@@ -59,5 +60,6 @@
     "navigate": "移动",
     "select": "打开",
     "close": "关闭"
-  }
+  },
+  "siteLayoutMissing": "无法打开网站布局的这一部分，它可能已被删除。"
 }

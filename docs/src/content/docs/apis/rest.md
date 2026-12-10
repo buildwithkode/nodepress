@@ -84,7 +84,7 @@ curl -H "X-API-Key: np_3f9c…" "http://localhost:3000/api/blog?stage=draft"
 curl -H "Authorization: Bearer eyJhbGciOi…" "http://localhost:3000/api/blog?stage=draft"
 ```
 
-Create keys under **Developer → API Keys** (admins only). A key has an access level (`read`, `write` or `all`) and a list of content types, or `*` for all of them. A `read` key can't write. A key used on a content type outside its list gets `403`. See [API keys](/access-control/api-keys/) and [Authentication](/access-control/authentication/).
+Create keys under **Developer → API keys** (admins only). A key has an access level (`read`, `write` or `all`) and a list of content types, or `*` for all of them. A `read` key can't write. A key used on a content type outside its list gets `403`. See [API keys](/access-control/api-keys/) and [Authentication](/access-control/authentication/).
 
 :::caution
 API keys are secrets. Keep `write` and `all` keys on your server, never in browser code. Published content needs no key at all.

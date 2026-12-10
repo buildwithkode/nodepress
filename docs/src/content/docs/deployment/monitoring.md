@@ -110,7 +110,7 @@ Every HTTP request is logged with its method, URL, status and response time. Eac
 
 The backend also logs at startup what it's using: storage, Redis, the realtime adapter, email, a read replica. Read the first lines after a deploy to check the configuration.
 
-For failures that don't show up as errors in the log, check the admin: failed background jobs on the **Jobs** page, failed webhook deliveries in the webhooks' **Delivery Log**, and who changed what in the [Audit log](/access-control/audit-log/).
+For failures that don't show up as errors in the log, check the admin: failed background jobs on the **Background jobs** page, failed webhook deliveries in the webhooks' **Delivery Log**, and who changed what in the [Audit log](/access-control/audit-log/).
 
 ## Sentry
 

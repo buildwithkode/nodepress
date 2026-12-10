@@ -232,5 +232,7 @@
     "jsonLdHint": "Compilato per ogni pagina e restituito da /api/seo/head. Segnaposto:",
     "summaryInSitemap": "Nella sitemap",
     "summaryNotInSitemap": "Fuori dalla sitemap"
-  }
+  },
+  "singleEntry": "Voce singola",
+  "singleEntryHint": "Una sola pagina, come l’intestazione o il piè di pagina di un sito. È elencata sotto Layout del sito nella barra laterale e si apre direttamente; non si può aggiungere una seconda pagina."
 }

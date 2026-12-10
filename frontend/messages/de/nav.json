@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "Inhalt",
-    "assets": "Medien",
     "developer": "Entwickler",
     "team": "Team",
     "settings": "Einstellungen",
-    "help": "Hilfe",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "siteLayout": "Seitenlayout",
+    "website": "Website",
+    "setup": "Einrichtung"
   },
   "items": {
     "dashboard": "Dashboard",
@@ -21,13 +22,13 @@
     "plugins": "Plugins",
     "apiKeys": "API-Schlüssel",
     "webhooks": "Webhooks",
-    "jobs": "Jobs",
-    "auditLog": "Audit-Protokoll",
+    "jobs": "Hintergrundaufgaben",
+    "auditLog": "Aktivitätsprotokoll",
     "graphql": "GraphQL-Playground",
     "users": "Benutzer",
-    "roles": "Rollen",
-    "brand": "Marke",
-    "consent": "Cookie-Einwilligung",
+    "roles": "Rollen & Berechtigungen",
+    "brand": "Admin-Branding",
+    "consent": "Cookie-Banner",
     "languages": "Sprachen",
     "serverSettings": "E-Mail & Speicher",
     "choiceLists": "Optionslisten",
@@ -59,5 +60,6 @@
     "navigate": "zum Bewegen",
     "select": "zum Öffnen",
     "close": "zum Schließen"
-  }
+  },
+  "siteLayoutMissing": "Dieser Teil des Seitenlayouts konnte nicht geöffnet werden. Vielleicht wurde er entfernt."
 }

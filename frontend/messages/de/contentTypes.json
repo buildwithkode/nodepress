@@ -232,5 +232,7 @@
     "jsonLdHint": "Wird für jede Seite ausgefüllt und von /api/seo/head geliefert. Platzhalter:",
     "summaryInSitemap": "In der Sitemap",
     "summaryNotInSitemap": "Nicht in der Sitemap"
-  }
+  },
+  "singleEntry": "Einzelner Eintrag",
+  "singleEntryHint": "Nur eine Seite, etwa Header oder Footer einer Website. Sie steht in der Seitenleiste unter Seitenlayout und öffnet sich direkt; eine zweite Seite lässt sich nicht anlegen."
 }

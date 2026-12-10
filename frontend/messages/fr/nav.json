@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "Contenu",
-    "assets": "Ressources",
     "developer": "Développeur",
     "team": "Équipe",
     "settings": "Réglages",
-    "help": "Aide",
-    "plugins": "Extensions"
+    "plugins": "Extensions",
+    "siteLayout": "Mise en page du site",
+    "website": "Site web",
+    "setup": "Configuration"
   },
   "items": {
     "dashboard": "Tableau de bord",
@@ -19,15 +20,15 @@
     "seo": "SEO",
     "media": "Médias",
     "plugins": "Extensions",
-    "apiKeys": "Clés API",
+    "apiKeys": "Clés d’API",
     "webhooks": "Webhooks",
-    "jobs": "Tâches",
-    "auditLog": "Journal d’audit",
-    "graphql": "Terrain de jeu GraphQL",
+    "jobs": "Tâches en arrière-plan",
+    "auditLog": "Journal d’activité",
+    "graphql": "Bac à sable GraphQL",
     "users": "Utilisateurs",
-    "roles": "Rôles",
-    "brand": "Marque",
-    "consent": "Consentement cookies",
+    "roles": "Rôles et autorisations",
+    "brand": "Image de l’administration",
+    "consent": "Bannière de cookies",
     "languages": "Langues",
     "serverSettings": "E-mail et stockage",
     "choiceLists": "Listes d’options",
@@ -59,5 +60,6 @@
     "navigate": "pour naviguer",
     "select": "pour ouvrir",
     "close": "pour fermer"
-  }
+  },
+  "siteLayoutMissing": "Impossible d’ouvrir cette partie de la mise en page du site. Elle a peut-être été supprimée."
 }

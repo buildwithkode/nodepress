@@ -232,5 +232,7 @@
     "jsonLdHint": "Rempli pour chaque page et renvoyé par /api/seo/head. Variables :",
     "summaryInSitemap": "Dans le sitemap",
     "summaryNotInSitemap": "Hors du sitemap"
-  }
+  },
+  "singleEntry": "Entrée unique",
+  "singleEntryHint": "Une seule page, comme l’en-tête ou le pied de page d’un site. Elle figure sous Mise en page du site dans la barre latérale et s’ouvre directement ; impossible d’en ajouter une deuxième."
 }

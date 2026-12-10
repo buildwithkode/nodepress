@@ -232,5 +232,7 @@
     "jsonLdHint": "Filled in for each page and returned by /api/seo/head. Placeholders:",
     "summaryInSitemap": "In sitemap",
     "summaryNotInSitemap": "Not in sitemap"
-  }
+  },
+  "singleEntry": "Single entry",
+  "singleEntryHint": "One page only, such as a site's Header or Footer. It's listed under Site layout in the sidebar and opens straight into its page; a second page can't be added."
 }

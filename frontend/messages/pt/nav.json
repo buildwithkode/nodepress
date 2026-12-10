@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "Conteúdo",
-    "assets": "Arquivos",
     "developer": "Desenvolvedor",
     "team": "Equipe",
     "settings": "Configurações",
-    "help": "Ajuda",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "siteLayout": "Layout do site",
+    "website": "Site",
+    "setup": "Configuração"
   },
   "items": {
     "dashboard": "Painel",
@@ -21,13 +22,13 @@
     "plugins": "Plugins",
     "apiKeys": "Chaves de API",
     "webhooks": "Webhooks",
-    "jobs": "Tarefas",
-    "auditLog": "Log de auditoria",
-    "graphql": "GraphQL Playground",
+    "jobs": "Tarefas em segundo plano",
+    "auditLog": "Registro de atividades",
+    "graphql": "Playground GraphQL",
     "users": "Usuários",
-    "roles": "Funções",
-    "brand": "Marca",
-    "consent": "Consentimento de cookies",
+    "roles": "Funções e permissões",
+    "brand": "Marca do painel",
+    "consent": "Banner de cookies",
     "languages": "Idiomas",
     "serverSettings": "E-mail e armazenamento",
     "choiceLists": "Listas de opções",
@@ -59,5 +60,6 @@
     "navigate": "para mover",
     "select": "para abrir",
     "close": "para fechar"
-  }
+  },
+  "siteLayoutMissing": "Não foi possível abrir esta parte do layout do site. Talvez tenha sido removida."
 }

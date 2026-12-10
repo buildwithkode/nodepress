@@ -58,7 +58,7 @@ Whichever host you chose, check these before you hand the CMS over:
 - [ ] **Email works:** under **Settings → Email & storage**, **Send test** arrives. Then invite a teammate from **Users** to be sure.
 - [ ] **Uploads survive a restart:** upload an image in **Media**, restart or redeploy, and check it still shows.
 - [ ] **Backups run**, and you've kept a copy of the secrets (see your guide).
-- [ ] **Brand** is set under **Settings → Brand**, so emails and the login page show your client's name and logo.
+- [ ] **Brand** is set under **Settings → Admin branding**, so emails and the login page show your client's name and logo.
 - [ ] Each person has their own account with the right role (**Users**), and only the people who need it are admins.
 
 To update NodePress later, see [Upgrading](/deployment/upgrading/).

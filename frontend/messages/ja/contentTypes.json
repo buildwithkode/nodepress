@@ -232,5 +232,7 @@
     "jsonLdHint": "ページごとに埋められ、/api/seo/head が返します。プレースホルダー:",
     "summaryInSitemap": "サイトマップに含む",
     "summaryNotInSitemap": "サイトマップに含まない"
-  }
+  },
+  "singleEntry": "単一エントリ",
+  "singleEntryHint": "サイトのヘッダーやフッターのように、ページは 1 つだけです。サイドバーの「サイトレイアウト」に表示され、そのページが直接開きます。2 つ目のページは追加できません。"
 }

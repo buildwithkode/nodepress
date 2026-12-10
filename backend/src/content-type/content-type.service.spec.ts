@@ -34,7 +34,7 @@ const mockPrisma = {
     aggregate:   jest.fn(),
   },
   contentTypeSchemaVersion: { create: jest.fn() },
-  entry: { count: jest.fn() },
+  entry: { count: jest.fn(), findMany: jest.fn() },
   $executeRaw: jest.fn(),
 };
 
@@ -171,6 +171,24 @@ describe('ContentTypeService', () => {
       const result = await service.update(1, { schema: [] } as any, 1) as any;
       expect(result.warnings).toBeDefined();
       expect(result.warnings[0]).toContain('title');
+    });
+
+    it('makes a type with one page a single-entry type', async () => {
+      mockPrisma.contentType.findUnique.mockResolvedValue(mockCT);
+      mockPrisma.contentType.update.mockResolvedValue({ ...mockCT, singleEntry: true });
+      mockPrisma.entry.count.mockResolvedValue(1);
+      mockPrisma.entry.findMany.mockResolvedValue([{ slug: 'footer' }]);
+
+      await service.update(1, { singleEntry: true } as any, 1);
+      expect(mockPrisma.contentType.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ singleEntry: true }) }));
+    });
+
+    it('refuses single-entry for a type that already has several pages', async () => {
+      mockPrisma.contentType.findUnique.mockResolvedValue(mockCT);
+      mockPrisma.entry.findMany.mockResolvedValue([{ slug: 'one' }, { slug: 'two' }]);
+
+      await expect(service.update(1, { singleEntry: true } as any, 1)).rejects.toThrow(BadRequestException);
+      expect(mockPrisma.contentType.update).not.toHaveBeenCalled();
     });
   });
 

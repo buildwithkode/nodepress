@@ -19,6 +19,9 @@ model ContentType {
   urlPattern     String?
   /// false = leave this type's entries out of sitemap.xml (e.g. testimonials that aren't pages)
   inSitemap      Boolean                    @default(true)
+  /// true = one page only (in each language), e.g. a site's Header or Footer: listed under
+  /// Site layout in the admin's sidebar, which opens it directly
+  singleEntry    Boolean                    @default(false)
   /// Structured data (JSON-LD) template with {{placeholders}} — seo/json-ld.ts
   jsonLd         String?
   /// Order on the Content Types page, chosen by dragging rows.

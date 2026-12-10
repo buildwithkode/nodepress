@@ -101,6 +101,7 @@ export class ContentTypeService {
         previewUrl: normalizePreviewUrl(dto.previewUrl),
         urlPattern: normalizeUrlPattern(dto.urlPattern),
         inSitemap: dto.inSitemap ?? true,
+        singleEntry: dto.singleEntry ?? false,
         jsonLd: normalizeJsonLd(dto.jsonLd),
       },
     });
@@ -157,7 +158,7 @@ export class ContentTypeService {
   async update(id: number, dto: UpdateContentTypeDto, actorId?: number) {
     const current = await this.findOne(id);
 
-    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null; urlPattern: string | null; inSitemap: boolean; jsonLd: string | null }> = {};
+    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null; urlPattern: string | null; inSitemap: boolean; singleEntry: boolean; jsonLd: string | null }> = {};
 
     if ('displayName' in dto) {
       updateData.displayName = dto.displayName?.trim() || null;
@@ -208,6 +209,17 @@ export class ContentTypeService {
 
     if (typeof dto.inSitemap === 'boolean') {
       updateData.inSitemap = dto.inSitemap;
+    }
+
+    if (typeof dto.singleEntry === 'boolean') {
+      // One page only: a type that already holds several can't become one.
+      if (dto.singleEntry && !current.singleEntry) {
+        const pages = await this.prisma.entry.findMany({ where: { contentTypeId: id }, distinct: ['slug'], select: { slug: true }, take: 2 });
+        if (pages.length > 1) {
+          throw new BadRequestException('This content type has more than one page, so it can\'t be a single-entry type. Delete the extra pages first.');
+        }
+      }
+      updateData.singleEntry = dto.singleEntry;
     }
 
     if ('jsonLd' in dto) {
@@ -435,6 +447,7 @@ export class ContentTypeService {
             previewUrl: ct.previewUrl,
             urlPattern: ct.urlPattern,
             inSitemap: ct.inSitemap,
+            singleEntry: ct.singleEntry,
             jsonLd: ct.jsonLd,
           },
         ],
@@ -456,6 +469,7 @@ export class ContentTypeService {
         previewUrl: ct.previewUrl,
         urlPattern: ct.urlPattern,
         inSitemap: ct.inSitemap,
+        singleEntry: ct.singleEntry,
         jsonLd: ct.jsonLd,
       })),
       components: (await this.components?.exportComponents()) ?? [],
@@ -466,7 +480,7 @@ export class ContentTypeService {
   /** Import schemas with Dry-Run Validation and Duplicate Overwrite options */
   async importSchemas(
     dto: {
-      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null; urlPattern?: string | null; inSitemap?: boolean; jsonLd?: string | null }>;
+      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null; urlPattern?: string | null; inSitemap?: boolean; singleEntry?: boolean; jsonLd?: string | null }>;
       dryRun?: boolean;
       overwrite?: boolean;
       components?: Array<{ name: string; displayName?: string | null; description?: string | null; fields: any[] }>;
@@ -600,6 +614,7 @@ export class ContentTypeService {
           ...('previewUrl' in ct ? { previewUrl: ct.previewUrl } : {}),
           ...('urlPattern' in ct ? { urlPattern: ct.urlPattern } : {}),
           ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
+          ...(typeof ct.singleEntry === 'boolean' ? { singleEntry: ct.singleEntry } : {}),
           ...('jsonLd' in ct ? { jsonLd: ct.jsonLd } : {}),
         }, actorId);
         updated++;
@@ -613,6 +628,7 @@ export class ContentTypeService {
           urlPattern: ct.urlPattern,
           jsonLd: ct.jsonLd,
           ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
+          ...(typeof ct.singleEntry === 'boolean' ? { singleEntry: ct.singleEntry } : {}),
         });
         created++;
       }

@@ -1,16 +1,17 @@
 {
   "groups": {
     "content": "Content",
-    "assets": "Assets",
     "developer": "Developer",
     "team": "Team",
     "settings": "Settings",
-    "help": "Help",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "siteLayout": "Site layout",
+    "website": "Website",
+    "setup": "Setup"
   },
   "items": {
     "dashboard": "Dashboard",
-    "contentTypes": "Content Types",
+    "contentTypes": "Content types",
     "components": "Components",
     "entries": "Pages",
     "releases": "Releases",
@@ -19,18 +20,18 @@
     "seo": "SEO",
     "media": "Media",
     "plugins": "Plugins",
-    "apiKeys": "API Keys",
+    "apiKeys": "API keys",
     "webhooks": "Webhooks",
-    "jobs": "Jobs",
-    "auditLog": "Audit Log",
-    "graphql": "GraphQL Playground",
+    "jobs": "Background jobs",
+    "auditLog": "Activity log",
+    "graphql": "GraphQL playground",
     "users": "Users",
-    "roles": "Roles",
-    "brand": "Brand",
-    "consent": "Cookie consent",
+    "roles": "Roles & permissions",
+    "brand": "Admin branding",
+    "consent": "Cookie banner",
     "languages": "Languages",
     "serverSettings": "Email & storage",
-    "choiceLists": "Option Lists",
+    "choiceLists": "Option lists",
     "importer": "WordPress import",
     "siteTransfer": "Export & import",
     "apiReference": "API reference"
@@ -59,5 +60,6 @@
     "navigate": "to move",
     "select": "to open",
     "close": "to close"
-  }
+  },
+  "siteLayoutMissing": "This part of the site layout couldn't be opened. It may have been removed."
 }

@@ -38,6 +38,7 @@ import { AddComponentDialog, AddComponentLayoutButton, ComponentFieldCard, Inlin
 import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
 import { AiContentModelButton } from '@/components/AiAssist';
 import { SeoTypeSettings } from '@/components/SeoTypeSettings';
+import { SingleEntrySetting, announceContentTypesChanged } from '@/components/SingleEntrySetting';
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
 import type { FieldCondition } from '@/lib/field-condition';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
@@ -155,6 +156,7 @@ export default function NewContentTypePage() {
   const [allowedMethods, setAllowedMethods] = useState(['list', 'read', 'create', 'update', 'delete']);
   const [urlPattern, setUrlPattern] = useState('');
   const [inSitemap, setInSitemap] = useState(true);
+  const [singleEntry, setSingleEntry] = useState(false);
   const [jsonLd, setJsonLd] = useState('');
   const [jsonOpen, setJsonOpen] = useJsonPreviewOpen();
   // Phones start with the side pane closed: the form comes first.
@@ -216,6 +218,7 @@ export default function NewContentTypePage() {
         if (Array.isArray(ct.allowedMethods)) setAllowedMethods(ct.allowedMethods);
         if (typeof ct.urlPattern === 'string') setUrlPattern(ct.urlPattern);
         if (typeof ct.inSitemap === 'boolean') setInSitemap(ct.inSitemap);
+        if (typeof ct.singleEntry === 'boolean') setSingleEntry(ct.singleEntry);
         if (typeof ct.jsonLd === 'string') setJsonLd(ct.jsonLd);
         toast.success(t('editor.imported', { name: ct.name }));
       } catch {
@@ -268,8 +271,9 @@ export default function NewContentTypePage() {
     if (validFields.length === 0) { toast.error(t('editor.atLeastOneField')); return; }
     setSubmitting(true);
     try {
-      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, inSitemap, jsonLd: jsonLd.trim() || null });
+      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null });
       toast.success(t('editor.created'));
+      announceContentTypesChanged();
       router.push(`/content-types/${res.data.id}/edit`);
     } catch (err: any) {
       toast.error(err.response?.data?.errors?.join('; ') || err.response?.data?.message || tc('somethingWentWrong'));
@@ -351,6 +355,8 @@ export default function NewContentTypePage() {
             {/* Live preview page */}
 
             {/* Page address, sitemap and structured data */}
+            <SingleEntrySetting value={singleEntry} onChange={setSingleEntry} />
+
             <SeoTypeSettings
               urlPattern={urlPattern} onUrlPattern={setUrlPattern}
               inSitemap={inSitemap} onInSitemap={setInSitemap}

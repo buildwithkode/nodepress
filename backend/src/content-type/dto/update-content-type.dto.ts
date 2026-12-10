@@ -94,6 +94,11 @@ export class UpdateContentTypeDto {
   @IsBoolean()
   inSitemap?: boolean;
 
+  @ApiPropertyOptional({ example: false, description: 'true = the type holds one page only (in each language), such as a Header or Footer. The admin lists it under Site layout and opens that page directly; a second page is refused.' })
+  @IsOptional()
+  @IsBoolean()
+  singleEntry?: boolean;
+
   @ApiPropertyOptional({ example: '{"@context":"https://schema.org","@type":"Article","headline":"{{title}}"}', description: 'Structured data (JSON-LD) template with {{placeholders}}. Empty clears it.' })
   @IsOptional()
   @IsString()

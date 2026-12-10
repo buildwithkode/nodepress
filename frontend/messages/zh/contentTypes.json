@@ -232,5 +232,7 @@
     "jsonLdHint": "为每个页面填充，并由 /api/seo/head 返回。占位符：",
     "summaryInSitemap": "包含在站点地图中",
     "summaryNotInSitemap": "不在站点地图中"
-  }
+  },
+  "singleEntry": "单一条目",
+  "singleEntryHint": "只有一个页面，例如网站的页眉或页脚。它显示在侧边栏的“网站布局”下，点击后直接打开该页面；无法再添加第二个页面。"
 }

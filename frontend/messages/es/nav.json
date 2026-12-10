@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "Contenido",
-    "assets": "Recursos",
     "developer": "Desarrollo",
     "team": "Equipo",
     "settings": "Ajustes",
-    "help": "Ayuda",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "siteLayout": "Diseño del sitio",
+    "website": "Sitio web",
+    "setup": "Configuración"
   },
   "items": {
     "dashboard": "Panel",
@@ -19,15 +20,15 @@
     "seo": "SEO",
     "media": "Medios",
     "plugins": "Plugins",
-    "apiKeys": "Claves API",
+    "apiKeys": "Claves de API",
     "webhooks": "Webhooks",
-    "jobs": "Tareas",
-    "auditLog": "Registro de auditoría",
-    "graphql": "GraphQL Playground",
+    "jobs": "Tareas en segundo plano",
+    "auditLog": "Registro de actividad",
+    "graphql": "Entorno de GraphQL",
     "users": "Usuarios",
-    "roles": "Roles",
-    "brand": "Marca",
-    "consent": "Consentimiento de cookies",
+    "roles": "Roles y permisos",
+    "brand": "Marca del panel",
+    "consent": "Banner de cookies",
     "languages": "Idiomas",
     "serverSettings": "Correo y almacenamiento",
     "choiceLists": "Listas de opciones",
@@ -59,5 +60,6 @@
     "navigate": "para moverte",
     "select": "para abrir",
     "close": "para cerrar"
-  }
+  },
+  "siteLayoutMissing": "No se pudo abrir esta parte del diseño del sitio. Puede que se haya eliminado."
 }

@@ -57,7 +57,7 @@ What happens on a write:
 
 1. Any write to entries or content types, from any source, marks the content types it touched. A write whose types can't be worked out marks everything.
 2. Marks are collected for two seconds, so a burst of writes becomes one purge.
-3. The purge runs as a `cdn.purge` background job, retried up to 5 times if the CDN's API fails. Failed purges show on the **Jobs** page.
+3. The purge runs as a `cdn.purge` background job, retried up to 5 times if the CDN's API fails. Failed purges show on the **Background jobs** page.
 
 A content type is purged by its `np-ct-<id>` tag. "Everything" is purged by the `np-all` tag, never by purging the whole zone, so the rest of your site stays cached.
 

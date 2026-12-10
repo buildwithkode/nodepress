@@ -232,5 +232,7 @@
     "jsonLdHint": "Preenchido para cada página e retornado por /api/seo/head. Marcadores:",
     "summaryInSitemap": "No sitemap",
     "summaryNotInSitemap": "Fora do sitemap"
-  }
+  },
+  "singleEntry": "Entrada única",
+  "singleEntryHint": "Apenas uma página, como o cabeçalho ou o rodapé de um site. Aparece em Layout do site na barra lateral e abre direto nessa página; não é possível adicionar uma segunda."
 }

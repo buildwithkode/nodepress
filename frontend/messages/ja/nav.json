@@ -1,12 +1,13 @@
 {
   "groups": {
     "content": "コンテンツ",
-    "assets": "アセット",
     "developer": "開発者",
     "team": "チーム",
     "settings": "設定",
-    "help": "ヘルプ",
-    "plugins": "プラグイン"
+    "plugins": "プラグイン",
+    "siteLayout": "サイトレイアウト",
+    "website": "ウェブサイト",
+    "setup": "セットアップ"
   },
   "items": {
     "dashboard": "ダッシュボード",
@@ -21,16 +22,16 @@
     "plugins": "プラグイン",
     "apiKeys": "API キー",
     "webhooks": "Webhook",
-    "jobs": "ジョブ",
-    "auditLog": "監査ログ",
-    "graphql": "GraphQL Playground",
+    "jobs": "バックグラウンドジョブ",
+    "auditLog": "アクティビティログ",
+    "graphql": "GraphQL プレイグラウンド",
     "users": "ユーザー",
-    "roles": "ロール",
-    "brand": "ブランド",
-    "consent": "Cookie の同意",
+    "roles": "ロールと権限",
+    "brand": "管理画面のブランド",
+    "consent": "Cookie バナー",
     "languages": "言語",
     "serverSettings": "メールとストレージ",
-    "choiceLists": "オプションリスト",
+    "choiceLists": "選択肢リスト",
     "importer": "WordPress インポート",
     "siteTransfer": "エクスポートとインポート",
     "apiReference": "API リファレンス"
@@ -59,5 +60,6 @@
     "navigate": "で移動",
     "select": "で開く",
     "close": "で閉じる"
-  }
+  },
+  "siteLayoutMissing": "サイトレイアウトのこの項目を開けませんでした。削除された可能性があります。"
 }

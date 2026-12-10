@@ -11,7 +11,7 @@ Only admins can view it.
 
 ## Viewing the log
 
-Open **Audit Log**. The newest events come first, 50 per page. Filter by resource with the dropdown at the top.
+Open **Developer → Activity log**. The newest events come first, 50 per page. Filter by resource with the dropdown at the top.
 
 ![The Audit Log filtered to entries](../../../assets/screenshots/audit-log.png)
 

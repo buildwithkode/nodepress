@@ -152,7 +152,7 @@ function choiceText(val: unknown, options: any): unknown {
   const label = (v: unknown) => (typeof v === 'string' && labels[v]) || v;
   return Array.isArray(val) ? val.map(label).join(', ') : label(val);
 }
-interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[] }
+interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; singleEntry?: boolean }
 interface Entry {
   id: number; slug: string; status: string; locale?: string; contentTypeId: number;
   data: Record<string, any>; createdAt: string; updatedAt: string;
@@ -765,6 +765,9 @@ export default function EntriesPage() {
       );
     }
 
+    // Single-entry types (Header, Footer) open from the sidebar's Site layout instead
+    const listedTypes = contentTypes.filter((ct) => !ct.singleEntry);
+
     if (contentTypes.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -785,11 +788,11 @@ export default function EntriesPage() {
     const handleTypeDragEnd = async ({ active, over }: DragEndEvent) => {
       if (!over || active.id === over.id) return;
       const moved = arrayMove(
-        contentTypes,
-        contentTypes.findIndex((c) => c.id === active.id),
-        contentTypes.findIndex((c) => c.id === over.id),
+        listedTypes,
+        listedTypes.findIndex((c) => c.id === active.id),
+        listedTypes.findIndex((c) => c.id === over.id),
       );
-      setContentTypes(moved);
+      setContentTypes([...moved, ...contentTypes.filter((c) => c.singleEntry)]);
       // Hidden types keep their places; the shown ones fill the other places in their new order
       const shown = new Set(moved.map((c) => c.id));
       const queue = moved.map((c) => c.id);
@@ -809,8 +812,8 @@ export default function EntriesPage() {
         <Table>
           {typesHead}
           <TableBody>
-            <SortableContext items={contentTypes.map((ct) => ct.id)} strategy={verticalListSortingStrategy}>
-            {contentTypes.map((ct, index) => {
+            <SortableContext items={listedTypes.map((ct) => ct.id)} strategy={verticalListSortingStrategy}>
+            {listedTypes.map((ct, index) => {
               const count = entryCounts[ct.id];
               const pendingCount = pendingCounts[ct.id] ?? 0;
               const fields = ct.schema.slice(0, 3).map((f) => f.name);
@@ -1013,7 +1016,8 @@ export default function EntriesPage() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          {canCreate && !showTrash && (
+          {/* A single-entry type (Header, Footer) holds one page: no New Page once it has it */}
+          {canCreate && !showTrash && !(selectedCT?.singleEntry && total > 0) && (
             <Button onClick={() => router.push(`/pages/new?ct=${selectedCT?.id ?? ''}`)}>
               <Plus className="h-4 w-4 mr-1.5" /> {t('newEntry')}
             </Button>

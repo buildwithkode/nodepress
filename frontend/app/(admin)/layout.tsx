@@ -8,7 +8,9 @@ import { useAuth } from '../../context/AuthContext';
 import { usePlugins } from '../../context/PluginContext';
 import { useBrand } from '../../context/BrandContext';
 import { PluginInitializer } from '@/components/PluginInitializer';
-import { canView, moduleForPath } from '@/lib/access';
+import { canContent, canView, moduleForPath } from '@/lib/access';
+import api from '@/lib/axios';
+import { SITE_LAYOUT_OPEN_KEY } from '@/components/SingleEntrySetting';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { AdminLanguageSwitcher } from '@/components/AdminLanguageSwitcher';
@@ -33,79 +35,107 @@ import {
   Loader2,
   Palette,
   Menu,
-  X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight, SearchCheck, Cookie } from 'lucide-react';
+  X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight, SearchCheck, Cookie,
+  BookOpen, ChevronRight, PanelsTopLeft } from 'lucide-react';
 import { GlobalSearch } from '@/components/GlobalSearch';
 
 interface NavLink { href: string; label: string; icon: React.ComponentType<{ className?: string }> }
-interface NavGroup { label: string; items: NavLink[]; externalLinks?: NavLink[] }
+interface NavGroup { key: string; label: string | null; items: NavLink[]; externalLinks?: NavLink[]; collapsible?: boolean }
 
 /**
- * Labels are keys into messages/<locale>/nav.json (groups.* and items.*).
- * Items show when the role can view their module (lib/access.ts moduleForPath);
- * a group with no visible items is hidden.
+ * The sidebar, grouped by what people do: everyday editing first, set-up and developer tools
+ * lower (Developer starts folded). Labels are keys into messages/<locale>/nav.json (groups.* and
+ * items.*). Items show when the role can view their module (lib/access.ts moduleForPath); a group
+ * with no visible items is hidden. Site layout is filled from the single-entry content types.
  */
 const ALL_NAV_GROUPS: Array<{
-  labelKey: string;
+  key: string;
+  /** null: no heading (the Dashboard on its own at the top) */
+  labelKey: string | null;
+  collapsible?: boolean;
   items: Array<{ href: string; labelKey: string; icon: NavLink['icon'] }>;
   externalLinks?: Array<{ href: string; labelKey: string; icon: NavLink['icon'] }>;
 }> = [
   {
+    key: 'home',
+    labelKey: null,
+    items: [{ href: '/', labelKey: 'dashboard', icon: LayoutDashboard }],
+  },
+  {
+    key: 'content',
     labelKey: 'content',
     items: [
-      { href: '/',              labelKey: 'dashboard',     icon: LayoutDashboard },
+      { href: '/pages',    labelKey: 'entries',  icon: FileText },
+      { href: '/media',    labelKey: 'media',    icon: Image },
+      { href: '/forms',    labelKey: 'forms',    icon: ClipboardList },
+      { href: '/releases', labelKey: 'releases', icon: Package },
+    ],
+  },
+  // Site layout (the single-entry types) goes here; see siteLayoutGroup below.
+  {
+    key: 'website',
+    labelKey: 'website',
+    items: [
+      { href: '/seo',       labelKey: 'seo',       icon: SearchCheck },
+      { href: '/redirects', labelKey: 'redirects', icon: Signpost },
+      { href: '/consent',   labelKey: 'consent',   icon: Cookie },
+      { href: '/languages', labelKey: 'languages', icon: Languages },
+    ],
+  },
+  {
+    key: 'team',
+    labelKey: 'team',
+    items: [
+      { href: '/users',       labelKey: 'users', icon: Users },
+      { href: '/users/roles', labelKey: 'roles', icon: UserCog },
+    ],
+  },
+  {
+    key: 'setup',
+    labelKey: 'setup',
+    items: [
       { href: '/content-types', labelKey: 'contentTypes', icon: Layers },
       { href: '/components',    labelKey: 'components',   icon: Blocks },
-      { href: '/pages',       labelKey: 'entries',        icon: FileText },
-      { href: '/choice-lists',  labelKey: 'choiceLists',    icon: ListOrdered },
-      { href: '/releases',      labelKey: 'releases',       icon: Package },
-      { href: '/forms',         labelKey: 'forms',          icon: ClipboardList },
-      { href: '/redirects',     labelKey: 'redirects',      icon: Signpost },
-      { href: '/seo',           labelKey: 'seo',            icon: SearchCheck },
+      { href: '/choice-lists',  labelKey: 'choiceLists',  icon: ListOrdered },
     ],
   },
   {
-    labelKey: 'assets',
+    key: 'settings',
+    labelKey: 'settings',
     items: [
-      { href: '/media', labelKey: 'media', icon: Image },
+      { href: '/brand',           labelKey: 'brand',          icon: Palette },
+      { href: '/server-settings', labelKey: 'serverSettings', icon: Mail },
+      { href: '/site-transfer',   labelKey: 'siteTransfer',   icon: ArrowLeftRight },
     ],
   },
   {
+    key: 'developer',
     labelKey: 'developer',
+    collapsible: true,
     items: [
-      { href: '/plugins',   labelKey: 'plugins',   icon: Puzzle },
-      { href: '/api-keys',  labelKey: 'apiKeys',  icon: Key },
-      { href: '/webhooks',  labelKey: 'webhooks',  icon: Zap },
-      { href: '/jobs',      labelKey: 'jobs',      icon: ListChecks },
-      { href: '/audit-log', labelKey: 'auditLog', icon: ScrollText },
+      { href: '/plugins',   labelKey: 'plugins',      icon: Puzzle },
+      { href: '/api-keys',  labelKey: 'apiKeys',      icon: Key },
+      { href: '/webhooks',  labelKey: 'webhooks',     icon: Zap },
+      { href: '/jobs',      labelKey: 'jobs',         icon: ListChecks },
+      { href: '/audit-log', labelKey: 'auditLog',     icon: ScrollText },
+      { href: '/docs',      labelKey: 'apiReference', icon: BookOpen },
     ],
     externalLinks: [
       { href: '/graphql', labelKey: 'graphql', icon: Code2 },
     ],
   },
-  {
-    labelKey: 'team',
-    items: [
-      { href: '/users', labelKey: 'users', icon: Users },
-      { href: '/users/roles', labelKey: 'roles', icon: UserCog },
-    ],
-  },
-  {
-    labelKey: 'settings',
-    items: [
-      { href: '/brand', labelKey: 'brand', icon: Palette },
-      { href: '/consent', labelKey: 'consent', icon: Cookie },
-      { href: '/languages', labelKey: 'languages', icon: Languages },
-      { href: '/server-settings', labelKey: 'serverSettings', icon: Mail },
-      { href: '/site-transfer', labelKey: 'siteTransfer', icon: ArrowLeftRight },
-    ],
-  },
-  {
-    labelKey: 'help',
-    items: [
-      { href: '/docs', labelKey: 'apiReference', icon: Code2 },
-    ],
-  },
 ];
+
+/** The Site layout item (Header, Footer) whose page is open in the editor, if any. */
+function siteLayoutHref(pathname: string): string | undefined {
+  try {
+    const open = JSON.parse(sessionStorage.getItem(SITE_LAYOUT_OPEN_KEY) ?? 'null');
+    return open?.path === pathname ? open.href : undefined;
+  } catch { return undefined; }
+}
+
+/** Sidebar groups someone opened or folded, kept in the browser. */
+const NAV_FOLD_KEY = 'np_nav_open_groups';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   // All hooks must run unconditionally and in the same order on every render —
@@ -120,6 +150,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = useTranslations('nav');
+  // Single-entry types (Header, Footer): Site layout in the sidebar
+  const [singleTypes, setSingleTypes] = useState<Array<{ name: string; displayName?: string | null }>>([]);
+  // Foldable groups someone opened (Developer starts folded)
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
+
+  // Read after mount (sessionStorage), so the server render and the first browser render agree
+  const [siteLayoutActive, setSiteLayoutActive] = useState<string | undefined>();
+  useEffect(() => { setSiteLayoutActive(siteLayoutHref(pathname)); }, [pathname]);
+
+  useEffect(() => {
+    try { setOpenGroups(JSON.parse(localStorage.getItem(NAV_FOLD_KEY) ?? '[]')); } catch { /* storage blocked */ }
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    const load = () => api.get('/content-types')
+      .then((res) => { if (alive) setSingleTypes((res.data ?? []).filter((ct: { singleEntry?: boolean }) => ct.singleEntry)); })
+      .catch(() => { /* the sidebar works without Site layout */ });
+    load();
+    window.addEventListener('np:content-types-changed', load);
+    return () => { alive = false; window.removeEventListener('np:content-types-changed', load); };
+  }, [user]);
 
   // Close mobile drawer automatically when route changes
   useEffect(() => {
@@ -146,11 +199,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const module = moduleForPath(href);
     return !module || canView(user, module);
   };
-  const baseGroups: NavGroup[] = ALL_NAV_GROUPS.map((g) => ({
-    label: t(`groups.${g.labelKey}`),
+  const builtGroups: NavGroup[] = ALL_NAV_GROUPS.map((g) => ({
+    key: g.key,
+    label: g.labelKey ? t(`groups.${g.labelKey}`) : null,
+    collapsible: g.collapsible,
     items: g.items.filter((i) => visible(i.href)).map((i) => ({ ...i, label: t(`items.${i.labelKey}`) })),
     externalLinks: g.externalLinks?.map((i) => ({ ...i, label: t(`items.${i.labelKey}`) })),
-  })).filter((g) => g.items.length > 0);
+  }));
+  // Site layout: each single-entry type the role may read opens its one page
+  const siteLayoutGroup: NavGroup = {
+    key: 'site-layout',
+    label: t('groups.siteLayout'),
+    items: visible('/pages')
+      ? singleTypes
+        .filter((ct) => canContent(user, 'read', ct.name))
+        .map((ct) => ({ href: `/site-layout/${ct.name}`, label: ct.displayName?.trim() || ct.name, icon: PanelsTopLeft }))
+      : [],
+  };
+  const contentAt = builtGroups.findIndex((g) => g.key === 'content');
+  const baseGroups: NavGroup[] = [...builtGroups.slice(0, contentAt + 1), siteLayoutGroup, ...builtGroups.slice(contentAt + 1)]
+    .filter((g) => g.items.length > 0);
 
   // Merge plugin-contributed nav items into a 'Plugins' group
   const pluginItems = pluginNavItems.filter((item) =>
@@ -159,6 +227,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     ? [
         ...baseGroups,
         {
+          key: 'plugins',
           label: t('groups.plugins'),
           items: pluginItems.map((item) => ({ ...item, icon: item.icon ?? Puzzle })),
         },
@@ -183,7 +252,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pageTitle = titleFor(pathname);
   // The section the page is in: a page's editor (/pages/23/edit) keeps Pages lit. The longest
   // match wins, so /users/roles lights Roles rather than Users; the dashboard only on itself.
-  const activeHref = allNavItems
+  const activeHref = siteLayoutActive ?? allNavItems
     .map((item) => item.href)
     .filter((href) => pathname === href || (href !== '/' && pathname.startsWith(href + '/')))
     .sort((a, b) => b.length - a.length)[0];
@@ -231,11 +300,35 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Nav groups */}
         <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
           <PluginInitializer />
-          {allNavGroups.map((group) => (
-            <div key={group.label}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                {group.label}
-              </p>
+          {allNavGroups.map((group) => {
+            // A folded group opens by itself while one of its pages is open
+            const holdsActive = group.items.some((i) => i.href === activeHref);
+            const open = !group.collapsible || holdsActive || openGroups.includes(group.key);
+            const toggle = () => {
+              const next = openGroups.includes(group.key) ? openGroups.filter((k) => k !== group.key) : [...openGroups, group.key];
+              setOpenGroups(next);
+              try { localStorage.setItem(NAV_FOLD_KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+            };
+            return (
+            <div key={group.key}>
+              {group.label && (group.collapsible ? (
+                <button
+                  type="button"
+                  onClick={toggle}
+                  disabled={holdsActive}
+                  aria-expanded={open}
+                  data-testid={`nav-group-${group.key}`}
+                  className="flex w-full items-center gap-1 px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground hover:text-sidebar-foreground disabled:cursor-default disabled:hover:text-muted-foreground"
+                >
+                  <ChevronRight className={cn('h-3 w-3 transition-transform', open && 'rotate-90')} />
+                  {group.label}
+                </button>
+              ) : (
+                <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                  {group.label}
+                </p>
+              ))}
+              {open && (
               <div className="space-y-0.5">
                 {group.items.map(({ href, label, icon: Icon }) => {
                   const isActive = href === activeHref;
@@ -271,8 +364,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   </a>
                 ))}
               </div>
+              )}
             </div>
-          ))}
+            );
+          })}
         </nav>
       </aside>
 

@@ -68,6 +68,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { Textarea } from '@/components/ui/textarea';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
+import { announceContentTypesChanged } from '@/components/SingleEntrySetting';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -284,6 +285,7 @@ export default function ContentTypesPage() {
   const handleDelete = async (id: number) => {
     try {
       await api.delete(`/content-types/${id}`);
+      announceContentTypesChanged();
       toast.success(t('list.deleted'));
       await fetchContentTypes();
     } catch {

@@ -63,6 +63,7 @@ export interface PaginatedResult<T> {
 }
 
 import { assertValidSlug, canonicalLocale, SLUG_MAX } from '../common/slug-locale.util';
+import { assertSingleEntryFree } from './single-entry';
 /** One entry for `writeSiteEntries`. */
 export interface SiteEntryWrite {
   existingId?: number;
@@ -219,6 +220,7 @@ export class EntriesService {
     if (existing) {
       throw new ConflictException(`Slug "${dto.slug}" already exists for locale "${locale}" in this content type`);
     }
+    await assertSingleEntryFree(this.prisma, contentType, dto.slug);
 
     const entry = await this.prisma.entry.create({
       data: {
@@ -1353,6 +1355,7 @@ export class EntriesService {
           updated++;
         } else {
           assertValidSlug(row.slug);
+          await assertSingleEntryFree(this.prisma, contentType, row.slug);
           const importedCreate = await this.prisma.entry.create({
             include: { contentType: true },
             data: {

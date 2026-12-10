@@ -9,7 +9,7 @@ NodePress gives your website a cookie banner. Visitors choose which kinds of coo
 
 ## Set it up
 
-1. Open **Settings → Cookie consent** in the admin (module access **Cookie consent**, see [Permissions](/access-control/permissions/#modules)).
+1. Open **Website → Cookie banner** in the admin (module access **Cookie consent**, see [Permissions](/access-control/permissions/#modules)).
 2. Enter your Google Analytics measurement ID (`G-…`) and/or Google Tag Manager container ID (`GTM-…`). Leave empty what you don't use.
 3. Choose the categories visitors can allow, the banner's position and your cookie policy page.
 4. Turn it **On** and save.
