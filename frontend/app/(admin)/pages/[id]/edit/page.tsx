@@ -81,7 +81,7 @@ import { apiErrorMessage } from '@/lib/api-error';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
 
 interface Field { name: string; type: string; options?: any; label?: string }
-interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null }
+interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null; singleEntry?: boolean }
 interface TranslationItem {
   id: number;
   locale: string;
@@ -514,9 +514,12 @@ export default function EditEntryPage() {
     <div className="space-y-4">
       {/* Top breadcrumbs and active user presence */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
+        {/* A single-entry type (Header, Footer) has no list to go back to: it opens from Site layout */}
+        {contentType?.singleEntry ? <span /> : (
         <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => guard(() => router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages'))}>
           <ArrowLeft className="h-4 w-4" /> {t('header.backTo', { name: contentType ? ctLabel(contentType) : t('header.entries') })}
         </Button>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Active Presence Avatars */}
