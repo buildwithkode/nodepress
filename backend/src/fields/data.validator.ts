@@ -14,6 +14,7 @@ import {
   RelationFieldDef,
 } from './field.types';
 import { hiddenFields } from './field-condition';
+import { linkValueErrors } from './link';
 import { sectionKeyErrors } from '../common/section-keys';
 
 /**
@@ -117,6 +118,9 @@ export class DataValidator {
           break;
         case 'color':
           this.validateColor(value, path, errors);
+          break;
+        case 'link':
+          errors.push(...linkValueErrors(value, path));
           break;
         case 'date':
           this.validateDate(value, path, errors);

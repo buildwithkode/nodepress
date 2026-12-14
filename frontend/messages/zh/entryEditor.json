@@ -373,5 +373,32 @@
   "images": {
     "empty": "还没有图片。",
     "dragHint": "拖动以排序"
+  },
+  "link": {
+    "add": "添加链接",
+    "edit": "编辑链接",
+    "remove": "移除链接",
+    "addTitle": "插入链接",
+    "editTitle": "编辑链接",
+    "description": "输入目标 URL，或在下方选择一个页面。",
+    "url": "URL",
+    "urlPlaceholder": "https://… 或 /page-path",
+    "urlInvalid": "请使用网址、/about 这样的路径，或 mailto:、tel:、sms: 链接。",
+    "text": "链接文字",
+    "newTab": "在新标签页中打开链接",
+    "newTabShort": "新标签页",
+    "opensNewTab": "在新标签页中打开",
+    "existing": "或链接到已有内容",
+    "search": "搜索",
+    "recent": "未输入搜索词，显示最近编辑的内容。",
+    "results": "匹配的内容",
+    "noResults": "没有匹配的结果。",
+    "cancel": "取消",
+    "insert": "添加链接",
+    "update": "更新链接",
+    "status": {
+      "draft": "草稿",
+      "other": "未发布"
+    }
   }
 }

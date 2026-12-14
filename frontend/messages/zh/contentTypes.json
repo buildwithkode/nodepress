@@ -8,6 +8,7 @@
     "select": "选择",
     "image": "图片",
     "color": "颜色",
+    "link": "链接",
     "date": "日期",
     "datetime": "日期和时间",
     "json": "JSON",

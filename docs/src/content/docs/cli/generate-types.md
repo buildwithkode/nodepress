@@ -79,6 +79,7 @@ A field is optional (`?`) unless it's marked **Required**. A field's `descriptio
 | `boolean` | `boolean` |
 | `select` | A union of its choices, e.g. `"news" \| "guides"`, or `string` without choices. An array of them when `multiple` is on. |
 | `image` | `{ url: string; alt?: string }` |
+| `link` | `{ url: string; title?: string; target?: "_blank" \| "" }` |
 | `relation` | `string` (the related entry's public ID), or `string[]` for `many` |
 | Reverse relation (`mappedBy`) | `BaseEntry \| null`, or `Array<BaseEntry>` for `many`. Always optional, since it's only present with `?populate=`. |
 | `json` | `Record<string, any>` |

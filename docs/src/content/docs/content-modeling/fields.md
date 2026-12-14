@@ -19,6 +19,7 @@ A content type's schema is a list of fields. Each field has a **name**, a **type
 | `select` | dropdown | `"news"`, or `["news", "guides"]` when multiple |
 | `image` | media picker | `{ "url": "https://…/photo.jpg", "alt": "A photo" }`, or a list of them when multiple |
 | `color` | color picker | `"#ff6b35"` |
+| `link` | link dialog: URL, link text, new tab, and a search of your pages | `{ "url": "/contact", "title": "Book a call", "target": "_blank" }` |
 | `date` | date picker | `"2026-12-25"` |
 | `datetime` | date and time picker | `"2026-12-25T10:30:00.000Z"` |
 | `json` | JSON editor | any JSON value |
@@ -125,6 +126,26 @@ An image field can be switched to multiple later, but entries keep their single 
 ```
 
 `date` stores `YYYY-MM-DD`. `datetime` stores an ISO 8601 timestamp in UTC.
+
+### Link
+
+```json
+{ "name": "cta", "type": "link", "label": "Button link" }
+```
+
+The same value as ACF's Link field: `url`, plus `title` (the link text) and `target: "_blank"` when it opens in a new tab; both are left out when empty. The URL may be a web address, a path on the site (`/contact`, `#faq`) or a `mailto:`, `tel:` or `sms:` link; `javascript:`, `data:` and other schemes are refused. Picking a page in the dialog fills in its address on your website (its own Page URL, or the type's URL pattern) and, when the text is empty, its title. If the page's slug changes later, the automatic redirect keeps the old address working.
+
+On a page, render it as you would any link:
+
+```tsx
+{data.cta && (
+  <a href={data.cta.url} {...(data.cta.target === '_blank' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    {data.cta.title || data.cta.url}
+  </a>
+)}
+```
+
+A text field holding a URL can be changed to a link without losing it: change its type and convert the data when saving the content type.
 
 ### Color, JSON
 

@@ -373,5 +373,32 @@
   "images": {
     "empty": "Ancora nessuna immagine.",
     "dragHint": "Trascina per riordinare"
+  },
+  "link": {
+    "add": "Aggiungi link",
+    "edit": "Modifica link",
+    "remove": "Rimuovi link",
+    "addTitle": "Inserisci link",
+    "editTitle": "Modifica link",
+    "description": "Inserisci l’URL di destinazione o scegli una pagina qui sotto.",
+    "url": "URL",
+    "urlPlaceholder": "https://… o /percorso-pagina",
+    "urlInvalid": "Usa un indirizzo web, un percorso come /chi-siamo, o un link mailto:, tel: o sms:.",
+    "text": "Testo del link",
+    "newTab": "Apri il link in una nuova scheda",
+    "newTabShort": "nuova scheda",
+    "opensNewTab": "Si apre in una nuova scheda",
+    "existing": "Oppure collega a contenuti esistenti",
+    "search": "Cerca",
+    "recent": "Nessun termine di ricerca. Elementi modificati di recente.",
+    "results": "Risultati",
+    "noResults": "Nessun risultato.",
+    "cancel": "Annulla",
+    "insert": "Aggiungi link",
+    "update": "Aggiorna link",
+    "status": {
+      "draft": "Bozza",
+      "other": "Non pubblicato"
+    }
   }
 }

@@ -27,6 +27,8 @@ function mapSimpleFieldType(field: SimpleFieldDef): string {
       return 'number';
     case 'boolean':
       return 'boolean';
+    case 'link':
+      return '{ url: string; title?: string; target?: "_blank" | "" }';
     case 'image':
       return (field as any).options?.multiple ? 'Array<{ url: string; alt?: string }>' : '{ url: string; alt?: string }';
     case 'select': {

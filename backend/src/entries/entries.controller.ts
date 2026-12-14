@@ -80,6 +80,7 @@ export class EntriesController {
   @ApiQuery({ name: 'limit', required: false, type: Number, example: 20 })
   @ApiQuery({ name: 'locale', required: false, type: String, description: 'Filter by locale (e.g. en, fr, de)' })
   @ApiQuery({ name: 'group', required: false, type: Boolean, description: 'One row per page (content type + slug) instead of one per language. Ignored with locale.' })
+  @ApiQuery({ name: 'sort', required: false, enum: ['recent'], description: 'recent: most recently edited first (without search or group)' })
   async findAll(
     @Query('contentTypeId') contentTypeId?: string,
     @Query('status') status?: string,
@@ -89,6 +90,7 @@ export class EntriesController {
     @Query('limit') limit?: string,
     @Query('locale') locale?: string,
     @Query('group') group?: string,
+    @Query('sort') sort?: string,
     @Request() req?: any,
   ) {
     const ctId = contentTypeId ? parseInt(contentTypeId, 10) : undefined;
@@ -107,6 +109,7 @@ export class EntriesController {
       limit: limit ? parseInt(limit, 10) : 20,
       locale: locale?.trim() || undefined,
       group: group === 'true',
+      sort: sort === 'recent' ? 'recent' : undefined,
       role: req?.user,
     });
   }

@@ -373,5 +373,32 @@
   "images": {
     "empty": "No images yet.",
     "dragHint": "Drag to reorder"
+  },
+  "link": {
+    "add": "Add link",
+    "edit": "Edit link",
+    "remove": "Remove link",
+    "addTitle": "Insert link",
+    "editTitle": "Edit link",
+    "description": "Enter the destination URL, or pick a page below.",
+    "url": "URL",
+    "urlPlaceholder": "https://… or /page-path",
+    "urlInvalid": "Use a web address, a path such as /about, or a mailto:, tel: or sms: link.",
+    "text": "Link text",
+    "newTab": "Open link in a new tab",
+    "newTabShort": "new tab",
+    "opensNewTab": "Opens in a new tab",
+    "existing": "Or link to existing content",
+    "search": "Search",
+    "recent": "No search term. Showing recently edited items.",
+    "results": "Matching items",
+    "noResults": "Nothing matches that search.",
+    "cancel": "Cancel",
+    "insert": "Add link",
+    "update": "Update link",
+    "status": {
+      "draft": "Draft",
+      "other": "Not published"
+    }
   }
 }

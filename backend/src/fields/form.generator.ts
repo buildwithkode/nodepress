@@ -75,6 +75,7 @@ export class FormGenerator {
     select:     'select',
     image:      'image-url-input',
     color:      'color-picker',
+    link:       'link-picker',
     date:       'date-picker',
     datetime:   'datetime-picker',
     json:       'json-editor',

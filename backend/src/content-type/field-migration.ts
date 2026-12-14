@@ -68,6 +68,18 @@ export function conversionSql(from: string, to: string): string | null {
   const fromString = STRING_TYPES.has(from) || from === 'select';
 
   if (to === 'json') return 'v';
+  // A URL in a text field becomes a link's address (a value a link may not hold is removed, as in fields/link.ts).
+  if (to === 'link' && (from === 'text' || from === 'textarea')) {
+    const url = `btrim(${text})`;
+    return `CASE WHEN jsonb_typeof(v) = 'string' AND ${url} <> '' AND length(${url}) <= 2048
+      AND ${url} !~ '[\x01-\x1f\x7f]'
+      AND (${url} !~* '^[a-z][a-z0-9+.-]*:' OR ${url} ~* '^(https?|mailto|tel|sms):')
+      THEN jsonb_build_object('url', ${url}) END`;
+  }
+  if (from === 'link' && (to === 'text' || to === 'textarea')) {
+    return `CASE WHEN jsonb_typeof(v) = 'object' AND jsonb_typeof(v -> 'url') = 'string' THEN v -> 'url' END`;
+  }
+  if (to === 'link' || from === 'link') return null;
   if (to === 'richtext' && fromString) {
     return `CASE WHEN jsonb_typeof(v) = 'string' THEN to_jsonb('<p>' || ${escapeHtml} || '</p>') END`;
   }

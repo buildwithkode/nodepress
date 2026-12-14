@@ -81,6 +81,7 @@ import { useRealtimeEvents } from '@/lib/useRealtimeEvents';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { apiErrorMessage } from '@/lib/api-error';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
+import { asLink, linkLabel } from '@/lib/link';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString();
@@ -133,7 +134,7 @@ interface Field { name: string; label?: string; type: string; options?: any; sho
 /** A column of the entries list: a field, or for a group the one sub-field it shows. */
 interface ListColumn extends Field { key: string; path: string[] }
 
-const SUMMARY_TYPES = new Set(['text', 'textarea', 'select', 'number', 'date', 'datetime', 'email', 'url', 'color', 'slug']);
+const SUMMARY_TYPES = new Set(['text', 'textarea', 'select', 'number', 'date', 'datetime', 'email', 'url', 'color', 'slug', 'link']);
 
 /** A group reads as its first text-like sub-field (Card shows its Categories), named after it. */
 function listColumn(field: Field): ListColumn {
@@ -1396,7 +1397,7 @@ export default function EntriesPage() {
               </TableCell>
               {schemaColumns.map((col) => {
                 const raw = col.path.reduce<any>((v, k) => (v && typeof v === 'object' ? v[k] : undefined), entry.data);
-                const val = col.type === 'select' ? choiceText(raw, col.options) : raw;
+                const val = col.type === 'select' ? choiceText(raw, col.options) : col.type === 'link' ? linkLabel(asLink(raw)) : raw;
                 // A multiple image field shows its first image.
                 const img = col.type === 'image' && Array.isArray(val) ? val[0] : val;
                 const imgSrc = col.type === 'image' && img

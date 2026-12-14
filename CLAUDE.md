@@ -311,6 +311,7 @@ Entries use a schema-driven form. Field types and their renderers:
 | `image` | `MediaPickerModal` — upload (`POST /api/media/upload`) or pick from the media library; stores the selected URL |
 | `relation` | picks a related entry; stores its `publicId` (UUID). `options: { relatedContentType, cardinality: 'one' \| 'many' }`. Resolve via `?populate=` |
 | `color` | color picker |
+| `link` | `LinkField` — dialog with URL, link text, new tab and a search of existing entries (`GET /entries?sort=recent`); value `{ url, title?, target? }` like ACF's Link. Rules in `fields/link.ts`, mirrored by `frontend/lib/link.ts` (schemes allowed: http(s), mailto, tel, sms). Pass it to React Hook Form wrapped as `{ target: { value } }` — RHF treats any object with a `target` key as an event |
 | `date` / `datetime` | date / date-time picker |
 | `json` | raw JSON editor |
 | `repeater` | `RepeaterField` — `Form.List` with sub-fields |

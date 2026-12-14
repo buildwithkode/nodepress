@@ -8,6 +8,7 @@
     "select": "Optielijst",
     "image": "Afbeelding",
     "color": "Kleur",
+    "link": "Link",
     "date": "Datum",
     "datetime": "Datum & tijd",
     "json": "JSON",

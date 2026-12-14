@@ -373,5 +373,32 @@
   "images": {
     "empty": "まだ画像はありません。",
     "dragHint": "ドラッグで並べ替え"
+  },
+  "link": {
+    "add": "リンクを追加",
+    "edit": "リンクを編集",
+    "remove": "リンクを削除",
+    "addTitle": "リンクを挿入",
+    "editTitle": "リンクを編集",
+    "description": "リンク先のURLを入力するか、下からページを選んでください。",
+    "url": "URL",
+    "urlPlaceholder": "https://… または /page-path",
+    "urlInvalid": "Webアドレス、/about のようなパス、または mailto:・tel:・sms: リンクを使用してください。",
+    "text": "リンクテキスト",
+    "newTab": "新しいタブでリンクを開く",
+    "newTabShort": "新しいタブ",
+    "opensNewTab": "新しいタブで開きます",
+    "existing": "または既存のコンテンツにリンク",
+    "search": "検索",
+    "recent": "検索語がありません。最近編集した項目を表示しています。",
+    "results": "一致する項目",
+    "noResults": "一致する項目はありません。",
+    "cancel": "キャンセル",
+    "insert": "リンクを追加",
+    "update": "リンクを更新",
+    "status": {
+      "draft": "下書き",
+      "other": "未公開"
+    }
   }
 }

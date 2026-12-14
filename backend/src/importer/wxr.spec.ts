@@ -308,7 +308,7 @@ describe('buildImportPlan with ACF', () => {
     expect(Object.keys(plan.schemas)).toEqual(['post', 'page', 'site_settings']);
     const page = plan.schemas.page as any[];
     expect(page.slice(-6).map((f) => [f.name, f.type])).toEqual([
-      ['hero_title', 'text'], ['hero_image', 'image'], ['cta', 'group'], ['theme', 'select'],
+      ['hero_title', 'text'], ['hero_image', 'image'], ['cta', 'link'], ['theme', 'select'],
       ['featured_post', 'relation'], ['sections', 'flexible'],
     ]);
     const sections = page.find((f) => f.name === 'sections');

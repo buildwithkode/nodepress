@@ -8,6 +8,7 @@
     "select": "セレクト",
     "image": "画像",
     "color": "カラー",
+    "link": "リンク",
     "date": "日付",
     "datetime": "日時",
     "json": "JSON",

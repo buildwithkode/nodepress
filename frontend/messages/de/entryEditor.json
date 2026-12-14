@@ -373,5 +373,32 @@
   "images": {
     "empty": "Noch keine Bilder.",
     "dragHint": "Zum Sortieren ziehen"
+  },
+  "link": {
+    "add": "Link hinzufügen",
+    "edit": "Link bearbeiten",
+    "remove": "Link entfernen",
+    "addTitle": "Link einfügen",
+    "editTitle": "Link bearbeiten",
+    "description": "Ziel-URL eingeben oder unten eine Seite wählen.",
+    "url": "URL",
+    "urlPlaceholder": "https://… oder /seitenpfad",
+    "urlInvalid": "Eine Webadresse, ein Pfad wie /ueber-uns oder ein mailto:-, tel:- oder sms:-Link.",
+    "text": "Linktext",
+    "newTab": "Link in neuem Tab öffnen",
+    "newTabShort": "neuer Tab",
+    "opensNewTab": "Öffnet in einem neuen Tab",
+    "existing": "Oder auf vorhandene Inhalte verlinken",
+    "search": "Suchen",
+    "recent": "Kein Suchbegriff. Zuletzt bearbeitete Einträge.",
+    "results": "Treffer",
+    "noResults": "Nichts gefunden.",
+    "cancel": "Abbrechen",
+    "insert": "Link hinzufügen",
+    "update": "Link aktualisieren",
+    "status": {
+      "draft": "Entwurf",
+      "other": "Nicht veröffentlicht"
+    }
   }
 }

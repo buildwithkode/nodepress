@@ -8,6 +8,7 @@
     "select": "Seleção",
     "image": "Imagem",
     "color": "Cor",
+    "link": "Link",
     "date": "Data",
     "datetime": "Data e hora",
     "json": "JSON",

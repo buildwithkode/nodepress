@@ -16,6 +16,8 @@ import { MultiImageField, asImageList } from '@/components/MultiImageField';
 import { RelationPicker } from '@/components/RelationPicker';
 import { ReverseRelationList } from '@/components/ReverseRelationList';
 import { ChoiceSelect, type ChoiceOptions } from '@/components/ChoiceSelect';
+import { LinkField } from '@/components/LinkField';
+import { asLink } from '@/lib/link';
 import type { SubField } from './SubFields';
 
 const RichTextEditor = dynamic(
@@ -331,6 +333,18 @@ export default function DynamicFormField({
                 />
               </div>
             )}
+          />
+        );
+
+      case 'link':
+        return (
+          <Controller
+            control={control}
+            name={path}
+            rules={{ validate: (v) => !field.required || !!asLink(v) || t('form.fieldRequired', { field: label }) }}
+            // Wrapped as an event: React Hook Form reads any object with a `target` key as one, so a
+            // link opening in a new tab ({ url, target: '_blank' }) would otherwise arrive as undefined.
+            render={({ field: f }) => <LinkField value={f.value} onChange={(link) => f.onChange({ target: { value: link } })} error={!!error} />}
           />
         );
 

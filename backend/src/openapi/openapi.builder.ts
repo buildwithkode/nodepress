@@ -100,6 +100,17 @@ export function buildOpenApiDocument(contentTypes: OpenApiContentType[], opts: O
         },
       ],
     },
+    NodePressLink: {
+      description: 'A link: its address, link text, and `target: "_blank"` when it opens in a new tab.',
+      type: 'object',
+      properties: {
+        url: { type: 'string', description: 'A web address, a path such as `/about`, or a mailto:, tel: or sms: link.' },
+        title: { type: 'string' },
+        target: { type: 'string', enum: ['_blank', ''] },
+      },
+      required: ['url'],
+      additionalProperties: false,
+    },
     NodePressPopulatedEntry: {
       description: 'A related entry inlined by `?populate=` (its `data` follows the related content type).',
       type: 'object',
@@ -204,6 +215,8 @@ export function buildOpenApiDocument(contentTypes: OpenApiContentType[], opts: O
         if (typeof opts.maxItems === 'number') list.maxItems = opts.maxItems;
         return withDesc(list);
       }
+      case 'link':
+        return withDesc(ref('NodePressLink'));
       case 'color':
         return withDesc({ type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' });
       case 'date':

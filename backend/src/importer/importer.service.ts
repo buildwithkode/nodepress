@@ -19,6 +19,7 @@ import { DownloadError, SafeDownloadOptions, safeDownload } from './safe-downloa
 import { looksLikeSvg } from '../media/svg-sanitize';
 import { maxUploadBytes } from '../media/upload-limits';
 import { autoSectionKeys } from '../common/section-keys';
+import { LINK_TITLE_MAX, linkUrlError } from '../fields/link';
 
 export const WORDPRESS_IMPORT_JOB = 'import.wordpress';
 export const MAX_IMPORT_FILE_BYTES = 50 * 1024 * 1024;
@@ -603,6 +604,14 @@ function fitValue(value: unknown, field: FieldDef): unknown {
     case 'number': {
       const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
       return typeof n === 'number' && isFinite(n) && (!options.integer || Number.isInteger(n)) ? n : undefined;
+    }
+    case 'link': {
+      // ACF's { title, url, target } (or a bare URL); dropped when the URL isn't one a link may hold.
+      const raw = typeof value === 'string' ? { url: value } : isRecord(value) ? value : undefined;
+      const url = typeof raw?.url === 'string' ? raw.url.trim() : '';
+      if (!url || linkUrlError(url)) return undefined;
+      const title = typeof raw!.title === 'string' && raw!.title.trim() ? raw!.title.slice(0, LINK_TITLE_MAX) : undefined;
+      return { url, ...(title ? { title } : {}), ...(raw!.target === '_blank' ? { target: '_blank' } : {}) };
     }
     case 'color':
       return typeof value === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? value : undefined;

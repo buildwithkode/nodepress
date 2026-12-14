@@ -41,6 +41,8 @@ export interface AdminListQuery {
    * default-language entry, else the oldest translation. Ignored with `locale`.
    */
   group?: boolean;
+  /** `recent`: most recently edited first, instead of the admin list's dragged order. */
+  sort?: 'recent';
   page?: number;
   limit?: number;
   role?: FieldAccessRole;   // requesting user (role or { role, customRole }) for field-level security
@@ -446,8 +448,10 @@ export class EntriesService {
         this.prisma.entry.count({ where }),
         this.prisma.entry.findMany({
           where,
-          // The order dragged in the admin list (new pages start first)
-          orderBy: [{ position: 'asc' }, { createdAt: 'desc' }, { id: 'desc' }],
+          // The order dragged in the admin list (new pages start first), or the latest edits (link picker)
+          orderBy: query.sort === 'recent'
+            ? [{ updatedAt: 'desc' }, { id: 'desc' }]
+            : [{ position: 'asc' }, { createdAt: 'desc' }, { id: 'desc' }],
           skip,
           take: limit,
           include: { contentType: true },

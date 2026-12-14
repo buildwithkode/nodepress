@@ -60,10 +60,10 @@ describe('planMigrations', () => {
 describe('conversionSql', () => {
   it.each([
     ['text', 'number'], ['text', 'boolean'], ['number', 'text'], ['richtext', 'text'], ['text', 'richtext'],
-    ['select', 'select[]'], ['select[]', 'select'], ['boolean', 'text'], ['image', 'json'],
+    ['select', 'select[]'], ['select[]', 'select'], ['boolean', 'text'], ['image', 'json'], ['text', 'link'], ['textarea', 'link'], ['link', 'text'],
   ])('converts %s → %s', (from, to) => expect(conversionSql(from, to)).toBeTruthy());
 
-  it.each([['text', 'image'], ['repeater', 'text'], ['relation', 'number'], ['text', 'text']])(
+  it.each([['text', 'image'], ['repeater', 'text'], ['link', 'number'], ['richtext', 'link'], ['link', 'color'], ['relation', 'number'], ['text', 'text']])(
     'has no conversion for %s → %s', (from, to) => expect(conversionSql(from, to)).toBeNull(),
   );
 });

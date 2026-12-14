@@ -131,7 +131,12 @@ export function buildContentSchema(
       searchMode: { type: GraphQLString },
     },
   });
-  newTypes.push(Image, ListMeta);
+  const Link = new GraphQLObjectType({
+    name: claim('NodePressLink'),
+    description: 'A link: its address, link text, and target "_blank" when it opens in a new tab.',
+    fields: { url: { type: GraphQLString }, title: { type: GraphQLString }, target: { type: GraphQLString } },
+  });
+  newTypes.push(Image, Link, ListMeta);
 
   // Names first, so relations can point at types defined later.
   const entryTypes = new Map<string, GraphQLObjectType>();
@@ -190,6 +195,15 @@ export function buildContentSchema(
           : { type: GraphQLID, description, resolve: (p) => asString(get(p)) };
       case 'json':
         return { type: JSONScalar, description, resolve: (p) => get(p) ?? null };
+      case 'link':
+        return {
+          type: Link,
+          description,
+          resolve: (p) => {
+            const v = get(p) as any;
+            return v && typeof v === 'object' && !Array.isArray(v) && typeof v.url === 'string' ? v : null;
+          },
+        };
       case 'text':
       case 'textarea':
       case 'richtext':

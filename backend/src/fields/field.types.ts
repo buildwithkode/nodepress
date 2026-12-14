@@ -23,6 +23,7 @@ export const SIMPLE_FIELD_TYPES = [
   'image',
   'relation',
   'color',
+  'link',
   'date',
   'datetime',
   'json',
@@ -154,6 +155,22 @@ export interface ColorFieldDef extends BaseField {
   options?: Record<string, never>;
 }
 
+/**
+ * A link: URL, link text and whether it opens in a new tab, as ACF's Link field (return format "array").
+ * Value: `{ url, title?, target? }` with `target` `'_blank'` or absent.
+ */
+export interface LinkFieldDef extends BaseField {
+  type: 'link';
+  options?: Record<string, never>;
+}
+
+/** Runtime value for a link field. */
+export interface LinkValue {
+  url: string;
+  title?: string;
+  target?: '_blank' | '';
+}
+
 export interface DateFieldDef extends BaseField {
   type: 'date' | 'datetime';
   options?: {
@@ -183,6 +200,7 @@ export type SimpleFieldDef =
   | ImageFieldDef
   | RelationFieldDef
   | ColorFieldDef
+  | LinkFieldDef
   | DateFieldDef
   | JsonFieldDef;
 
@@ -253,6 +271,7 @@ export type FieldValue =
   | null
   | undefined
   | ImageValue
+  | LinkValue
   | RelationValue
   | GroupValue
   | RepeaterItem[]

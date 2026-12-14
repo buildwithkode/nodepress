@@ -22,7 +22,7 @@ import { toFieldKey } from '@/lib/field-keys';
 export const MAX_NESTING = 3;
 
 const FIELD_TYPES = [
-  'text', 'textarea', 'richtext', 'number', 'boolean', 'select', 'image', 'color',
+  'text', 'textarea', 'richtext', 'number', 'boolean', 'select', 'image', 'color', 'link',
   'date', 'datetime', 'json', 'relation', 'repeater', 'flexible', 'group',
 ];
 const CONTAINERS = new Set(['repeater', 'flexible', 'group']);

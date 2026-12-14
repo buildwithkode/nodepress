@@ -35,6 +35,8 @@ function mapSimpleFieldType(field) {
       return 'boolean';
     case 'image':
       return '{ url: string; alt?: string }';
+    case 'link':
+      return '{ url: string; title?: string; target?: "_blank" | "" }';
     case 'select': {
       const choices = field.options?.choices;
       const isMultiple = field.options?.multiple;

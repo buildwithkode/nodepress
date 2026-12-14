@@ -373,5 +373,32 @@
   "images": {
     "empty": "Aún no hay imágenes.",
     "dragHint": "Arrastra para reordenar"
+  },
+  "link": {
+    "add": "Añadir enlace",
+    "edit": "Editar enlace",
+    "remove": "Quitar enlace",
+    "addTitle": "Insertar enlace",
+    "editTitle": "Editar enlace",
+    "description": "Escribe la URL de destino o elige una página abajo.",
+    "url": "URL",
+    "urlPlaceholder": "https://… o /ruta-de-pagina",
+    "urlInvalid": "Usa una dirección web, una ruta como /nosotros, o un enlace mailto:, tel: o sms:.",
+    "text": "Texto del enlace",
+    "newTab": "Abrir el enlace en una pestaña nueva",
+    "newTabShort": "pestaña nueva",
+    "opensNewTab": "Se abre en una pestaña nueva",
+    "existing": "O enlazar a contenido existente",
+    "search": "Buscar",
+    "recent": "Sin término de búsqueda. Elementos editados recientemente.",
+    "results": "Coincidencias",
+    "noResults": "No hay resultados.",
+    "cancel": "Cancelar",
+    "insert": "Añadir enlace",
+    "update": "Actualizar enlace",
+    "status": {
+      "draft": "Borrador",
+      "other": "Sin publicar"
+    }
   }
 }

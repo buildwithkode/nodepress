@@ -44,7 +44,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@
 // A component's fields sit inside a group, repeater or layout where they're used, so
 // they may be repeaters, groups or flexible fields too — nesting up to MAX_NESTING
 // levels (see NestedFieldsEditor) — but can't use other components.
-const FIELD_TYPES = ['text', 'textarea', 'richtext', 'number', 'boolean', 'select', 'image', 'color', 'date', 'datetime', 'json', 'relation', 'repeater', 'group', 'flexible'];
+const FIELD_TYPES = ['text', 'textarea', 'richtext', 'number', 'boolean', 'select', 'image', 'color', 'link', 'date', 'datetime', 'json', 'relation', 'repeater', 'group', 'flexible'];
 
 // inline: `field` is the first inserted field and `fields` all of them; layout: `field` is the flexible field.
 interface Usage {

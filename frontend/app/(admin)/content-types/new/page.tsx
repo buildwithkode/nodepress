@@ -53,6 +53,7 @@ const FIELD_TYPES = [
   { value: 'select' },
   { value: 'image' },
   { value: 'color' },
+  { value: 'link' },
   { value: 'date' },
   { value: 'datetime' },
   { value: 'json' },

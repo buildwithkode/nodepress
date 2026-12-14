@@ -142,7 +142,7 @@ export function groupsForPostType(defs: AcfDefinitions, postType: string, items:
 // ── Fields ──────────────────────────────────────────────────────────────────
 
 type Kind =
-  | 'text' | 'textarea' | 'richtext' | 'number' | 'boolean' | 'select' | 'image' | 'color'
+  | 'text' | 'textarea' | 'richtext' | 'number' | 'boolean' | 'select' | 'image' | 'color' | 'link'
   | 'date' | 'datetime' | 'json' | 'relation' | 'group' | 'repeater' | 'flexible';
 
 interface Layout { name: string; acf: string; label: string; children: AcfNode[] }
@@ -184,7 +184,7 @@ const KIND_OF: Record<string, Kind> = {
   text: 'text', email: 'text', password: 'text', url: 'text', oembed: 'text', time_picker: 'text', file: 'text',
   textarea: 'textarea', wysiwyg: 'richtext', number: 'number', range: 'number', true_false: 'boolean',
   select: 'select', checkbox: 'select', radio: 'select', button_group: 'select',
-  image: 'image', gallery: 'repeater', link: 'group', color_picker: 'color',
+  image: 'image', gallery: 'repeater', link: 'link', color_picker: 'color',
   date_picker: 'date', date_time_picker: 'datetime',
   post_object: 'relation', page_link: 'relation', relationship: 'relation',
   taxonomy: 'json', user: 'json', google_map: 'json',
@@ -275,13 +275,6 @@ export function buildNodes(fields: AcfField[], defs: AcfDefinitions, depth: numb
       node.many = f.type === 'relationship' || f.config.multiple == 1;
     } else if (f.type === 'gallery') {
       node.children = [simpleNode('image', '', 'Image', 'image', 'image')];
-      node.asJson = depth >= MAX_NESTING;
-    } else if (f.type === 'link') {
-      node.children = [
-        simpleNode('title', 'title', 'Title', 'text', 'text'),
-        simpleNode('url', 'url', 'URL', 'text', 'text'),
-        simpleNode('target', 'target', 'Target', 'text', 'text'),
-      ];
       node.asJson = depth >= MAX_NESTING;
     } else if (kind === 'group' || kind === 'repeater') {
       node.children = buildNodes(f.children, defs, depth + 1, new Set(), cloneTrail);

@@ -373,5 +373,32 @@
   "images": {
     "empty": "Nog geen afbeeldingen.",
     "dragHint": "Sleep om te ordenen"
+  },
+  "link": {
+    "add": "Link toevoegen",
+    "edit": "Link bewerken",
+    "remove": "Link verwijderen",
+    "addTitle": "Link invoegen",
+    "editTitle": "Link bewerken",
+    "description": "Voer de doel-URL in of kies hieronder een pagina.",
+    "url": "URL",
+    "urlPlaceholder": "https://… of /paginapad",
+    "urlInvalid": "Gebruik een webadres, een pad zoals /over-ons, of een mailto:-, tel:- of sms:-link.",
+    "text": "Linktekst",
+    "newTab": "Link openen in een nieuw tabblad",
+    "newTabShort": "nieuw tabblad",
+    "opensNewTab": "Opent in een nieuw tabblad",
+    "existing": "Of link naar bestaande inhoud",
+    "search": "Zoeken",
+    "recent": "Geen zoekterm. Recent bewerkte items.",
+    "results": "Gevonden items",
+    "noResults": "Niets gevonden.",
+    "cancel": "Annuleren",
+    "insert": "Link toevoegen",
+    "update": "Link bijwerken",
+    "status": {
+      "draft": "Concept",
+      "other": "Niet gepubliceerd"
+    }
   }
 }

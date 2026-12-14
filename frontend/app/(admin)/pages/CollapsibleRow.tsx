@@ -8,6 +8,7 @@ import { OPEN_ROW_EVENT } from '@/components/OpenRows';
 import { FoldPanel, FOLD_MS } from '@/components/FoldPanel';
 import { AnimatedRow } from '@/components/AnimatedRow';
 import { cn } from '@/lib/utils';
+import { asLink } from '@/lib/link';
 
 /** The value shown on a closed row: its title-like text field, or else its first text field. */
 export function rowPreview(fields: { name: string; type: string }[] | undefined, row: any): string {
@@ -16,7 +17,13 @@ export function rowPreview(fields: { name: string; type: string }[] | undefined,
     return (f.type === 'text' || f.type === 'textarea') && typeof v === 'string' && v.trim();
   });
   const best = texts.find((f) => /title|heading|name|label/i.test(f.name)) ?? texts[0];
-  return best ? String(row[best.name]).trim() : '';
+  if (best) return String(row[best.name]).trim();
+  // No text: a row that is mostly a link (a menu item, a button) reads as its link text, else its address.
+  for (const f of fields ?? []) {
+    const link = f.type === 'link' ? asLink(row?.[f.name]) : null;
+    if (link) return link.title?.trim() || link.url;
+  }
+  return '';
 }
 
 interface Props {

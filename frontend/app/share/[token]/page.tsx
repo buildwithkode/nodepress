@@ -7,6 +7,7 @@ import { Clock, Eye, Link2Off, Loader2 } from 'lucide-react';
 import { useBrand } from '@/context/BrandContext';
 import { fillPreviewUrl } from '@/components/LivePreviewPane';
 import { cn } from '@/lib/utils';
+import { asLink } from '@/lib/link';
 
 interface Field { name: string; label?: string; type: string; options?: any; fields?: Field[]; layouts?: Array<{ name: string; label?: string; fields?: Field[] }> }
 interface Shared {
@@ -56,6 +57,16 @@ function Value({ field, value }: { field: Field; value: any }) {
           {String(value)}
         </p>
       );
+    case 'link': {
+      const link = asLink(value);
+      return link ? (
+        <p className="text-sm">
+          {link.title && <span className="font-medium">{link.title} </span>}
+          <span className="font-mono text-muted-foreground">{link.url}</span>
+          {link.target === '_blank' && <span className="text-muted-foreground"> ↗</span>}
+        </p>
+      ) : null;
+    }
     case 'date':
     case 'datetime': {
       const d = new Date(value);
