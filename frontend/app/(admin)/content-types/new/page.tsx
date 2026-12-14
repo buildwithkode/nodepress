@@ -37,7 +37,7 @@ import { SortableItem, useDragSensors } from '@/components/SortableItem';
 import { AddComponentDialog, AddComponentLayoutButton, ComponentFieldCard, InlineComponentBlock, continuesInlineRun, inlineEditorField, moveWithInlineRuns, removeInlineRun } from '@/components/ComponentFieldControls';
 import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
 import { AiContentModelButton } from '@/components/AiAssist';
-import { SeoTypeSettings } from '@/components/SeoTypeSettings';
+import { SeoTypeSettings, reservedSlugList } from '@/components/SeoTypeSettings';
 import { SingleEntrySetting, announceContentTypesChanged } from '@/components/SingleEntrySetting';
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
 import type { FieldCondition } from '@/lib/field-condition';
@@ -156,6 +156,7 @@ export default function NewContentTypePage() {
   const rows = useOpenRows(fields.filter((f) => !isComponentField(f)).map((f) => f._id), true);
   const [allowedMethods, setAllowedMethods] = useState(['list', 'read', 'create', 'update', 'delete']);
   const [urlPattern, setUrlPattern] = useState('');
+  const [reservedSlugs, setReservedSlugs] = useState('');
   const [inSitemap, setInSitemap] = useState(true);
   const [singleEntry, setSingleEntry] = useState(false);
   const [jsonLd, setJsonLd] = useState('');
@@ -218,6 +219,7 @@ export default function NewContentTypePage() {
         );
         if (Array.isArray(ct.allowedMethods)) setAllowedMethods(ct.allowedMethods);
         if (typeof ct.urlPattern === 'string') setUrlPattern(ct.urlPattern);
+        if (Array.isArray(ct.reservedSlugs)) setReservedSlugs(ct.reservedSlugs.join(', '));
         if (typeof ct.inSitemap === 'boolean') setInSitemap(ct.inSitemap);
         if (typeof ct.singleEntry === 'boolean') setSingleEntry(ct.singleEntry);
         if (typeof ct.jsonLd === 'string') setJsonLd(ct.jsonLd);
@@ -272,7 +274,7 @@ export default function NewContentTypePage() {
     if (validFields.length === 0) { toast.error(t('editor.atLeastOneField')); return; }
     setSubmitting(true);
     try {
-      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null });
+      const res = await api.post('/content-types', { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, reservedSlugs: reservedSlugList(reservedSlugs) ?? null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null });
       toast.success(t('editor.created'));
       announceContentTypesChanged();
       router.push(`/content-types/${res.data.id}/edit`);
@@ -360,6 +362,7 @@ export default function NewContentTypePage() {
 
             <SeoTypeSettings
               urlPattern={urlPattern} onUrlPattern={setUrlPattern}
+              reservedSlugs={reservedSlugs} onReservedSlugs={setReservedSlugs}
               inSitemap={inSitemap} onInSitemap={setInSitemap}
               jsonLd={jsonLd} onJsonLd={setJsonLd}
               typePath={computedName.replace(/_/g, '-')}

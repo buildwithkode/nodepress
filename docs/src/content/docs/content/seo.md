@@ -47,6 +47,10 @@ A page can also have its own address, typed by hand: the **Page URL** field unde
 
 The page editor shows the entry's full address under the Page URL field and in its SEO preview, and `GET /api/entries/:id` returns it as `url`.
 
+### Reserved slugs
+
+If your website shows every page at its slug (`/{slug}`) and also has fixed pages of its own — `/blog`, `/contact` — a page with the slug `blog` would never appear: the fixed page wins. List those addresses under **Pages on your website → Reserved slugs** (separated by commas or spaces), and NodePress refuses them as slugs for that content type: creating a page with one, renaming a page to one, the public write API and CSV imports all fail with *The slug "blog" is reserved*. Entries that already have a reserved slug keep it and still save. The list is stored as `reservedSlugs` and travels with schema and site exports.
+
 Turn off **Include in sitemap.xml** for content types that aren't pages of their own, such as testimonials or FAQ items. Their entries are then left out of the sitemap and the audit.
 
 ## SEO fields on an entry

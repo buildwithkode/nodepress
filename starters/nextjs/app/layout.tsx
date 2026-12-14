@@ -17,6 +17,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {draft.isEnabled && <DraftBanner />}
         <header className="site-header">
           <Link href="/">Blog</Link>
+          <nav>
+            <Link href="/posts">Posts</Link>
+          </nav>
         </header>
         <main>{children}</main>
         <footer className="site-footer">Powered by NodePress</footer>

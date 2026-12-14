@@ -18,6 +18,7 @@ import { CreateEntryDto, EntryStatus } from './dto/create-entry.dto';
 import { UpdateEntryDto } from './dto/update-entry.dto';
 import { DataValidator } from '../fields/data.validator';
 import { FieldDef } from '../fields/field.types';
+import { copyOfEntry } from './entry-copy';
 import { normalizeDataKeys, injectRepeaterIds, needsRepeaterIds } from '../common/normalize';
 import { sanitizeEntryData } from '../common/sanitize';
 import { populateDeep } from '../common/populate.util';
@@ -66,6 +67,7 @@ export interface PaginatedResult<T> {
 
 import { assertValidSlug, canonicalLocale, SLUG_MAX } from '../common/slug-locale.util';
 import { assertSingleEntryFree } from './single-entry';
+import { assertSlugNotReserved } from '../common/reserved-slugs';
 /** One entry for `writeSiteEntries`. */
 export interface SiteEntryWrite {
   existingId?: number;
@@ -222,6 +224,7 @@ export class EntriesService {
     if (existing) {
       throw new ConflictException(`Slug "${dto.slug}" already exists for locale "${locale}" in this content type`);
     }
+    assertSlugNotReserved(contentType, dto.slug);
     await assertSingleEntryFree(this.prisma, contentType, dto.slug);
 
     const entry = await this.prisma.entry.create({
@@ -594,7 +597,7 @@ export class EntriesService {
   }
 
   /**
-   * Copies an entry (data + SEO, same language) into a new **draft** under the
+   * Copies an entry (data + SEO, same language; see `copyOfEntry` for what changes) into a new **draft** under the
    * first free `<slug>-copy`, `<slug>-copy-2`… slug. Goes through `create()`, so
    * validation, field write rules, hooks and webhooks run as for any new entry.
    */
@@ -603,14 +606,16 @@ export class EntriesService {
     if (!source || source.deletedAt !== null) throw new NotFoundException(`Entry #${id} not found`);
 
     const slug = await this.freeCopySlug(source.contentTypeId, source.slug, source.locale);
+    const ct = await this.prisma.contentType.findUnique({ where: { id: source.contentTypeId }, select: { schema: true } });
+    const copy = copyOfEntry((source.data ?? {}) as Record<string, any>, source.seo as Record<string, any> | null, (ct?.schema ?? []) as unknown as FieldDef[]);
     return this.create(
       {
         contentTypeId: source.contentTypeId,
         slug,
         locale: source.locale,
         status: 'draft',
-        data: (source.data ?? {}) as Record<string, any>,
-        ...(source.seo ? { seo: source.seo as any } : {}),
+        data: copy.data,
+        ...(copy.seo ? { seo: copy.seo as any } : {}),
       },
       actorId,
       role,
@@ -750,6 +755,7 @@ export class EntriesService {
       if (dto.slug !== entry.slug) {
         // Only a changed slug is checked, so older entries keep saving.
         assertValidSlug(dto.slug);
+        assertSlugNotReserved(entry.contentType, dto.slug);
         siblings = await this.prisma.entry.findMany({
           where: { contentTypeId: entry.contentTypeId, slug: entry.slug, id: { not: entry.id } },
           select: { id: true, slug: true, status: true, locale: true, seo: true },
@@ -1281,6 +1287,7 @@ export class EntriesService {
       if (rowValid && !isExisting) {
         try {
           assertValidSlug(row.slug);
+          assertSlugNotReserved(contentType, row.slug);
         } catch (err: any) {
           rowError = `Row #${rowNum}: ${err.message}`;
           rowValid = false;
@@ -1359,6 +1366,7 @@ export class EntriesService {
           updated++;
         } else {
           assertValidSlug(row.slug);
+          assertSlugNotReserved(contentType, row.slug);
           await assertSingleEntryFree(this.prisma, contentType, row.slug);
           const importedCreate = await this.prisma.entry.create({
             include: { contentType: true },

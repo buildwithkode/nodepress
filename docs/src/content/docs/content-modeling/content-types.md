@@ -80,7 +80,7 @@ The page lists every content type at once. Search results come in pages and can'
 | **Duplicate** | Copies the schema to a new content type. |
 | **Export JSON** | Downloads the schema and the components and option lists it uses. |
 | **Import JSON** | On the New Content Type page: creates or updates content types from an export, after a dry run. Components and option lists are imported first. |
-| **Start from a template** | Creates a ready-made blog, agency or docs setup, optionally with sample entries. |
+| **Start from a template** | Creates a ready-made blog, agency, website or docs setup, optionally with sample entries. |
 | **Delete** | Deletes the content type **and all its entries**. |
 
 To keep schemas in git and copy them between sites, use the CLI: `npx create-nodepress-app schema:pull` saves them to `nodepress.schema.json`, and `schema:push` applies the file to another site.

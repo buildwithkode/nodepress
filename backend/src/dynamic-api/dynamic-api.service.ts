@@ -34,6 +34,7 @@ import { buildAdvancedWhere } from '../common/filter-query.util';
 import { extractRelationFilters } from '../common/relation-filter.util';
 import { contentTypeName } from '../common/content-type-name';
 import { assertSingleEntryFree } from '../entries/single-entry';
+import { assertSlugNotReserved } from '../common/reserved-slugs';
 
 type MethodKey = 'list' | 'read' | 'create' | 'update' | 'delete';
 
@@ -705,6 +706,7 @@ export class DynamicApiService implements OnModuleInit {
     if (existing) {
       throw new ConflictException(`Slug "${slug}" already exists in "${typeName}" (locale: ${locale})`);
     }
+    assertSlugNotReserved(contentType, slug);
     await assertSingleEntryFree(this.prisma, contentType, slug);
 
     // Same before-hook as an admin create: plugins may change `data` or veto.

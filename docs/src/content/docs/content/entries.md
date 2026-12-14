@@ -173,12 +173,12 @@ Row actions:
 
 | Action | What it does |
 |---|---|
-| **Duplicate** | Creates a copy with the slug `<slug>-copy` (or `-copy-2` up to `-copy-10`) and opens it. |
+| **Duplicate** | Creates a draft copy with the slug `<slug>-copy` (or `-copy-2`, `-copy-3`…) and opens it. |
 | **Copy API URL** | Copies the entry's public API address. |
 | Delete | Moves the entry to the trash. |
 
 :::note
-**Duplicate** copies the field data only. The copy is created as Published, in the `en` locale whatever the original's language, and without the SEO fields. Change its status and language before you edit it, if needed.
+**Duplicate** copies the field data and SEO settings into a **Draft** in the original's language, so nothing goes live until you publish it. The copy's title (the first text field named Title, Name, Heading or Label) and its SEO titles get " (Copy)". Its **Page URL** and canonical address are left empty, because they belong to the original page; the copy's address comes from its own slug. On a website that shows every published page at its slug, the copy appears there once you publish it.
 :::
 
 ## Bulk actions

@@ -12,7 +12,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--fg); background: var(--bg); }
 main, .site-header, .site-footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-.site-header { padding-block: 24px; font-weight: 700; }
+.site-header { padding-block: 24px; font-weight: 700; display: flex; justify-content: space-between; }
+.site-header nav { font-weight: 500; }
 .site-footer { padding-block: 48px; color: var(--muted); font-size: 14px; }
 a { color: var(--accent); }
 .site-header a { color: inherit; text-decoration: none; }
@@ -32,3 +33,15 @@ a { color: var(--accent); }
 .notice { padding: 40px 0; }
 .draft-banner { background: #fbbf24; color: #18181b; text-align: center; padding: 8px; font-size: 14px; }
 .draft-banner a { color: inherit; font-weight: 600; }
+.section { padding-block: 32px; }
+.section + .section { border-top: 1px solid var(--border); }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; }
+.hero img { width: 100%; border-radius: 12px; margin-top: 24px; }
+.lead { font-size: 20px; color: var(--muted); }
+.image-text { display: grid; gap: 24px; align-items: center; }
+.image-text img { width: 100%; border-radius: 12px; }
+@media (min-width: 640px) { .image-text { grid-template-columns: 1fr 1fr; } .image-right img { order: 2; } }
+.cta { text-align: center; }
+.button { display: inline-block; margin-top: 8px; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.faq details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }

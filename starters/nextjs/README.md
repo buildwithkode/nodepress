@@ -1,7 +1,7 @@
 # NodePress + Next.js starter
 
 A minimal blog on Next.js 15 (App Router) reading a NodePress content type, with **draft mode**
-and **live preview** in the NodePress entry editor.
+and **live preview** in the NodePress entry editor, plus **pages built from sections** at `/<slug>`.
 
 ```bash
 cp .env.example .env.local   # set NODEPRESS_URL, NODEPRESS_TYPE, NODEPRESS_ADMIN_URL
@@ -9,10 +9,23 @@ npm install
 npm run dev                  # http://localhost:3002
 ```
 
-- `/` — latest posts, 10 per page, paged with `?cursor=` (`meta.nextCursor`)
+- `/` — the page `home` from `NODEPRESS_PAGES_TYPE` when there is one, otherwise the latest posts
+- `/posts` — latest posts, 10 per page, paged with `?cursor=` (`meta.nextCursor`)
+- `/[slug]` — any published page from `NODEPRESS_PAGES_TYPE` (default `page`), drawn section by section
 - `/posts/[slug]` — one post; richtext sanitized on the server (`lib/sanitize.ts`), cover image via
   `cms.imageUrl()`, relations inlined with `NODEPRESS_POPULATE` (default `author`)
 - Published reads are cached for 60 s (`lib/cms.ts`); drafts never are.
+
+## Pages from sections
+
+Apply the **Website** starter template in NodePress (Content Types → Start from a template). It
+creates a `page` type whose `sections` flexible field has the layouts `hero`, `text`, `image_text`,
+`cta` and `faq`, a Home and an About page, and the URL pattern `/{slug}`.
+
+`app/[slug]/page.tsx` loads the page and `components/Sections.tsx` draws each section by its layout
+(`SECTIONS`). A page an editor creates or duplicates appears at its slug once published, with no code
+change. To add a section type: add the layout to the page type in NodePress, then a component in
+`SECTIONS`. Sections with no component are skipped (in development the page names them).
 
 ## Draft mode and live preview
 

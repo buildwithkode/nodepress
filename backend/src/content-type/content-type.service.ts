@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import {
   Injectable,
   ConflictException,
@@ -25,6 +26,10 @@ import {
   FieldMigrations, MigrationStep, impactQuery, planMigrations, removedNestedFields, retypedFields, stepQuery,
 } from './field-migration';
 import { contentTypeName } from '../common/content-type-name';
+import { normalizeReservedSlugs } from '../common/reserved-slugs';
+
+/** A JSON column's value, or the database NULL. */
+const jsonOrNull = (v: unknown) => (v === null || v === undefined ? Prisma.DbNull : (v as Prisma.InputJsonValue));
 
 /** Field names in migrations get the same snake_case normalization as the schema. */
 const normalizeMigrations = (m: FieldMigrations): FieldMigrations => ({
@@ -100,6 +105,7 @@ export class ContentTypeService {
         allowedMethods: dto.allowedMethods ?? null,
         previewUrl: normalizePreviewUrl(dto.previewUrl),
         urlPattern: normalizeUrlPattern(dto.urlPattern),
+        reservedSlugs: jsonOrNull(normalizeReservedSlugs(dto.reservedSlugs)),
         inSitemap: dto.inSitemap ?? true,
         singleEntry: dto.singleEntry ?? false,
         jsonLd: normalizeJsonLd(dto.jsonLd),
@@ -158,7 +164,7 @@ export class ContentTypeService {
   async update(id: number, dto: UpdateContentTypeDto, actorId?: number) {
     const current = await this.findOne(id);
 
-    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null; urlPattern: string | null; inSitemap: boolean; singleEntry: boolean; jsonLd: string | null }> = {};
+    const updateData: Partial<{ name: string; displayName: string | null; schema: any; allowedMethods: any; previewUrl: string | null; urlPattern: string | null; reservedSlugs: any; inSitemap: boolean; singleEntry: boolean; jsonLd: string | null }> = {};
 
     if ('displayName' in dto) {
       updateData.displayName = dto.displayName?.trim() || null;
@@ -205,6 +211,10 @@ export class ContentTypeService {
 
     if ('urlPattern' in dto) {
       updateData.urlPattern = normalizeUrlPattern(dto.urlPattern);
+    }
+
+    if ('reservedSlugs' in dto) {
+      updateData.reservedSlugs = jsonOrNull(normalizeReservedSlugs(dto.reservedSlugs));
     }
 
     if (typeof dto.inSitemap === 'boolean') {
@@ -446,6 +456,7 @@ export class ContentTypeService {
             allowedMethods: ct.allowedMethods,
             previewUrl: ct.previewUrl,
             urlPattern: ct.urlPattern,
+            reservedSlugs: ct.reservedSlugs ?? null,
             inSitemap: ct.inSitemap,
             singleEntry: ct.singleEntry,
             jsonLd: ct.jsonLd,
@@ -468,6 +479,7 @@ export class ContentTypeService {
         allowedMethods: ct.allowedMethods,
         previewUrl: ct.previewUrl,
         urlPattern: ct.urlPattern,
+        reservedSlugs: ct.reservedSlugs ?? null,
         inSitemap: ct.inSitemap,
         singleEntry: ct.singleEntry,
         jsonLd: ct.jsonLd,
@@ -480,7 +492,7 @@ export class ContentTypeService {
   /** Import schemas with Dry-Run Validation and Duplicate Overwrite options */
   async importSchemas(
     dto: {
-      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null; urlPattern?: string | null; inSitemap?: boolean; singleEntry?: boolean; jsonLd?: string | null }>;
+      contentTypes?: Array<{ name: string; displayName?: string; schema: any[]; allowedMethods?: string[]; previewUrl?: string | null; urlPattern?: string | null; reservedSlugs?: string[] | null; inSitemap?: boolean; singleEntry?: boolean; jsonLd?: string | null }>;
       dryRun?: boolean;
       overwrite?: boolean;
       components?: Array<{ name: string; displayName?: string | null; description?: string | null; fields: any[] }>;
@@ -541,6 +553,7 @@ export class ContentTypeService {
           validated.set(name, this.schemaValidator.validate(normalizeSchema(await this.expandComponents(ct.schema, bundleComponents, bundleLists))));
           normalizePreviewUrl(ct.previewUrl);
           normalizeUrlPattern(ct.urlPattern);
+          normalizeReservedSlugs(ct.reservedSlugs);
           normalizeJsonLd(ct.jsonLd);
         } catch (err: any) {
           errorMsg = `"${name}": ${err?.response?.message ?? err?.message ?? 'invalid schema'}`;
@@ -613,6 +626,7 @@ export class ContentTypeService {
           // Bundles from before previewUrl existed leave it alone.
           ...('previewUrl' in ct ? { previewUrl: ct.previewUrl } : {}),
           ...('urlPattern' in ct ? { urlPattern: ct.urlPattern } : {}),
+          ...('reservedSlugs' in ct ? { reservedSlugs: ct.reservedSlugs } : {}),
           ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
           ...(typeof ct.singleEntry === 'boolean' ? { singleEntry: ct.singleEntry } : {}),
           ...('jsonLd' in ct ? { jsonLd: ct.jsonLd } : {}),
@@ -626,6 +640,7 @@ export class ContentTypeService {
           allowedMethods: ct.allowedMethods,
           previewUrl: ct.previewUrl,
           urlPattern: ct.urlPattern,
+          reservedSlugs: ct.reservedSlugs ?? null,
           jsonLd: ct.jsonLd,
           ...(typeof ct.inSitemap === 'boolean' ? { inSitemap: ct.inSitemap } : {}),
           ...(typeof ct.singleEntry === 'boolean' ? { singleEntry: ct.singleEntry } : {}),

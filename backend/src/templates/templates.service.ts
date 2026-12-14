@@ -39,7 +39,7 @@ export class TemplatesService {
 
     const created = new Map<string, { id: number; schema: any[] }>();
     for (const ct of template.contentTypes) {
-      const row = await this.contentTypes.create({ name: ct.name, displayName: ct.displayName, schema: ct.schema } as any);
+      const row = await this.contentTypes.create({ name: ct.name, displayName: ct.displayName, schema: ct.schema, ...(ct.urlPattern ? { urlPattern: ct.urlPattern } : {}), ...(ct.reservedSlugs ? { reservedSlugs: ct.reservedSlugs } : {}) } as any);
       created.set(ct.name, { id: row.id, schema: ct.schema });
     }
     for (const { type, field } of template.reverseFields ?? []) {

@@ -17,6 +17,8 @@ model ContentType {
   previewUrl     String? // live preview page for the editor, e.g. "https://site.com/blog/{slug}" ({slug}, {locale}, {token} filled in)
   /// Where entries live on the website, e.g. "/blog/{slug}" ({slug}, {locale}, {localePrefix}) — common/entry-url.ts
   urlPattern     String?
+  /// Slugs entries may not take because the website uses them for its own pages, e.g. ["blog", "contact"] — common/reserved-slugs.ts
+  reservedSlugs  Json?
   /// false = leave this type's entries out of sitemap.xml (e.g. testimonials that aren't pages)
   inSitemap      Boolean                    @default(true)
   /// true = one page only (in each language), e.g. a site's Header or Footer: listed under

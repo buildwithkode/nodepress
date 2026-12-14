@@ -147,6 +147,12 @@ export class CreateContentTypeDto {
   @Matches(URL_PATTERN_SHAPE, { message: 'urlPattern must be a path starting with / (e.g. /blog/{slug}) or an http(s) URL' })
   urlPattern?: string | null;
 
+  @ApiPropertyOptional({ example: ['blog', 'contact'], description: 'Slugs entries may not take because the website uses them for its own pages. Empty or null clears it.' })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  reservedSlugs?: string[] | null;
+
   @ApiPropertyOptional({ example: true, description: 'false leaves this type out of sitemap.xml' })
   @IsOptional()
   @IsBoolean()

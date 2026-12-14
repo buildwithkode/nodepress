@@ -46,7 +46,7 @@ import {
   continuesInlineRun, inlineEditorField, moveWithInlineRuns, removeInlineRun,
 } from '@/components/ComponentFieldControls';
 import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
-import { SeoTypeSettings } from '@/components/SeoTypeSettings';
+import { SeoTypeSettings, reservedSlugList } from '@/components/SeoTypeSettings';
 import { SingleEntrySetting, announceContentTypesChanged } from '@/components/SingleEntrySetting';
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
 import { detectFieldChanges, useSchemaChangeCheck, FieldMigrations } from '@/components/SchemaChangeDialog';
@@ -181,6 +181,7 @@ export default function EditContentTypePage() {
   const rows = useOpenRows(fields.filter((f) => !isComponentField(f)).map((f) => f._id));
   const [allowedMethods, setAllowedMethods] = useState<string[]>(['list', 'read', 'create', 'update', 'delete']);
   const [urlPattern, setUrlPattern] = useState('');
+  const [reservedSlugs, setReservedSlugs] = useState('');
   const [inSitemap, setInSitemap] = useState(true);
   const [singleEntry, setSingleEntry] = useState(false);
   const [jsonLd, setJsonLd] = useState('');
@@ -250,6 +251,7 @@ export default function EditContentTypePage() {
         setName(ct.displayName || humanizeName(ct.name));
         setAllowedMethods(ct.allowedMethods ?? ['list', 'read', 'create', 'update', 'delete']);
         setUrlPattern(ct.urlPattern ?? '');
+        if (Array.isArray(ct.reservedSlugs)) setReservedSlugs(ct.reservedSlugs.join(', '));
         setInSitemap(ct.inSitemap !== false);
         setSingleEntry(ct.singleEntry === true);
         setJsonLd(ct.jsonLd ? (() => { try { return JSON.stringify(JSON.parse(ct.jsonLd), null, 2); } catch { return ct.jsonLd; } })() : '');
@@ -309,7 +311,7 @@ export default function EditContentTypePage() {
         fieldMigrations = await schemaCheck.check(validFields, renames, removed);
         if (fieldMigrations === null) return; // cancelled
       }
-      const res = await api.put(`/content-types/${id}`, { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null, ...(fieldMigrations ? { fieldMigrations } : {}) });
+      const res = await api.put(`/content-types/${id}`, { name: computedName, displayName: name.trim(), schema: validFields, allowedMethods, urlPattern: urlPattern.trim() || null, reservedSlugs: reservedSlugList(reservedSlugs) ?? null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null, ...(fieldMigrations ? { fieldMigrations } : {}) });
       toast.success(t('editor.updated'));
       announceContentTypesChanged();
       // Stay here. What was just saved is now the starting point, or the next save would repeat these renames and removals.
@@ -404,7 +406,7 @@ export default function EditContentTypePage() {
                   const payload = {
                     nodepress: '1.0',
                     exportedAt: new Date().toISOString(),
-                    contentType: { name, displayName: name.trim(), schema: fields.filter((f) => f.name.trim()).map(buildSchemaField), allowedMethods, urlPattern: urlPattern.trim() || null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null },
+                    contentType: { name, displayName: name.trim(), schema: fields.filter((f) => f.name.trim()).map(buildSchemaField), allowedMethods, urlPattern: urlPattern.trim() || null, reservedSlugs: reservedSlugList(reservedSlugs) ?? null, inSitemap, singleEntry, jsonLd: jsonLd.trim() || null },
                   };
                   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                   downloadBlob(blob, `${name}.json`);
@@ -478,6 +480,7 @@ export default function EditContentTypePage() {
 
             <SeoTypeSettings
               urlPattern={urlPattern} onUrlPattern={setUrlPattern}
+              reservedSlugs={reservedSlugs} onReservedSlugs={setReservedSlugs}
               inSitemap={inSitemap} onInSitemap={setInSitemap}
               jsonLd={jsonLd} onJsonLd={setJsonLd}
               typePath={computedName.replace(/_/g, '-')}

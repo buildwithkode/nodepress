@@ -148,8 +148,8 @@ describe('EntriesService', () => {
       expect(mockPrisma.entry.findMany).toHaveBeenCalledWith(expect.objectContaining({
         where: expect.objectContaining({ contentTypeId: 1, locale: 'fr' }),
       }));
-      expect(copy).toMatchObject({ slug: 'hello-world-copy-2', locale: 'fr', status: 'draft', seo: { title: 'SEO' } });
-      expect(copy.data).toMatchObject({ title: 'Hello World' });
+      expect(copy).toMatchObject({ slug: 'hello-world-copy-2', locale: 'fr', status: 'draft', seo: { title: 'SEO (Copy)' } });
+      expect(copy.data).toMatchObject({ title: 'Hello World (Copy)' });
     });
 
     it('a copy of a copy counts on from the original slug', async () => {

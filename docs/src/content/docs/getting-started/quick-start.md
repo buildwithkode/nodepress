@@ -28,7 +28,7 @@ A content type describes one kind of content, like a blog post or a product.
 The name you type is kept as the label editors see. The **field key** used in the API is derived from it in `snake_case`, so a field named "Cover Image" is stored as `cover_image`. The editor shows each key under its field.
 
 :::tip[Starting from scratch?]
-**Start from a template** on the New Content Type page creates a ready-made blog, agency or docs site, with sample entries if you like.
+**Start from a template** on the New Content Type page creates a ready-made blog, agency, website or docs site, with sample entries if you like.
 :::
 
 ## 2. Write a page

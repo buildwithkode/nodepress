@@ -56,10 +56,24 @@ const PRESETS: Record<string, object> = {
 
 const code = 'rounded bg-muted px-1 py-0.5 font-mono text-[11px]';
 
+/**
+ * The reserved slugs typed in the editor ("blog, contact /faqs") as the API takes them:
+ * a list, null when empty, undefined when one of them isn't a slug. Mirrors the backend's
+ * common/reserved-slugs.ts normalizeReservedSlugs.
+ */
+export function reservedSlugList(text: string): string[] | null | undefined {
+  const slugs = text.split(/[\s,]+/).map((s) => s.trim().toLowerCase().replace(/^\/+|\/+$/g, '')).filter(Boolean);
+  if (slugs.some((s) => s.length > 200 || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(s))) return undefined;
+  return slugs.length ? [...new Set(slugs)] : null;
+}
+
 /** Content type editor: where its entries live on the site, sitemap, and the JSON-LD template. */
-export function SeoTypeSettings({ urlPattern, onUrlPattern, inSitemap, onInSitemap, jsonLd, onJsonLd, typePath }: {
+export function SeoTypeSettings({ urlPattern, onUrlPattern, reservedSlugs, onReservedSlugs, inSitemap, onInSitemap, jsonLd, onJsonLd, typePath }: {
   urlPattern: string;
   onUrlPattern: (v: string) => void;
+  /** Slugs entries may not take, as typed: separated by commas or spaces (see `reservedSlugList`). */
+  reservedSlugs: string;
+  onReservedSlugs: (v: string) => void;
   inSitemap: boolean;
   onInSitemap: (v: boolean) => void;
   jsonLd: string;
@@ -74,7 +88,8 @@ export function SeoTypeSettings({ urlPattern, onUrlPattern, inSitemap, onInSitem
   const ldProblem = jsonLdProblem(jsonLd);
   // Closed by default to keep the editor short; a problem keeps it open so the message is seen.
   const [opened, setOpened] = useState(false);
-  const hasProblem = !patternOk || !!ldProblem;
+  const reservedOk = reservedSlugList(reservedSlugs) !== undefined;
+  const hasProblem = !patternOk || !reservedOk || !!ldProblem;
   const open = opened || hasProblem;
   const shownPattern = urlPattern.trim() || `/${typePath || 'type'}/{slug}`;
 
@@ -123,6 +138,22 @@ export function SeoTypeSettings({ urlPattern, onUrlPattern, inSitemap, onInSitem
         ) : (
           <p className="text-xs text-destructive">{t('seo.urlPatternInvalid')}</p>
         )}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="reserved-slugs">{t('seo.reservedSlugs')}</Label>
+        <Input
+          id="reserved-slugs"
+          value={reservedSlugs}
+          onChange={(e) => onReservedSlugs(e.target.value)}
+          placeholder="blog, contact"
+          aria-invalid={!reservedOk}
+          className={cn('font-mono text-xs', !reservedOk && 'border-destructive focus-visible:ring-destructive')}
+          data-testid="reserved-slugs"
+        />
+        <p className={cn('text-xs', reservedOk ? 'text-muted-foreground' : 'text-destructive')}>
+          {reservedOk ? t('seo.reservedSlugsHint') : t('seo.reservedSlugsInvalid')}
+        </p>
       </div>
 
       <label className="flex cursor-pointer select-none items-start gap-2.5">

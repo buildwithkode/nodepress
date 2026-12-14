@@ -11,6 +11,10 @@ export interface TemplateContentType {
   name: string;
   displayName: string;
   schema: any[];
+  /** Where its entries live on the website, e.g. "/{slug}" (the editor's Page URL and ↗ View). */
+  urlPattern?: string;
+  /** Slugs its entries may not take: the website's own fixed pages (common/reserved-slugs.ts). */
+  reservedSlugs?: string[];
 }
 
 export interface TemplateEntry {
@@ -38,6 +42,58 @@ const many = (name: string, label: string, to: string) => ({
 const reverse = (name: string, label: string, from: string, mappedBy: string) => ({
   name, label, type: 'relation', options: { relatedContentType: from, cardinality: 'many', mappedBy },
 });
+
+/**
+ * A website's pages: each one a list of sections (a flexible field) that the site
+ * draws by section type, so editors can add, duplicate and publish pages without
+ * a code change. Shown at /<slug> — the Next.js starter's app/[slug] and
+ * components/Sections.tsx draw these layouts.
+ */
+const PAGE_TYPE: TemplateContentType = {
+  name: 'page',
+  displayName: 'Page',
+  urlPattern: '/{slug}',
+  // The Next.js starter's own routes (/posts, /api/draft…), which a page can't replace.
+  reservedSlugs: ['posts', 'api'],
+  schema: [
+    text('title', 'Title', { required: true }),
+    {
+      name: 'sections',
+      label: 'Sections',
+      type: 'flexible',
+      options: {
+        layouts: [
+          {
+            name: 'hero',
+            label: 'Hero',
+            fields: [text('heading', 'Heading'), { name: 'subheading', label: 'Subheading', type: 'textarea' }, { name: 'button', label: 'Button', type: 'link' }, { name: 'image', label: 'Image', type: 'image' }],
+          },
+          { name: 'text', label: 'Text', fields: [text('heading', 'Heading'), { name: 'body', label: 'Body', type: 'richtext' }] },
+          {
+            name: 'image_text',
+            label: 'Image and text',
+            fields: [
+              text('heading', 'Heading'),
+              { name: 'body', label: 'Body', type: 'richtext' },
+              { name: 'image', label: 'Image', type: 'image' },
+              text('image_alt', 'Image description'),
+              { name: 'image_side', label: 'Image side', type: 'select', options: { choices: ['left', 'right'] } },
+            ],
+          },
+          { name: 'cta', label: 'Call to action', fields: [text('heading', 'Heading'), { name: 'text', label: 'Text', type: 'textarea' }, { name: 'button', label: 'Button', type: 'link' }] },
+          {
+            name: 'faq',
+            label: 'Questions',
+            fields: [
+              text('heading', 'Heading'),
+              { name: 'items', label: 'Questions', type: 'repeater', options: { subFields: [text('question', 'Question'), { name: 'answer', label: 'Answer', type: 'richtext' }] } },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+};
 
 export const STARTER_TEMPLATES: StarterTemplate[] = [
   {
@@ -155,25 +211,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           text('company', 'Company'),
         ],
       },
-      {
-        name: 'page',
-        displayName: 'Page',
-        schema: [
-          text('title', 'Title', { required: true }),
-          {
-            name: 'sections',
-            label: 'Sections',
-            type: 'flexible',
-            options: {
-              layouts: [
-                { name: 'hero', label: 'Hero', fields: [text('heading', 'Heading'), { name: 'subheading', label: 'Subheading', type: 'textarea' }, { name: 'image', label: 'Image', type: 'image' }] },
-                { name: 'text', label: 'Text', fields: [{ name: 'body', label: 'Body', type: 'richtext' }] },
-                { name: 'cta', label: 'Call to action', fields: [text('heading', 'Heading'), text('button_label', 'Button label'), text('button_url', 'Button URL')] },
-              ],
-            },
-          },
-        ],
-      },
+      PAGE_TYPE,
     ],
     reverseFields: [{ type: 'service', field: reverse('projects', 'Case studies', 'project', 'services') }],
     entries: [
@@ -193,7 +231,46 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           title: 'Home',
           sections: [
             { _layout: 'hero', heading: 'We build websites that work', subheading: 'Design and development for growing teams.' },
-            { _layout: 'cta', heading: 'Have a project in mind?', button_label: 'Get in touch', button_url: '/contact' },
+            { _layout: 'cta', heading: 'Have a project in mind?', button: { url: '/contact', title: 'Get in touch' } },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'website',
+    name: 'Website',
+    description: 'Pages built from sections (hero, text, image and text, call to action, questions), each at its own address.',
+    contentTypes: [PAGE_TYPE],
+    entries: [
+      {
+        type: 'page',
+        slug: 'home',
+        data: {
+          title: 'Home',
+          sections: [
+            { _layout: 'hero', heading: 'Welcome', subheading: 'This page is built from sections in NodePress.', button: { url: '/about', title: 'About us' } },
+            { _layout: 'text', heading: 'Edit me', body: '<p>Open <strong>Pages → Home</strong> in NodePress to change, add or reorder these sections.</p>' },
+            { _layout: 'cta', heading: 'Need another page?', text: 'Duplicate this one, change its slug and publish it.', button: { url: '/about', title: 'See an example' } },
+          ],
+        },
+      },
+      {
+        type: 'page',
+        slug: 'about',
+        data: {
+          title: 'About',
+          sections: [
+            { _layout: 'hero', heading: 'About us', subheading: 'Who we are and what we do.' },
+            { _layout: 'image_text', heading: 'Our story', body: '<p>Tell your story here.</p>', image_side: 'right' },
+            {
+              _layout: 'faq',
+              heading: 'Questions',
+              items: [
+                { question: 'Where is this page?', answer: '<p>At /about — every page is at its own slug.</p>' },
+                { question: 'How do I add a page?', answer: '<p>Create or duplicate one in Pages and publish it.</p>' },
+              ],
+            },
           ],
         },
       },
