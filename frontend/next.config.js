@@ -70,6 +70,8 @@ const twAnimateCss = [__dirname, path.join(__dirname, '..')]
   .find((file) => fs.existsSync(file));
 
 const nextConfig = {
+  // Next's dev-only badge: bottom-right, so it doesn't cover the sidebar's last items.
+  devIndicators: { position: 'bottom-right' },
   turbopack: {
     // npm workspaces hoist packages to the repo root; Turbopack must see it.
     root: path.join(__dirname, '..'),

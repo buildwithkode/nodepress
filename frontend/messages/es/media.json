@@ -115,6 +115,8 @@
     "altText": "Texto alternativo",
     "optionalHint": "(opcional)",
     "altPlaceholder": "Describe la imagen para la accesibilidad…",
+    "fileDetails": "Detalles del archivo",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Suelta un archivo o haz clic para explorar",
     "useImage": "Usar imagen",
     "link": "Enlace",
@@ -154,5 +156,47 @@
     "create": "Crear carpeta",
     "moveDescription": "{count, plural, one {El archivo se moverá a ella.} other {Los # archivos se moverán a ella.}}",
     "createAndMove": "Crear y mover"
+  },
+  "storage": {
+    "where": {
+      "local": "este servidor",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Otro host"
+    },
+    "storedOn": "Guardado en",
+    "notConnected": "no conectado",
+    "moveTo": "Mover a {place}",
+    "menu": "Almacenamiento",
+    "noCloud": "Para mover este archivo a la nube, conecta S3, Cloudflare R2 o ImageKit en <link>Correo y almacenamiento</link>. Después aparecerá aquí un botón Mover.",
+    "noCloudR2": "Para devolver archivos a R2, conéctalo en <link>Correo y almacenamiento</link>. Después aparecerá aquí un botón Mover.",
+    "confirmTitle": "{count, plural, one {¿Mover # archivo a {place}?} other {¿Mover # archivos a {place}?}}",
+    "confirmCopy": "Cada archivo y su copia WebP se copian a {place}; después se actualizan los enlaces en páginas, historial y ajustes.",
+    "confirmDisk": "El disco de este servidor debe conservar los archivos tras reinicios y despliegues, o las imágenes se perderán.",
+    "confirmBackground": "Se ejecuta en segundo plano, así que puedes seguir trabajando.",
+    "removeOld": "Después, borrar las copias antiguas de {place}",
+    "removeOldHint": "Déjalo desactivado para conservarlas como copia de seguridad. Los archivos de otros hosts nunca se borran.",
+    "cancel": "Cancelar",
+    "confirm": "Mover archivos",
+    "started": "Moviendo archivos en segundo plano",
+    "startFailed": "No se pudo iniciar el traslado",
+    "progress": "Moviendo archivos a {place}… {moved} de {total}",
+    "finished": "{count, plural, one {# archivo movido a {place}} other {# archivos movidos a {place}}}",
+    "finishedFailed": "{count, plural, one {No se pudo mover # archivo} other {No se pudieron mover # archivos}}",
+    "runFailed": "El traslado se detuvo: {error}"
+  },
+  "details": {
+    "button": "Detalles",
+    "viewOriginal": "Ver original",
+    "uploaded": "Subido {when}",
+    "alt": "Texto alternativo",
+    "altPlaceholder": "Describe la imagen para lectores de pantalla y SEO",
+    "title": "Título",
+    "folder": "Carpeta",
+    "noFolder": "— Raíz (sin carpeta) —",
+    "save": "Guardar cambios",
+    "saved": "Cambios guardados",
+    "saveFailed": "No se pudieron guardar los cambios"
   }
 }

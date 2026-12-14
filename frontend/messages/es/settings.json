@@ -103,8 +103,8 @@
     "storage": {
       "title": "Almacenamiento de archivos",
       "description": "Imágenes y archivos subidos.",
-      "where": "Guardar los archivos en",
-      "local": "El disco de este servidor",
+      "where": "Almacenamiento en la nube",
+      "local": "Ninguno (solo este servidor)",
       "s3": "Almacenamiento compatible con S3",
       "localHint": "Sirve para un único servidor con disco persistente.",
       "localProductionWarning": "En la mayoría de proveedores y contenedores este disco se borra en cada despliegue — se perderían los archivos. Usa almacenamiento compatible con S3.",
@@ -121,7 +121,7 @@
       "testOk": "Conectado — se escribió y borró un archivo de prueba",
       "testFailed": "No se pudo conectar con el bucket",
       "saved": "Ajustes de almacenamiento guardados",
-      "restartRequired": "Los cambios de almacenamiento se aplican tras reiniciar el servidor. Los archivos existentes no se mueven.",
+      "restartRequired": "Los cambios de almacenamiento se aplican tras reiniciar el servidor. Los archivos existentes se quedan donde están hasta que los muevas abajo.",
       "restart": "Reiniciar ahora",
       "restarting": "Reiniciando — la administración se reconectará en un momento",
       "accountId": "ID de cuenta de Cloudflare",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "Se muestra en ImageKit en Opciones de desarrollador, o tu dominio personalizado.",
       "privateKey": "Clave privada",
       "folder": "Carpeta (opcional)",
-      "folderHint": "Mantiene juntos los archivos de este sitio en ImageKit."
+      "folderHint": "Mantiene juntos los archivos de este sitio en ImageKit.",
+      "move": {
+        "title": "Archivos existentes",
+        "files": "{count, plural, one {# archivo} other {# archivos}}",
+        "restartFirst": "Reinicia primero el servidor: los archivos se mueven al almacenamiento con el que está funcionando.",
+        "button": "Mover {count, plural, one {# archivo} other {# archivos}} a {where}",
+        "running": "Moviendo archivos a {where}… {done} de {total}",
+        "started": "Moviendo archivos en segundo plano",
+        "startFailed": "No se pudo empezar a mover los archivos",
+        "failedSome": "{count, plural, one {# archivo no se pudo mover y sigue usando su enlace anterior:} other {# archivos no se pudieron mover y siguen usando sus enlaces anteriores:}}",
+        "failedRun": "El traslado se detuvo: {error}",
+        "moreFailures": "…y {count} más",
+        "lastRun": "Último traslado: {count, plural, one {# archivo movido} other {# archivos movidos}} a {where} el {when}.",
+        "intro": "Mueve archivos entre este servidor y el almacenamiento en la nube; se actualizan los enlaces de páginas y ajustes. Para mover solo algunos, selecciónalos en Medios.",
+        "none": "Todavía no hay archivos.",
+        "otherHosts": "Otros hosts",
+        "lastRunRemoved": "{count, plural, one {# copia antigua borrada.} other {# copias antiguas borradas.}}"
+      },
+      "uploadsTo": "Las nuevas subidas van a",
+      "uploadsToLocal": "Este servidor",
+      "uploadsToHint": "Los archivos ya subidos se quedan donde están. Muévelos abajo o desde Medios."
     },
     "search": {
       "title": "Búsqueda",

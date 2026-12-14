@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { Check, ChevronRight, Search, Share2, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Share2, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FoldPanel } from '@/components/FoldPanel';
@@ -133,19 +133,21 @@ export function SeoPanel({ value, onChange, data, pageUrl, slug }: {
 
   return (
     <div data-testid="seo-panel">
+      {/* The section heading is the toggle: SEO, "customized" once anything is set, and the arrow. */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 px-1 py-1.5 text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
+        aria-expanded={open}
+        className="group flex w-full items-center gap-2 border-b border-foreground/15 pb-2 pt-3 text-left"
+        data-testid="seo-toggle"
       >
-        <Search className="h-3.5 w-3.5" />
-        <span>{t('seo.toggle')}</span>
-        {customized && <span className="ml-auto rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] text-blue-400">{t('seo.customized')}</span>}
-        <ChevronRight className={cn('ml-auto h-3.5 w-3.5 transition-transform duration-200', open && 'rotate-90')} />
+        <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
+        {customized && <span className="rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] text-blue-400">{t('seo.customized')}</span>}
+        <ChevronDown className={cn('ml-auto h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:text-foreground', open && 'rotate-180')} />
       </button>
 
       <FoldPanel open={open} lazy>
-        <div className="mt-1 space-y-4 rounded-md border border-border bg-muted/20 p-4">
+        <div className="mt-3 space-y-4 rounded-md border border-border bg-muted/20 p-4">
           {/* Search result preview */}
           <div className="rounded-md border bg-background px-3 py-2.5" data-testid="seo-preview">
             <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{t('seo.previewLabel')}</p>
@@ -168,14 +170,20 @@ export function SeoPanel({ value, onChange, data, pageUrl, slug }: {
             </div>
           </div>
           {keywordChecks && (
-            <ul className="-mt-2 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2" data-testid="seo-keyword-checks">
-              {keywordChecks.map((c) => (
-                <li key={c.key} className={cn('flex items-center gap-1.5 text-[11px]', c.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400')} data-ok={c.ok}>
-                  {c.ok ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
-                  {c.key === 'kwContent' ? t('seo.kwContent', { count: c.count ?? 0 }) : t(`seo.${c.key}`)}
-                </li>
-              ))}
-            </ul>
+            <div className="-mt-2 space-y-1.5 rounded-md border border-border/70 bg-background/40 px-3 py-2.5" data-testid="seo-keyword-checks">
+              <p className="text-xs font-medium text-foreground">
+                {t('seo.kwHeading', { found: keywordChecks.filter((c) => c.ok).length, total: keywordChecks.length })}
+              </p>
+              <ul className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
+                {keywordChecks.map((c) => (
+                  <li key={c.key} className={cn('flex items-center gap-1.5 text-[11px]', c.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400')} data-ok={c.ok}>
+                    {c.ok ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
+                    {c.key === 'kwContent' ? t('seo.kwContent', { count: c.count ?? 0 }) : t(`seo.${c.key}${c.ok ? 'Found' : 'Missing'}`)}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[10px] text-muted-foreground">{t('seo.kwHint')}</p>
+            </div>
           )}
 
           <div className="space-y-1.5">

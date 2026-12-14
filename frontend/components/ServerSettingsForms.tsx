@@ -30,6 +30,8 @@ export interface ServerSettings {
   storage: {
     source: 'env' | 'database' | null;
     driver: StorageDriver;
+    /** With cloud storage: where new uploads go. */
+    uploadsTo?: 'cloud' | 'local';
     bucket: string | null;
     region: string | null;
     endpoint: string | null;
@@ -256,6 +258,7 @@ export function StorageSettingsForm({
   const [accessKey, setAccessKey] = useState(settings.accessKey ?? '');
   const [secretKey, setSecretKey] = useState('');
   const [publicUrl, setPublicUrl] = useState(settings.publicUrl ?? '');
+  const [uploadsTo, setUploadsTo] = useState<'cloud' | 'local'>(settings.uploadsTo === 'local' ? 'local' : 'cloud');
   const [busy, setBusy] = useState<'save' | 'test' | 'restart' | null>(null);
   const [tested, setTested] = useState(false);
 
@@ -265,7 +268,7 @@ export function StorageSettingsForm({
   const secretSaved = settings.hasSecret && sameSecret(settings.driver, driver);
 
   const body = () => {
-    const secret = { secretKey: secretKey || undefined };
+    const secret = { secretKey: secretKey || undefined, uploadsTo };
     if (driver === 's3') {
       return {
         driver,
@@ -436,6 +439,18 @@ export function StorageSettingsForm({
               <Input value={folder} onChange={(e) => setFolder(e.target.value)} placeholder="my-site" />
             </Field>
           </div>
+        )}
+        {driver !== 'local' && (
+          <Field label={t('server.storage.uploadsTo')} hint={t('server.storage.uploadsToHint')}>
+            <Select value={uploadsTo} items={{ cloud: driverItems[driver], local: t('server.storage.uploadsToLocal') }}
+              onValueChange={(v) => setUploadsTo(v === 'local' ? 'local' : 'cloud')}>
+              <SelectTrigger className="w-full sm:w-72" data-testid="storage-uploads-to"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="cloud">{driverItems[driver]}</SelectItem>
+                <SelectItem value="local">{t('server.storage.uploadsToLocal')}</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
         )}
       </fieldset>
       {!readOnly && (

@@ -6,7 +6,7 @@ import { MailService, SmtpConfig, smtpFromSaved } from '../mail/mail.service';
 import { ImageKitStorageAdapter } from '../media/adapters/imagekit.adapter';
 import { S3StorageAdapter } from '../media/adapters/s3.adapter';
 import { isStorageDriver, r2Config, sameStorageSecret } from '../media/adapters/storage-config';
-import { activeStorageDriver } from '../media/media.module';
+import { activeCloudDriver, activeStorageDriver } from '../media/media.module';
 import { open, seal } from '../common/secret-box';
 import { env } from '../config/env';
 import { MailSettingsDto, StorageSettingsDto } from './server-settings.dto';
@@ -157,9 +157,11 @@ export class ServerSettingsService {
     const secretKey = dto.secretKey
       ? seal(dto.secretKey)
       : (sameStorageSecret(current?.driver, dto.driver) ? current?.secretKey ?? null : null);
+    const uploadsTo = dto.uploadsTo === 'local' ? 'local' : 'cloud';
     if (dto.driver === 'imagekit') {
       return {
         driver: 'imagekit',
+        uploadsTo,
         urlEndpoint: dto.urlEndpoint!.trim().replace(/\/+$/, ''),
         folder: dto.folder?.trim().replace(/^\/+|\/+$/g, '') || null,
         secretKey,
@@ -168,6 +170,7 @@ export class ServerSettingsService {
     if (dto.driver === 'r2') {
       return {
         driver: 'r2',
+        uploadsTo,
         accountId: dto.accountId!.trim().toLowerCase(),
         bucket: dto.bucket!.trim(),
         accessKey: dto.accessKey!.trim(),
@@ -177,6 +180,7 @@ export class ServerSettingsService {
     }
     return {
       driver: 's3',
+      uploadsTo,
       bucket: dto.bucket!.trim(),
       region: dto.region?.trim() || 'us-east-1',
       accessKey: dto.accessKey!.trim(),
@@ -208,11 +212,15 @@ export class ServerSettingsService {
   }
 
   private storageView(saved: Saved) {
+    // active: where this process puts new uploads; activeCloud: the cloud storage it runs with.
     const active = activeStorageDriver();
+    const activeCloud = activeCloudDriver();
     if (process.env.STORAGE_DRIVER) {
       return {
         source: 'env' as const,
         driver: process.env.STORAGE_DRIVER,
+        uploadsTo: process.env.STORAGE_UPLOADS_TO === 'local' ? 'local' : 'cloud',
+        activeCloud,
         bucket: process.env.STORAGE_S3_BUCKET ?? null,
         region: process.env.STORAGE_S3_REGION ?? null,
         endpoint: process.env.STORAGE_S3_ENDPOINT ?? null,
@@ -227,9 +235,13 @@ export class ServerSettingsService {
       };
     }
     const driver = isStorageDriver(saved?.driver) ? saved.driver : 'local';
+    const uploadsTo = saved?.uploadsTo === 'local' ? 'local' : 'cloud';
+    const wantUploads = driver === 'local' || uploadsTo === 'local' ? 'local' : driver;
     return {
       source: saved ? ('database' as const) : null,
       driver,
+      uploadsTo,
+      activeCloud,
       bucket: saved?.bucket ?? null,
       region: saved?.region ?? null,
       endpoint: saved?.endpoint ?? null,
@@ -241,7 +253,7 @@ export class ServerSettingsService {
       hasSecret: !!open(saved?.secretKey),
       active,
       // Storage is picked at boot (MediaModule).
-      restartRequired: active !== null && active !== driver,
+      restartRequired: active !== null && (active !== wantUploads || (activeCloud ?? 'local') !== driver),
       production: process.env.NODE_ENV === 'production',
     };
   }

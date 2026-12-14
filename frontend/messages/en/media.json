@@ -115,6 +115,8 @@
     "altText": "Alt text",
     "optionalHint": "(optional)",
     "altPlaceholder": "Describe the image for accessibility…",
+    "fileDetails": "File details",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Drop a file or click to browse",
     "useImage": "Use Image",
     "link": "Link",
@@ -154,5 +156,47 @@
     "create": "Create Folder",
     "moveDescription": "{count, plural, one {The file goes into it.} other {The # files go into it.}}",
     "createAndMove": "Create and move"
+  },
+  "storage": {
+    "where": {
+      "local": "this server",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Another host"
+    },
+    "storedOn": "Stored on",
+    "notConnected": "not connected",
+    "moveTo": "Move to {place}",
+    "menu": "Storage",
+    "noCloud": "To move this file to the cloud, connect S3, Cloudflare R2 or ImageKit in <link>Email & storage</link>. A Move button then appears here.",
+    "noCloudR2": "To move files back to R2, connect it in <link>Email & storage</link>. A Move button then appears here.",
+    "confirmTitle": "{count, plural, one {Move # file to {place}?} other {Move # files to {place}?}}",
+    "confirmCopy": "Each file and its WebP copy is copied to {place}, then the links in pages, page history and settings are updated.",
+    "confirmDisk": "This server's disk must keep files across restarts and redeploys, or the images will be lost.",
+    "confirmBackground": "It runs in the background, so you can keep working.",
+    "removeOld": "Then delete the old copies from {place}",
+    "removeOldHint": "Leave this off to keep them as a backup. Files on other hosts are never deleted.",
+    "cancel": "Cancel",
+    "confirm": "Move files",
+    "started": "Moving files in the background",
+    "startFailed": "Couldn't start the move",
+    "progress": "Moving files to {place}… {moved} of {total}",
+    "finished": "{count, plural, one {# file moved to {place}} other {# files moved to {place}}}",
+    "finishedFailed": "{count, plural, one {# file couldn't be moved} other {# files couldn't be moved}}",
+    "runFailed": "The move stopped: {error}"
+  },
+  "details": {
+    "button": "Details",
+    "viewOriginal": "View original",
+    "uploaded": "Uploaded {when}",
+    "alt": "Alt text",
+    "altPlaceholder": "Describes the image for screen readers and SEO",
+    "title": "Title",
+    "folder": "Folder",
+    "noFolder": "— Root (no folder) —",
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "saveFailed": "Couldn't save the changes"
   }
 }

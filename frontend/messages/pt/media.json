@@ -115,6 +115,8 @@
     "altText": "Texto alternativo",
     "optionalHint": "(opcional)",
     "altPlaceholder": "Descreva a imagem para acessibilidade…",
+    "fileDetails": "Detalhes do arquivo",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Solte um arquivo ou clique para procurar",
     "useImage": "Usar imagem",
     "link": "Link",
@@ -154,5 +156,47 @@
     "create": "Criar pasta",
     "moveDescription": "{count, plural, one {O arquivo será movido para ela.} other {Os # arquivos serão movidos para ela.}}",
     "createAndMove": "Criar e mover"
+  },
+  "storage": {
+    "where": {
+      "local": "este servidor",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Outro host"
+    },
+    "storedOn": "Armazenado em",
+    "notConnected": "não conectado",
+    "moveTo": "Mover para {place}",
+    "menu": "Armazenamento",
+    "noCloud": "Para mover este arquivo para a nuvem, conecte S3, Cloudflare R2 ou ImageKit em <link>E-mail e armazenamento</link>. Depois aparecerá aqui um botão Mover.",
+    "noCloudR2": "Para mover arquivos de volta ao R2, conecte-o em <link>E-mail e armazenamento</link>. Depois aparecerá aqui um botão Mover.",
+    "confirmTitle": "{count, plural, one {Mover # arquivo para {place}?} other {Mover # arquivos para {place}?}}",
+    "confirmCopy": "Cada arquivo e sua cópia WebP são copiados para {place}; depois os links em páginas, histórico e configurações são atualizados.",
+    "confirmDisk": "O disco deste servidor precisa manter os arquivos entre reinícios e novos deploys, ou as imagens serão perdidas.",
+    "confirmBackground": "Roda em segundo plano, então você pode continuar trabalhando.",
+    "removeOld": "Depois, apagar as cópias antigas de {place}",
+    "removeOldHint": "Deixe desmarcado para mantê-las como backup. Arquivos em outros hosts nunca são apagados.",
+    "cancel": "Cancelar",
+    "confirm": "Mover arquivos",
+    "started": "Movendo arquivos em segundo plano",
+    "startFailed": "Não foi possível iniciar a transferência",
+    "progress": "Movendo arquivos para {place}… {moved} de {total}",
+    "finished": "{count, plural, one {# arquivo movido para {place}} other {# arquivos movidos para {place}}}",
+    "finishedFailed": "{count, plural, one {# arquivo não pôde ser movido} other {# arquivos não puderam ser movidos}}",
+    "runFailed": "A transferência parou: {error}"
+  },
+  "details": {
+    "button": "Detalhes",
+    "viewOriginal": "Ver original",
+    "uploaded": "Enviado {when}",
+    "alt": "Texto alternativo",
+    "altPlaceholder": "Descreve a imagem para leitores de tela e SEO",
+    "title": "Título",
+    "folder": "Pasta",
+    "noFolder": "— Raiz (sem pasta) —",
+    "save": "Salvar alterações",
+    "saved": "Alterações salvas",
+    "saveFailed": "Não foi possível salvar as alterações"
   }
 }

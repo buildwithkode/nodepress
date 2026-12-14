@@ -21,6 +21,8 @@ import {
   X,
   ExternalLink,
   ChevronDown,
+  Info,
+  Cloud,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -63,6 +65,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { apiErrorMessage } from '@/lib/api-error';
 import api from '../../../lib/axios';
 import { useAuth } from '@/context/AuthContext';
 import { useRealtimeEvents } from '@/lib/useRealtimeEvents';
@@ -70,9 +73,13 @@ import { canEdit as canEditModule } from '@/lib/access';
 import { transformUrl } from '@/lib/media-url';
 import { FocalPointDialog } from './_components/FocalPointDialog';
 import { MediaUsageList, MediaUsageWarning } from './_components/MediaUsage';
+import { MediaDetailsSheet, StorageIcon } from './_components/MediaDetailsSheet';
+import { StorageMoveDialog, useStoragePlace } from '@/components/StorageMoveDialog';
+import { useMediaStorage, type MoveTarget, type StorageLocation } from '@/lib/media-storage';
 import { useTranslations } from 'use-intl';
 import { useUploadLimitMb } from '@/lib/use-upload-limit';
 import { uploadMedia } from '@/lib/upload-media';
+import { CHECKERBOARD, formatSize } from '@/lib/media-display';
 
 interface MediaFile {
   filename: string;
@@ -87,6 +94,10 @@ interface MediaFile {
   focalY?: number | null;
   folderId?: number | null;
   createdAt: string;
+  alt?: string | null;
+  title?: string | null;
+  /** Where the file is: this server, the cloud storage or another host. */
+  storage?: StorageLocation;
 }
 
 interface MediaFolder {
@@ -105,11 +116,6 @@ const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 sm:gap-
 
 const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
 const isImage = (filename: string) => IMAGE_EXTS.includes(filename.split('.').pop()?.toLowerCase() ?? '');
-const formatSize = (bytes: number) => {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-};
 
 export default function MediaPage() {
   const t = useTranslations('media');
@@ -141,6 +147,10 @@ export default function MediaPage() {
   const [focalFile, setFocalFile] = useState<MediaFile | null>(null);
   const [usageFile, setUsageFile] = useState<MediaFile | null>(null);
   const [deletingFile, setDeletingFile] = useState<MediaFile | null>(null);
+  // The side panel shows the file with this name (looked up in `files`, so reloads refresh it).
+  const [detailsName, setDetailsName] = useState<string | null>(null);
+  // Files waiting for the "Move to this server / the cloud" confirmation.
+  const [storageMove, setStorageMove] = useState<{ filenames: string[]; to: MoveTarget; canRemoveOld: boolean } | null>(null);
   const [deletingFolder, setDeletingFolder] = useState<MediaFolder | null>(null);
   // Files picked for a bulk move or delete (by filename). Shift-click picks a range.
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -273,6 +283,33 @@ export default function MediaPage() {
     setSelected(new Set());
     lastPicked.current = null;
   }, [activeFolderId, query]);
+
+  const place = useStoragePlace();
+  const { info: storageInfo, start: startStorageMove, running: storageMoving } = useMediaStorage((run) => {
+    fetchFiles(activeFolderId);
+    const where = place(run.target === 'cloud' ? storageInfo?.cloud : 'local');
+    if (run.status === 'failed') toast.error(t('storage.runFailed', { error: run.error ?? '' }));
+    else if (run.failed > 0) toast.error(t('storage.finishedFailed', { count: run.failed }), { description: run.failures[0]?.error });
+    if (run.moved > 0) toast.success(t('storage.finished', { count: run.moved, place: where }));
+  });
+  const cloud = storageInfo?.cloud ?? null;
+  const askStorageMove = (list: MediaFile[], to: MoveTarget) => {
+    const movable = list.filter((f) => (f.storage ?? 'local') !== to);
+    if (movable.length === 0) return;
+    // Old copies are only ever deleted from this server or the cloud storage.
+    setStorageMove({ filenames: movable.map((f) => f.filename), to, canRemoveOld: movable.some((f) => (f.storage ?? 'local') !== 'other') });
+  };
+  const confirmStorageMove = async (removeOld: boolean) => {
+    if (!storageMove) return;
+    const { filenames, to } = storageMove;
+    setStorageMove(null);
+    try {
+      await startStorageMove(filenames, to, removeOld);
+      toast.success(t('storage.started'));
+    } catch (err) {
+      toast.error(apiErrorMessage(err, t('storage.startFailed')));
+    }
+  };
 
   useRealtimeEvents({
     onMediaUploaded: () => fetchFiles(activeFolderId),
@@ -508,6 +545,9 @@ export default function MediaPage() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem className="gap-2 text-sm" onSelect={() => setDetailsName(file.filename)} data-testid="media-details-button">
+          <Info className="h-4 w-4 text-muted-foreground" /> {t('details.button')}
+        </DropdownMenuItem>
         <DropdownMenuItem className="gap-2 text-sm" onSelect={() => openFile(file)} data-testid="media-open-file">
           <ExternalLink className="h-4 w-4 text-muted-foreground" /> {t('library.openFile')}
         </DropdownMenuItem>
@@ -600,6 +640,30 @@ export default function MediaPage() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              {(cloud || selectedFiles.some((f) => f.storage === 'other')) && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" disabled={bulkBusy || storageMoving} data-testid="media-bulk-storage">
+                      <Cloud className="h-4 w-4 mr-1.5" />
+                      {t('storage.menu')}
+                      <ChevronDown className="h-3.5 w-3.5 ml-1 text-muted-foreground" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-60">
+                    {(['local', 'cloud'] as const).filter((to) => to === 'local' || cloud).map((to) => {
+                      const n = selectedFiles.filter((f) => (f.storage ?? 'local') !== to).length;
+                      return (
+                        <DropdownMenuItem key={to} className="gap-2 text-sm" disabled={n === 0}
+                          onSelect={() => askStorageMove(selectedFiles, to)} data-testid={`media-bulk-storage-${to}`}>
+                          <StorageIcon at={to} className="h-4 w-4" />
+                          <span className="flex-1">{t('storage.moveTo', { place: place(to === 'cloud' ? cloud : 'local') })}</span>
+                          <span className="text-xs text-muted-foreground">{n}</span>
+                        </DropdownMenuItem>
+                      );
+                    })}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               <Button variant="outline" disabled={bulkBusy} onClick={() => setConfirmBulkDelete(true)} data-testid="media-bulk-delete"
                 className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 hover:text-destructive">
                 {bulkBusy ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Trash2 className="h-4 w-4 mr-1.5" />}
@@ -628,6 +692,24 @@ export default function MediaPage() {
           </Button>
         </div>
       </div>
+
+      {/* ── Storage move in progress ─────────────────────────────────────────── */}
+      {storageInfo?.run?.status === 'running' && (
+        <div className="flex items-center gap-3 rounded-lg border bg-muted/30 px-4 py-2.5 text-sm" data-testid="media-storage-progress">
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-muted-foreground" />
+          <span className="flex-1">
+            {t('storage.progress', {
+              place: place(storageInfo.run.target === 'cloud' ? cloud : 'local'),
+              moved: storageInfo.run.moved + storageInfo.run.failed,
+              total: storageInfo.run.total,
+            })}
+          </span>
+          <div className="hidden h-1.5 w-40 overflow-hidden rounded-full bg-muted sm:block">
+            <div className="h-full bg-primary transition-all"
+              style={{ width: `${Math.round(((storageInfo.run.moved + storageInfo.run.failed) / Math.max(1, storageInfo.run.total)) * 100)}%` }} />
+          </div>
+        </div>
+      )}
 
       {/* ── Upload Zone ──────────────────────────────────────────────────────── */}
       {canEdit && (
@@ -751,7 +833,8 @@ export default function MediaPage() {
                   className={cn('group relative cursor-pointer select-none rounded-lg border overflow-hidden bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     picked ? 'border-red-500' : 'border-border hover:border-primary/40')}>
                   <div className="relative aspect-square">
-                  <div className="h-full bg-muted/40" title={file.originalName || file.filename}>
+                  <div className={cn('h-full', !isImage(file.filename) && 'bg-muted/40')} style={isImage(file.filename) ? CHECKERBOARD : undefined}
+                    title={file.originalName || file.filename}>
                     {isImage(file.filename) ? (
                       // A small square variant (cropped around the focal point) instead of the full original.
                       <img
@@ -765,11 +848,17 @@ export default function MediaPage() {
                       </span>
                     )}
                   </div>
-                  {file.webpUrl && (
-                    <span className="pointer-events-none absolute bottom-2 left-2 text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">
-                      WebP
-                    </span>
-                  )}
+                  <span className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-1">
+                    {file.webpUrl && (
+                      <span className="text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">WebP</span>
+                    )}
+                    {(cloud || file.storage === 'other') && (
+                      <span className="rounded bg-background/85 p-0.5 backdrop-blur-sm" data-testid="media-card-storage" data-storage={file.storage}
+                        title={file.storage === 'other' ? t('storage.where.other') : place(file.storage === 'cloud' ? cloud : 'local')}>
+                        <StorageIcon at={file.storage} className="h-3 w-3" />
+                      </span>
+                    )}
+                  </span>
                   {/* The menu (and its portalled items) must not pick the card. */}
                   <div className="absolute top-2 right-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }}>
                     {fileMenu(file, 'bg-background/85 backdrop-blur-sm md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100')}
@@ -826,7 +915,15 @@ export default function MediaPage() {
                     </TableCell>
                     <TableCell className="max-w-0">
                       <p className="truncate font-medium" title={file.originalName || file.filename}>{file.originalName || file.filename}</p>
-                      {file.webpUrl && <span className="text-[10px] font-semibold text-blue-500">WebP</span>}
+                      <span className="flex items-center gap-1.5">
+                        {file.webpUrl && <span className="text-[10px] font-semibold text-blue-500">WebP</span>}
+                        {(cloud || file.storage === 'other') && (
+                          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                            <StorageIcon at={file.storage} className="h-3 w-3" />
+                            {file.storage === 'other' ? t('storage.where.other') : place(file.storage === 'cloud' ? cloud : 'local')}
+                          </span>
+                        )}
+                      </span>
                     </TableCell>
                     <TableCell className="text-muted-foreground">{formatSize(file.size)}</TableCell>
                     <TableCell className="hidden md:table-cell text-muted-foreground">
@@ -1058,6 +1155,26 @@ export default function MediaPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {/* ── A file's side panel, and moving files between storages ───────────── */}
+      <MediaDetailsSheet
+        file={detailsName ? files.find((f) => f.filename === detailsName) ?? null : null}
+        onClose={() => setDetailsName(null)}
+        canEdit={canEdit}
+        cloud={cloud}
+        moving={storageMoving}
+        folders={folders.map((f) => ({ id: f.id, label: folderPath(f.id) })).sort((a, b) => a.label.localeCompare(b.label))}
+        onMove={(file, to) => askStorageMove([file as MediaFile], to)}
+        onSaved={() => fetchFiles(activeFolderId)}
+      />
+      <StorageMoveDialog
+        open={!!storageMove}
+        onOpenChange={(open) => { if (!open) setStorageMove(null); }}
+        count={storageMove?.filenames.length ?? 0}
+        to={storageMove?.to ?? 'local'}
+        cloud={cloud}
+        canRemoveOld={storageMove?.canRemoveOld}
+        onConfirm={confirmStorageMove}
+      />
     </div>
   );
 }

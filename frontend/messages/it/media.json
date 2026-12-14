@@ -115,6 +115,8 @@
     "altText": "Testo alternativo",
     "optionalHint": "(facoltativo)",
     "altPlaceholder": "Descrivi l'immagine per l'accessibilità…",
+    "fileDetails": "Dettagli del file",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Rilascia un file o fai clic per sfogliare",
     "useImage": "Usa immagine",
     "link": "Link",
@@ -154,5 +156,47 @@
     "create": "Crea cartella",
     "moveDescription": "{count, plural, one {Il file verrà spostato al suo interno.} other {I # file verranno spostati al suo interno.}}",
     "createAndMove": "Crea e sposta"
+  },
+  "storage": {
+    "where": {
+      "local": "questo server",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Un altro host"
+    },
+    "storedOn": "Archiviato su",
+    "notConnected": "non collegato",
+    "moveTo": "Sposta su {place}",
+    "menu": "Archiviazione",
+    "noCloud": "Per spostare questo file nel cloud, collega S3, Cloudflare R2 o ImageKit in <link>Email e archiviazione</link>. Poi qui comparirà un pulsante Sposta.",
+    "noCloudR2": "Per riportare i file su R2, collegalo in <link>Email e archiviazione</link>. Poi qui comparirà un pulsante Sposta.",
+    "confirmTitle": "{count, plural, one {Spostare # file su {place}?} other {Spostare # file su {place}?}}",
+    "confirmCopy": "Ogni file e la sua copia WebP vengono copiati su {place}, poi i link in pagine, cronologia e impostazioni vengono aggiornati.",
+    "confirmDisk": "Il disco di questo server deve conservare i file tra riavvii e nuovi deploy, altrimenti le immagini andranno perse.",
+    "confirmBackground": "Viene eseguito in background, quindi puoi continuare a lavorare.",
+    "removeOld": "Poi elimina le vecchie copie da {place}",
+    "removeOldHint": "Lascia disattivato per tenerle come backup. I file su altri host non vengono mai eliminati.",
+    "cancel": "Annulla",
+    "confirm": "Sposta file",
+    "started": "Spostamento dei file in background",
+    "startFailed": "Impossibile avviare lo spostamento",
+    "progress": "Spostamento su {place}… {moved} di {total}",
+    "finished": "{count, plural, one {# file spostato su {place}} other {# file spostati su {place}}}",
+    "finishedFailed": "{count, plural, one {# file non è stato spostato} other {# file non sono stati spostati}}",
+    "runFailed": "Lo spostamento si è interrotto: {error}"
+  },
+  "details": {
+    "button": "Dettagli",
+    "viewOriginal": "Vedi originale",
+    "uploaded": "Caricato {when}",
+    "alt": "Testo alternativo",
+    "altPlaceholder": "Descrive l'immagine per screen reader e SEO",
+    "title": "Titolo",
+    "folder": "Cartella",
+    "noFolder": "— Radice (nessuna cartella) —",
+    "save": "Salva modifiche",
+    "saved": "Modifiche salvate",
+    "saveFailed": "Impossibile salvare le modifiche"
   }
 }

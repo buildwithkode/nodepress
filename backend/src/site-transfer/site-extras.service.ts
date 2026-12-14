@@ -392,7 +392,7 @@ export class SiteExtrasService {
           const data = {
             webpFilename: m.webpFilename ?? null, url: rewrite(m.url), webpUrl: m.webpUrl == null ? null : rewrite(m.webpUrl),
             originalName: m.originalName, mimetype: m.mimetype, size: m.size, width: m.width ?? null, height: m.height ?? null,
-            focalX: m.focalX ?? null, focalY: m.focalY ?? null, uploadedBy: idFor(ids, m.uploadedBy), folderId: await ensure(m.folder ?? []),
+            focalX: m.focalX ?? null, focalY: m.focalY ?? null, alt: typeof m.alt === 'string' ? m.alt.slice(0, 1000) : null, title: typeof m.title === 'string' ? m.title.slice(0, 255) : null, uploadedBy: idFor(ids, m.uploadedBy), folderId: await ensure(m.folder ?? []),
           };
           const createdAt = validDate(m.createdAt) ? { createdAt: new Date(m.createdAt) } : {};
           await this.prisma.media.upsert({ where: { filename: m.filename }, create: { filename: m.filename, ...data, ...createdAt }, update: data });

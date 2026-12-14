@@ -3,6 +3,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { MediaService } from './media.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { STORAGE_ADAPTER } from './adapters/storage.adapter';
+import { MEDIA_STORAGES } from './media-storages';
 import { AuditService } from '../audit/audit.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
 import { RealtimeGateway } from '../realtime/realtime.gateway';
@@ -68,6 +69,7 @@ describe('MediaService', () => {
         MediaService,
         { provide: PrismaService,     useValue: mockPrisma   },
         { provide: STORAGE_ADAPTER,   useValue: mockStorage  },
+        { provide: MEDIA_STORAGES,    useValue: { local: { ...mockStorage, getUrl: (f: string) => `http://localhost:3000/uploads/${f}` }, cloud: null, uploadsTo: 'local' } },
         { provide: AuditService,      useValue: mockAudit    },
         { provide: WebhooksService,   useValue: mockWebhook  },
         { provide: RealtimeGateway,   useValue: mockRealtime },

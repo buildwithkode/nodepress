@@ -9,6 +9,7 @@ import { existsSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'f
 import { basename, resolve, join } from 'path';
 import { PrismaService } from '../prisma/prisma.service';
 import { STORAGE_ADAPTER, StorageAdapter } from './adapters/storage.adapter';
+import { adapterAt, locate, MEDIA_STORAGES, MediaStorages } from './media-storages';
 import { optimizeImage, isOptimizableImage } from './image-optimizer';
 import { normalizeFocal } from './image-transform';
 import { SvgRejectedError, sanitizeSvg, svgSize } from './svg-sanitize';
@@ -25,6 +26,7 @@ export class MediaService {
   constructor(
     private prisma: PrismaService,
     @Inject(STORAGE_ADAPTER) private storage: StorageAdapter,
+    @Inject(MEDIA_STORAGES) private storages: MediaStorages,
     private auditService: AuditService,
     private webhooks: WebhooksService,
     private realtime: RealtimeGateway,
@@ -196,7 +198,11 @@ export class MediaService {
         take: limit,
       }),
     ]);
-    return { data, meta: { total, page, limit, totalPages: Math.ceil(total / limit), maxUploadBytes: maxUploadBytes() } };
+    // storage: where each file is now (this server, the cloud storage, or another host).
+    return {
+      data: data.map((m) => ({ ...m, storage: locate(m, this.storages) })),
+      meta: { total, page, limit, totalPages: Math.ceil(total / limit), maxUploadBytes: maxUploadBytes() },
+    };
   }
 
   // ── Media Folders ─────────────────────────────────────────────────────────
@@ -280,12 +286,15 @@ export class MediaService {
       throw new NotFoundException(`File "${filename}" not found`);
     }
 
-    // Delete from storage
-    await this.storage.delete(safe);
+    // Delete from the storage the file is in (files can be on this server or in the
+    // cloud storage); a file on another host only loses a stray local copy, if any.
+    const at = record ? locate(record, this.storages) : 'local';
+    const holder = adapterAt(at, this.storages) ?? this.storages.local;
+    await holder.delete(safe);
 
     // Delete WebP sibling if it exists
     if (record?.webpFilename) {
-      await this.storage.delete(record.webpFilename);
+      await holder.delete(record.webpFilename);
     }
 
     // Remove DB record
@@ -345,6 +354,19 @@ export class MediaService {
    * Get or generate a transformed version of an image (resized, format-converted, compressed).
    * Cached to disk in `uploads/.cache/variants/` to avoid repeated re-compression.
    */
+  /** Alt text and title (blank clears them). */
+  async updateDetails(filename: string, details: { alt?: string | null; title?: string | null }) {
+    const safe = basename(filename);
+    const media = await this.prisma.media.findUnique({ where: { filename: safe }, select: { id: true } });
+    if (!media) throw new NotFoundException(`File "${filename}" not found`);
+    const clean = (v: string | null | undefined) => (v === undefined ? undefined : (v ?? '').trim() || null);
+    const record = await this.prisma.media.update({
+      where: { filename: safe },
+      data: { alt: clean(details.alt), title: clean(details.title) },
+    });
+    return { ...record, storage: locate(record, this.storages) };
+  }
+
   /** Set or clear (nulls) the focal point used for cover crops. */
   async setFocalPoint(filename: string, x: number | null, y: number | null) {
     const safe = basename(filename);

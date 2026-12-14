@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import {
   Dialog,
@@ -21,12 +22,18 @@ import { ImageCropModal } from '@/components/ImageCropModal';
 import { useTranslations } from 'use-intl';
 import { useUploadLimitMb } from '@/lib/use-upload-limit';
 import { uploadMedia } from '@/lib/upload-media';
+import { CHECKERBOARD, formatSize } from '@/lib/media-display';
 
 interface MediaFile {
   filename: string;
   url: string;
   originalName: string;
   mimetype: string;
+  size?: number;
+  width?: number | null;
+  height?: number | null;
+  /** The library's alt text, offered when the image is picked. */
+  alt?: string | null;
 }
 
 interface MediaFolder { id: number; name: string; parentId: number | null }
@@ -103,6 +110,12 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
   const [page, setPage]               = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const [picked, setPicked]           = useState<string[]>([]);
+  /** Select several: alt text typed for each picked image (else the library's). */
+  const [pickedAlts, setPickedAlts]   = useState<Record<string, string>>({});
+  /** The image last clicked: the one the File details panel shows. */
+  const [focusedUrl, setFocusedUrl]   = useState('');
+  /** Every file seen in this window, by URL, so a pick stays described after the search changes. */
+  const knownRef = useRef(new Map<string, MediaFile>());
   const fileInputRef = useRef<HTMLInputElement>(null);
   const many = !!selectMany;
   const room = selectMany?.remaining;
@@ -124,6 +137,7 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
       const res = await api.get('/media', { params });
       if (request !== requestRef.current) return;
       const rows: MediaFile[] = Array.isArray(res.data) ? res.data : (res.data.data ?? []);
+      for (const row of rows) knownRef.current.set(row.url, row);
       setFiles((prev) => (nextPage === 1 ? rows : [...prev, ...rows]));
       setTotal(res.data?.meta?.total ?? rows.length);
       setPage(nextPage);
@@ -139,6 +153,8 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
       setSelectedUrl(value?.url ?? '');
       setAlt(value?.alt ?? '');
       setPicked([]);
+      setPickedAlts({});
+      setFocusedUrl(value?.url ?? '');
       setTab('browse');
       setSearch('');
       setFolder('all');
@@ -173,10 +189,30 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
     if (many) {
       // On the link tab the link is the pick; elsewhere the ticked images, in the order they were ticked.
       const urls = tab === 'link' ? (selectedUrl ? [selectedUrl] : []) : picked;
-      if (urls.length) selectMany!.onPick(urls.map((url) => ({ url, alt: '' })));
+      if (urls.length) selectMany!.onPick(urls.map((url) => ({ url, alt: tab === 'link' ? '' : altOf(url).trim() })));
     } else if (selectedUrl) onChange({ url: selectedUrl, alt });
     setOpen(false);
   };
+  /** Select several: the alt text a picked image goes in with. */
+  const altOf = (url: string) => pickedAlts[url] ?? knownRef.current.get(url)?.alt ?? '';
+
+  /** A click on a tile: select it (or tick it) and show it in File details. */
+  const pickTile = (file: MediaFile) => {
+    setFocusedUrl(file.url);
+    if (many) togglePicked(file.url);
+    else if (file.url !== selectedUrl) {
+      setSelectedUrl(file.url);
+      // The library's alt text for this image, unless it is the image the field already has.
+      setAlt(file.url === value?.url ? (value?.alt ?? '') : (file.alt ?? ''));
+    }
+  };
+
+  // File details: the image last clicked while it is still picked, else the last one picked.
+  const detailsUrl = many ? (picked.includes(focusedUrl) ? focusedUrl : picked[picked.length - 1] ?? '') : selectedUrl;
+  const details = detailsUrl ? knownRef.current.get(detailsUrl) : undefined;
+  const detailsAlt = many ? altOf(detailsUrl) : alt;
+  const setDetailsAlt = (next: string) => (many ? setPickedAlts((prev) => ({ ...prev, [detailsUrl]: next })) : setAlt(next));
+
   const canConfirm = many ? (tab === 'link' ? !!selectedUrl : picked.length > 0) : !!selectedUrl;
 
   const uploadFile = async (file: File) => {
@@ -186,6 +222,7 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
       toast.success(t('toasts.uploaded', { name: file.name }));
       await fetchFiles(1);
       const targetUrl = uploaded.url || uploaded.webpUrl;
+      setFocusedUrl(targetUrl);
       if (many) togglePicked(targetUrl);
       else {
         setSelectedUrl(targetUrl);
@@ -285,7 +322,8 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
               <TabsTrigger value="link" className={TAB}>{t('picker.link')}</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="browse" className="flex min-h-0 flex-1 flex-col gap-3">
+            <TabsContent value="browse" className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative w-full min-w-0 sm:w-auto sm:max-w-sm sm:flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -341,39 +379,45 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
                           <button
                             key={file.filename}
                             type="button"
-                            onClick={() => (many ? togglePicked(file.url) : setSelectedUrl(file.url))}
+                            onClick={() => pickTile(file)}
                             disabled={many && !isSelected && full}
                             title={file.originalName}
                             className={cn(
-                              'relative aspect-square rounded-md border-2 overflow-hidden bg-muted transition-all disabled:cursor-not-allowed disabled:opacity-40',
+                              'min-w-0 overflow-hidden rounded-md border-2 bg-card text-left transition-all disabled:cursor-not-allowed disabled:opacity-40',
                               isSelected
                                 ? 'border-primary ring-2 ring-primary/30'
-                                : 'border-transparent hover:border-muted-foreground/30',
+                                : 'border-border hover:border-muted-foreground/40',
                             )}
                           >
-                            {isImg ? (
-                              <img
-                                src={file.url}
-                                alt={file.originalName}
-                                loading="lazy"
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground font-mono">
-                                {file.filename.split('.').pop()?.toUpperCase()}
-                              </div>
-                            )}
-                            {isSelected && (
-                              many ? (
-                                <div className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
-                                  {order}
-                                </div>
+                            <div className={cn('relative aspect-square', !isImg && 'bg-muted')} style={isImg ? CHECKERBOARD : undefined}>
+                              {isImg ? (
+                                <img
+                                  src={file.url}
+                                  alt={file.originalName}
+                                  loading="lazy"
+                                  className={cn('h-full w-full object-contain', file.mimetype === 'image/svg+xml' && 'p-2')}
+                                />
                               ) : (
-                                <div className="absolute top-1 right-1 bg-primary rounded-full p-0.5">
-                                  <Check className="h-3 w-3 text-primary-foreground" />
+                                <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground font-mono">
+                                  {file.filename.split('.').pop()?.toUpperCase()}
                                 </div>
-                              )
-                            )}
+                              )}
+                              {isSelected && (
+                                many ? (
+                                  <div className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground shadow ring-2 ring-background">
+                                    {order}
+                                  </div>
+                                ) : (
+                                  <div className="absolute top-1 right-1 rounded-full bg-primary p-0.5 shadow ring-2 ring-background">
+                                    <Check className="h-3 w-3 text-primary-foreground" />
+                                  </div>
+                                )
+                              )}
+                            </div>
+                            <div className="border-t px-2 py-1.5" data-testid="media-picker-name">
+                              <p className="truncate text-xs font-medium">{file.originalName || file.filename}</p>
+                              {typeof file.size === 'number' && <p className="text-[11px] text-muted-foreground">{formatSize(file.size)}</p>}
+                            </div>
                           </button>
                         );
                       })}
@@ -389,6 +433,42 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
                   </>
                 )}
               </div>
+              </div>
+
+              {/* File details: the image last clicked — preview, name, size, and its alt text. */}
+              {detailsUrl && (
+                <aside className="shrink-0 space-y-3 border-t pt-3 md:w-64 md:overflow-y-auto md:border-l md:border-t-0 md:pl-4 md:pt-0" data-testid="media-picker-details">
+                  <p className="hidden text-xs font-semibold uppercase tracking-wide text-muted-foreground md:block">{t('picker.fileDetails')}</p>
+                  <div className="hidden aspect-video items-center justify-center overflow-hidden rounded-lg border md:flex" style={CHECKERBOARD}>
+                    <img src={detailsUrl} alt={detailsAlt} className="h-full w-full object-contain" />
+                  </div>
+                  <div className="space-y-0.5 text-xs">
+                    <p className="break-all font-medium" data-testid="media-picker-details-name">
+                      {details?.originalName || detailsUrl.split('/').pop()}
+                    </p>
+                    {details && (
+                      <p className="text-muted-foreground">
+                        {[
+                          details.width && details.height ? t('picker.pixels', { width: details.width, height: details.height }) : null,
+                          typeof details.size === 'number' ? formatSize(details.size) : null,
+                        ].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="media-alt" className="text-xs">{t('picker.altText')}</Label>
+                    <Textarea
+                      id="media-alt"
+                      rows={3}
+                      className="resize-none text-xs"
+                      placeholder={t('picker.altPlaceholder')}
+                      value={detailsAlt}
+                      onChange={(e) => setDetailsAlt(e.target.value)}
+                      data-testid="media-picker-alt"
+                    />
+                  </div>
+                </aside>
+              )}
             </TabsContent>
 
             <TabsContent value="upload" className="min-h-0 flex-1">
@@ -462,8 +542,8 @@ export function MediaPickerModal({ value, onChange, selectMany }: Props) {
             </TabsContent>
           </Tabs>
 
-            {/* Alt text input — shown once an image is selected */}
-            {selectedUrl && tab !== 'upload' && !many && (
+            {/* Alt text for a linked image (browsed images have it in File details) */}
+            {selectedUrl && tab === 'link' && !many && (
               <div className="space-y-1.5">
                 <Label htmlFor="media-alt" className="text-sm">
                   {t('picker.altText')} <span className="text-muted-foreground font-normal">{t('picker.optionalHint')}</span>

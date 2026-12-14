@@ -103,8 +103,8 @@
     "storage": {
       "title": "文件存储",
       "description": "上传的图片和文件。",
-      "where": "上传文件存放于",
-      "local": "本服务器的磁盘",
+      "where": "云存储",
+      "local": "无（仅本服务器）",
       "s3": "S3 兼容存储",
       "localHint": "适用于带持久磁盘的单台服务器。",
       "localProductionWarning": "在大多数托管平台和容器中，此磁盘会在重新部署时被清空——上传的文件将会丢失。请使用 S3 兼容存储。",
@@ -121,7 +121,7 @@
       "testOk": "已连接——已写入并删除一个测试文件",
       "testFailed": "无法连接到存储桶",
       "saved": "存储设置已保存",
-      "restartRequired": "存储更改将在服务器重启后生效。现有文件不会被移动。",
+      "restartRequired": "存储更改将在服务器重启后生效。现有文件会留在原处，直到你在下方移动它们。",
       "restart": "立即重启",
       "restarting": "正在重启——管理后台稍后将重新连接",
       "accountId": "Cloudflare 账户 ID",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "显示在 ImageKit 的开发者选项中，也可以是你的自定义域名。",
       "privateKey": "私钥",
       "folder": "文件夹（可选）",
-      "folderHint": "将此网站的文件集中保存在 ImageKit 中。"
+      "folderHint": "将此网站的文件集中保存在 ImageKit 中。",
+      "move": {
+        "title": "现有文件",
+        "files": "{count} 个文件",
+        "restartFirst": "请先重启服务器：文件会移动到服务器当前使用的存储。",
+        "button": "将 {count} 个文件移动到{where}",
+        "running": "正在移动到{where}… 已完成 {done} / {total}",
+        "started": "正在后台移动文件",
+        "startFailed": "无法开始移动文件",
+        "failedSome": "有 {count} 个文件无法移动，仍在使用旧链接：",
+        "failedRun": "移动已停止：{error}",
+        "moreFailures": "…还有 {count} 个",
+        "lastRun": "上次移动：{when} 将 {count} 个文件移动到{where}。",
+        "intro": "在本服务器与云存储之间移动文件；页面和设置中的链接会同步更新。只移动部分文件时，请在媒体库中选择。",
+        "none": "还没有文件。",
+        "otherHosts": "其他主机",
+        "lastRunRemoved": "{count, plural, other {已删除 # 个旧副本。}}"
+      },
+      "uploadsTo": "新上传的文件存放到",
+      "uploadsToLocal": "本服务器",
+      "uploadsToHint": "已上传的文件保持原位。可在下方或媒体库中移动它们。"
     },
     "search": {
       "title": "搜索",

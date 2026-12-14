@@ -99,7 +99,46 @@ Storage is chosen once, when the backend starts:
 2. Otherwise, the storage saved in **Settings → Email & storage**.
 3. Otherwise, local disk.
 
-A change made in the admin takes effect after a restart: use **Restart now**, which needs a [process manager](/deployment/self-hosting/#process-manager) or Docker to start the backend again. Files already uploaded aren't moved, and their URLs keep pointing where they were stored.
+A change made in the admin takes effect after a restart: use **Restart now**, which needs a [process manager](/deployment/self-hosting/#process-manager) or Docker to start the backend again. Files already uploaded stay where they were stored until you [move them](#moving-existing-files).
+
+## This server and cloud storage together
+
+A server always has its own disk. When S3, Cloudflare R2 or ImageKit is set up as well, both are in use:
+
+- **New uploads go to** (Settings → Email & storage) picks where new files are stored: the cloud storage, or this server. With environment variables, `STORAGE_UPLOADS_TO=local` keeps new uploads on this server while `STORAGE_DRIVER` sets up the cloud storage. Like the storage itself, it takes effect after a restart.
+- Every file can be **moved** between this server and the cloud storage at any time, so a library can live partly on each: for example, large videos in R2 and everything else on the server.
+- In **Media**, each file shows where it is stored (a server, cloud or globe icon). Deleting a file deletes it from the storage it is in.
+
+## Moving files
+
+Files can be moved three ways:
+
+- **One file:** in **Media**, open a file's menu → **Details**. The side panel shows where it is stored, with **Move to this server** or **Move to Cloudflare R2** (or S3 / ImageKit).
+- **A selection:** select files in **Media** (click, or shift-click for a range), then **Storage → Move to …**.
+- **Everything:** **Settings → Email & storage → Existing files** counts the files on this server, in the cloud storage and on other hosts, with a button for each direction.
+
+For each file, a move:
+
+1. reads it from this server's `uploads` folder, or downloads it from its public link;
+2. stores it, and its WebP copy, in the target storage under the same name;
+3. updates its links in pages (data and SEO, trash included), page history, and the brand logo, SEO and cookie banner settings;
+4. points the media library at the new links;
+5. only if you tick **Then delete the old copies**, deletes the old copy, from this server or the cloud storage only.
+
+It runs in the background in batches, so it carries on after a restart, and you can leave the page. Pages keep their **Last modified** dates. One move runs at a time.
+
+- **Old copies are kept unless you ask.** By default nothing is deleted, so the old copy stays as a backup until you check the website. Tick **Then delete the old copies** to stop paying for a bucket's storage straight away. Files on other hosts (an old bucket, a previous server) are never deleted.
+- **Files on other hosts** (for example after a site import, or a cloud storage you've since replaced) can be moved to this server or to the cloud storage.
+- **Moving to this server** needs a disk that keeps files across restarts and redeploys (a VPS, or a Docker volume on `/app/uploads`). On hosts that wipe the disk on every deploy, the images would be lost.
+- **Restart first** after changing the storage: moves use the storage the server is *running* with.
+- Files that can't be moved (a link that no longer answers, for example) are listed with the reason and keep their old links. Moving again picks up only what is left.
+- Old links are downloaded with the same protection as the WordPress importer, which refuses private network addresses. If the old storage is a self-hosted MinIO on your private network, set `MEDIA_MOVE_ALLOW_PRIVATE=true` for the move.
+
+For scripts: `GET /api/media/storage` (where uploads go, the cloud storage, the newest move), `POST /api/media/storage/move` with `{ "filenames": [...], "to": "local" | "cloud", "removeOld": false }`, and `GET` / `POST /api/server-settings/storage/move` with `{ "to": ..., "removeOld": ... }` for the whole library.
+
+## Alt text and title
+
+The **Details** panel also edits a file's **Alt text** (images) and **Title**. They are saved on the media record (`alt`, `title`) and travel with a site export.
 
 ## File URLs
 
@@ -176,4 +215,4 @@ Even with S3, the backend writes to `backend/uploads/`: each upload is staged th
 
 ## Backups
 
-The [backup script](/deployment/backups/) includes local uploads but not files on S3, R2 or ImageKit. Back those up with your provider's tools, such as versioning or replication. Media still on local disk after a switch is included until it's moved.
+The [backup script](/deployment/backups/) includes local uploads but not files on S3, R2 or ImageKit. Back those up with your provider's tools, such as versioning or replication. Media still on local disk after a switch is included until it's [moved](#moving-existing-files).

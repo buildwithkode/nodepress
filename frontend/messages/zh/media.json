@@ -115,6 +115,8 @@
     "altText": "替代文本",
     "optionalHint": "（可选）",
     "altPlaceholder": "为无障碍访问描述此图片…",
+    "fileDetails": "文件详情",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "拖放文件或点击浏览",
     "useImage": "使用图片",
     "link": "链接",
@@ -154,5 +156,47 @@
     "create": "创建文件夹",
     "moveDescription": "{count, plural, other {这 # 个文件将移入其中。}}",
     "createAndMove": "创建并移动"
+  },
+  "storage": {
+    "where": {
+      "local": "本服务器",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "其他主机"
+    },
+    "storedOn": "存储位置",
+    "notConnected": "未连接",
+    "moveTo": "移动到{place}",
+    "menu": "存储",
+    "noCloud": "要将此文件移到云端，请在<link>邮件与存储</link>中连接 S3、Cloudflare R2 或 ImageKit。连接后，这里会出现移动按钮。",
+    "noCloudR2": "要将文件移回 R2，请在<link>邮件与存储</link>中连接。连接后，这里会出现移动按钮。",
+    "confirmTitle": "{count, plural, other {将 # 个文件移动到{place}？}}",
+    "confirmCopy": "每个文件及其 WebP 副本会被复制到{place}，然后更新页面、页面历史和设置中的链接。",
+    "confirmDisk": "本服务器的磁盘必须在重启和重新部署后保留文件，否则图片会丢失。",
+    "confirmBackground": "它在后台运行，你可以继续工作。",
+    "removeOld": "完成后删除{place}中的旧副本",
+    "removeOldHint": "保持关闭可将其保留为备份。其他主机上的文件永远不会被删除。",
+    "cancel": "取消",
+    "confirm": "移动文件",
+    "started": "正在后台移动文件",
+    "startFailed": "无法开始移动",
+    "progress": "正在移动到{place}… 已完成 {moved} / {total}",
+    "finished": "{count, plural, other {已将 # 个文件移动到{place}}}",
+    "finishedFailed": "{count, plural, other {# 个文件无法移动}}",
+    "runFailed": "移动已停止：{error}"
+  },
+  "details": {
+    "button": "详情",
+    "viewOriginal": "查看原图",
+    "uploaded": "上传于{when}",
+    "alt": "替代文本",
+    "altPlaceholder": "为屏幕阅读器和 SEO 描述图片",
+    "title": "标题",
+    "folder": "文件夹",
+    "noFolder": "— 根目录（无文件夹）—",
+    "save": "保存更改",
+    "saved": "更改已保存",
+    "saveFailed": "无法保存更改"
   }
 }

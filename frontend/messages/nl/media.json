@@ -115,6 +115,8 @@
     "altText": "Alt-tekst",
     "optionalHint": "(optioneel)",
     "altPlaceholder": "Beschrijf de afbeelding voor toegankelijkheid…",
+    "fileDetails": "Bestandsgegevens",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Sleep een bestand hierheen of klik om te bladeren",
     "useImage": "Afbeelding gebruiken",
     "link": "Link",
@@ -154,5 +156,47 @@
     "create": "Map maken",
     "moveDescription": "{count, plural, one {Het bestand gaat erin.} other {De # bestanden gaan erin.}}",
     "createAndMove": "Maken en verplaatsen"
+  },
+  "storage": {
+    "where": {
+      "local": "deze server",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Andere host"
+    },
+    "storedOn": "Opgeslagen op",
+    "notConnected": "niet gekoppeld",
+    "moveTo": "Verplaatsen naar {place}",
+    "menu": "Opslag",
+    "noCloud": "Koppel S3, Cloudflare R2 of ImageKit in <link>E-mail & opslag</link> om dit bestand naar de cloud te verplaatsen. Daarna verschijnt hier een knop Verplaatsen.",
+    "noCloudR2": "Om bestanden terug naar R2 te verplaatsen, koppel je het in <link>E-mail & opslag</link>. Daarna verschijnt hier een knop Verplaatsen.",
+    "confirmTitle": "{count, plural, one {# bestand naar {place} verplaatsen?} other {# bestanden naar {place} verplaatsen?}}",
+    "confirmCopy": "Elk bestand en de WebP-kopie worden naar {place} gekopieerd, daarna worden de links in pagina's, paginageschiedenis en instellingen bijgewerkt.",
+    "confirmDisk": "De schijf van deze server moet bestanden bewaren na herstarts en nieuwe deploys, anders gaan de afbeeldingen verloren.",
+    "confirmBackground": "Het loopt op de achtergrond, dus je kunt verder werken.",
+    "removeOld": "Daarna de oude kopieën in {place} verwijderen",
+    "removeOldHint": "Laat dit uit om ze als back-up te houden. Bestanden op andere hosts worden nooit verwijderd.",
+    "cancel": "Annuleren",
+    "confirm": "Bestanden verplaatsen",
+    "started": "Bestanden worden op de achtergrond verplaatst",
+    "startFailed": "Verplaatsen kon niet starten",
+    "progress": "Bestanden naar {place} verplaatsen… {moved} van {total}",
+    "finished": "{count, plural, one {# bestand naar {place} verplaatst} other {# bestanden naar {place} verplaatst}}",
+    "finishedFailed": "{count, plural, one {# bestand kon niet worden verplaatst} other {# bestanden konden niet worden verplaatst}}",
+    "runFailed": "Het verplaatsen is gestopt: {error}"
+  },
+  "details": {
+    "button": "Details",
+    "viewOriginal": "Origineel bekijken",
+    "uploaded": "Geüpload {when}",
+    "alt": "Alt-tekst",
+    "altPlaceholder": "Beschrijft de afbeelding voor schermlezers en SEO",
+    "title": "Titel",
+    "folder": "Map",
+    "noFolder": "— Hoofdmap (geen map) —",
+    "save": "Wijzigingen opslaan",
+    "saved": "Wijzigingen opgeslagen",
+    "saveFailed": "Wijzigingen konden niet worden opgeslagen"
   }
 }

@@ -209,6 +209,8 @@ model Media {
   height       Int? // pixels (images only)
   focalX       Float? // focal point 0–1 from the left (cover crops keep it in frame)
   focalY       Float? // focal point 0–1 from the top
+  alt          String? // alt text for the image (sites read it with the media record)
+  title        String? // display title (the admin falls back to originalName)
   uploadedBy   Int? // userId
   folderId     Int? // null = root / unfiled
   folder       MediaFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)

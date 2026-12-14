@@ -103,8 +103,8 @@
     "storage": {
       "title": "Dateispeicher",
       "description": "Hochgeladene Bilder und Dateien.",
-      "where": "Uploads speichern auf",
-      "local": "Der Festplatte dieses Servers",
+      "where": "Cloud-Speicher",
+      "local": "Keiner (nur dieser Server)",
       "s3": "S3-kompatiblem Speicher",
       "localHint": "Geeignet für einen einzelnen Server mit dauerhafter Festplatte.",
       "localProductionWarning": "Bei den meisten Hostern und in Containern wird diese Festplatte bei jedem Deployment gelöscht — Uploads gingen verloren. Nutzen Sie S3-kompatiblen Speicher.",
@@ -121,7 +121,7 @@
       "testOk": "Verbunden — eine Testdatei wurde geschrieben und gelöscht",
       "testFailed": "Keine Verbindung zum Bucket",
       "saved": "Speichereinstellungen gespeichert",
-      "restartRequired": "Speicheränderungen gelten nach einem Neustart des Servers. Vorhandene Dateien werden nicht verschoben.",
+      "restartRequired": "Speicheränderungen gelten nach einem Neustart des Servers. Vorhandene Dateien bleiben, wo sie sind, bis Sie sie unten verschieben.",
       "restart": "Jetzt neu starten",
       "restarting": "Neustart — die Verwaltung verbindet sich gleich wieder",
       "accountId": "Cloudflare-Konto-ID",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "In ImageKit unter Entwickleroptionen angezeigt, oder Ihre eigene Domain.",
       "privateKey": "Privater Schlüssel",
       "folder": "Ordner (optional)",
-      "folderHint": "Hält die Dateien dieser Website in ImageKit zusammen."
+      "folderHint": "Hält die Dateien dieser Website in ImageKit zusammen.",
+      "move": {
+        "title": "Vorhandene Dateien",
+        "files": "{count, plural, one {# Datei} other {# Dateien}}",
+        "restartFirst": "Starten Sie zuerst den Server neu: Dateien werden in den Speicher verschoben, mit dem der Server läuft.",
+        "button": "{count, plural, one {# Datei} other {# Dateien}} verschieben nach: {where}",
+        "running": "Dateien werden verschoben nach: {where}… {done} von {total}",
+        "started": "Dateien werden im Hintergrund verschoben",
+        "startFailed": "Das Verschieben konnte nicht gestartet werden",
+        "failedSome": "{count, plural, one {# Datei konnte nicht verschoben werden und nutzt weiter ihren alten Link:} other {# Dateien konnten nicht verschoben werden und nutzen weiter ihre alten Links:}}",
+        "failedRun": "Das Verschieben wurde abgebrochen: {error}",
+        "moreFailures": "…und {count} weitere",
+        "lastRun": "Zuletzt: {count, plural, one {# Datei} other {# Dateien}} verschoben nach: {where} am {when}.",
+        "intro": "Verschiebe Dateien zwischen diesem Server und dem Cloud-Speicher; Links in Seiten und Einstellungen werden aktualisiert. Um nur einige zu verschieben, wähle sie unter Medien aus.",
+        "none": "Noch keine Dateien.",
+        "otherHosts": "Andere Hosts",
+        "lastRunRemoved": "{count, plural, one {# alte Kopie gelöscht.} other {# alte Kopien gelöscht.}}"
+      },
+      "uploadsTo": "Neue Uploads landen auf",
+      "uploadsToLocal": "Diesem Server",
+      "uploadsToHint": "Bereits hochgeladene Dateien bleiben, wo sie sind. Verschiebe sie unten oder unter Medien."
     },
     "search": {
       "title": "Suche",

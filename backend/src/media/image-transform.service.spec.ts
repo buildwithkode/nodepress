@@ -25,7 +25,8 @@ describe('ImageTransformService', () => {
     dir = mkdtempSync(join(tmpdir(), 'np-img-'));
     await makeImage(join(dir, 'pic.jpg'));
     prisma = { media: { findUnique: jest.fn().mockResolvedValue({ filename: 'pic.jpg', mimetype: 'image/jpeg', url: '/uploads/pic.jpg', focalX: null, focalY: null }) } };
-    svc = new ImageTransformService(prisma, { getUrl: (f: string) => `https://cdn.example.com/${f}` } as any);
+    const cdn = { getUrl: (f: string) => `https://cdn.example.com/${f}` } as any;
+    svc = new ImageTransformService(prisma, cdn, { local: { getUrl: (f: string) => `/uploads/${f}` }, cloud: { driver: 's3', adapter: cdn }, uploadsTo: 'cloud' } as any);
     (svc as any).uploadsDir = dir;
   });
 

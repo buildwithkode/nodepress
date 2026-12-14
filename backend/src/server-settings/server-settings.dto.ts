@@ -130,4 +130,9 @@ export class StorageSettingsDto {
   @MaxLength(255)
   @Matches(/^(?!.*(^|\/)\.{1,2}(\/|$))[\w\-./ ]*$/, { message: 'Use letters, numbers, spaces, - _ . and / in the folder' })
   folder?: string;
+
+  /** With cloud storage: where new uploads go ("local" keeps them on this server; files can still be moved to the cloud). */
+  @IsOptional()
+  @IsIn(['cloud', 'local'])
+  uploadsTo?: 'cloud' | 'local';
 }

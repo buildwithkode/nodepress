@@ -1,3 +1,4 @@
+import { IsOptional, IsString, MaxLength } from 'class-validator';
 import {
   Controller, Post, Get, Put, Delete, Param, Query, Body,
   UseInterceptors, UploadedFile, UseGuards, BadRequestException, NotFoundException, ParseIntPipe, Request, Res, Headers,
@@ -63,6 +64,18 @@ const MIME_MAP: Record<string, string> = {
   'application/pdf': 'application/pdf', 'video/mp4': 'video/mp4',
   'image/svg+xml': 'image/svg+xml',
 };
+
+export class MediaDetailsDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  alt?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  title?: string | null;
+}
 
 @ApiTags('Media')
 @Controller('media')
@@ -265,6 +278,16 @@ export class MediaController {
     @Res() res: any,
   ) {
     return this.transform(filename, query, accept, res);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Access('media', 'edit')
+  @Put(':filename/details')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Set the alt text and title (blank clears them)' })
+  @ApiParam({ name: 'filename', example: '1234567890-abc123.jpg' })
+  updateDetails(@Param('filename') filename: string, @Body() dto: MediaDetailsDto) {
+    return this.mediaService.updateDetails(filename, dto);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

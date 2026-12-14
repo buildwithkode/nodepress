@@ -115,6 +115,8 @@
     "altText": "代替テキスト",
     "optionalHint": "(任意)",
     "altPlaceholder": "アクセシビリティのために画像の内容を説明してください…",
+    "fileDetails": "ファイルの詳細",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "ファイルをドロップするか、クリックして参照",
     "useImage": "この画像を使用",
     "link": "リンク",
@@ -154,5 +156,47 @@
     "create": "フォルダを作成",
     "moveDescription": "{count, plural, other {# 件のファイルをこのフォルダに移動します。}}",
     "createAndMove": "作成して移動"
+  },
+  "storage": {
+    "where": {
+      "local": "このサーバー",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "他のホスト"
+    },
+    "storedOn": "保存先",
+    "notConnected": "未接続",
+    "moveTo": "{place}に移動",
+    "menu": "ストレージ",
+    "noCloud": "このファイルをクラウドに移動するには、<link>メールとストレージ</link>で S3、Cloudflare R2、ImageKit のいずれかを接続してください。接続後、ここに移動ボタンが表示されます。",
+    "noCloudR2": "ファイルを R2 に戻すには、<link>メールとストレージ</link>で接続してください。接続後、ここに移動ボタンが表示されます。",
+    "confirmTitle": "{count, plural, other {# 件のファイルを{place}に移動しますか？}}",
+    "confirmCopy": "各ファイルとその WebP コピーを{place}にコピーし、その後ページ・ページ履歴・設定内のリンクを更新します。",
+    "confirmDisk": "このサーバーのディスクは再起動や再デプロイ後もファイルを保持する必要があります。そうでないと画像が失われます。",
+    "confirmBackground": "バックグラウンドで実行されるため、作業を続けられます。",
+    "removeOld": "完了後、{place}の古いコピーを削除する",
+    "removeOldHint": "バックアップとして残す場合はオフのままにしてください。他のホストのファイルは削除されません。",
+    "cancel": "キャンセル",
+    "confirm": "ファイルを移動",
+    "started": "バックグラウンドでファイルを移動しています",
+    "startFailed": "移動を開始できませんでした",
+    "progress": "{place}に移動中… {total} 件中 {moved} 件",
+    "finished": "{count, plural, other {# 件のファイルを{place}に移動しました}}",
+    "finishedFailed": "{count, plural, other {# 件のファイルを移動できませんでした}}",
+    "runFailed": "移動が停止しました: {error}"
+  },
+  "details": {
+    "button": "詳細",
+    "viewOriginal": "元のファイルを表示",
+    "uploaded": "{when}にアップロード",
+    "alt": "代替テキスト",
+    "altPlaceholder": "スクリーンリーダーと SEO のための画像の説明",
+    "title": "タイトル",
+    "folder": "フォルダー",
+    "noFolder": "— ルート（フォルダーなし）—",
+    "save": "変更を保存",
+    "saved": "変更を保存しました",
+    "saveFailed": "変更を保存できませんでした"
   }
 }

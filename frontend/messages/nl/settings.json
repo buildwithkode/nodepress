@@ -103,8 +103,8 @@
     "storage": {
       "title": "Bestandsopslag",
       "description": "Geüploade afbeeldingen en bestanden.",
-      "where": "Uploads bewaren op",
-      "local": "De schijf van deze server",
+      "where": "Cloudopslag",
+      "local": "Geen (alleen deze server)",
       "s3": "S3-compatibele opslag",
       "localHint": "Prima voor één server met een persistente schijf.",
       "localProductionWarning": "Bij de meeste hosts en containers wordt deze schijf gewist bij een redeploy — uploads gaan dan verloren. Gebruik S3-compatibele opslag.",
@@ -121,7 +121,7 @@
       "testOk": "Verbonden — er is een testbestand geschreven en verwijderd",
       "testFailed": "Kon geen verbinding maken met de bucket",
       "saved": "Opslaginstellingen opgeslagen",
-      "restartRequired": "Wijzigingen in de opslag worden actief na een herstart van de server. Bestaande bestanden worden niet verplaatst.",
+      "restartRequired": "Wijzigingen in de opslag worden actief na een herstart van de server. Bestaande bestanden blijven waar ze zijn tot je ze hieronder verplaatst.",
       "restart": "Nu herstarten",
       "restarting": "Herstarten — de admin maakt zo opnieuw verbinding",
       "accountId": "Cloudflare-account-ID",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "Te zien in ImageKit onder Ontwikkelaarsopties, of je eigen domein.",
       "privateKey": "Privésleutel",
       "folder": "Map (optioneel)",
-      "folderHint": "Houdt de bestanden van deze site bij elkaar in ImageKit."
+      "folderHint": "Houdt de bestanden van deze site bij elkaar in ImageKit.",
+      "move": {
+        "title": "Bestaande bestanden",
+        "files": "{count, plural, one {# bestand} other {# bestanden}}",
+        "restartFirst": "Herstart eerst de server: bestanden gaan naar de opslag waarmee de server draait.",
+        "button": "{count, plural, one {# bestand} other {# bestanden}} verplaatsen naar {where}",
+        "running": "Bestanden naar {where} verplaatsen… {done} van {total}",
+        "started": "Bestanden worden op de achtergrond verplaatst",
+        "startFailed": "Kon het verplaatsen niet starten",
+        "failedSome": "{count, plural, one {# bestand kon niet worden verplaatst en gebruikt nog de oude link:} other {# bestanden konden niet worden verplaatst en gebruiken nog de oude links:}}",
+        "failedRun": "Het verplaatsen is gestopt: {error}",
+        "moreFailures": "…en nog {count}",
+        "lastRun": "Laatste verplaatsing: {count, plural, one {# bestand} other {# bestanden}} naar {where} op {when}.",
+        "intro": "Verplaats bestanden tussen deze server en de cloudopslag; links in pagina's en instellingen worden bijgewerkt. Selecteer ze in Media om er maar een paar te verplaatsen.",
+        "none": "Nog geen bestanden.",
+        "otherHosts": "Andere hosts",
+        "lastRunRemoved": "{count, plural, one {# oude kopie verwijderd.} other {# oude kopieën verwijderd.}}"
+      },
+      "uploadsTo": "Nieuwe uploads gaan naar",
+      "uploadsToLocal": "Deze server",
+      "uploadsToHint": "Bestanden die al zijn geüpload blijven waar ze zijn. Verplaats ze hieronder of via Media."
     },
     "search": {
       "title": "Zoeken",

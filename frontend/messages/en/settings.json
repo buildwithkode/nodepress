@@ -103,8 +103,8 @@
     "storage": {
       "title": "File storage",
       "description": "Uploaded images and files.",
-      "where": "Keep uploads on",
-      "local": "This server's disk",
+      "where": "Cloud storage",
+      "local": "None (this server only)",
       "s3": "S3-compatible storage",
       "localHint": "Fine for a single server with a persistent disk.",
       "localProductionWarning": "On most hosts and containers this disk is wiped on redeploy — uploads would be lost. Use S3-compatible storage.",
@@ -121,7 +121,7 @@
       "testOk": "Connected — a test file was written and deleted",
       "testFailed": "Couldn't connect to the bucket",
       "saved": "Storage settings saved",
-      "restartRequired": "Storage changes take effect after the server restarts. Existing files aren't moved.",
+      "restartRequired": "Storage changes take effect after the server restarts. Existing files stay where they are until you move them below.",
       "restart": "Restart now",
       "restarting": "Restarting — the admin will reconnect in a moment",
       "accountId": "Cloudflare account ID",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "Shown in ImageKit under Developer options, or your custom domain.",
       "privateKey": "Private key",
       "folder": "Folder (optional)",
-      "folderHint": "Keeps this site's files together in ImageKit."
+      "folderHint": "Keeps this site's files together in ImageKit.",
+      "move": {
+        "title": "Existing files",
+        "files": "{count, plural, one {# file} other {# files}}",
+        "restartFirst": "Restart the server first: files move into the storage the server is running with.",
+        "button": "Move {count, plural, one {# file} other {# files}} to {where}",
+        "running": "Moving files to {where}… {done} of {total}",
+        "started": "Moving files in the background",
+        "startFailed": "Couldn't start moving files",
+        "failedSome": "{count, plural, one {# file couldn't be moved and still uses its old link:} other {# files couldn't be moved and still use their old links:}}",
+        "failedRun": "The move stopped: {error}",
+        "moreFailures": "…and {count} more",
+        "lastRun": "Last move: {count, plural, one {# file} other {# files}} moved to {where} on {when}.",
+        "intro": "Move files between this server and the cloud storage; links in pages and settings are updated. To move only some files, select them in Media.",
+        "none": "No files yet.",
+        "otherHosts": "Other hosts",
+        "lastRunRemoved": "{count, plural, one {# old copy deleted.} other {# old copies deleted.}}"
+      },
+      "uploadsTo": "New uploads go to",
+      "uploadsToLocal": "This server",
+      "uploadsToHint": "Files already uploaded stay where they are. Move them below or from Media."
     },
     "search": {
       "title": "Search",

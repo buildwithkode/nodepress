@@ -103,8 +103,8 @@
     "storage": {
       "title": "Archiviazione file",
       "description": "Immagini e file caricati.",
-      "where": "Conserva i caricamenti su",
-      "local": "Disco di questo server",
+      "where": "Archiviazione cloud",
+      "local": "Nessuna (solo questo server)",
       "s3": "Archiviazione compatibile con S3",
       "localHint": "Va bene per un singolo server con disco persistente.",
       "localProductionWarning": "Sulla maggior parte degli host e dei container questo disco viene cancellato a ogni nuovo deploy: i caricamenti andrebbero persi. Usa un'archiviazione compatibile con S3.",
@@ -121,7 +121,7 @@
       "testOk": "Connesso: un file di test è stato scritto ed eliminato",
       "testFailed": "Impossibile connettersi al bucket",
       "saved": "Impostazioni di archiviazione salvate",
-      "restartRequired": "Le modifiche all'archiviazione hanno effetto dopo il riavvio del server. I file esistenti non vengono spostati.",
+      "restartRequired": "Le modifiche all'archiviazione hanno effetto dopo il riavvio del server. I file esistenti restano dove sono finché non li sposti qui sotto.",
       "restart": "Riavvia ora",
       "restarting": "Riavvio in corso: l'amministrazione si riconnetterà tra un momento",
       "accountId": "ID account Cloudflare",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "Visibile in ImageKit in Opzioni sviluppatore, oppure il tuo dominio personalizzato.",
       "privateKey": "Chiave privata",
       "folder": "Cartella (facoltativa)",
-      "folderHint": "Tiene insieme i file di questo sito in ImageKit."
+      "folderHint": "Tiene insieme i file di questo sito in ImageKit.",
+      "move": {
+        "title": "File esistenti",
+        "files": "{count, plural, one {# file} other {# file}}",
+        "restartFirst": "Riavvia prima il server: i file vengono spostati nell'archiviazione con cui sta funzionando.",
+        "button": "Sposta {count, plural, one {# file} other {# file}} su {where}",
+        "running": "Spostamento su {where}… {done} di {total}",
+        "started": "Spostamento dei file in background",
+        "startFailed": "Impossibile avviare lo spostamento dei file",
+        "failedSome": "{count, plural, one {# file non è stato spostato e usa ancora il vecchio link:} other {# file non sono stati spostati e usano ancora i vecchi link:}}",
+        "failedRun": "Lo spostamento si è interrotto: {error}",
+        "moreFailures": "…e altri {count}",
+        "lastRun": "Ultimo spostamento: {count, plural, one {# file spostato} other {# file spostati}} su {where} il {when}.",
+        "intro": "Sposta i file tra questo server e l'archiviazione cloud; i link in pagine e impostazioni vengono aggiornati. Per spostarne solo alcuni, selezionali in Media.",
+        "none": "Ancora nessun file.",
+        "otherHosts": "Altri host",
+        "lastRunRemoved": "{count, plural, one {# vecchia copia eliminata.} other {# vecchie copie eliminate.}}"
+      },
+      "uploadsTo": "I nuovi caricamenti vanno su",
+      "uploadsToLocal": "Questo server",
+      "uploadsToHint": "I file già caricati restano dove sono. Spostali qui sotto o da Media."
     },
     "search": {
       "title": "Ricerca",

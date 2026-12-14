@@ -8,6 +8,7 @@ import { Readable } from 'stream';
 import { pipeline } from 'stream/promises';
 import { PrismaService } from '../prisma/prisma.service';
 import { STORAGE_ADAPTER, StorageAdapter } from './adapters/storage.adapter';
+import { MEDIA_STORAGES, MediaStorages } from './media-storages';
 import {
   FocalPoint, MIME_TYPES, NormalizedTransform, TransformRequest,
   focalCoverRect, normalizeFocal, normalizeTransform, usesFocalPoint, variantName,
@@ -59,6 +60,7 @@ export class ImageTransformService {
   constructor(
     private readonly prisma: PrismaService,
     @Inject(STORAGE_ADAPTER) private readonly storage: StorageAdapter,
+    @Inject(MEDIA_STORAGES) private readonly storages: MediaStorages,
   ) {}
 
   async transform(filename: string, req: TransformRequest, accept?: string): Promise<TransformResult> {
@@ -104,7 +106,14 @@ export class ImageTransformService {
 
     await this.dedupe(cached, async () => {
       mkdirSync(this.sourcesDir, { recursive: true });
-      const res = await fetch(this.storage.getUrl(filename), { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
+      // Only from storage this server manages (never a link a record merely holds):
+      // the cloud storage when the file is there, else the storage new uploads go to.
+      const cloud = this.storages.cloud;
+      const source = cloud && url === cloud.adapter.getUrl(filename)
+        ? url
+        : this.storage !== this.storages.local ? this.storage.getUrl(filename) : null;
+      if (!source) throw new NotFoundException(`Image "${filename}" not found`);
+      const res = await fetch(source, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
       if (!res.ok || !res.body) throw new NotFoundException(`Image "${filename}" not found in storage`);
       const declared = Number(res.headers.get('content-length') || 0);
       if (declared > MAX_SOURCE_BYTES) throw new BadRequestException('Image too large to transform');

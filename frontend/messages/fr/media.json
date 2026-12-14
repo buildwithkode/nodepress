@@ -115,6 +115,8 @@
     "altText": "Texte alternatif",
     "optionalHint": "(facultatif)",
     "altPlaceholder": "Décrivez l’image pour l’accessibilité…",
+    "fileDetails": "Détails du fichier",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Déposez un fichier ou cliquez pour parcourir",
     "useImage": "Utiliser l’image",
     "link": "Lien",
@@ -154,5 +156,47 @@
     "create": "Créer le dossier",
     "moveDescription": "{count, plural, one {Le fichier y sera placé.} other {Les # fichiers y seront placés.}}",
     "createAndMove": "Créer et déplacer"
+  },
+  "storage": {
+    "where": {
+      "local": "ce serveur",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Un autre hôte"
+    },
+    "storedOn": "Stocké sur",
+    "notConnected": "non connecté",
+    "moveTo": "Déplacer vers {place}",
+    "menu": "Stockage",
+    "noCloud": "Pour déplacer ce fichier vers le cloud, connectez S3, Cloudflare R2 ou ImageKit dans <link>E-mail et stockage</link>. Un bouton Déplacer apparaîtra ensuite ici.",
+    "noCloudR2": "Pour remettre des fichiers sur R2, connectez-le dans <link>E-mail et stockage</link>. Un bouton Déplacer apparaîtra ensuite ici.",
+    "confirmTitle": "{count, plural, one {Déplacer # fichier vers {place} ?} other {Déplacer # fichiers vers {place} ?}}",
+    "confirmCopy": "Chaque fichier et sa copie WebP sont copiés vers {place}, puis les liens des pages, de l'historique et des réglages sont mis à jour.",
+    "confirmDisk": "Le disque de ce serveur doit conserver les fichiers entre les redémarrages et les redéploiements, sinon les images seront perdues.",
+    "confirmBackground": "Cela s'exécute en arrière-plan : vous pouvez continuer à travailler.",
+    "removeOld": "Puis supprimer les anciennes copies de {place}",
+    "removeOldHint": "Laissez décoché pour les garder en sauvegarde. Les fichiers sur d'autres hôtes ne sont jamais supprimés.",
+    "cancel": "Annuler",
+    "confirm": "Déplacer les fichiers",
+    "started": "Déplacement des fichiers en arrière-plan",
+    "startFailed": "Impossible de lancer le déplacement",
+    "progress": "Déplacement vers {place}… {moved} sur {total}",
+    "finished": "{count, plural, one {# fichier déplacé vers {place}} other {# fichiers déplacés vers {place}}}",
+    "finishedFailed": "{count, plural, one {# fichier n'a pas pu être déplacé} other {# fichiers n'ont pas pu être déplacés}}",
+    "runFailed": "Le déplacement s'est arrêté : {error}"
+  },
+  "details": {
+    "button": "Détails",
+    "viewOriginal": "Voir l'original",
+    "uploaded": "Importé {when}",
+    "alt": "Texte alternatif",
+    "altPlaceholder": "Décrit l'image pour les lecteurs d'écran et le SEO",
+    "title": "Titre",
+    "folder": "Dossier",
+    "noFolder": "— Racine (aucun dossier) —",
+    "save": "Enregistrer",
+    "saved": "Modifications enregistrées",
+    "saveFailed": "Impossible d'enregistrer les modifications"
   }
 }

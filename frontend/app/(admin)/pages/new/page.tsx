@@ -465,10 +465,6 @@ export default function NewEntryPage() {
 
                 {/* SEO Panel */}
                 <div className="mt-6">
-                  <div className="pt-3 pb-2 mb-1">
-                    <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
-                    <Separator className="mt-1 mb-3 bg-border/70" />
-                  </div>
                   <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={site && selectedCT ? entryAddress(site, selectedCT, previewSlug, locale, seo.path) : undefined} slug={watchedSlug} />
                 </div>
               </form>

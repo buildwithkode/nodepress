@@ -53,6 +53,11 @@ export class JobsService {
     this.enqueueListener = listener;
   }
 
+  /** Start a local worker now, for jobs inserted directly (inside a transaction) rather than through enqueue(). */
+  wake() {
+    this.enqueueListener?.();
+  }
+
   async enqueue(type: string, payload: Record<string, any>, options: EnqueueOptions = {}): Promise<number> {
     return this.enqueueMany([{ type, payload }], options);
   }

@@ -989,10 +989,6 @@ export default function EditEntryPage() {
 
             {/* SEO Panel */}
             <div className="mt-6">
-              <div className="pt-3 pb-2 mb-1">
-                <span className="text-base font-semibold text-foreground">{t('seo.heading')}</span>
-                <Separator className="mt-2 bg-foreground/15" />
-              </div>
               <SeoPanel value={seo} onChange={setSeo} data={watchedValues} pageUrl={site && contentType ? entryAddress(site, contentType, previewSlug, locale, seo.path) : entry?.url} slug={watchedSlug} />
             </div>
           </form>

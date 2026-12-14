@@ -115,6 +115,8 @@
     "altText": "Alternativtext",
     "optionalHint": "(optional)",
     "altPlaceholder": "Beschreiben Sie das Bild für die Barrierefreiheit…",
+    "fileDetails": "Dateidetails",
+    "pixels": "{width} × {height} px",
     "dropPrompt": "Datei ablegen oder zum Durchsuchen klicken",
     "useImage": "Bild verwenden",
     "link": "Link",
@@ -154,5 +156,47 @@
     "create": "Ordner erstellen",
     "moveDescription": "{count, plural, one {Die Datei wird hineinverschoben.} other {Die # Dateien werden hineinverschoben.}}",
     "createAndMove": "Erstellen und verschieben"
+  },
+  "storage": {
+    "where": {
+      "local": "Dieser Server",
+      "s3": "S3",
+      "r2": "Cloudflare R2",
+      "imagekit": "ImageKit",
+      "other": "Anderer Host"
+    },
+    "storedOn": "Gespeichert auf",
+    "notConnected": "nicht verbunden",
+    "moveTo": "Verschieben nach: {place}",
+    "menu": "Speicher",
+    "noCloud": "Um diese Datei in die Cloud zu verschieben, verbinden Sie S3, Cloudflare R2 oder ImageKit unter <link>E-Mail & Speicher</link>. Danach erscheint hier eine Schaltfläche zum Verschieben.",
+    "noCloudR2": "Um Dateien zurück nach R2 zu verschieben, verbinden Sie es unter <link>E-Mail & Speicher</link>. Danach erscheint hier eine Schaltfläche zum Verschieben.",
+    "confirmTitle": "{count, plural, one {# Datei verschieben nach: {place}?} other {# Dateien verschieben nach: {place}?}}",
+    "confirmCopy": "Jede Datei und ihre WebP-Kopie werden kopiert nach: {place}. Danach werden die Links in Seiten, Seitenverlauf und Einstellungen aktualisiert.",
+    "confirmDisk": "Die Festplatte dieses Servers muss Dateien über Neustarts und Deployments hinweg behalten, sonst gehen die Bilder verloren.",
+    "confirmBackground": "Das läuft im Hintergrund, du kannst weiterarbeiten.",
+    "removeOld": "Danach die alten Kopien löschen ({place})",
+    "removeOldHint": "Lass das aus, um sie als Sicherung zu behalten. Dateien auf anderen Hosts werden nie gelöscht.",
+    "cancel": "Abbrechen",
+    "confirm": "Dateien verschieben",
+    "started": "Dateien werden im Hintergrund verschoben",
+    "startFailed": "Verschieben konnte nicht gestartet werden",
+    "progress": "Dateien werden verschoben nach: {place}… {moved} von {total}",
+    "finished": "{count, plural, one {# Datei verschoben nach: {place}} other {# Dateien verschoben nach: {place}}}",
+    "finishedFailed": "{count, plural, one {# Datei konnte nicht verschoben werden} other {# Dateien konnten nicht verschoben werden}}",
+    "runFailed": "Das Verschieben wurde abgebrochen: {error}"
+  },
+  "details": {
+    "button": "Details",
+    "viewOriginal": "Original ansehen",
+    "uploaded": "Hochgeladen {when}",
+    "alt": "Alternativtext",
+    "altPlaceholder": "Beschreibt das Bild für Screenreader und SEO",
+    "title": "Titel",
+    "folder": "Ordner",
+    "noFolder": "— Stammverzeichnis (kein Ordner) —",
+    "save": "Änderungen speichern",
+    "saved": "Änderungen gespeichert",
+    "saveFailed": "Änderungen konnten nicht gespeichert werden"
   }
 }

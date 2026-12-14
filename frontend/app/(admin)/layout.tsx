@@ -36,15 +36,15 @@ import {
   Palette,
   Menu,
   X, ListChecks, Languages, Package, Mail, Signpost, Blocks, UserCog, ListOrdered, ArrowLeftRight, SearchCheck, Cookie,
-  BookOpen, ChevronRight, PanelsTopLeft } from 'lucide-react';
+  BookOpen, PanelsTopLeft } from 'lucide-react';
 import { GlobalSearch } from '@/components/GlobalSearch';
 
 interface NavLink { href: string; label: string; icon: React.ComponentType<{ className?: string }> }
-interface NavGroup { key: string; label: string | null; items: NavLink[]; externalLinks?: NavLink[]; collapsible?: boolean }
+interface NavGroup { key: string; label: string | null; items: NavLink[]; externalLinks?: NavLink[] }
 
 /**
  * The sidebar, grouped by what people do: everyday editing first, set-up and developer tools
- * lower (Developer starts folded). Labels are keys into messages/<locale>/nav.json (groups.* and
+ * lower. Labels are keys into messages/<locale>/nav.json (groups.* and
  * items.*). Items show when the role can view their module (lib/access.ts moduleForPath); a group
  * with no visible items is hidden. Site layout is filled from the single-entry content types.
  */
@@ -52,7 +52,6 @@ const ALL_NAV_GROUPS: Array<{
   key: string;
   /** null: no heading (the Dashboard on its own at the top) */
   labelKey: string | null;
-  collapsible?: boolean;
   items: Array<{ href: string; labelKey: string; icon: NavLink['icon'] }>;
   externalLinks?: Array<{ href: string; labelKey: string; icon: NavLink['icon'] }>;
 }> = [
@@ -111,7 +110,6 @@ const ALL_NAV_GROUPS: Array<{
   {
     key: 'developer',
     labelKey: 'developer',
-    collapsible: true,
     items: [
       { href: '/plugins',   labelKey: 'plugins',      icon: Puzzle },
       { href: '/api-keys',  labelKey: 'apiKeys',      icon: Key },
@@ -134,9 +132,6 @@ function siteLayoutHref(pathname: string): string | undefined {
   } catch { return undefined; }
 }
 
-/** Sidebar groups someone opened or folded, kept in the browser. */
-const NAV_FOLD_KEY = 'np_nav_open_groups';
-
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   // All hooks must run unconditionally and in the same order on every render —
   // keep them above the early returns below. (Previously useRouter/usePathname/
@@ -152,16 +147,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const t = useTranslations('nav');
   // Single-entry types (Header, Footer): Site layout in the sidebar
   const [singleTypes, setSingleTypes] = useState<Array<{ name: string; displayName?: string | null }>>([]);
-  // Foldable groups someone opened (Developer starts folded)
-  const [openGroups, setOpenGroups] = useState<string[]>([]);
 
   // Read after mount (sessionStorage), so the server render and the first browser render agree
   const [siteLayoutActive, setSiteLayoutActive] = useState<string | undefined>();
   useEffect(() => { setSiteLayoutActive(siteLayoutHref(pathname)); }, [pathname]);
-
-  useEffect(() => {
-    try { setOpenGroups(JSON.parse(localStorage.getItem(NAV_FOLD_KEY) ?? '[]')); } catch { /* storage blocked */ }
-  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -202,7 +191,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const builtGroups: NavGroup[] = ALL_NAV_GROUPS.map((g) => ({
     key: g.key,
     label: g.labelKey ? t(`groups.${g.labelKey}`) : null,
-    collapsible: g.collapsible,
     items: g.items.filter((i) => visible(i.href)).map((i) => ({ ...i, label: t(`items.${i.labelKey}`) })),
     externalLinks: g.externalLinks?.map((i) => ({ ...i, label: t(`items.${i.labelKey}`) })),
   }));
@@ -301,34 +289,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
           <PluginInitializer />
           {allNavGroups.map((group) => {
-            // A folded group opens by itself while one of its pages is open
-            const holdsActive = group.items.some((i) => i.href === activeHref);
-            const open = !group.collapsible || holdsActive || openGroups.includes(group.key);
-            const toggle = () => {
-              const next = openGroups.includes(group.key) ? openGroups.filter((k) => k !== group.key) : [...openGroups, group.key];
-              setOpenGroups(next);
-              try { localStorage.setItem(NAV_FOLD_KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
-            };
             return (
             <div key={group.key}>
-              {group.label && (group.collapsible ? (
-                <button
-                  type="button"
-                  onClick={toggle}
-                  disabled={holdsActive}
-                  aria-expanded={open}
-                  data-testid={`nav-group-${group.key}`}
-                  className="flex w-full items-center gap-1 px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground hover:text-sidebar-foreground disabled:cursor-default disabled:hover:text-muted-foreground"
-                >
-                  <ChevronRight className={cn('h-3 w-3 transition-transform', open && 'rotate-90')} />
-                  {group.label}
-                </button>
-              ) : (
+              {group.label && (
                 <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                   {group.label}
                 </p>
-              ))}
-              {open && (
+              )}
               <div className="space-y-0.5">
                 {group.items.map(({ href, label, icon: Icon }) => {
                   const isActive = href === activeHref;
@@ -364,7 +331,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   </a>
                 ))}
               </div>
-              )}
             </div>
             );
           })}

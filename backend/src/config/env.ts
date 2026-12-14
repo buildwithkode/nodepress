@@ -14,6 +14,8 @@ const EnvSchema = z.object({
 
   LOG_LEVEL:      z.enum(['debug', 'info', 'warn', 'error']).optional(),
   STORAGE_DRIVER: z.enum(['local', 's3', 'r2', 'imagekit']).default('local'),
+  // With a cloud STORAGE_DRIVER: where new uploads go. "local" keeps them on this server and the cloud storage is only used for files moved there.
+  STORAGE_UPLOADS_TO: z.enum(['cloud', 'local']).default('cloud'),
   APP_URL:        z.string().url().optional(),
   SITE_URL:       z.string().url().optional(),
 

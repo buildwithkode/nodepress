@@ -103,8 +103,8 @@
     "storage": {
       "title": "Stockage des fichiers",
       "description": "Images et fichiers envoyés.",
-      "where": "Conserver les fichiers sur",
-      "local": "Le disque de ce serveur",
+      "where": "Stockage cloud",
+      "local": "Aucun (ce serveur uniquement)",
       "s3": "Stockage compatible S3",
       "localHint": "Convient à un serveur unique avec un disque persistant.",
       "localProductionWarning": "Chez la plupart des hébergeurs et dans les conteneurs, ce disque est effacé à chaque déploiement — les fichiers seraient perdus. Utilisez un stockage compatible S3.",
@@ -121,7 +121,7 @@
       "testOk": "Connecté — un fichier de test a été écrit puis supprimé",
       "testFailed": "Impossible de se connecter au bucket",
       "saved": "Réglages de stockage enregistrés",
-      "restartRequired": "Les changements de stockage prennent effet après le redémarrage du serveur. Les fichiers existants ne sont pas déplacés.",
+      "restartRequired": "Les changements de stockage prennent effet après le redémarrage du serveur. Les fichiers existants restent où ils sont jusqu'à ce que vous les déplaciez ci-dessous.",
       "restart": "Redémarrer",
       "restarting": "Redémarrage — l’administration se reconnectera dans un instant",
       "accountId": "ID de compte Cloudflare",
@@ -132,7 +132,27 @@
       "urlEndpointHint": "Affiché dans ImageKit sous Options développeur, ou votre domaine personnalisé.",
       "privateKey": "Clé privée",
       "folder": "Dossier (facultatif)",
-      "folderHint": "Regroupe les fichiers de ce site dans ImageKit."
+      "folderHint": "Regroupe les fichiers de ce site dans ImageKit.",
+      "move": {
+        "title": "Fichiers existants",
+        "files": "{count, plural, one {# fichier} other {# fichiers}}",
+        "restartFirst": "Redémarrez d'abord le serveur : les fichiers vont dans le stockage avec lequel il fonctionne.",
+        "button": "Déplacer {count, plural, one {# fichier} other {# fichiers}} vers {where}",
+        "running": "Déplacement vers {where}… {done} sur {total}",
+        "started": "Déplacement des fichiers en arrière-plan",
+        "startFailed": "Impossible de lancer le déplacement des fichiers",
+        "failedSome": "{count, plural, one {# fichier n'a pas pu être déplacé et garde son ancien lien :} other {# fichiers n'ont pas pu être déplacés et gardent leurs anciens liens :}}",
+        "failedRun": "Le déplacement s'est arrêté : {error}",
+        "moreFailures": "…et {count} de plus",
+        "lastRun": "Dernier déplacement : {count, plural, one {# fichier déplacé} other {# fichiers déplacés}} vers {where} le {when}.",
+        "intro": "Déplacez des fichiers entre ce serveur et le stockage cloud ; les liens des pages et réglages sont mis à jour. Pour n'en déplacer que certains, sélectionnez-les dans Médias.",
+        "none": "Aucun fichier pour l'instant.",
+        "otherHosts": "Autres hôtes",
+        "lastRunRemoved": "{count, plural, one {# ancienne copie supprimée.} other {# anciennes copies supprimées.}}"
+      },
+      "uploadsTo": "Les nouveaux fichiers vont vers",
+      "uploadsToLocal": "Ce serveur",
+      "uploadsToHint": "Les fichiers déjà importés restent où ils sont. Déplacez-les ci-dessous ou depuis Médias."
     },
     "search": {
       "title": "Recherche",

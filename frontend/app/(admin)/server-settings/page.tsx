@@ -10,11 +10,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmailSettingsForm, ServerSettings, StorageSettingsForm } from '@/components/ServerSettingsForms';
 import { ReadOnly } from '@/components/ReadOnly';
+import { MoveMediaPanel } from '@/components/MoveMediaPanel';
+import { useAccess } from '@/lib/use-access';
 
 /** Settings → Email & storage (admin): SMTP, file storage and the search engine. */
 export default function ServerSettingsPage() {
   const t = useTranslations('settings');
   const { user } = useAuth();
+  const { canEdit } = useAccess();
   const [settings, setSettings] = useState<ServerSettings | null>(null);
   const [search, setSearch] = useState<{ driver: string; index: string | null } | null>(null);
   const [reindexing, setReindexing] = useState(false);
@@ -64,6 +67,7 @@ export default function ServerSettingsPage() {
           </CardHeader>
           <CardContent>
             <StorageSettingsForm settings={settings.storage} onSaved={setSettings} />
+            <MoveMediaPanel restartRequired={settings.storage.restartRequired} canEdit={canEdit('server_settings')} />
           </CardContent>
         </Card>
 
