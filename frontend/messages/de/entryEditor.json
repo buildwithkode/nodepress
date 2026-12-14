@@ -228,7 +228,15 @@
     "sectionKeyDuplicate": "Ein anderer Abschnitt verwendet bereits den Schlüssel {key}.",
     "sectionKeyRequiredLabel": "Abschnittsschlüssel",
     "sectionKeyRequired": "Erforderlich: {layout} wird hier mehrmals verwendet, daher braucht jeder einen eigenen Schlüssel.",
-    "sectionKeyLayoutHint": "Optional. Ohne Schlüssel lesen Sie ihn in der API als {field}_by_key.{layout}."
+    "sectionKeyLayoutHint": "Optional. Ohne Schlüssel lesen Sie ihn in der API als {field}_by_key.{layout}.",
+    "viewLabel": "Abschnitte anzeigen als",
+    "viewList": "Liste",
+    "viewTabs": "Tabs",
+    "moveEarlier": "Abschnitt nach vorne",
+    "moveLater": "Abschnitt nach hinten",
+    "dragTab": "Gedrückt halten, um zu ziehen und neu anzuordnen",
+    "scrollTabsBack": "Vorherige Tabs anzeigen",
+    "scrollTabsOn": "Weitere Tabs anzeigen"
   },
   "richText": {
     "visual": "Visueller Editor",

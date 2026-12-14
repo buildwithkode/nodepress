@@ -228,7 +228,15 @@
     "sectionKeyDuplicate": "Outra seção já usa a chave {key}.",
     "sectionKeyRequiredLabel": "Chave da seção",
     "sectionKeyRequired": "Obrigatória: {layout} é usado mais de uma vez aqui, então cada um precisa da própria chave.",
-    "sectionKeyLayoutHint": "Opcional. Sem chave, leia como {field}_by_key.{layout} na API."
+    "sectionKeyLayoutHint": "Opcional. Sem chave, leia como {field}_by_key.{layout} na API.",
+    "viewLabel": "Mostrar seções como",
+    "viewList": "Lista",
+    "viewTabs": "Abas",
+    "moveEarlier": "Mover a seção para antes",
+    "moveLater": "Mover a seção para depois",
+    "dragTab": "Pressione e segure para arrastar e reordenar",
+    "scrollTabsBack": "Mostrar abas anteriores",
+    "scrollTabsOn": "Mostrar mais abas"
   },
   "richText": {
     "visual": "Editor visual",

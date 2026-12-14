@@ -228,7 +228,15 @@
     "sectionKeyDuplicate": "別のセクションがすでにキー {key} を使っています。",
     "sectionKeyRequiredLabel": "セクションキー",
     "sectionKeyRequired": "必須：{layout} はここで複数回使われているため、それぞれに固有のキーが必要です。",
-    "sectionKeyLayoutHint": "任意。キーがない場合は API で {field}_by_key.{layout} として読み取れます。"
+    "sectionKeyLayoutHint": "任意。キーがない場合は API で {field}_by_key.{layout} として読み取れます。",
+    "viewLabel": "セクションの表示",
+    "viewList": "リスト",
+    "viewTabs": "タブ",
+    "moveEarlier": "セクションを前へ",
+    "moveLater": "セクションを後ろへ",
+    "dragTab": "長押ししてドラッグで並べ替え",
+    "scrollTabsBack": "前のタブを表示",
+    "scrollTabsOn": "さらにタブを表示"
   },
   "richText": {
     "visual": "ビジュアルエディター",

@@ -228,7 +228,15 @@
     "sectionKeyDuplicate": "另一个分区已使用键 {key}。",
     "sectionKeyRequiredLabel": "分区键",
     "sectionKeyRequired": "必填：{layout} 在此使用了多次，因此每个都需要自己的键。",
-    "sectionKeyLayoutHint": "可选。没有键时，可在 API 中通过 {field}_by_key.{layout} 读取。"
+    "sectionKeyLayoutHint": "可选。没有键时，可在 API 中通过 {field}_by_key.{layout} 读取。",
+    "viewLabel": "分区显示方式",
+    "viewList": "列表",
+    "viewTabs": "标签页",
+    "moveEarlier": "分区前移",
+    "moveLater": "分区后移",
+    "dragTab": "长按后拖动以重新排序",
+    "scrollTabsBack": "显示前面的标签页",
+    "scrollTabsOn": "显示更多标签页"
   },
   "richText": {
     "visual": "可视化编辑器",

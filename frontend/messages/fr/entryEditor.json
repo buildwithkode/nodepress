@@ -228,7 +228,15 @@
     "sectionKeyDuplicate": "Une autre section utilise déjà la clé {key}.",
     "sectionKeyRequiredLabel": "Clé de section",
     "sectionKeyRequired": "Obligatoire : {layout} est utilisé plusieurs fois ici, chacun doit donc avoir sa propre clé.",
-    "sectionKeyLayoutHint": "Facultative. Sans clé, lisez-la via {field}_by_key.{layout} dans l’API."
+    "sectionKeyLayoutHint": "Facultative. Sans clé, lisez-la via {field}_by_key.{layout} dans l’API.",
+    "viewLabel": "Afficher les sections en",
+    "viewList": "Liste",
+    "viewTabs": "Onglets",
+    "moveEarlier": "Déplacer la section plus tôt",
+    "moveLater": "Déplacer la section plus tard",
+    "dragTab": "Maintenez appuyé pour glisser et réorganiser",
+    "scrollTabsBack": "Afficher les onglets précédents",
+    "scrollTabsOn": "Afficher plus d’onglets"
   },
   "richText": {
     "visual": "Éditeur visuel",
