@@ -93,12 +93,20 @@ export function blankField(): FormField {
 /** The types that hold one value, so "no duplicates" means something. */
 export const UNIQUE_TYPES: FieldType[] = ['text', 'email', 'phone', 'url', 'number'];
 
+/** `focus_areas` → "Focus areas": a label for a field stored without one. */
+function labelFromName(name: unknown): string {
+  const words = String(name ?? '').replace(/[_-]+/g, ' ').trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : '';
+}
+
 /** Stored field (from API) → builder field: options array → string, recurse, set _keyDirty. */
 export function hydrateField(f: any): FormField {
   return {
     name: f.name ?? '',
     type: f.type ?? 'text',
-    label: f.label ?? '',
+    // A field saved without a label (by the API or an import) gets one from its name: the builder
+    // only saves fields with both, and would otherwise drop it, and its data with it, on the next save.
+    label: (typeof f.label === 'string' && f.label.trim()) || labelFromName(f.name),
     required: !!f.required || !!f.validation?.required,
     options: Array.isArray(f.options) ? f.options.join(', ') : (f.options ?? ''),
     placeholder: f.placeholder,
