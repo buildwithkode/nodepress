@@ -111,12 +111,22 @@ export default function SubmissionsPage() {
   const [PAGE_SIZE, setPageSize] = usePageSize('submissions_page_size');
 
   useEffect(() => {
+    // Every submission: search and paging below work on the whole list.
+    const loadAll = async () => {
+      const all: Submission[] = [];
+      for (let p = 1, pages = 1; p <= pages; p++) {
+        const res = await api.get(`/forms/${id}/submissions`, { params: { page: p, limit: 200 } });
+        all.push(...res.data.data);
+        pages = res.data.meta.totalPages;
+      }
+      return all;
+    };
     Promise.allSettled([
       api.get(`/forms/${id}`),
-      api.get(`/forms/${id}/submissions`),
+      loadAll(),
     ]).then(([formRes, subRes]) => {
       if (formRes.status === 'fulfilled') setForm(formRes.value.data);
-      if (subRes.status === 'fulfilled')  setRows(subRes.value.data.data);
+      if (subRes.status === 'fulfilled')  setRows(subRes.value);
       else toast.error(t('submissions.loadFailed'));
     }).finally(() => setLoading(false));
   }, [id]);

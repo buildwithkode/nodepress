@@ -61,8 +61,13 @@ export function EditorMediaModal({ open, onClose, onInsert }: Props) {
   const fetchFiles = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/media?limit=100');
-      const list = Array.isArray(res.data) ? res.data : (res.data.data ?? []);
+      // Every file: the search box below filters this list, so older images must be in it too.
+      const list: MediaFile[] = [];
+      for (let p = 1, pages = 1; p <= pages; p++) {
+        const res = await api.get('/media', { params: { page: p, limit: 100 } });
+        list.push(...(res.data.data ?? []));
+        pages = res.data.meta?.totalPages ?? 1;
+      }
       // Filter image mimetypes or extensions
       const imageFiles = list.filter((f: MediaFile) =>
         f.mimetype?.startsWith('image/') ||

@@ -29,6 +29,7 @@ NodePress uses [Semantic Versioning](https://semver.org/):
 
 ### Fixed
 
+- **Lists that stopped at their first page.** The dashboard's Media Files card counted only the first 50 files; it now shows the real total. The rich-text editor's image picker loaded only the newest 100 files, so older images couldn't be found by its search; it now loads them all. A form's Submissions page loaded only the newest 50, so its count, search and export missed older ones; it now loads them all. The dashboard's form totals now cover up to 100 forms instead of 50.
 - **Saving erased restricted fields.** A field with `readRoles` was left out of the entry the admin loads, and an update replaces the whole data, so an editor's save erased it; one with `writeRoles` was erased whenever a save left it out. Such fields now keep their stored values when a save leaves them out (an admin can still remove anything). The version kept before each save and restore was also missing every `readRoles` field, so restoring one erased them; versions now hold the whole data, and restoring an older version keeps the current values of fields it lacks.
 - **A long option list name in a sub-field row** ran into the "Select several" box next to it. It now ends in "…" inside its picker, with the whole name on hover.
 - **The page editor's actions** (status, Release, Share, Save, JSON) dropped below the title on wide screens, because the title's description wouldn't wrap. They now sit on the right of the title, and go below it only on narrower screens.

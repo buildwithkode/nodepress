@@ -56,9 +56,9 @@ export default function DashboardPage() {
   const { data: contentTypes = [], loading: loadingCT }     = useFetch<ContentType[]>('/content-types');
   const { data: entriesResp,       loading: loadingEnt }    = useFetch<{ data: Entry[]; meta?: { total: number } }>('/entries');
   const { data: countsResp }                                = useFetch<{ totals: Record<number, number>; pending: Record<number, number> }>('/entries/counts');
-  const { data: mediaResp,         loading: loadingMed }    = useFetch<{ data: MediaFile[] }>('/media');
+  const { data: mediaResp,         loading: loadingMed }    = useFetch<{ data: MediaFile[]; meta?: { total: number } }>('/media');
   const { data: apiKeys = [],      loading: loadingKeys }   = useFetch<any[]>('/api-keys');
-  const { data: formsResp,         loading: loadingForms }  = useFetch<{ data: FormRow[] }>('/forms');
+  const { data: formsResp,         loading: loadingForms }  = useFetch<{ data: FormRow[] }>('/forms?limit=100');
   const { data: recentSubs = [],   loading: loadingSubs }   = useFetch<RecentSub[]>('/forms/submissions/recent');
   const { data: pendingResp }   = useFetch<{ meta: { total: number } }>('/entries?status=pending_review&limit=1');
 
@@ -142,7 +142,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           <StatCard label={t('stats.contentTypes')} sub={t('stats.contentTypesSub')}      value={contentTypes.length} icon={Layers}        loading={loading} href="/content-types" />
           <StatCard label={t('stats.totalEntries')} sub={t('stats.totalEntriesSub')}   value={totalEntriesCount}   icon={FileText}      loading={loading} href="/pages" />
-          <StatCard label={t('stats.mediaFiles')} sub={t('stats.mediaFilesSub')}     value={media.length}        icon={Image}         loading={loading} href="/media" />
+          <StatCard label={t('stats.mediaFiles')} sub={t('stats.mediaFilesSub')}     value={mediaResp?.meta?.total ?? media.length}        icon={Image}         loading={loading} href="/media" />
           <StatCard label={t('stats.apiKeys')} sub={t('stats.apiKeysSub')}        value={apiKeyCount}         icon={Key}           loading={loading} href="/api-keys" />
           <StatCard label={t('stats.forms')} sub={t('stats.formsSub')}       value={activeForms}         icon={ClipboardList} loading={loading} href="/forms" />
           <StatCard label={t('stats.submissions')} sub={t('stats.submissionsSub')}    value={totalSubmissions}    icon={Inbox}         loading={loading} href="/forms" />

@@ -48,9 +48,6 @@ export function RelationPicker({ relatedContentType, cardinality, value, onChang
     // Find which entries are loaded and which need fetching
     const missing = selectedIds.filter((id) => !selectedEntries.some((e) => e.publicId === id));
     if (missing.length === 0) return;
-    api.get('/entries', {
-      params: { contentTypeId: undefined, limit: 100 },
-    }).catch(() => {});
     // Simple approach: load all entries for this CT and filter client-side
     loadEntries('');
     // eslint-disable-next-line react-hooks/exhaustive-deps
