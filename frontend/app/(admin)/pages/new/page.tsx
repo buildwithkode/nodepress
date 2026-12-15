@@ -40,6 +40,7 @@ import { pruneEntryData } from '@/lib/prune-entry-data';
 import { apiErrorMessage } from '@/lib/api-error';
 import { FoldPanel } from '@/components/FoldPanel';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
+import { ButtonLink } from '@/components/ButtonLink';
 
 interface Field { name: string; type: string; options?: any }
 interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null }
@@ -169,31 +170,31 @@ export default function NewEntryPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push(selectedCT ? `/pages?ct=${selectedCT.name}` : '/pages')}>
+        <ButtonLink href={selectedCT ? `/pages?ct=${selectedCT.name}` : '/pages'} variant="ghost" size="sm" className="gap-1.5 text-muted-foreground">
           <ArrowLeft className="h-4 w-4" /> {t('header.backTo', { name: selectedCT ? ctLabel(selectedCT) : t('header.entries') })}
-        </Button>
+        </ButtonLink>
         {selectedCT && canEditModel && (
           <div className="flex flex-wrap items-center gap-2">
-            <Button
+            <ButtonLink
+              href={`/content-types/${selectedCT.id}/edit`}
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => router.push(`/content-types/${selectedCT.id}/edit`)}
               title={t('header.editSchemaTitle')}
             >
               <Settings className="h-3.5 w-3.5 text-indigo-400" />
               {t('header.editSchema')}
-            </Button>
-            <Button
+            </ButtonLink>
+            <ButtonLink
+              href={`/users/permissions?tab=fields&ct=${selectedCT.name}`}
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => router.push(`/users/permissions?tab=fields&ct=${selectedCT.name}`)}
               title={t('header.fieldPermissionsTitle')}
             >
               <Shield className="h-3.5 w-3.5 text-amber-400" />
               {t('header.fieldPermissions')}
-            </Button>
+            </ButtonLink>
           </div>
         )}
       </div>
@@ -551,7 +552,7 @@ export default function NewEntryPage() {
         </div>
 
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline" onClick={() => router.push('/pages')}>{tc('cancel')}</Button>
+          <ButtonLink href="/pages" variant="outline">{tc('cancel')}</ButtonLink>
           <Button data-save-shortcut type="submit" form="entry-form" disabled={submitting || !selectedCT}>
             {submitting ? t('header.creating') : t('new.submit')}
           </Button>

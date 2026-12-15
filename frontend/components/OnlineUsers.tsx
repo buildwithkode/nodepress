@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useTranslations } from 'use-intl';
 import type { Socket } from 'socket.io-client';
 import { useAuth } from '@/context/AuthContext';
@@ -13,6 +13,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
 
 interface OnlineUser {
   id: number;
@@ -60,7 +61,6 @@ export function OnlineUsers({ pageLabel }: { pageLabel: (path: string) => string
   const tc = useTranslations('common');
   const { user } = useAuth();
   const pathname = usePathname();
-  const router = useRouter();
   const detail = usePresenceDetail();
   const [users, setUsers] = useState<OnlineUser[]>([]);
   const socketRef = useRef<Socket | null>(null);
@@ -123,7 +123,7 @@ export function OnlineUsers({ pageLabel }: { pageLabel: (path: string) => string
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {others.map((u) => (
-          <DropdownMenuItem key={u.id} className="items-start gap-2.5 py-2" onSelect={() => router.push(u.path)}>
+          <DropdownMenuItem key={u.id} asChild><Link href={u.path} className="items-start gap-2.5 py-2">
             <Avatar user={u} className="ring-0" />
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-1.5">
@@ -137,7 +137,7 @@ export function OnlineUsers({ pageLabel }: { pageLabel: (path: string) => string
                 {u.detail && ` › ${u.detail.type} › ${u.detail.slug}${u.detail.locale ? ` (${u.detail.locale.toUpperCase()})` : ''}`}
               </span>
             </span>
-          </DropdownMenuItem>
+          </Link></DropdownMenuItem>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>

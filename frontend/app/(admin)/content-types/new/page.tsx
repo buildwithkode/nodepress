@@ -42,6 +42,7 @@ import { SingleEntrySetting, announceContentTypesChanged } from '@/components/Si
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
 import type { FieldCondition } from '@/lib/field-condition';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
+import { ButtonLink } from '@/components/ButtonLink';
 
 // Labels come from contentTypes.fieldTypes.<value>.
 const FIELD_TYPES = [
@@ -288,9 +289,9 @@ export default function NewContentTypePage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push('/content-types')}>
+        <ButtonLink href="/content-types" variant="ghost" size="sm" className="gap-1.5 text-muted-foreground">
           <ArrowLeft className="h-4 w-4" /> {t('editor.backToList')}
-        </Button>
+        </ButtonLink>
         <Button variant="outline" size="sm" className="gap-1.5" onClick={() => importRef.current?.click()}>
           <Upload className="h-4 w-4" /> {t('editor.importJson')}
         </Button>
@@ -627,7 +628,7 @@ export default function NewContentTypePage() {
         </div>
 
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline" onClick={() => router.push('/content-types')}>{tc('cancel')}</Button>
+          <ButtonLink href="/content-types" variant="outline">{tc('cancel')}</ButtonLink>
           <Button data-save-shortcut type="submit" form="ct-form" disabled={submitting || dupes.size > 0}>
             {submitting ? t('editor.creating') : tc('create')}
           </Button>

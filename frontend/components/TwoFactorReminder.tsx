@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { ShieldCheck, X } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ButtonLink';
 
 /** "Not now" hides the reminder for this long, per user, in this browser. */
 const SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -23,7 +23,6 @@ function snoozedUntil(userId: number): number {
 export function TwoFactorReminder() {
   const t = useTranslations('dashboard');
   const { user } = useAuth();
-  const router = useRouter();
   const [visible, setVisible] = useState(false);
 
   // Read the snooze after mount: localStorage doesn't exist on the server render.
@@ -56,9 +55,9 @@ export function TwoFactorReminder() {
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2 pl-12 sm:pl-0">
-        <Button size="sm" onClick={() => router.push('/profile')}>
+        <ButtonLink href="/profile" size="sm">
           {t('twoFactorReminder.setUp')}
-        </Button>
+        </ButtonLink>
         <Button size="sm" variant="ghost" onClick={snooze}>
           {t('twoFactorReminder.notNow')}
         </Button>

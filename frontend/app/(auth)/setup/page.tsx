@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useTranslations } from 'use-intl';
 import { EmailSettingsForm, ServerSettings, StorageSettingsForm } from '@/components/ServerSettingsForms';
 import { PasswordInput, PasswordRules } from '@/components/ui/password-input';
+import { ButtonLink } from '@/components/ButtonLink';
 
 /* ─── Password strength ─────────────────────────────────────── */
 function getStrength(pw: string) {
@@ -284,9 +285,9 @@ export default function SetupPage() {
                   {t('setup.restartForStorage')}
                 </div>
               )}
-              <Button onClick={() => router.push('/')} className="w-full">
+              <ButtonLink href="/" className="w-full">
                 {t('setup.goToAdmin')}
-              </Button>
+              </ButtonLink>
             </div>
           )}
         </div>

@@ -32,7 +32,8 @@ import { useAuth } from '@/context/AuthContext';
 import { canEdit } from '@/lib/access';
 import { TemplatePickerDialog } from '@/components/TemplatePickerDialog';
 import { cn, ctLabel } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { FIELD_TYPE_BADGE } from '@/lib/field-type-badge';
 import {
@@ -69,6 +70,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 import { announceContentTypesChanged } from '@/components/SingleEntrySetting';
+import { ButtonLink } from '@/components/ButtonLink';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -347,10 +349,10 @@ export default function ContentTypesPage() {
           <TemplatePickerDialog open={templatesOpen} onOpenChange={setTemplatesOpen} onApplied={fetchContentTypes} />
 
           {canEditModel && (
-            <Button onClick={() => router.push('/content-types/new')} size="sm">
+            <ButtonLink href="/content-types/new" size="sm">
               <Plus className="h-4 w-4 mr-1.5" />
               {t('list.newContentType')}
-            </Button>
+            </ButtonLink>
           )}
         </div>
       </div>
@@ -394,15 +396,14 @@ export default function ContentTypesPage() {
             <SortableTableRow key={ct.id} id={ct.id} number={firstNumber + index} canDrag={canEditModel && !searching} handleLabel={t('list.dragToReorder')} numberCellClassName="py-4"
               onClick={canEditModel ? () => router.push(`/content-types/${ct.id}/edit`) : undefined}>
               <TableCell className="md:w-64 md:min-w-[220px] align-top py-4">
-                <button
-                  type="button"
-                  onClick={() => router.push(`/pages?ct=${ct.name}`)}
+                <Link
+                  href={`/pages?ct=${ct.name}`}
                   className="font-semibold text-foreground text-sm flex items-center gap-1.5 hover:text-primary transition-colors text-left"
                   title={t('list.viewEntriesOf', { name: ctLabel(ct) })}
                 >
                   <LayoutGrid className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                   <span>{ctLabel(ct)}</span>
-                </button>
+                </Link>
                 <div className="text-xs text-muted-foreground font-mono mt-1 break-all">/{ct.name.replace(/_/g, '-')}</div>
               </TableCell>
               <TableCell className="hidden md:table-cell min-w-[420px] align-top py-4">
@@ -447,28 +448,28 @@ export default function ContentTypesPage() {
               </TableCell>
               <TableCell className="md:w-36 md:min-w-[140px] text-right align-top py-4">
                 <div className="flex flex-wrap items-center justify-end gap-1 md:flex-nowrap">
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={() => router.push(`/pages?ct=${ct.name}`)}
+                  <Link
+                    href={`/pages?ct=${ct.name}`}
                     title={t('list.viewEntries')}
+                    aria-label={t('list.viewEntries')}
+                    className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
                   >
                     <FileText className="h-3.5 w-3.5 text-blue-400" />
-                  </Button>
+                  </Link>
                   {canEditModel && (
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => router.push(`/users/permissions?tab=fields&ct=${ct.name}`)}
+                    <Link
+                      href={`/users/permissions?tab=fields&ct=${ct.name}`}
                       title={t('list.fieldPermissions')}
+                      aria-label={t('list.fieldPermissions')}
+                      className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
                     >
                       <Shield className="h-3.5 w-3.5 text-amber-400" />
-                    </Button>
+                    </Link>
                   )}
                   {canEditModel && (
-                    <Button variant="ghost" size="icon-sm" onClick={() => router.push(`/content-types/${ct.id}/edit`)} title={tc('edit')}>
+                    <Link href={`/content-types/${ct.id}/edit`} title={tc('edit')} aria-label={tc('edit')} className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}>
                       <Pencil className="h-3.5 w-3.5" />
-                    </Button>
+                    </Link>
                   )}
                   {canEditModel && (
                     <Button

@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'use-intl';
+import { ButtonLink } from '@/components/ButtonLink';
 
 export default function AdminError({
   error,
@@ -15,7 +15,6 @@ export default function AdminError({
   reset: () => void;
 }) {
   const t = useTranslations('errors');
-  const router = useRouter();
 
   useEffect(() => {
     // Log to console in dev; Sentry captures it automatically in prod via the global filter
@@ -48,9 +47,9 @@ export default function AdminError({
           )}
         </CardContent>
         <CardFooter className="gap-2">
-          <Button variant="outline" onClick={() => router.push('/')}>
+          <ButtonLink href="/" variant="outline">
             {t('page.goToDashboard')}
-          </Button>
+          </ButtonLink>
           <Button onClick={reset}>{t('page.tryAgain')}</Button>
         </CardFooter>
       </Card>

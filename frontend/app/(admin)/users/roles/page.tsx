@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { ArrowLeft, Loader2, Lock, Pencil, Plus, Settings2, Trash2, UserCog } from 'lucide-react';
 import { useTranslations } from 'use-intl';
@@ -30,6 +29,7 @@ import {
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { ButtonLink } from '@/components/ButtonLink';
 
 /** Same rule as the backend's normalizeRoleName(). */
 const normalizeName = (raw: string) =>
@@ -47,7 +47,6 @@ const EMPTY_FORM: FormState = { name: '', label: '', description: '', baseRole: 
 export default function RolesPage() {
   const t = useTranslations('roles');
   const tc = useTranslations('common');
-  const router = useRouter();
   const { roles, loading, reload } = useRoleList();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -128,15 +127,15 @@ export default function RolesPage() {
       <div className="space-y-6 w-full">
         {/* Header */}
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push('/users')}>
+          <ButtonLink href="/users" variant="ghost" size="sm" className="gap-1.5 text-muted-foreground">
             <ArrowLeft className="h-4 w-4" /> {t('backToUsers')}
-          </Button>
+          </ButtonLink>
           <span className="text-muted-foreground/40">/</span>
           <span className="text-sm font-medium">{t('title')}</span>
           <div className="ml-auto flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => router.push('/users/permissions?tab=content-types')}>
+            <ButtonLink href="/users/permissions?tab=content-types" variant="outline" size="sm">
               <Settings2 className="h-3.5 w-3.5 mr-1.5" /> {t('managePermissions')}
-            </Button>
+            </ButtonLink>
             <Button size="sm" onClick={openCreate}>
               <Plus className="h-3.5 w-3.5 mr-1.5" /> {t('newRole')}
             </Button>

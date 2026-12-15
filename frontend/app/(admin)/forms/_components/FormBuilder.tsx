@@ -19,6 +19,7 @@ import { FormField, blankField, isFieldValid, normalizeField, buildExamplePayloa
 import { highlightCode } from '@/lib/highlight';
 import { useTranslations } from 'use-intl';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
+import { ButtonLink } from '@/components/ButtonLink';
 
 // Small labeled code box with a copy button + syntax highlighting — used by the payload preview.
 function CodeSnippet({ title, code, lang }: { title: string; code: string; lang?: string }) {
@@ -220,14 +221,14 @@ export default function FormBuilder({
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <div className="space-y-4">
-      <Button
+      <ButtonLink
+        href="/forms"
         variant="ghost"
         size="sm"
         className="gap-1.5 text-muted-foreground"
-        onClick={() => router.push('/forms')}
       >
         <ArrowLeft className="h-4 w-4" /> {t('submissions.backToForms')}
-      </Button>
+      </ButtonLink>
 
       <Card className="bg-sidebar">
         <CardHeader>
@@ -507,9 +508,9 @@ export default function FormBuilder({
 
               {/* Footer */}
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => router.push('/forms')}>
+                <ButtonLink href="/forms" variant="outline">
                   {tc('cancel')}
-                </Button>
+                </ButtonLink>
                 <Button data-save-shortcut type="submit" disabled={submitting}>
                   {submitting
                     ? (mode === 'new' ? t('builder.creating') : tc('saving'))

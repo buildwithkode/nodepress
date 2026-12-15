@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Plus, Trash2, Key } from 'lucide-react';
 import AdminGuard from '@/components/AdminGuard';
 import { toast } from 'sonner';
@@ -34,6 +33,7 @@ import { Pagination } from '@/components/ui/data-table';
 import { useTranslations } from 'use-intl';
 import { useAccess } from '@/lib/use-access';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
+import { ButtonLink } from '@/components/ButtonLink';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -61,7 +61,6 @@ export default function ApiKeysPage() {
   const t = useTranslations('developer');
   const editable = useAccess().canEdit('api_keys');
   const tc = useTranslations('common');
-  const router = useRouter();
   const [keys, setKeys]               = useState<ApiKey[]>([]);
   const [loading, setLoading]         = useState(false);
   const [search, setSearch]           = useState('');
@@ -130,10 +129,10 @@ export default function ApiKeysPage() {
           </div>
           {editable && (
             <div className="ml-auto">
-              <Button onClick={() => router.push('/api-keys/new')}>
+              <ButtonLink href="/api-keys/new">
                 <Plus className="h-4 w-4 mr-1.5" />
                 {t('apiKeys.newKey')}
-              </Button>
+              </ButtonLink>
             </div>
           )}
         </div>

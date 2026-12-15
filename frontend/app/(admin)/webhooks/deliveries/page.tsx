@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import api from '@/lib/axios';
 import { useTranslations } from 'use-intl';
+import Link from 'next/link';
 
 type Delivery = {
   id: number;
@@ -26,7 +26,6 @@ const STATUS_STYLES: Record<string, string> = {
 export default function WebhookDeliveriesPage() {
   const t = useTranslations('developer');
   const tc = useTranslations('common');
-  const router = useRouter();
   const [deliveries, setDeliveries] = useState<Delivery[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -49,12 +48,12 @@ export default function WebhookDeliveriesPage() {
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <button
-          onClick={() => router.push('/webhooks')}
+        <Link
+          href="/webhooks"
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           ← {t('deliveries.back')}
-        </button>
+        </Link>
         <h1 className="text-xl font-semibold">{t('deliveries.title')}</h1>
         <span className="text-xs text-muted-foreground border border-border rounded-full px-2 py-0.5">
           {t('deliveries.total', { count: total })}

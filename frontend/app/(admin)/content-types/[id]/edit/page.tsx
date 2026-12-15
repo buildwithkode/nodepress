@@ -57,6 +57,7 @@ import { ImageFieldOptions } from '@/components/ItemLimits';
 import { FieldWidthSelect, type FieldWidth } from '@/components/FieldWidth';
 import { downloadBlob } from '@/lib/download';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
+import { ButtonLink } from '@/components/ButtonLink';
 
 // Labels come from contentTypes.fieldTypes.<value>.
 const FIELD_TYPES = [
@@ -363,39 +364,41 @@ export default function EditContentTypePage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <Button
+        <ButtonLink
+          href="/content-types"
           variant="ghost"
           size="sm"
           className="gap-1.5 text-muted-foreground"
-          onClick={() => router.push('/content-types')}
         >
           <ArrowLeft className="h-4 w-4" /> {t('editor.backToList')}
-        </Button>
+        </ButtonLink>
         <div className="flex flex-wrap items-center gap-2">
           {!loading && (
             <>
               {computedName && (
                 <>
-                  <Button
+                  <ButtonLink
+                    href={`/pages?ct=${computedName}`}
                     variant="outline"
                     size="sm"
                     className="gap-1.5"
-                    onClick={() => router.push(`/pages?ct=${computedName}`)}
+
                     title={t('editor.viewEntriesTitle')}
                   >
                     <FileText className="h-4 w-4 text-blue-400" />
                     {t('editor.viewEntries')}
-                  </Button>
-                  <Button
+                  </ButtonLink>
+                  <ButtonLink
+                    href={`/users/permissions?tab=fields&ct=${computedName}`}
                     variant="outline"
                     size="sm"
                     className="gap-1.5"
-                    onClick={() => router.push(`/users/permissions?tab=fields&ct=${computedName}`)}
+
                     title={t('editor.fieldPermissionsTitle')}
                   >
                     <Shield className="h-4 w-4 text-amber-400" />
                     {t('editor.fieldPermissions')}
-                  </Button>
+                  </ButtonLink>
                 </>
               )}
               <Button
@@ -612,8 +615,8 @@ export default function EditContentTypePage() {
                     )}
                     <div className="flex items-center gap-0.5 shrink-0">
                       {computedName && (
-                        <Button
-                          type="button"
+                        <ButtonLink href={`/users/permissions?tab=fields&ct=${computedName}`}
+
                           variant="ghost"
                           size="icon-sm"
                           className={cn(
@@ -623,10 +626,9 @@ export default function EditContentTypePage() {
                               : 'text-muted-foreground hover:text-foreground'
                           )}
                           title={t('editor.fieldAccessTitle')}
-                          onClick={() => router.push(`/users/permissions?tab=fields&ct=${computedName}`)}
                         >
                           <Shield className="h-4 w-4" />
-                        </Button>
+                        </ButtonLink>
                       )}
                     </div>
                   </div>
@@ -793,7 +795,7 @@ export default function EditContentTypePage() {
 
         {schemaCheck.dialog}
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline" onClick={() => router.push('/content-types')}>{tc('cancel')}</Button>
+          <ButtonLink href="/content-types" variant="outline">{tc('cancel')}</ButtonLink>
           <Button data-save-shortcut type="submit" form="ct-form" disabled={submitting || dupes.size > 0}>
             {submitting ? tc('saving') : t('editor.saveChanges')}
           </Button>

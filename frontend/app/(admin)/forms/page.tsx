@@ -34,6 +34,8 @@ import {
 import { useTranslations } from 'use-intl';
 import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
+import { ButtonLink } from '@/components/ButtonLink';
+import Link from 'next/link';
 
 interface FormRow {
   id: number;
@@ -246,9 +248,9 @@ export default function FormsPage() {
             {t('list.export')}
           </Button>
           {canEdit && (
-            <Button onClick={() => router.push('/forms/new')}>
+            <ButtonLink href="/forms/new">
               <Plus className="h-4 w-4 mr-1.5" /> {t('list.newForm')}
-            </Button>
+            </ButtonLink>
           )}
         </div>
       </div>
@@ -296,7 +298,10 @@ export default function FormsPage() {
               numberCellClassName="align-middle"
               onClick={canEdit ? () => router.push(`/forms/${form.id}/edit`) : undefined}
             >
-              <TableCell className="font-medium">{form.name}</TableCell>
+              <TableCell className="font-medium">
+                {canEdit ? <Link
+              href={`/forms/${form.id}/edit`} className="hover:text-primary transition-colors">{form.name}</Link> : form.name}
+              </TableCell>
               <TableCell className="hidden md:table-cell">
                 <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">
                   {form.slug}
@@ -306,12 +311,12 @@ export default function FormsPage() {
                 <Badge variant="secondary">{form.fields.length}</Badge>
               </TableCell>
               <TableCell className="hidden md:table-cell text-center">
-                <button
+                <Link
+                  href={`/forms/${form.id}/submissions`}
                   className="text-sm font-medium text-primary hover:underline"
-                  onClick={() => router.push(`/forms/${form.id}/submissions`)}
                 >
                   {form._count.submissions}
-                </button>
+                </Link>
               </TableCell>
               <TableCell className="text-center">
                 {canEdit ? (
@@ -329,25 +334,25 @@ export default function FormsPage() {
               <TableCell>
                 <div className="flex items-center justify-end gap-1">
                   {/* Submissions */}
-                  <Button
+                  <ButtonLink
+                    href={`/forms/${form.id}/submissions`}
                     variant="ghost"
                     size="icon-sm"
                     title={t('list.viewSubmissions')}
-                    onClick={() => router.push(`/forms/${form.id}/submissions`)}
                   >
                     <Inbox className="h-3.5 w-3.5" />
-                  </Button>
+                  </ButtonLink>
 
                   {/* Edit */}
                   {canEdit && (
-                    <Button
+                    <ButtonLink
+                      href={`/forms/${form.id}/edit`}
                       variant="ghost"
                       size="icon-sm"
                       title={tc('edit')}
-                      onClick={() => router.push(`/forms/${form.id}/edit`)}
                     >
                       <Pencil className="h-3.5 w-3.5" />
-                    </Button>
+                    </ButtonLink>
                   )}
 
                   {/* Delete */}

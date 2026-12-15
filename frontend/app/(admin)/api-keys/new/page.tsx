@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { ArrowLeft, Copy, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
@@ -20,13 +19,13 @@ import {
 } from '@/components/ui/select';
 
 import { useTranslations } from 'use-intl';
+import { ButtonLink } from '@/components/ButtonLink';
 
 interface ContentType { id: number; name: string }
 
 export default function NewApiKeyPage() {
   const t = useTranslations('developer');
   const tc = useTranslations('common');
-  const router = useRouter();
   const [contentTypes, setContentTypes] = useState<ContentType[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [createdKey, setCreatedKey] = useState<string | null>(null);
@@ -83,9 +82,9 @@ export default function NewApiKeyPage() {
   if (createdKey) {
     return (
       <div className="max-w-lg space-y-4">
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push('/api-keys')}>
+        <ButtonLink href="/api-keys" variant="ghost" size="sm" className="gap-1.5 text-muted-foreground">
           <ArrowLeft className="h-4 w-4" /> {t('apiKeys.backToList')}
-        </Button>
+        </ButtonLink>
 
         <Card>
           <CardHeader>
@@ -104,7 +103,7 @@ export default function NewApiKeyPage() {
             </Button>
           </CardContent>
           <CardFooter className="justify-end">
-            <Button variant="outline" onClick={() => router.push('/api-keys')}>{t('apiKeys.done')}</Button>
+            <ButtonLink href="/api-keys" variant="outline">{t('apiKeys.done')}</ButtonLink>
           </CardFooter>
         </Card>
       </div>
@@ -113,9 +112,9 @@ export default function NewApiKeyPage() {
 
   return (
     <div className="max-w-lg space-y-4">
-      <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => router.push('/api-keys')}>
+      <ButtonLink href="/api-keys" variant="ghost" size="sm" className="gap-1.5 text-muted-foreground">
         <ArrowLeft className="h-4 w-4" /> {t('apiKeys.backToList')}
-      </Button>
+      </ButtonLink>
 
       <Card>
         <CardHeader>
@@ -178,7 +177,7 @@ export default function NewApiKeyPage() {
         </CardContent>
 
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline" onClick={() => router.push('/api-keys')}>{tc('cancel')}</Button>
+          <ButtonLink href="/api-keys" variant="outline">{tc('cancel')}</ButtonLink>
           <Button onClick={handleCreate} disabled={submitting}>
             {submitting ? t('apiKeys.creating') : t('apiKeys.createKey')}
           </Button>

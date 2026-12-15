@@ -46,7 +46,8 @@ import {
   MessageSquare,
 } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -82,6 +83,7 @@ import { downloadBlob, EXPORT_REQUEST } from '@/lib/download';
 import { apiErrorMessage } from '@/lib/api-error';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 import { asLink, linkLabel } from '@/lib/link';
+import { ButtonLink } from '@/components/ButtonLink';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString();
@@ -427,6 +429,9 @@ export default function EntriesPage() {
                         if (!canOpen && !canAdd) {
                           return <span key={code} title={title} className={chipClass}>{code}</span>;
                         }
+                        if (canOpen) {
+                          return <Link key={code} href={`/pages/${target!.id}/edit`} title={title} aria-label={title} className={chipClass}>{code}</Link>;
+                        }
                         return (
                           <button
                             key={code}
@@ -435,7 +440,7 @@ export default function EntriesPage() {
                             aria-label={title}
                             disabled={addingLocale === `${entry.id}:${code}`}
                             className={chipClass}
-                            onClick={() => (canOpen ? router.push(`/pages/${target!.id}/edit`) : handleAddLocale(entry, code))}
+                            onClick={() => handleAddLocale(entry, code)}
                           >
                             {canAdd ? `+${code}` : code}
                           </button>
@@ -777,9 +782,9 @@ export default function EntriesPage() {
           <p className="text-xs text-muted-foreground/60 mt-1">
             {t('cards.noContentTypesHint')}
           </p>
-          <Button className="mt-4" size="sm" onClick={() => router.push('/content-types/new')}>
+          <ButtonLink href="/content-types/new" className="mt-4" size="sm">
             <Plus className="h-4 w-4 mr-1.5" /> {t('cards.newContentType')}
-          </Button>
+          </ButtonLink>
         </div>
       );
     }
@@ -832,7 +837,8 @@ export default function EntriesPage() {
                 >
                   <TableCell className="font-medium">
                     <span className="flex items-center gap-2">
-                      {ctLabel(ct)}
+                      {/* A real link, so it opens in a new tab too */}
+                      <Link href={`/pages?ct=${ct.name}`} className="hover:text-primary transition-colors">{ctLabel(ct)}</Link>
                       {pendingCount > 0 && (
                         <span className="relative flex h-2 w-2" title={t('cards.pendingTitle', { count: pendingCount })}>
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -854,30 +860,30 @@ export default function EntriesPage() {
                         {count === undefined ? '…' : t('cards.entryCount', { count })}
                       </Badge>
                       {pendingCount > 0 && (
-                        <Badge
-                          variant="outline"
-                          className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 gap-1 text-[11px] font-semibold py-0.5 px-2 cursor-pointer hover:bg-amber-500/25 transition-colors"
-                          onClick={(e) => { e.stopPropagation(); router.push(`/pages?ct=${ct.name}&status=pending_review`); }}
-                          title={t('cards.pendingBadgeTitle')}
-                        >
-                          <Clock className="h-3 w-3" />
-                          {t('cards.pendingBadge', { count: pendingCount })}
-                        </Badge>
+                        <Link href={`/pages?ct=${ct.name}&status=pending_review`} title={t('cards.pendingBadgeTitle')}>
+                          <Badge
+                            variant="outline"
+                            className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 gap-1 text-[11px] font-semibold py-0.5 px-2 cursor-pointer hover:bg-amber-500/25 transition-colors"
+                          >
+                            <Clock className="h-3 w-3" />
+                            {t('cards.pendingBadge', { count: pendingCount })}
+                          </Badge>
+                        </Link>
                       )}
                     </div>
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
                       {access.canContent('create', ct.name) && (
-                        <Button size="sm" aria-label={t('newEntry')} title={t('newEntry')} onClick={() => router.push(`/pages/new?ct=${ct.id}`)}>
+                        <Link href={`/pages/new?ct=${ct.id}`} aria-label={t('newEntry')} title={t('newEntry')} className={buttonVariants({ size: 'sm' })}>
                           {/* Icon only on a phone, so the row fits */}
                           <Plus className="h-4 w-4 sm:mr-1.5" /> <span className="hidden sm:inline">{t('newEntry')}</span>
-                        </Button>
+                        </Link>
                       )}
                       {/* On a phone the row itself opens the list */}
-                      <Button size="sm" variant="outline" className="hidden sm:inline-flex" onClick={view}>
+                      <Link href={`/pages?ct=${ct.name}`} className={buttonVariants({ size: 'sm', variant: 'outline', className: 'hidden sm:inline-flex' })}>
                         {t('cards.viewEntries')} <ArrowRight className="h-4 w-4 ml-1" />
-                      </Button>
+                      </Link>
                     </div>
                   </TableCell>
                 </SortableTableRow>
@@ -952,14 +958,14 @@ export default function EntriesPage() {
             <ArrowLeft className="h-3.5 w-3.5 text-amber-500" /> {t('toolbar.backToEntries')}
           </Button>
         ) : (
-          <Button
+          <ButtonLink
+            href="/pages"
             variant="ghost"
             size="sm"
             className="gap-1.5 text-muted-foreground"
-            onClick={() => router.push('/pages')}
           >
             <ArrowLeft className="h-4 w-4" /> {t('toolbar.allTypes')}
-          </Button>
+          </ButtonLink>
         )}
         <span className="text-muted-foreground/40 text-sm">/</span>
         <span className="text-sm font-medium capitalize">{ctParam.replace(/_/g, ' ')}</span>
@@ -1006,12 +1012,12 @@ export default function EntriesPage() {
                 {selectedCT && access.canEdit('content_model') && (
                   <>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem className="gap-2 text-sm" onSelect={() => router.push(`/content-types/${selectedCT.id}/edit`)}>
+                    <DropdownMenuItem asChild><Link href={`/content-types/${selectedCT.id}/edit`} className="gap-2 text-sm">
                       <Settings className="h-4 w-4 text-indigo-400" /> {t('toolbar.editSchema')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="gap-2 text-sm" onSelect={() => router.push(`/users/permissions?tab=fields&ct=${selectedCT.name}`)}>
+                    </Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href={`/users/permissions?tab=fields&ct=${selectedCT.name}`} className="gap-2 text-sm">
                       <Shield className="h-4 w-4 text-amber-400" /> {t('toolbar.permissions')}
-                    </DropdownMenuItem>
+                    </Link></DropdownMenuItem>
                   </>
                 )}
               </DropdownMenuContent>
@@ -1019,9 +1025,9 @@ export default function EntriesPage() {
           )}
           {/* A single-entry type (Header, Footer) holds one page: no New Page once it has it */}
           {canCreate && !showTrash && !(selectedCT?.singleEntry && total > 0) && (
-            <Button onClick={() => router.push(`/pages/new?ct=${selectedCT?.id ?? ''}`)}>
+            <Link href={`/pages/new?ct=${selectedCT?.id ?? ''}`} className={buttonVariants()}>
               <Plus className="h-4 w-4 mr-1.5" /> {t('newEntry')}
-            </Button>
+            </Link>
           )}
         </div>
 
@@ -1302,7 +1308,12 @@ export default function EntriesPage() {
             >
               <TableCell>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-medium text-foreground whitespace-nowrap">{entry.slug}</p>
+                  {canEdit && !showTrash ? (
+                    // A real link, so right-click → Open in new tab and Cmd/middle-click work
+                    <Link href={`/pages/${entry.id}/edit`} className="font-medium text-foreground whitespace-nowrap hover:text-primary transition-colors">{entry.slug}</Link>
+                  ) : (
+                    <p className="font-medium text-foreground whitespace-nowrap">{entry.slug}</p>
+                  )}
                   {!!entry.openNotes && (
                     <span
                       className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
@@ -1473,14 +1484,14 @@ export default function EntriesPage() {
                   ) : (
                     <>
                       {canEdit && (
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
+                        <Link
+                          href={`/pages/${entry.id}/edit`}
                           title={tc('edit')}
-                          onClick={() => router.push(`/pages/${entry.id}/edit`)}
+                          aria-label={tc('edit')}
+                          className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
                         >
                           <Pencil className="h-3.5 w-3.5" />
-                        </Button>
+                        </Link>
                       )}
                       {canCreate && (
                         <Button

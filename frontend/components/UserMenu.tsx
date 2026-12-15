@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { LogOut, ShieldAlert, UserRound } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import { useAuth } from '@/context/AuthContext';
@@ -10,6 +9,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
 
 /**
  * Avatar in the top bar: who you are, your profile, sign out.
@@ -20,7 +20,6 @@ export function UserMenu({ onSignOut }: { onSignOut: () => void }) {
   const t = useTranslations('nav');
   const tc = useTranslations('common');
   const { user } = useAuth();
-  const router = useRouter();
   if (!user) return null;
   const twoFactorOff = user.twoFactorEnabled === false;
 
@@ -55,22 +54,19 @@ export function UserMenu({ onSignOut }: { onSignOut: () => void }) {
         <DropdownMenuSeparator />
         {twoFactorOff && (
           <>
-            <DropdownMenuItem
-              className="items-start gap-2 text-sm text-amber-600 focus:text-amber-600 dark:text-amber-400 dark:focus:text-amber-400"
-              onSelect={() => router.push('/profile#two-factor')}
-            >
+            <DropdownMenuItem asChild><Link href="/profile#two-factor" className="items-start gap-2 text-sm text-amber-600 focus:text-amber-600 dark:text-amber-400 dark:focus:text-amber-400">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span className="min-w-0">
                 <span className="block font-medium">{t('twoFactorOff')}</span>
                 <span className="block text-xs text-muted-foreground">{t('twoFactorTurnOn')}</span>
               </span>
-            </DropdownMenuItem>
+            </Link></DropdownMenuItem>
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem className="gap-2 text-sm" onSelect={() => router.push('/profile')}>
+        <DropdownMenuItem asChild><Link href="/profile" className="gap-2 text-sm">
           <UserRound className="h-4 w-4" /> {t('profile')}
-        </DropdownMenuItem>
+        </Link></DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="gap-2 text-sm text-destructive focus:text-destructive" onSelect={onSignOut}>
           <LogOut className="h-4 w-4" /> {t('signOut')}

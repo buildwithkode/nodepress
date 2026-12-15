@@ -79,6 +79,7 @@ import { ShareEntryDialog } from '@/components/ShareEntryDialog';
 import { SendBackDialog } from '@/components/SendBackDialog';
 import { apiErrorMessage } from '@/lib/api-error';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
+import { ButtonLink, guardedLinkClick } from '@/components/ButtonLink';
 
 interface Field { name: string; type: string; options?: any; label?: string }
 interface ContentType { id: number; name: string; displayName?: string | null; schema: Field[]; previewUrl?: string | null; urlPattern?: string | null; singleEntry?: boolean }
@@ -248,6 +249,7 @@ export default function EditEntryPage() {
     return !isDirty();
   };
   const { guard, leaveDialog } = useLeaveGuard(dirty, () => saveNow());
+  const backHref = contentType ? `/pages?ct=${contentType.name}` : '/pages';
 
   useEffect(() => {
     api.get(`/entries/${id}`)
@@ -516,9 +518,9 @@ export default function EditEntryPage() {
       <div className="flex items-center justify-between gap-2 flex-wrap">
         {/* A single-entry type (Header, Footer) has no list to go back to: it opens from Site layout */}
         {contentType?.singleEntry ? <span /> : (
-        <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" onClick={() => guard(() => router.push(contentType ? `/pages?ct=${contentType.name}` : '/pages'))}>
+        <ButtonLink variant="ghost" size="sm" className="gap-1.5 text-muted-foreground" href={backHref} onClick={guardedLinkClick(guard, () => router.push(backHref))}>
           <ArrowLeft className="h-4 w-4" /> {t('header.backTo', { name: contentType ? ctLabel(contentType) : t('header.entries') })}
-        </Button>
+        </ButtonLink>
         )}
 
         <div className="flex flex-wrap items-center gap-2">
@@ -561,28 +563,30 @@ export default function EditEntryPage() {
             </Button>
           )}
           {contentType && access.canEdit('content_model') && (
-            <Button
+            <ButtonLink
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => guard(() => router.push(`/content-types/${contentType.id}/edit`))}
+              href={`/content-types/${contentType.id}/edit`}
+              onClick={guardedLinkClick(guard, () => router.push(`/content-types/${contentType.id}/edit`))}
               title={t('header.editSchemaTitle')}
             >
               <Settings className="h-3.5 w-3.5 text-indigo-400" />
               {t('header.editSchema')}
-            </Button>
+            </ButtonLink>
           )}
           {contentType && me?.role === 'admin' && (
-            <Button
+            <ButtonLink
               variant="outline"
               size="sm"
               className="gap-1.5 h-8 text-xs"
-              onClick={() => guard(() => router.push(`/users/permissions?tab=fields&ct=${contentType.name}`))}
+              href={`/users/permissions?tab=fields&ct=${contentType.name}`}
+              onClick={guardedLinkClick(guard, () => router.push(`/users/permissions?tab=fields&ct=${contentType.name}`))}
               title={t('header.fieldPermissionsTitle')}
             >
               <Shield className="h-3.5 w-3.5 text-amber-400" />
               {t('header.fieldPermissions')}
-            </Button>
+            </ButtonLink>
           )}
         </div>
       </div>
@@ -1241,7 +1245,7 @@ export default function EditEntryPage() {
 
         <CardFooter className="justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 ml-auto flex-wrap">
-            <Button variant="outline" onClick={() => guard(() => router.push('/pages'))}>{tc('cancel')}</Button>
+            <ButtonLink variant="outline" href="/pages" onClick={guardedLinkClick(guard, () => router.push('/pages'))}>{tc('cancel')}</ButtonLink>
             <Button data-save-shortcut type="submit" form="entry-form" disabled={submitting}>
               {submitting ? tc('saving') : t('edit.submit')}
             </Button>

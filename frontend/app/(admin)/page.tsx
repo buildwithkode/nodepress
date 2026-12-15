@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   Layers, FileText, Image, Key, ArrowRight, LayoutGrid, Plus,
   Clock, Globe, Copy, Check, ClipboardList, Inbox, ToggleRight, ToggleLeft,
@@ -14,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TwoFactorReminder } from '@/components/TwoFactorReminder';
+import { ButtonLink } from '@/components/ButtonLink';
+import Link from 'next/link';
 
 interface ContentType { id: number; name: string; schema: any[]; allowedMethods: string[] | null }
 interface Entry       { id: number; slug: string; status?: string; contentTypeId: number; createdAt: string }
@@ -24,9 +25,9 @@ interface RecentSub   { id: number; createdAt: string; data: Record<string, unkn
 function StatCard({ label, sub, value, icon: Icon, loading, href }: {
   label: string; sub: string; value: number; icon: React.ElementType; loading: boolean; href: string;
 }) {
-  const router = useRouter();
   return (
-    <Card className="cursor-pointer bg-sidebar hover:border-primary/50 transition-colors" onClick={() => router.push(href)}>
+    <Link href={href} className="block rounded-xl">
+    <Card className="bg-sidebar hover:border-primary/50 transition-colors">
       <CardContent className="flex flex-col gap-3">
         <div className="flex items-start justify-between">
           <p className="text-sm text-muted-foreground font-medium">{label}</p>
@@ -40,11 +41,11 @@ function StatCard({ label, sub, value, icon: Icon, loading, href }: {
         <p className="text-xs text-muted-foreground">{sub}</p>
       </CardContent>
     </Card>
+    </Link>
   );
 }
 
 export default function DashboardPage() {
-  const router = useRouter();
   const t = useTranslations('dashboard');
   const tc = useTranslations('common');
   const locale = useLocale();
@@ -128,9 +129,9 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button size="sm" onClick={() => router.push('/pages/new')}>
+          <ButtonLink href="/pages/new" size="sm">
             <Plus className="h-4 w-4 mr-1.5" /> {t('newEntry')}
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 
@@ -151,9 +152,9 @@ export default function DashboardPage() {
 
       {/* ── Pending review alert ── */}
       {pendingReviewCount > 0 && (
-        <div
-          className="flex items-center justify-between gap-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 cursor-pointer hover:bg-amber-500/15 transition-colors dark:border-amber-500/40 dark:bg-amber-500/10 dark:hover:bg-amber-500/20"
-          onClick={() => router.push('/pages?status=pending_review')}
+        <Link
+          href="/pages?status=pending_review"
+          className="flex items-center justify-between gap-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 hover:bg-amber-500/15 transition-colors dark:border-amber-500/40 dark:bg-amber-500/10 dark:hover:bg-amber-500/20"
         >
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2.5 w-2.5">
@@ -168,7 +169,7 @@ export default function DashboardPage() {
             </p>
           </div>
           <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 underline underline-offset-2 shrink-0">{t('pendingReview.action')}</span>
-        </div>
+        </Link>
       )}
 
       {/* ── Content Types + Recent Entries ── */}
@@ -179,9 +180,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <LayoutGrid className="h-4 w-4 text-muted-foreground" /> {t('contentTypes.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push('/content-types')}>
+            <ButtonLink href="/content-types" variant="ghost" size="sm" className="gap-1 text-xs">
               {t('viewAll')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -189,15 +190,15 @@ export default function DashboardPage() {
             ) : contentTypes.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
                 {t('contentTypes.empty')}{' '}
-                <button className="text-primary underline underline-offset-2" onClick={() => router.push('/content-types/new')}>{t('createOne')}</button>
+                <Link href="/content-types/new" className="text-primary underline underline-offset-2">{t('createOne')}</Link>
               </div>
             ) : (
               <div className="space-y-1">
                 {contentTypes.map((ct) => (
-                  <div
+                  <Link
+                    href={`/pages?ct=${ct.name}`}
                     key={ct.id}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
-                    onClick={() => router.push(`/pages?ct=${ct.name}`)}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="size-2 rounded-full bg-primary/60" />
@@ -218,7 +219,7 @@ export default function DashboardPage() {
                       )}
                       <Badge variant="secondary">{t('entryCount', { count: ctEntryCounts[ct.id] ?? 0 })}</Badge>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -230,9 +231,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Clock className="h-4 w-4 text-muted-foreground" /> {t('recentEntries.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push('/pages')}>
+            <ButtonLink href="/pages" variant="ghost" size="sm" className="gap-1 text-xs">
               {t('viewAll')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -240,7 +241,7 @@ export default function DashboardPage() {
             ) : entries.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
                 {t('recentEntries.empty')}{' '}
-                <button className="text-primary underline underline-offset-2" onClick={() => router.push('/pages/new')}>{t('createOne')}</button>
+                <Link href="/pages/new" className="text-primary underline underline-offset-2">{t('createOne')}</Link>
               </div>
             ) : (
               <div className="space-y-1">
@@ -248,10 +249,10 @@ export default function DashboardPage() {
                   .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
                   .slice(0, 6)
                   .map((entry) => (
-                    <div
+                    <Link
+                      href={`/pages/${entry.id}/edit`}
                       key={entry.id}
-                      className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
-                      onClick={() => router.push(`/pages/${entry.id}/edit`)}
+                      className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="size-2 rounded-full bg-blue-400/70" />
@@ -260,7 +261,7 @@ export default function DashboardPage() {
                       <span className="text-xs text-muted-foreground">
                         {new Date(entry.createdAt).toLocaleDateString(locale)}
                       </span>
-                    </div>
+                    </Link>
                   ))}
               </div>
             )}
@@ -277,9 +278,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <ClipboardList className="h-4 w-4 text-muted-foreground" /> {t('forms.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push('/forms')}>
+            <ButtonLink href="/forms" variant="ghost" size="sm" className="gap-1 text-xs">
               {t('viewAll')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -287,15 +288,15 @@ export default function DashboardPage() {
             ) : forms.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
                 {t('forms.empty')}{' '}
-                <button className="text-primary underline underline-offset-2" onClick={() => router.push('/forms/new')}>{t('createOne')}</button>
+                <Link href="/forms/new" className="text-primary underline underline-offset-2">{t('createOne')}</Link>
               </div>
             ) : (
               <div className="space-y-1">
                 {forms.map((form) => (
-                  <div
+                  <Link
+                    href={`/forms/${form.id}/submissions`}
                     key={form.id}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
-                    onClick={() => router.push(`/forms/${form.id}/submissions`)}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       {form.isActive
@@ -305,7 +306,7 @@ export default function DashboardPage() {
                       <span className="text-xs text-muted-foreground">{t('fieldCount', { count: form.fields.length })}</span>
                     </div>
                     <Badge variant="secondary">{t('forms.submissionCount', { count: form._count.submissions })}</Badge>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -318,9 +319,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Inbox className="h-4 w-4 text-muted-foreground" /> {t('recentSubmissions.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push(recentSubs[0] ? `/forms/${recentSubs[0].form.id}/submissions` : '/forms')}>
+            <ButtonLink href={recentSubs[0] ? `/forms/${recentSubs[0].form.id}/submissions` : '/forms'} variant="ghost" size="sm" className="gap-1 text-xs">
               {t('viewAll')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -332,10 +333,10 @@ export default function DashboardPage() {
             ) : (
               <div className="space-y-1">
                 {recentSubs.map((sub) => (
-                  <div
+                  <Link
+                    href={`/forms/${sub.form.id}/submissions`}
                     key={sub.id}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
-                    onClick={() => router.push(`/forms/${sub.form.id}/submissions`)}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="size-2 rounded-full bg-violet-400/70 shrink-0" />
@@ -347,7 +348,7 @@ export default function DashboardPage() {
                         {new Date(sub.createdAt).toLocaleDateString(locale)}
                       </span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -362,9 +363,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Globe className="h-4 w-4 text-muted-foreground" /> {t('endpoints.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push('/docs')}>
+            <ButtonLink href="/docs" variant="ghost" size="sm" className="gap-1 text-xs">
               {t('endpoints.fullDocs')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -372,7 +373,7 @@ export default function DashboardPage() {
             ) : contentTypes.length === 0 ? (
               <div className="py-8 text-center text-sm text-muted-foreground">
                 {t('contentTypes.empty')}{' '}
-                <button className="text-primary underline underline-offset-2" onClick={() => router.push('/content-types/new')}>{t('createOne')}</button>
+                <Link href="/content-types/new" className="text-primary underline underline-offset-2">{t('createOne')}</Link>
               </div>
             ) : (
               <>
@@ -445,9 +446,9 @@ export default function DashboardPage() {
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Image className="h-4 w-4 text-muted-foreground" /> {t('recentMedia.title')}
             </CardTitle>
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => router.push('/media')}>
+            <ButtonLink href="/media" variant="ghost" size="sm" className="gap-1 text-xs">
               {t('viewAll')} <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -457,10 +458,11 @@ export default function DashboardPage() {
             ) : (
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
                 {recentMedia.map((file) => (
-                  <div
+                  <Link
+                    href="/media"
                     key={file.id}
-                    className="aspect-square rounded-md overflow-hidden border bg-muted cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => router.push('/media')}
+                    className="aspect-square rounded-md overflow-hidden border bg-muted hover:opacity-80 transition-opacity"
+
                     title={file.filename}
                   >
                     {file.mimetype?.startsWith('image/') ? (
@@ -470,7 +472,7 @@ export default function DashboardPage() {
                         {file.filename.split('.').pop()?.toUpperCase()}
                       </div>
                     )}
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}

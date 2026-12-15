@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import {
   Plus,
@@ -37,6 +36,7 @@ import {
 import { roleBadgeColor, roleLabel, useRoleList } from '@/lib/custom-roles';
 import { useAccess } from '@/lib/use-access';
 import { RoleAccessSummary } from '@/components/RoleAccessSummary';
+import { ButtonLink } from '@/components/ButtonLink';
 
 interface User {
   id: number;
@@ -51,7 +51,6 @@ export default function UsersPage() {
   const t = useTranslations('users');
   const tc = useTranslations('common');
   const tr = useTranslations('roles');
-  const router = useRouter();
   const { user: me } = useAuth();
   const editable = useAccess().canEdit('users');
   const isAdmin = me?.role === 'admin';
@@ -258,19 +257,19 @@ export default function UsersPage() {
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
                       {u.id === me?.id && (
-                        <Button variant="ghost" size="icon-sm" title={t('profile.open')} aria-label={t('profile.open')} onClick={() => router.push('/profile')}>
+                        <ButtonLink href="/profile" variant="ghost" size="icon-sm" title={t('profile.open')} aria-label={t('profile.open')}>
                           <UserRound className="h-3.5 w-3.5" />
-                        </Button>
+                        </ButtonLink>
                       )}
                       {isAdmin && (
-                        <Button
+                        <ButtonLink
+                          href="/users/permissions"
                           variant="ghost"
                           size="icon-sm"
                           title={t('list.viewPermissions', { role: labelOf(u.role) })}
-                          onClick={() => router.push('/users/permissions')}
                         >
                           <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
-                        </Button>
+                        </ButtonLink>
                       )}
                       {canManage(u) && (
                         <>

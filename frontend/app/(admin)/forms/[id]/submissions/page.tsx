@@ -16,6 +16,7 @@ import { FoldPanel } from '@/components/FoldPanel';
 import { cn } from '@/lib/utils';
 import { downloadBlob } from '@/lib/download';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
+import { ButtonLink } from '@/components/ButtonLink';
 
 interface Submission {
   id: number;
@@ -158,14 +159,14 @@ export default function SubmissionsPage() {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center gap-3 flex-wrap">
-        <Button
+        <ButtonLink
+          href="/forms"
           variant="ghost"
           size="sm"
           className="gap-1.5 text-muted-foreground"
-          onClick={() => router.push('/forms')}
         >
           <ArrowLeft className="h-4 w-4" /> {t('submissions.backToForms')}
-        </Button>
+        </ButtonLink>
         {form && (
           <>
             <span className="text-muted-foreground/40">/</span>
