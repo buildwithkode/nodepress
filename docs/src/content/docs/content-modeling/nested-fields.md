@@ -70,6 +70,8 @@ A repeater is a list. Editors add, remove and drag rows; every row has the same 
 
 A flexible field is a page builder: a list of blocks where each block picks a **layout**, and each layout has its own fields. Editors add blocks, choose their layout and reorder them. It works like ACF's flexible content.
 
+In the page editor, a **List / Tabs** switch sits above the sections. **List** shows every section one under another. **Tabs** shows one numbered tab per section and only the open one below it, which keeps long pages short: press and hold a tab to drag it to a new place, or use the open section's move earlier / later buttons. A tab with an error turns red, a failed save opens the first one, and clicking a field in [live preview](/content/live-preview/) opens its tab.
+
 ```json title="Schema"
 {
   "name": "sections",

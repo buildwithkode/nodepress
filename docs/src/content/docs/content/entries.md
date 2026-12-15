@@ -1,6 +1,6 @@
 ---
 title: Pages
-description: Create and edit pages (entries) in the admin, work with slugs and statuses, schedule publishing and unpublishing, review contributors' work with notes, share previews, and use the trash.
+description: Create and edit pages (entries) in the admin, work with slugs and statuses, schedule publishing, review contributors' work with notes, share previews, and use the trash.
 sidebar:
   order: 1
 ---

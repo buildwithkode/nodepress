@@ -99,7 +99,7 @@ Storage is chosen once, when the backend starts:
 2. Otherwise, the storage saved in **Settings → Email & storage**.
 3. Otherwise, local disk.
 
-A change made in the admin takes effect after a restart: use **Restart now**, which needs a [process manager](/deployment/self-hosting/#process-manager) or Docker to start the backend again. Files already uploaded stay where they were stored until you [move them](#moving-existing-files).
+A change made in the admin takes effect after a restart: use **Restart now**, which needs a [process manager](/deployment/self-hosting/#process-manager) or Docker to start the backend again. Files already uploaded stay where they were stored until you [move them](#moving-files).
 
 ## This server and cloud storage together
 
@@ -215,4 +215,4 @@ Even with S3, the backend writes to `backend/uploads/`: each upload is staged th
 
 ## Backups
 
-The [backup script](/deployment/backups/) includes local uploads but not files on S3, R2 or ImageKit. Back those up with your provider's tools, such as versioning or replication. Media still on local disk after a switch is included until it's [moved](#moving-existing-files).
+The [backup script](/deployment/backups/) includes local uploads but not files on S3, R2 or ImageKit. Back those up with your provider's tools, such as versioning or replication. Media still on local disk after a switch is included until it's [moved](#moving-files).
