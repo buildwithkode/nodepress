@@ -30,23 +30,23 @@
   "editor": {
     "newTitle": "Nouveau composant",
     "editTitle": "Modifier le composant",
-    "hint": "Les champs peuvent aussi être des répéteurs, des groupes ou du contenu flexible, imbriqués jusqu’à 3 niveaux. Un composant ne peut pas utiliser d’autres composants ni des relations inverses.",
+    "hint": "Les champs peuvent aussi être des listes, des groupes ou des sections flexibles, sur 3 niveaux. Un composant ne peut pas contenir un autre composant ni un lien inverse.",
     "displayName": "Nom affiché",
     "displayNamePlaceholder": "ex. SEO",
-    "name": "Clé",
+    "name": "Nom",
     "renameHint": "Renommer met à jour les types de contenu qui utilisent ce composant.",
     "descriptionLabel": "Description",
     "fields": "Champs",
     "fieldNamePlaceholder": "Nom du champ",
-    "fieldKey": "Clé :",
+    "fieldKey": "Nom :",
     "required": "Obligatoire",
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "choices": "Choix",
     "choicesPlaceholder": "Séparés par des virgules, ex. petit, moyen, grand",
-    "relatedType": "Type de contenu lié",
+    "relatedType": "Lié à",
     "chooseType": "Choisir un type de contenu",
-    "cardinality": "Cardinalité",
+    "cardinality": "Combien",
     "addField": "Ajouter un champ",
     "nameRequired": "Donnez un nom au composant",
     "atLeastOneField": "Ajoutez au moins un champ",
@@ -72,10 +72,10 @@
     "confirm": "Ajouter",
     "inline": "Intégré",
     "inlineHint": "Ses champs, ajoutés directement",
-    "inlineNote": "Les champs sont ajoutés directement à ce type de contenu : les pages les stockent à plat. Ils restent synchronisés avec le composant.",
-    "keyTaken": "Ce type de contenu a déjà un champ avec la clé {key}.",
-    "inlineKeysTaken": "Ces champs entrent en conflit avec des clés existantes : {keys}",
-    "fieldKey": "Clé du champ :"
+    "inlineNote": "Les champs sont ajoutés directement à ce type de contenu et restent alignés sur le composant.",
+    "keyTaken": "Ce type de contenu a déjà un champ nommé {key}.",
+    "inlineKeysTaken": "Ces noms sont déjà utilisés par des champs de ce type de contenu : {keys}",
+    "fieldKey": "Nom du champ :"
   },
   "readOnly": {
     "usesComponent": "Champs du composant",
@@ -96,7 +96,7 @@
     "open": "Ouvrir le composant",
     "remove": "Retirer ces champs",
     "note": "Ajoutés directement à ce type de contenu. Modifiez le composant pour changer ces champs.",
-    "keysTaken": "Ces clés sont aussi utilisées par un autre champ : {keys}"
+    "keysTaken": "Ces noms sont aussi utilisés par un autre champ : {keys}"
   },
   "section": {
     "title": "Composants",
@@ -105,10 +105,10 @@
   },
   "card": {
     "toggle": "Afficher ou masquer les champs du composant",
-    "duplicate": "Un autre champ utilise déjà la clé {key}. Renommez l'un des deux.",
+    "duplicate": "Un autre champ utilise déjà le nom {key}. Changez-en un.",
     "required": "Obligatoire",
-    "showInList": "Afficher dans la liste",
-    "showInListHint": "Affiche ce champ en colonne dans la liste des pages. Si aucun n'est coché, la liste affiche les trois premiers champs.",
+    "showInList": "Afficher dans la liste des pages",
+    "showInListHint": "Affiche ce champ comme colonne dans la liste des pages. Si aucun n'est activé, la liste montre les trois premiers champs.",
     "remove": "Retirer ce composant"
   },
   "reorderFailed": "Impossible d’enregistrer l’ordre",

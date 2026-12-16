@@ -30,23 +30,23 @@
   "editor": {
     "newTitle": "Neue Komponente",
     "editTitle": "Komponente bearbeiten",
-    "hint": "Felder können auch Repeater, Gruppen oder flexible Inhalte sein, bis zu 3 Ebenen tief verschachtelt. Komponenten können keine anderen Komponenten oder umgekehrten Relationen verwenden.",
+    "hint": "Felder können auch Listen, Gruppen oder flexible Abschnitte sein, bis zu 3 Ebenen tief. Eine Komponente kann keine andere Komponente und keine Rückverknüpfung enthalten.",
     "displayName": "Anzeigename",
     "displayNamePlaceholder": "z. B. SEO",
-    "name": "Schlüssel",
+    "name": "Name",
     "renameHint": "Umbenennen aktualisiert die Inhaltstypen, die diese Komponente verwenden.",
     "descriptionLabel": "Beschreibung",
     "fields": "Felder",
     "fieldNamePlaceholder": "Feldname",
-    "fieldKey": "Schlüssel:",
+    "fieldKey": "Name:",
     "required": "Pflichtfeld",
     "moveUp": "Nach oben",
     "moveDown": "Nach unten",
     "choices": "Auswahlwerte",
-    "choicesPlaceholder": "Kommagetrennt, z. B. klein, mittel, groß",
-    "relatedType": "Verknüpfter Inhaltstyp",
+    "choicesPlaceholder": "Mit Kommas trennen, z. B. klein, mittel, groß",
+    "relatedType": "Verknüpft mit",
     "chooseType": "Inhaltstyp wählen",
-    "cardinality": "Kardinalität",
+    "cardinality": "Wie viele",
     "addField": "Feld hinzufügen",
     "nameRequired": "Geben Sie der Komponente einen Namen",
     "atLeastOneField": "Fügen Sie mindestens ein Feld hinzu",
@@ -72,10 +72,10 @@
     "confirm": "Hinzufügen",
     "inline": "Eingebettet",
     "inlineHint": "Ihre Felder, direkt eingefügt",
-    "inlineNote": "Die Felder werden direkt zu diesem Inhaltstyp hinzugefügt, Seiten speichern sie also flach. Sie bleiben mit der Komponente synchron.",
-    "keyTaken": "Dieser Inhaltstyp hat bereits ein Feld mit dem Schlüssel {key}.",
-    "inlineKeysTaken": "Diese Felder kollidieren mit vorhandenen Schlüsseln: {keys}",
-    "fieldKey": "Feldschlüssel:"
+    "inlineNote": "Die Felder kommen direkt in diesen Inhaltstyp und bleiben mit der Komponente abgestimmt.",
+    "keyTaken": "Dieser Inhaltstyp hat schon ein Feld namens {key}.",
+    "inlineKeysTaken": "Diese Namen nutzen schon Felder in diesem Inhaltstyp: {keys}",
+    "fieldKey": "Feldname:"
   },
   "readOnly": {
     "usesComponent": "Felder aus Komponente",
@@ -96,7 +96,7 @@
     "open": "Komponente öffnen",
     "remove": "Diese Felder entfernen",
     "note": "Direkt zu diesem Inhaltstyp hinzugefügt. Bearbeiten Sie die Komponente, um diese Felder zu ändern.",
-    "keysTaken": "Diese Schlüssel werden auch von einem anderen Feld verwendet: {keys}"
+    "keysTaken": "Diese Namen nutzt auch ein anderes Feld: {keys}"
   },
   "section": {
     "title": "Komponenten",
@@ -105,10 +105,10 @@
   },
   "card": {
     "toggle": "Felder der Komponente ein- oder ausblenden",
-    "duplicate": "Ein anderes Feld verwendet bereits den Schlüssel {key}. Benenne eines davon um.",
+    "duplicate": "Ein anderes Feld nutzt den Namen {key} schon. Ändern Sie einen davon.",
     "required": "Pflichtfeld",
-    "showInList": "In Liste zeigen",
-    "showInListHint": "Dieses Feld als Spalte in der Seitenliste zeigen. Ist keines angehakt, zeigt die Liste die ersten drei Felder.",
+    "showInList": "In der Seitenliste zeigen",
+    "showInListHint": "Zeigt dieses Feld als Spalte in der Liste der Seiten. Ist keines an, zeigt die Liste die ersten drei Felder.",
     "remove": "Diese Komponente entfernen"
   },
   "reorderFailed": "Reihenfolge konnte nicht gespeichert werden",

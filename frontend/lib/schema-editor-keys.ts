@@ -19,10 +19,15 @@ export function withLoadedKeys(options: Options | undefined): Options | undefine
   };
 }
 
-/** Editor options → what is saved (no `_key`, at any depth). */
+/** Editor options → what is saved (no `_key` or `_named`, at any depth). */
 export function withoutLoadedKeys(options: Options | undefined): Options | undefined {
   if (!options) return options;
-  const strip = ({ _key, ...rest }: any) => (rest.options ? { ...rest, options: withoutLoadedKeys(rest.options) } : rest);
+  const strip = ({ _key, _named, ...field }: any) => {
+    // An emptied label box means "no label": the admin shows one made from the name.
+    const { label, ...rest } = field;
+    const kept = typeof label === 'string' && !label.trim() ? rest : field;
+    return kept.options ? { ...kept, options: withoutLoadedKeys(kept.options) } : kept;
+  };
   return {
     ...options,
     ...(options.subFields ? { subFields: options.subFields.map(strip) } : {}),

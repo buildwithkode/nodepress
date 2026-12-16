@@ -8,7 +8,7 @@ import {
 import {
   SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { Plus, Pencil, Trash2, Blocks, ArrowUp, ArrowDown, Loader2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Blocks, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
 import api from '@/lib/axios';
@@ -17,6 +17,12 @@ import { useAuth } from '@/context/AuthContext';
 import { canEdit } from '@/lib/access';
 import { optionsForEditor, optionsForSave } from '@/lib/field-options';
 import { nestedRenames, withLoadedKeys, withoutLoadedKeys } from '@/lib/schema-editor-keys';
+import { nameFromLabel } from '@/lib/field-keys';
+import { FieldLabelNameInputs } from '@/components/FieldLabelNameInputs';
+import { FieldCardRow, FieldListHeader } from '@/components/FieldCardRow';
+import { FieldSettingsTabs, SettingBlock, SettingRow, SettingSwitchRow } from '@/components/FieldSettings';
+import { SortableItem } from '@/components/SortableItem';
+import { ExpandCollapseAll, useOpenRows } from '@/components/OpenRows';
 import { NestedFields, NestedLayouts, defaultOptionsFor } from '@/components/NestedFieldsEditor';
 import { ImageFieldOptions } from '@/components/ItemLimits';
 import { SelectChoicesSource } from '@/components/ChoiceListField';
@@ -54,27 +60,37 @@ interface Usage {
 type Component = ReusableComponent & { usage: Usage[] };
 
 // `_key`: the key a saved field was loaded with — a different key on save is a rename.
-interface DraftField { label: string; type: string; required: boolean; width?: FieldWidth; options?: any; _key?: string }
+// `name`: the field name, once loaded or typed; a new field without one follows its label.
+/** `_id` is the editor's own row id (drag and open/closed), never saved. */
+interface DraftField { _id: string; label: string; description?: string; name?: string; type: string; required: boolean; width?: FieldWidth; options?: any; _key?: string }
 interface Draft { id?: number; displayName: string; name: string; description: string; fields: DraftField[] }
 
+let _counter = 0;
+const uid = () => `cf-${Date.now()}-${_counter++}`;
+const newField = (): DraftField => ({ _id: uid(), label: '', type: 'text', required: false });
+
 const toSnakeCase = (s: string) => s.trim().toLowerCase().replace(/[\s-]+/g, '_');
-const emptyDraft = (): Draft => ({ displayName: '', name: '', description: '', fields: [{ label: '', type: 'text', required: false }] });
+/** The key a draft field saves under. */
+const draftKey = (f: DraftField) => (f.name?.trim() ? toSnakeCase(f.name) : nameFromLabel(f.label));
+const emptyDraft = (): Draft => ({ displayName: '', name: '', description: '', fields: [newField()] });
 
 const toDraft = (c: Component): Draft => ({
   id: c.id,
   displayName: c.displayName ?? '',
   name: c.name,
   description: c.description ?? '',
-  fields: c.fields.map((f) => ({ label: f.label ?? humanizeName(f.name), type: f.type, required: !!f.required, width: (f as any).width, options: withLoadedKeys(optionsForEditor(f.options)), _key: f.name })),
+  fields: c.fields.map((f) => ({ _id: uid(), label: f.label ?? humanizeName(f.name), description: (f as any).description, name: f.name, type: f.type, required: !!f.required, width: (f as any).width, options: withLoadedKeys(optionsForEditor(f.options)), _key: f.name })),
 });
 
 const fieldForSave = (f: DraftField) => ({
-  name: toSnakeCase(f.label),
-  label: f.label.trim(),
+  name: draftKey(f),
+  label: f.label.trim() || undefined,
   type: f.type,
   required: f.required,
   ...(f.width ? { width: f.width } : {}),
   ...(f.options ? { options: optionsForSave(withoutLoadedKeys(f.options)) } : {}),
+  // Help text set outside this editor: keep it.
+  ...(f.description ? { description: f.description } : {}),
 });
 
 /** One link per content type: a type can use the same component more than once. */
@@ -155,29 +171,53 @@ export default function ComponentsPage() {
   const patchField = (i: number, p: Partial<DraftField>) =>
     setDraft((d) => d ? { ...d, fields: d.fields.map((f, idx) => (idx === i ? { ...f, ...p } : f)) } : d);
   const setType = (i: number, type: string) => patchField(i, { type, options: defaultOptionsFor(type) });
-  const moveField = (i: number, by: number) => setDraft((d) => {
-    if (!d) return d;
-    const fields = [...d.fields];
-    const j = i + by;
-    if (j < 0 || j >= fields.length) return d;
-    [fields[i], fields[j]] = [fields[j], fields[i]];
-    return { ...d, fields };
-  });
+  const fieldRows = useOpenRows(draft?.fields.map((f) => f._id) ?? []);
+  const addField = () => { fieldRows.markAdding(); patch({ fields: [...(draft?.fields ?? []), newField()] }); };
+  const removeField = (id: string) => setDraft((d) => d ? { ...d, fields: d.fields.filter((f) => f._id !== id) } : d);
+  // A copy below the field, opened, named `<name>_copy` so the keys stay unique.
+  const duplicateField = (id: string) => {
+    fieldRows.markAdding();
+    setDraft((d) => {
+      if (!d) return d;
+      const i = d.fields.findIndex((f) => f._id === id);
+      const src = d.fields[i];
+      const taken = new Set(d.fields.map(draftKey));
+      const base = `${draftKey(src) || 'field'}_copy`;
+      let name = base;
+      for (let n = 2; taken.has(name); n++) name = `${base}_${n}`;
+      const copy: DraftField = {
+        ...structuredClone(src),
+        _id: uid(),
+        _key: undefined,
+        name,
+        label: src.label.trim() ? `${src.label.trim()} ${tct('editor.copySuffix')}` : '',
+        options: src.options ? withoutLoadedKeys(structuredClone(src.options)) : undefined,
+      };
+      return { ...d, fields: [...d.fields.slice(0, i + 1), copy, ...d.fields.slice(i + 1)] };
+    });
+  };
+  const handleFieldDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    setDraft((d) => d ? {
+      ...d,
+      fields: arrayMove(d.fields, d.fields.findIndex((f) => f._id === active.id), d.fields.findIndex((f) => f._id === over.id)),
+    } : d);
+  };
 
   const save = async () => {
     if (!draft) return;
     const name = toSnakeCase(draft.name || draft.displayName);
-    const fields = draft.fields.filter((f) => f.label.trim()).map(fieldForSave);
+    const fields = draft.fields.filter((f) => draftKey(f)).map(fieldForSave);
     if (!name) { toast.error(t('editor.nameRequired')); return; }
     if (!fields.length) { toast.error(t('editor.atLeastOneField')); return; }
     // Renamed fields: existing entries in every content type using the component follow.
     const keys = new Set(fields.map((f) => f.name));
     const loaded = new Set(draft.fields.map((f) => f._key).filter(Boolean));
     const renames = draft.fields
-      .filter((f) => f._key && f.label.trim() && toSnakeCase(f.label) !== f._key && !keys.has(f._key) && !loaded.has(toSnakeCase(f.label)))
-      .map((f) => ({ from: f._key!, to: toSnakeCase(f.label) }))
+      .filter((f) => f._key && draftKey(f) && draftKey(f) !== f._key && !keys.has(f._key) && !loaded.has(draftKey(f)))
+      .map((f) => ({ from: f._key!, to: draftKey(f) }))
       // …and renames inside the component's repeaters, groups and layouts, as paths within it.
-      .concat(nestedRenames(draft.fields.filter((f) => f.label.trim()).map((f) => ({ name: f.label, type: f.type, options: f.options }))));
+      .concat(nestedRenames(draft.fields.filter((f) => draftKey(f)).map((f) => ({ name: draftKey(f), type: f.type, options: f.options }))));
     const body = {
       name, displayName: draft.displayName.trim(), description: draft.description.trim(), fields,
       ...(draft.id && renames.length ? { fieldMigrations: { renames } } : {}),
@@ -368,68 +408,78 @@ export default function ComponentsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>{t('editor.fields')}</Label>
+                <div className="flex items-center justify-between gap-2">
+                  <Label>{t('editor.fields')}</Label>
+                  <ExpandCollapseAll count={draft.fields.length} onChange={fieldRows.setAllOpen} />
+                </div>
+                <FieldListHeader />
+                <DndContext id="component-fields" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleFieldDragEnd}>
+                <SortableContext items={draft.fields.map((f) => f._id)} strategy={verticalListSortingStrategy}>
+                <div className="space-y-2">
                 {draft.fields.map((f, i) => (
-                  <div key={i} className="rounded-md border bg-sidebar p-3 space-y-2">
-                    <div className="flex flex-wrap items-start gap-2">
-                      <div className="min-w-40 flex-1 space-y-1">
-                        <Input placeholder={t('editor.fieldNamePlaceholder')} value={f.label} onChange={(e) => patchField(i, { label: e.target.value })} />
-                        {f.label.trim() && (
-                          <p className="text-xs text-muted-foreground px-0.5">
-                            {t('editor.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{toSnakeCase(f.label)}</code>
-                          </p>
-                        )}
-                      </div>
-                      <Select value={f.type} onValueChange={(v) => setType(i, String(v))}>
-                        <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
-                        <SelectContent>
-                          {FIELD_TYPES.map((ft) => <SelectItem key={ft} value={ft}>{tct(`fieldTypes.${ft}`)}</SelectItem>)}
-                        </SelectContent>
-                      </Select>
-                      <FieldWidthSelect value={f.width} onChange={(width) => patchField(i, { width })} />
-                      <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none pt-2">
-                        <Checkbox checked={f.required} onCheckedChange={(c) => patchField(i, { required: c === true })} />
-                        {t('editor.required')}
-                      </label>
-                      <Button variant="ghost" size="icon-sm" disabled={i === 0} onClick={() => moveField(i, -1)} title={t('editor.moveUp')}>
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button variant="ghost" size="icon-sm" disabled={i === draft.fields.length - 1} onClick={() => moveField(i, 1)} title={t('editor.moveDown')}>
-                        <ArrowDown className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        variant="ghost" size="icon-sm"
-                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                        disabled={draft.fields.length === 1}
-                        onClick={() => patch({ fields: draft.fields.filter((_, idx) => idx !== i) })}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </div>
-
+                  <SortableItem key={f._id} id={f._id}>
+                  {(dragHandle) => (
+                  <FieldCardRow
+                    open={fieldRows.isOpen(f._id)}
+                    onOpenChange={(open) => fieldRows.setRowOpen(f._id, open)}
+                    dragHandle={dragHandle}
+                    number={i + 1}
+                    name={f.label}
+                    fieldKey={draftKey(f)}
+                    type={f.type}
+                    required={f.required}
+                    removeDisabled={draft.fields.length === 1}
+                    onRemove={() => removeField(f._id)}
+                    onDuplicate={() => duplicateField(f._id)}
+                    appear={fieldRows.isNew(f._id)}
+                  >
+                    <FieldSettingsTabs
+                      tabs={[
+                        {
+                          id: 'general',
+                          label: tct('editor.tabGeneral'),
+                          content: (
+                            <>
+                    <FieldLabelNameInputs
+                      label={f.label}
+                      onLabelChange={(label) => patchField(i, { label })}
+                      name={f.name}
+                      onNameChange={(name) => patchField(i, { name })}
+                      fieldKey={draftKey(f)}
+                      saved={!!f._key}
+                      labelPlaceholder={f.name ? humanizeName(f.name) : undefined}
+                      typeField={
+                        <Select value={f.type} onValueChange={(v) => setType(i, String(v))}>
+                          <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            {FIELD_TYPES.map((ft) => <SelectItem key={ft} value={ft}>{tct(`fieldTypes.${ft}`)}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                      }
+                    />
                     {(f.type === 'repeater' || f.type === 'group') && (
-                      <NestedFields
+                      <SettingBlock><NestedFields
                         kind={f.type}
                         fields={f.options?.subFields ?? []}
                         depth={2}
                         onChange={(subFields) => patchField(i, { options: { ...f.options, subFields } })}
                         options={f.options}
                         onOptionsChange={(o) => patchField(i, { options: o })}
-                      />
+                      /></SettingBlock>
                     )}
                     {f.type === 'flexible' && (
-                      <NestedLayouts
+                      <SettingBlock><NestedLayouts
                         layouts={f.options?.layouts ?? []}
                         depth={2}
                         onChange={(layouts) => patchField(i, { options: { ...f.options, layouts } })}
-                      />
+                      /></SettingBlock>
                     )}
 
                     {f.type === 'image' && (
-                      <ImageFieldOptions options={f.options} onChange={(o) => patchField(i, { options: o })} />
+                      <SettingBlock><ImageFieldOptions options={f.options} onChange={(o) => patchField(i, { options: o })} /></SettingBlock>
                     )}
                     {f.type === 'select' && (
-                      <SelectChoicesSource options={f.options} onChange={(o) => patchField(i, { options: o })}>
+                      <SettingBlock><SelectChoicesSource options={f.options} onChange={(o) => patchField(i, { options: o })}>
                         <div className="space-y-1">
                           <Label className="text-xs text-muted-foreground">{t('editor.choices')}</Label>
                           <Textarea
@@ -438,11 +488,11 @@ export default function ComponentsPage() {
                             onChange={(e) => patchField(i, { options: { ...f.options, choices: e.target.value } })}
                           />
                         </div>
-                      </SelectChoicesSource>
+                      </SelectChoicesSource></SettingBlock>
                     )}
 
                     {f.type === 'relation' && (
-                      <div className="grid gap-2 sm:grid-cols-2">
+                      <SettingBlock className="grid gap-2 sm:grid-cols-2">
                         <div className="space-y-1">
                           <Label className="text-xs text-muted-foreground">{t('editor.relatedType')}</Label>
                           <Select
@@ -468,11 +518,35 @@ export default function ComponentsPage() {
                             </SelectContent>
                           </Select>
                         </div>
-                      </div>
+                      </SettingBlock>
                     )}
-                  </div>
+                            </>
+                          ),
+                        },
+                        {
+                          id: 'validation',
+                          label: tct('editor.tabValidation'),
+                          content: <SettingSwitchRow label={t('editor.required')} help={tct('editor.requiredHelp')} checked={f.required} onCheckedChange={(c) => patchField(i, { required: c })} />,
+                        },
+                        {
+                          id: 'presentation',
+                          label: tct('editor.tabPresentation'),
+                          content: (
+                            <SettingRow label={tct('editor.width')} help={tct('editor.widthHelp')}>
+                              <FieldWidthSelect value={f.width} onChange={(width) => patchField(i, { width })} />
+                            </SettingRow>
+                          ),
+                        },
+                      ]}
+                    />
+                  </FieldCardRow>
+                  )}
+                  </SortableItem>
                 ))}
-                <Button variant="outline" onClick={() => patch({ fields: [...draft.fields, { label: '', type: 'text', required: false }] })}>
+                </div>
+                </SortableContext>
+                </DndContext>
+                <Button variant="outline" onClick={addField}>
                   <Plus className="h-4 w-4 mr-1.5" /> {t('editor.addField')}
                 </Button>
               </div>

@@ -30,23 +30,23 @@
   "editor": {
     "newTitle": "Nuevo componente",
     "editTitle": "Editar componente",
-    "hint": "Los campos también pueden ser repetidores, grupos o contenido flexible, anidados hasta 3 niveles. Un componente no puede usar otros componentes ni relaciones inversas.",
+    "hint": "Los campos también pueden ser listas, grupos o secciones flexibles, hasta 3 niveles. Un componente no puede contener otro componente ni un enlace inverso.",
     "displayName": "Nombre visible",
     "displayNamePlaceholder": "p. ej. SEO",
-    "name": "Clave",
+    "name": "Nombre",
     "renameHint": "Renombrarlo actualiza los tipos de contenido que usan este componente.",
     "descriptionLabel": "Descripción",
     "fields": "Campos",
     "fieldNamePlaceholder": "Nombre del campo",
-    "fieldKey": "Clave:",
+    "fieldKey": "Nombre:",
     "required": "Obligatorio",
     "moveUp": "Subir",
     "moveDown": "Bajar",
     "choices": "Opciones",
-    "choicesPlaceholder": "Separadas por comas, p. ej. pequeño, mediano, grande",
-    "relatedType": "Tipo de contenido relacionado",
+    "choicesPlaceholder": "Separa con comas, p. ej. pequeño, mediano, grande",
+    "relatedType": "Enlaza con",
     "chooseType": "Elige un tipo de contenido",
-    "cardinality": "Cardinalidad",
+    "cardinality": "Cuántos",
     "addField": "Añadir campo",
     "nameRequired": "Ponle un nombre al componente",
     "atLeastOneField": "Añade al menos un campo",
@@ -72,10 +72,10 @@
     "confirm": "Añadir",
     "inline": "Integrado",
     "inlineHint": "Sus campos, añadidos directamente",
-    "inlineNote": "Los campos se añaden directamente a este tipo de contenido, así que las páginas los guardan sin anidar. Se mantienen sincronizados con el componente.",
-    "keyTaken": "Este tipo de contenido ya tiene un campo con la clave {key}.",
-    "inlineKeysTaken": "Estos campos chocan con claves existentes: {keys}",
-    "fieldKey": "Clave del campo:"
+    "inlineNote": "Los campos se añaden directamente a este tipo de contenido y se mantienen al día con el componente.",
+    "keyTaken": "Este tipo de contenido ya tiene un campo llamado {key}.",
+    "inlineKeysTaken": "Estos nombres ya los usan campos de este tipo de contenido: {keys}",
+    "fieldKey": "Nombre del campo:"
   },
   "readOnly": {
     "usesComponent": "Campos del componente",
@@ -96,7 +96,7 @@
     "open": "Abrir componente",
     "remove": "Quitar estos campos",
     "note": "Añadidos directamente a este tipo de contenido. Edita el componente para cambiar estos campos.",
-    "keysTaken": "Estas claves también las usa otro campo: {keys}"
+    "keysTaken": "Estos nombres también los usa otro campo: {keys}"
   },
   "section": {
     "title": "Componentes",
@@ -105,10 +105,10 @@
   },
   "card": {
     "toggle": "Mostrar u ocultar los campos del componente",
-    "duplicate": "Otro campo ya usa la clave {key}. Cambia el nombre de uno de ellos.",
+    "duplicate": "Otro campo ya usa el nombre {key}. Cambia uno de ellos.",
     "required": "Obligatorio",
-    "showInList": "Mostrar en lista",
-    "showInListHint": "Muestra este campo como columna en la lista de páginas. Si no hay ninguno marcado, la lista muestra los tres primeros campos.",
+    "showInList": "Mostrar en la lista de páginas",
+    "showInListHint": "Muestra este campo como columna en la lista de páginas. Si ninguno está activado, la lista muestra los tres primeros campos.",
     "remove": "Quitar este componente"
   },
   "reorderFailed": "No se pudo guardar el orden",

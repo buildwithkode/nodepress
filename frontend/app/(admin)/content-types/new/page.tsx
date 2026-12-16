@@ -10,7 +10,8 @@ import { highlightCode } from '@/lib/highlight';
 import { STICKY_HEADER, STICKY_PANE_ROW, MAIN_PANE, SIDE_PANE, SIDE_PANE_BODY, paneWidth } from '@/components/SidePane';
 import { useStickyHeader } from '@/lib/use-sticky-header';
 import { ExpandCollapseAll, useOpenRows } from '@/components/OpenRows';
-import { FieldCardRow } from '@/components/FieldCardRow';
+import { FieldCardRow, FieldListHeader } from '@/components/FieldCardRow';
+import { FieldSettingsTabs, SettingBlock, SettingRow, SettingSwitchRow } from '@/components/FieldSettings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -35,11 +36,13 @@ import { DndContext, closestCenter, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { SortableItem, useDragSensors } from '@/components/SortableItem';
 import { AddComponentDialog, AddComponentLayoutButton, ComponentFieldCard, InlineComponentBlock, continuesInlineRun, inlineEditorField, moveWithInlineRuns, removeInlineRun } from '@/components/ComponentFieldControls';
-import { duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
+import { cleanFieldName, duplicateKeys, editorFieldKey, isComponentField, nestedDuplicates, takenKeys, toFieldKey } from '@/lib/field-keys';
 import { AiContentModelButton } from '@/components/AiAssist';
 import { SeoTypeSettings, reservedSlugList } from '@/components/SeoTypeSettings';
 import { SingleEntrySetting, announceContentTypesChanged } from '@/components/SingleEntrySetting';
 import { FieldConditionEditor } from '@/components/FieldConditionEditor';
+import { FieldLabelNameInputs } from '@/components/FieldLabelNameInputs';
+import { withoutLoadedKeys } from '@/lib/schema-editor-keys';
 import type { FieldCondition } from '@/lib/field-condition';
 import { useJsonPreviewOpen } from '@/lib/json-preview';
 import { ButtonLink } from '@/components/ButtonLink';
@@ -70,6 +73,10 @@ interface Field {
   /** The editor's own row id, never saved. */
   _id:      string;
   name:     string;
+  /** The field name, once typed or loaded; a new field without one follows its label. */
+  key?:        string;
+  /** Help text for the field, kept as imported. */
+  description?: string;
   type:     string;
   required: boolean;
   indexed?: boolean;
@@ -88,18 +95,20 @@ const uid = () => `f-${Date.now()}-${_counter++}`;
 const toSnakeCase = (name: string) =>
   name.trim().toLowerCase().replace(/[\s-]+/g, '_');
 
-// Turn an editor field into the saved schema object: `name` is the snake_case
-// field key, `label` preserves the human wording the user typed.
-const buildSchemaField = (f: { name: string; type: string; required: boolean; indexed?: boolean; showInList?: boolean; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
-  name: toSnakeCase(f.name),
+// Turn an editor field into the saved schema object: `name` is the field name
+// (typed, loaded, or made from the label), `label` the wording editors see.
+const buildSchemaField = (f: { name: string; key?: string; description?: string; type: string; required: boolean; indexed?: boolean; showInList?: boolean; options?: any; condition?: FieldCondition; width?: string; inline?: any }) => f.inline ?? ({
+  name: editorFieldKey(f),
   type: f.type,
-  label: f.name.trim(),
+  label: f.name.trim() || undefined,
   required: f.required,
   ...(f.indexed && INDEXABLE_FIELD_TYPES.has(f.type) ? { indexed: true } : {}),
   ...(f.showInList ? { showInList: true } : {}),
-  ...(f.options ? { options: optionsForSave(f.options) } : {}),
+  ...(f.options ? { options: optionsForSave(withoutLoadedKeys(f.options)) } : {}),
   ...(f.condition ? { condition: f.condition } : {}),
   ...(f.width ? { width: f.width } : {}),
+  // Help text from an imported schema: keep it.
+  ...(f.description ? { description: f.description } : {}),
 });
 
 /** Choices of a select field as typed in the editor (comma separated). */
@@ -152,6 +161,8 @@ export default function NewContentTypePage() {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
+  // The API name the website reads. Loaded types keep theirs; a new type's follows its name until typed.
+  const [apiName, setApiName] = useState<string | undefined>(undefined);
   const [nameError, setNameError] = useState('');
   const [fields, setFields] = useState<Field[]>([{ _id: uid(), name: '', type: 'text', required: false }]);
   const rows = useOpenRows(fields.filter((f) => !isComponentField(f)).map((f) => f._id), true);
@@ -191,7 +202,7 @@ export default function NewContentTypePage() {
   }, []);
   const importRef = useRef<HTMLInputElement>(null);
 
-  const computedName = toSnakeCase(name);
+  const computedName = toSnakeCase(apiName?.trim() || name);
   const dupes = duplicateKeys(fields);
   // Row numbers: fields and components in schema order (an inline component's run counts once).
   const fieldNumbers: number[] = [];
@@ -215,7 +226,7 @@ export default function NewContentTypePage() {
         setName(ct.displayName || ct.name);
         setFields(
           ct.schema.length > 0
-            ? ct.schema.map((f: any) => f.component ? { _id: uid(), ...inlineEditorField(f) } : ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) }))
+            ? ct.schema.map((f: any) => f.component ? { _id: uid(), ...inlineEditorField(f) } : ({ _id: uid(), name: f.label ?? f.name ?? '', key: f.name || undefined, description: f.description, type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) }))
             : [{ _id: uid(), name: '', type: 'text', required: false }],
         );
         if (Array.isArray(ct.allowedMethods)) setAllowedMethods(ct.allowedMethods);
@@ -248,6 +259,25 @@ export default function NewContentTypePage() {
     });
   };
   const removeField = (i: number) => setFields(fields.filter((_, idx) => idx !== i));
+  // A copy below the field, opened, with its own name (`<name>_copy`) so the keys stay unique.
+  const duplicateField = (i: number) => {
+    rows.markAdding();
+    setFields((prev) => {
+      const src = prev[i];
+      const taken = new Set(prev.map(editorFieldKey));
+      const base = `${editorFieldKey(src) || 'field'}_copy`;
+      let key = base;
+      for (let n = 2; taken.has(key); n++) key = `${base}_${n}`;
+      const copy: Field = {
+        ...structuredClone(src),
+        _id: uid(),
+        key,
+        name: src.name.trim() ? `${src.name.trim()} ${t('editor.copySuffix')}` : '',
+        options: src.options ? withoutLoadedKeys(structuredClone(src.options)) : undefined,
+      };
+      return [...prev.slice(0, i + 1), copy, ...prev.slice(i + 1)];
+    });
+  };
   const updateField = (i: number, key: keyof Field, val: any) => {
     const u = [...fields];
     if (key === 'type') {
@@ -333,20 +363,34 @@ export default function NewContentTypePage() {
             <AiContentModelButton
               onSuggested={(ct) => {
                 setName(ct.displayName || ct.name);
-                setFields(ct.schema.map((f: any) => ({ _id: uid(), name: f.label ?? f.name ?? '', type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) })));
+                setFields(ct.schema.map((f: any) => ({ _id: uid(), name: f.label ?? f.name ?? '', key: f.name || undefined, description: f.description, type: f.type ?? 'text', required: f.required ?? false, indexed: f.indexed ?? false, showInList: f.showInList ?? false, width: f.width, options: optionsForEditor(f.options) })));
               }}
             />
-            {/* Name */}
-            <div className="space-y-1.5">
-              <Label>{tc('name')} <span className="text-destructive">*</span></Label>
-              <Input
-                placeholder={t('editor.namePlaceholderNew')}
-                value={name}
-                onChange={(e) => { setName(e.target.value); setNameError(''); }}
-              />
-              {nameError
-                ? <p className="text-xs text-destructive">{nameError}</p>
-                : computedName && (
+            {/* Name (what editors see) and API name (what the website reads), like a field's label and name */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="ct-display-name">{tc('name')} <span className="text-destructive">*</span></Label>
+                <Input
+                  id="ct-display-name"
+                  placeholder={t('editor.namePlaceholderNew')}
+                  value={name}
+                  onChange={(e) => { setName(e.target.value); setNameError(''); }}
+                />
+                {nameError && <p className="text-xs text-destructive">{nameError}</p>}
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="ct-api-name">{t('editor.apiName')}</Label>
+                <Input
+                  id="ct-api-name"
+                  className="font-mono"
+                  value={apiName ?? computedName}
+                  placeholder={computedName}
+                  onChange={(e) => setApiName(cleanFieldName(e.target.value))}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoComplete="off"
+                />
+                {computedName && (
                   <p className="text-xs text-muted-foreground">
                     {t('editor.apiEndpoint')}{' '}
                     <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
@@ -354,6 +398,7 @@ export default function NewContentTypePage() {
                     </code>
                   </p>
                 )}
+              </div>
             </div>
 
             {/* Live preview page */}
@@ -402,6 +447,7 @@ export default function NewContentTypePage() {
                 </div>
               </div>
 
+              <FieldListHeader />
               <DndContext id="new-content-type-fields" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={fields.filter((_f, i) => !continuesInlineRun(fields, i)).map((f) => f._id)} strategy={verticalListSortingStrategy}>
               <div className="space-y-3">
@@ -439,102 +485,122 @@ export default function NewContentTypePage() {
                       duplicate={dupes.has(editorFieldKey(field))}
                       removeDisabled={fields.length === 1}
                       onRemove={() => removeField(fi)}
+                      onDuplicate={() => duplicateField(fi)}
                       appear={rows.isNew(field._id)}
                     >
-                    <div className="flex flex-wrap items-start gap-2">
-                      <div className="min-w-40 flex-1 space-y-1">
-                        <Input
-                          placeholder={t('editor.fieldNamePlaceholder')}
-                          value={field.name}
-                          onChange={(e) => updateField(fi, 'name', e.target.value)}
-                          aria-invalid={dupes.has(editorFieldKey(field))}
-                        />
-                        {field.name.trim() && (dupes.has(editorFieldKey(field)) ? (
-                          <p className="text-xs text-destructive px-0.5">{t('editor.duplicateKey', { key: editorFieldKey(field) })}</p>
-                        ) : (
-                          <p className="text-xs text-muted-foreground px-0.5">
-                            {t('editor.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{field.name.trim().toLowerCase().replace(/[\s-]+/g, '_')}</code>
-                          </p>
-                        ))}
-                      </div>
-                      <FieldTypeSelect value={field.type} types={TOP_LEVEL_TYPES} onChange={(val) => val === 'component' ? setComponentFor(field._id) : updateField(fi, 'type', val)} className="w-40" />
-                      <FieldWidthSelect value={field.width} onChange={(w) => updateField(fi, 'width', w)} />
-                      <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none">
-                        <Checkbox checked={!!field.required} onCheckedChange={(c) => updateField(fi, 'required', c === true)} />
-                        {t('editor.required')}
-                      </label>
-                      <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none" title={t('editor.showInListHint')}>
-                        <Checkbox checked={!!field.showInList} onCheckedChange={(c) => updateField(fi, 'showInList', c === true)} />
-                        {t('editor.showInList')}
-                      </label>
-                      {INDEXABLE_FIELD_TYPES.has(field.type) && (
-                        <label className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap cursor-pointer select-none" title={t('editor.indexedHint')}>
-                          <Checkbox checked={!!field.indexed} onCheckedChange={(c) => updateField(fi, 'indexed', c === true)} />
-                          {t('editor.indexed')}
-                        </label>
-                      )}
-                    </div>
-
-                    <div className="pl-7">
-                      <FieldConditionEditor
-                        condition={field.condition}
-                        onChange={(c) => updateField(fi, 'condition', c)}
-                        siblings={fields
-                          .filter((o, oi) => oi !== fi && o.name.trim())
-                          .map((o) => ({ key: toSnakeCase(o.name), label: o.name.trim(), type: o.type, choices: o.type === 'select' ? choiceList(o.options?.choices) : undefined }))}
-                      />
-                    </div>
-
-                    {field.type === 'image' && (
-                      <ImageFieldOptions className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)} />
-                    )}
-                    {field.type === 'select' && (
-                      <SelectChoicesSource className="pl-7" options={field.options} onChange={(o) => updateField(fi, 'options', o)}>
-                        <div className="space-y-1">
-                          <Label className="text-xs text-muted-foreground">{t('editor.choices')}</Label>
-                          <Textarea placeholder={t('editor.choicesPlaceholder')} value={field.options?.choices ?? ''} onChange={(e) => updateField(fi, 'options', { ...field.options, choices: e.target.value })} rows={2} className="resize-none" />
-                        </div>
-                      </SelectChoicesSource>
-                    )}
-
-                    {field.type === 'relation' && (
-                      <RelationFieldOptions
-                        options={field.options}
-                        onChange={(o) => updateField(fi, 'options', { ...field.options, ...o })}
-                        contentTypes={allContentTypes}
-                        currentType={computedName}
-                      />
-                    )}
-
-                    {/* Repeater / group sub-fields and flexible layouts — they nest (see NestedFieldsEditor) */}
-                    {(field.type === 'repeater' || field.type === 'group') && field.options?.subFields && !field.options.component && (
-                      <div className="pl-7">
-                        <NestedFields
-                          kind={field.type}
-                          fields={field.options.subFields}
-                          depth={1}
-                          onChange={(subFields) => updateField(fi, 'options', { ...field.options, subFields })}
-                          options={field.options}
-                          onOptionsChange={(o) => updateField(fi, 'options', o)}
-                        />
-                      </div>
-                    )}
-
-                    {field.type === 'flexible' && field.options?.layouts && (
-                      <div className="pl-7">
-                        <NestedLayouts
-                          layouts={field.options.layouts}
-                          depth={1}
-                          onChange={(layouts) => updateField(fi, 'options', { ...field.options, layouts })}
-                          actions={
-                            <AddComponentLayoutButton
-                              taken={new Set(field.options.layouts.map((l) => toFieldKey(l.name)).filter(Boolean))}
-                              onAdd={(l) => updateField(fi, 'options', { ...field.options, layouts: [...field.options!.layouts!, l] })}
-                            />
-                          }
-                        />
-                      </div>
-                    )}
+                    <FieldSettingsTabs
+                      tabs={[
+                        {
+                          id: 'general',
+                          label: t('editor.tabGeneral'),
+                          content: (
+                            <>
+                              <FieldLabelNameInputs
+                                label={field.name}
+                                onLabelChange={(v) => updateField(fi, 'name', v)}
+                                name={field.key}
+                                onNameChange={(v) => updateField(fi, 'key', v)}
+                                fieldKey={editorFieldKey(field)}
+                                duplicate={dupes.has(editorFieldKey(field))}
+                                typeField={<FieldTypeSelect value={field.type} types={TOP_LEVEL_TYPES} onChange={(val) => val === 'component' ? setComponentFor(field._id) : updateField(fi, 'type', val)} className="w-full" />}
+                              />
+                              {field.type === 'image' && (
+                                <SettingBlock>
+                                  <ImageFieldOptions options={field.options} onChange={(o) => updateField(fi, 'options', o)} />
+                                </SettingBlock>
+                              )}
+                              {field.type === 'select' && (
+                                <SettingBlock>
+                                  <SelectChoicesSource options={field.options} onChange={(o) => updateField(fi, 'options', o)}>
+                                    <div className="space-y-1">
+                                      <Label className="text-xs text-muted-foreground">{t('editor.choices')}</Label>
+                                      <Textarea placeholder={t('editor.choicesPlaceholder')} value={field.options?.choices ?? ''} onChange={(e) => updateField(fi, 'options', { ...field.options, choices: e.target.value })} rows={2} className="resize-none" />
+                                    </div>
+                                  </SelectChoicesSource>
+                                </SettingBlock>
+                              )}
+                              {field.type === 'relation' && (
+                                <SettingBlock>
+                                  <RelationFieldOptions
+                                    options={field.options}
+                                    onChange={(o) => updateField(fi, 'options', { ...field.options, ...o })}
+                                    contentTypes={allContentTypes}
+                                    currentType={computedName}
+                                  />
+                                </SettingBlock>
+                              )}
+                              {/* Repeater / group sub-fields and flexible layouts — they nest (see NestedFieldsEditor) */}
+                              {(field.type === 'repeater' || field.type === 'group') && field.options?.subFields && !field.options.component && (
+                                <SettingBlock>
+                                  <NestedFields
+                                    kind={field.type}
+                                    fields={field.options.subFields}
+                                    depth={1}
+                                    onChange={(subFields) => updateField(fi, 'options', { ...field.options, subFields })}
+                                    options={field.options}
+                                    onOptionsChange={(o) => updateField(fi, 'options', o)}
+                                  />
+                                </SettingBlock>
+                              )}
+                              {field.type === 'flexible' && field.options?.layouts && (
+                                <SettingBlock>
+                                  <NestedLayouts
+                                    layouts={field.options.layouts}
+                                    depth={1}
+                                    onChange={(layouts) => updateField(fi, 'options', { ...field.options, layouts })}
+                                    actions={
+                                      <AddComponentLayoutButton
+                                        taken={new Set(field.options.layouts.map((l) => toFieldKey(l.name)).filter(Boolean))}
+                                        onAdd={(l) => updateField(fi, 'options', { ...field.options, layouts: [...field.options!.layouts!, l] })}
+                                      />
+                                    }
+                                  />
+                                </SettingBlock>
+                              )}
+                            </>
+                          ),
+                        },
+                        {
+                          id: 'validation',
+                          label: t('editor.tabValidation'),
+                          content: <SettingSwitchRow label={t('editor.required')} help={t('editor.requiredHelp')} checked={!!field.required} onCheckedChange={(c) => updateField(fi, 'required', c)} />,
+                        },
+                        {
+                          id: 'presentation',
+                          label: t('editor.tabPresentation'),
+                          content: (
+                            <>
+                              <SettingRow label={t('editor.width')} help={t('editor.widthHelp')}>
+                                <FieldWidthSelect value={field.width} onChange={(w) => updateField(fi, 'width', w)} />
+                              </SettingRow>
+                              <SettingSwitchRow label={t('editor.showInList')} help={t('editor.showInListHint')} checked={!!field.showInList} onCheckedChange={(c) => updateField(fi, 'showInList', c)} />
+                            </>
+                          ),
+                        },
+                        {
+                          id: 'logic',
+                          label: t('editor.tabLogic'),
+                          content: (
+                            <SettingRow label={t('editor.logic')} help={t('editor.logicHelp')}>
+                              <FieldConditionEditor
+                                condition={field.condition}
+                                onChange={(c) => updateField(fi, 'condition', c)}
+                                siblings={fields
+                                  .filter((o, oi) => oi !== fi && editorFieldKey(o))
+                                  .map((o) => ({ key: editorFieldKey(o), label: o.name.trim() || editorFieldKey(o), type: o.type, choices: o.type === 'select' ? choiceList(o.options?.choices) : undefined }))}
+                              />
+                            </SettingRow>
+                          ),
+                        },
+                        {
+                          id: 'advanced',
+                          label: t('editor.tabAdvanced'),
+                          content: INDEXABLE_FIELD_TYPES.has(field.type)
+                            ? <SettingSwitchRow label={t('editor.indexed')} help={t('editor.indexedHint')} checked={!!field.indexed} onCheckedChange={(c) => updateField(fi, 'indexed', c)} />
+                            : null,
+                        },
+                      ]}
+                    />
                   </FieldCardRow>
                   )}
                   </SortableItem>
@@ -581,7 +647,7 @@ export default function NewContentTypePage() {
             const liveJson = {
               name: computedName || '(unnamed)',
               displayName: name.trim() || '(unnamed)',
-              schema: fields.filter((f) => f.name.trim()).map(buildSchemaField),
+              schema: fields.filter((f) => editorFieldKey(f)).map(buildSchemaField),
               allowedMethods,
             };
             const jsonStr = JSON.stringify(liveJson, null, 2);

@@ -23,6 +23,7 @@ import {
   ChevronDown,
   Info,
   Cloud,
+  Check,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -831,7 +832,8 @@ export default function MediaPage() {
                     if (canEdit) togglePick(index, e.shiftKey); else openFile(file);
                   }}
                   className={cn('group relative cursor-pointer select-none rounded-lg border overflow-hidden bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    picked ? 'border-red-500' : 'border-border hover:border-primary/40')}>
+                    // Picked: a thick blue outline plus a tick, visible on any photo and in both themes.
+                    picked ? 'border-blue-500 ring-[3px] ring-blue-500 ring-offset-2 ring-offset-background' : 'border-border hover:border-primary/40')}>
                   <div className="relative aspect-square">
                   <div className={cn('h-full', !isImage(file.filename) && 'bg-muted/40')} style={isImage(file.filename) ? CHECKERBOARD : undefined}
                     title={file.originalName || file.filename}>
@@ -848,6 +850,14 @@ export default function MediaPage() {
                       </span>
                     )}
                   </div>
+                  {canEdit && (
+                    <span aria-hidden data-testid="media-card-tick"
+                      className={cn('pointer-events-none absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full border-2 shadow transition-opacity',
+                        picked ? 'border-white bg-blue-500 text-white opacity-100'
+                          : 'border-white/90 bg-black/30 text-transparent opacity-0 group-hover:opacity-100')}>
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                  )}
                   <span className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-1">
                     {file.webpUrl && (
                       <span className="text-[9px] font-semibold bg-blue-600 text-white rounded px-1 py-0.5 leading-none">WebP</span>

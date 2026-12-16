@@ -5,10 +5,28 @@
 /** The snake_case key saved for a field named `name` (what the backend stores). */
 export const toFieldKey = (name: string) => name.trim().toLowerCase().replace(/[\s-]+/g, '_');
 
-interface EditorField { name: string; type?: string; component?: string; inline?: unknown; options?: { component?: string } }
+/**
+ * The field name a new field gets from its label, like ACF: letters and numbers
+ * kept (any script), everything else becomes one underscore. "Links (left column)"
+ * → `links_left_column`.
+ */
+export const nameFromLabel = (label: string) =>
+  label.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
+
+/** A field name as it's typed: lowercase, spaces and dashes become underscores, other punctuation is dropped. */
+export const cleanFieldName = (name: string) =>
+  name.toLowerCase().replace(/[\s-]+/g, '_').replace(/[^\p{L}\p{N}_]/gu, '');
+
+/**
+ * A top-level field in editor state: `name` is its label, `key` its field name.
+ * Loaded fields always carry `key` (their saved name), so editing the label never
+ * renames them; a new field has none until someone types one, and follows its label.
+ */
+interface EditorField { name: string; key?: string; type?: string; component?: string; inline?: unknown; options?: { component?: string } }
 
 /** The key a field in editor state saves under — inline component fields keep theirs as-is. */
-export const editorFieldKey = (f: EditorField) => (f.inline ? f.name : toFieldKey(f.name));
+export const editorFieldKey = (f: EditorField) =>
+  f.inline ? f.name : f.key?.trim() ? toFieldKey(f.key) : nameFromLabel(f.name);
 
 /** A field that comes from a component: a group/repeater using one, or an inline component field. */
 export const isComponentField = (f: EditorField) =>
@@ -19,8 +37,8 @@ export function duplicateKeys(fields: EditorField[]): Set<string> {
   const seen = new Set<string>();
   const dupes = new Set<string>();
   for (const f of fields) {
-    if (!f.name.trim()) continue;
     const key = editorFieldKey(f);
+    if (!key) continue;
     if (seen.has(key)) dupes.add(key);
     seen.add(key);
   }
@@ -29,13 +47,13 @@ export function duplicateKeys(fields: EditorField[]): Set<string> {
 
 /** Keys of every named field. */
 export const takenKeys = (fields: EditorField[]) =>
-  new Set(fields.filter((f) => f.name.trim()).map(editorFieldKey));
+  new Set(fields.map(editorFieldKey).filter(Boolean));
 
 /** `name`, or `name 2`, `name 3`… — the first whose key isn't taken. */
 export function freeFieldName(name: string, taken: Set<string>): string {
-  if (!taken.has(toFieldKey(name))) return name;
+  if (!taken.has(nameFromLabel(name))) return name;
   let n = 2;
-  while (taken.has(toFieldKey(`${name} ${n}`))) n++;
+  while (taken.has(nameFromLabel(`${name} ${n}`))) n++;
   return `${name} ${n}`;
 }
 

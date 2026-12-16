@@ -19,7 +19,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { freeFieldName, toFieldKey } from '@/lib/field-keys';
+import { freeFieldName, nameFromLabel, toFieldKey } from '@/lib/field-keys';
 
 export interface ComponentField { name: string; type: string; label?: string; required?: boolean; options?: any }
 export interface ReusableComponent {
@@ -156,7 +156,7 @@ export function AddComponentDialog({ open, onOpenChange, onAdd, onAddInline, tak
   const [fieldName, setFieldName] = useState('');
 
   const component = components?.find((c) => c.name === selected);
-  const keyTaken = kind !== 'inline' && !!fieldName.trim() && taken.has(toFieldKey(fieldName));
+  const keyTaken = kind !== 'inline' && !!fieldName.trim() && taken.has(nameFromLabel(fieldName));
   const inlineClashes = kind === 'inline' && component ? component.fields.map((f) => f.name).filter((n) => taken.has(n)) : [];
 
   const pick = (name: string) => {
@@ -229,8 +229,8 @@ export function AddComponentDialog({ open, onOpenChange, onAdd, onAddInline, tak
                   <Label>{tcm('add.fieldName')}</Label>
                   <Input value={fieldName} onChange={(e) => setFieldName(e.target.value)} aria-invalid={keyTaken} />
                   {keyTaken
-                    ? <p className="text-xs text-destructive">{tcm('add.keyTaken', { key: toFieldKey(fieldName) })}</p>
-                    : fieldName.trim() && <p className="text-xs text-muted-foreground">{tcm('add.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{toFieldKey(fieldName)}</code></p>}
+                    ? <p className="text-xs text-destructive">{tcm('add.keyTaken', { key: nameFromLabel(fieldName) })}</p>
+                    : fieldName.trim() && <p className="text-xs text-muted-foreground">{tcm('add.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{nameFromLabel(fieldName)}</code></p>}
                 </div>
               )}
             </div>
@@ -345,7 +345,7 @@ export function AddComponentLayoutButton({ onAdd, disabled, taken = new Set() }:
                 <div className="space-y-1.5">
                   <Label>{tcm('add.fieldName')}</Label>
                   <Input value={fieldName} onChange={(e) => setFieldName(e.target.value)} />
-                  {fieldName.trim() && <p className="text-xs text-muted-foreground">{tcm('add.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{toFieldKey(fieldName)}</code></p>}
+                  {fieldName.trim() && <p className="text-xs text-muted-foreground">{tcm('add.fieldKey')} <code className="rounded bg-muted px-1 py-0.5 font-mono">{nameFromLabel(fieldName)}</code></p>}
                 </div>
               )}
             </div>

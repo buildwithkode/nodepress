@@ -30,23 +30,23 @@
   "editor": {
     "newTitle": "新建组件",
     "editTitle": "编辑组件",
-    "hint": "字段也可以是重复器、分组或灵活内容，最多嵌套 3 层。组件不能使用其他组件或反向关联。",
+    "hint": "字段也可以是列表、分组或灵活区块，最多嵌套 3 层。组件不能包含其他组件或反向链接。",
     "displayName": "显示名称",
     "displayNamePlaceholder": "例如 SEO",
-    "name": "键名",
+    "name": "名称",
     "renameHint": "重命名会同步更新使用此组件的内容类型。",
     "descriptionLabel": "描述",
     "fields": "字段",
     "fieldNamePlaceholder": "字段名称",
-    "fieldKey": "键名：",
+    "fieldKey": "名称：",
     "required": "必填",
     "moveUp": "上移",
     "moveDown": "下移",
     "choices": "选项",
-    "choicesPlaceholder": "以逗号分隔，例如 small, medium, large",
-    "relatedType": "关联的内容类型",
+    "choicesPlaceholder": "用逗号分隔，例如 small, medium, large",
+    "relatedType": "链接到",
     "chooseType": "选择内容类型",
-    "cardinality": "基数",
+    "cardinality": "数量",
     "addField": "添加字段",
     "nameRequired": "请为组件命名",
     "atLeastOneField": "请至少添加一个字段",
@@ -72,10 +72,10 @@
     "confirm": "添加",
     "inline": "内联",
     "inlineHint": "直接添加其字段",
-    "inlineNote": "这些字段会直接添加到此内容类型，因此页面以扁平方式存储它们。它们与组件保持同步。",
-    "keyTaken": "此内容类型已有键为 {key} 的字段。",
-    "inlineKeysTaken": "这些字段与已有的键冲突：{keys}",
-    "fieldKey": "字段键："
+    "inlineNote": "这些字段直接加入此内容类型，并与组件保持同步。",
+    "keyTaken": "此内容类型已有名为 {key} 的字段。",
+    "inlineKeysTaken": "这些名称已被此内容类型中的字段使用：{keys}",
+    "fieldKey": "字段名称："
   },
   "readOnly": {
     "usesComponent": "来自组件的字段",
@@ -96,7 +96,7 @@
     "open": "打开组件",
     "remove": "移除这些字段",
     "note": "已直接添加到此内容类型。编辑组件以更改这些字段。",
-    "keysTaken": "这些键也被另一个字段使用：{keys}"
+    "keysTaken": "这些名称也被另一个字段使用：{keys}"
   },
   "section": {
     "title": "组件",
@@ -105,10 +105,10 @@
   },
   "card": {
     "toggle": "显示或隐藏组件的字段",
-    "duplicate": "另一个字段已在使用键 {key}。请重命名其中一个。",
+    "duplicate": "另一个字段已在使用名称 {key}。请修改其中一个。",
     "required": "必填",
-    "showInList": "在列表中显示",
-    "showInListHint": "将此字段作为页面列表中的一列显示。若都未勾选，列表显示前三个字段。",
+    "showInList": "在页面列表中显示",
+    "showInListHint": "在页面列表中把此字段显示为一列。如果都没开启，列表显示前三个字段。",
     "remove": "移除此组件"
   },
   "reorderFailed": "无法保存顺序",

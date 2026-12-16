@@ -15,8 +15,9 @@ import { ImageFieldOptions, ItemLimits } from '@/components/ItemLimits';
 import { ComponentSubFields } from '@/components/ComponentFieldControls';
 import { FieldWidthSelect } from '@/components/FieldWidth';
 import { SortableItem, useDragSensors } from '@/components/SortableItem';
-import { cn } from '@/lib/utils';
-import { toFieldKey } from '@/lib/field-keys';
+import { cn, humanizeName } from '@/lib/utils';
+import { nameFromLabel, toFieldKey } from '@/lib/field-keys';
+import { FieldLabelNameInputs } from '@/components/FieldLabelNameInputs';
 
 /** Mirrors MAX_NESTING in backend/src/fields/schema.validator.ts. */
 export const MAX_NESTING = 3;
@@ -31,6 +32,12 @@ export interface NestedField { name: string; type: string; options?: any; [key: 
 export interface NestedLayout { name: string; label: string; fields: NestedField[]; component?: string; [key: string]: any }
 
 const blankField = (): NestedField => ({ name: '', type: 'text' });
+
+/**
+ * A sub-field's name follows its label while it's new and nobody has typed a
+ * name (`_named`). Saved sub-fields (`_key`) keep their name. Neither flag is saved.
+ */
+const followsLabel = (f: NestedField) => !f._key && !f._named;
 
 /** Options a field starts with when its type is picked. */
 export function defaultOptionsFor(type: string): any {
@@ -104,12 +111,16 @@ export function NestedFields({ fields, onChange, depth, kind = 'group', bordered
       {fields.map((sf, i) => (
         <div key={i} className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Input
-              placeholder={kind === 'repeater' ? t('editor.subFieldPlaceholder') : t('editor.nestedFieldPlaceholder')}
-              value={sf.name}
-              onChange={(e) => set(i, { name: e.target.value })}
-              aria-invalid={dupes.has(toFieldKey(sf.name))}
-              className="min-w-40 flex-1"
+            <FieldLabelNameInputs
+              compact
+              label={sf.label ?? ''}
+              onLabelChange={(label) => set(i, followsLabel(sf) ? { label, name: nameFromLabel(label) } : { label })}
+              name={followsLabel(sf) ? undefined : sf.name}
+              onNameChange={(name) => set(i, !name && !sf._key ? { name: nameFromLabel(sf.label ?? ''), _named: false } : { name, _named: true })}
+              fieldKey={toFieldKey(sf.name)}
+              duplicate={dupes.has(toFieldKey(sf.name))}
+              labelPlaceholder={sf.name ? humanizeName(sf.name) : undefined}
+              className="min-w-64"
             />
             {sf.options?.component
               ? <span className="w-32 text-xs text-muted-foreground">{t(`fieldTypes.${sf.type}`)}</span>
