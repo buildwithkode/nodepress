@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -31,6 +32,8 @@ describe('Health (e2e)', () => {
     const res = await request(app.getHttpServer()).get('/api/brand').expect(200);
     expect(Object.keys(res.body).sort()).toEqual(['brandColor', 'brandLogoUrl', 'brandName', 'buttonColor', 'id', 'inputColor', 'updatedAt']);
     expect(JSON.stringify(res.body)).not.toMatch(/example\.test|private-bucket/);
+    // leave nothing behind: a stored storage setting without a driver breaks later site imports
+    await prisma.setting.update({ where: { id: 1 }, data: { mail: Prisma.DbNull, storage: Prisma.DbNull } });
   });
 
   it('GET /api/sitemap.xml → returns valid XML', async () => {
