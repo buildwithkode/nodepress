@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { PrismaService } from '../src/prisma/prisma.service';
 import { createTestApp, cleanDatabase } from './helpers';
 
 describe('Health (e2e)', () => {
@@ -21,6 +22,15 @@ describe('Health (e2e)', () => {
 
     expect(res.body.status).toBe('ok');
     expect(res.body.info?.database?.status).toBe('up');
+  });
+
+  it('GET /api/brand → never gives out the other settings stored beside the brand', async () => {
+    const prisma = app.get(PrismaService);
+    const secret = { mail: { host: 'smtp.example.test', user: 'someone@example.test' }, storage: { bucket: 'private-bucket' } };
+    await prisma.setting.upsert({ where: { id: 1 }, update: secret, create: { id: 1, ...secret } });
+    const res = await request(app.getHttpServer()).get('/api/brand').expect(200);
+    expect(Object.keys(res.body).sort()).toEqual(['brandColor', 'brandLogoUrl', 'brandName', 'buttonColor', 'id', 'inputColor', 'updatedAt']);
+    expect(JSON.stringify(res.body)).not.toMatch(/example\.test|private-bucket/);
   });
 
   it('GET /api/sitemap.xml → returns valid XML', async () => {

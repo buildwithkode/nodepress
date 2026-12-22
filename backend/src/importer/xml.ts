@@ -22,7 +22,7 @@ export interface XmlElement {
 export type XmlNode = XmlElement | string;
 
 export interface XmlParseOptions {
-  /** Maximum input length in characters (default 50 MB). */
+  /** Maximum input length in characters (default 50 MB; the importer passes WP_IMPORT_MAX_MB). */
   maxLength?: number;
   /** Maximum element nesting depth (default 256). */
   maxDepth?: number;

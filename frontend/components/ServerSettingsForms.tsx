@@ -52,6 +52,16 @@ const errorText = (err: any, fallback: string) => {
   return Array.isArray(m) ? m.join(', ') : m || fallback;
 };
 
+/** Where a Google account makes an app password (needs 2-Step Verification on). */
+const GOOGLE_APP_PASSWORDS_URL = 'https://myaccount.google.com/apppasswords';
+
+/** Gmail and Google Workspace: their SMTP server, or a Gmail username. */
+export function isGoogleMail(host: string, user: string): boolean {
+  const h = host.trim().toLowerCase();
+  const u = user.trim().toLowerCase();
+  return h === 'smtp.gmail.com' || h === 'smtp.googlemail.com' || /@(gmail|googlemail)\.com$/.test(u);
+}
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
@@ -185,6 +195,17 @@ export function EmailSettingsForm({
             <Field label={t('server.mail.password')} hint={settings.hasPassword ? t('server.keepSecret') : undefined}>
               <PasswordInput value={pass} onChange={(e) => setPass(e.target.value)} autoComplete="new-password" placeholder={settings.hasPassword ? '••••••••' : ''} />
             </Field>
+            {isGoogleMail(host, user) && (
+              <p className="mt-1 text-[11px] text-muted-foreground" data-testid="gmail-app-password-hint">
+                {t.rich('server.mail.gmailHint', {
+                  link: (chunks) => (
+                    <a href={GOOGLE_APP_PASSWORDS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
+            )}
           </div>
           <div className={cn(wide && 'sm:col-span-4')}>
             <Field label={t('server.mail.from')} hint={t('server.mail.fromHint')}>

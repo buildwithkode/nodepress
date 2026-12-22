@@ -236,7 +236,7 @@ const res = await fetch(`${CMS_URL}/api/submit/contact-us`, {
 - Keys in `data` are the form's field keys. They can't be read from the public API: ask the user (rule 1). Unknown keys are dropped silently, so a wrong key looks like an empty field.
 - **Honeypot**: include a hidden, empty `_honey` field. Bots fill it; NodePress then returns success without storing anything.
 - **Captcha** (only if the form has it enabled): render the provider's widget (Turnstile, hCaptcha or reCAPTCHA) with its site key and send the token as `captchaToken`.
-- **File fields**: send `multipart/form-data` with `data` as a JSON string and the file under the field's key. Allowed: pdf/doc/docx by default, max 10 MB.
+- **File fields**: send `multipart/form-data` with `data` as a JSON string and the file under the field's key. Allowed: pdf/doc/docx by default, max 100 MB (`FORM_FILE_MAX_MB`).
 
 ```ts
 const body = new FormData();

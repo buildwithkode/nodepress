@@ -10,6 +10,7 @@ import { AuditService } from '../audit/audit.service';
 import { adapterAt, locate, MEDIA_STORAGES, MediaStorages, StorageLocation } from './media-storages';
 import { safeDownload, SafeDownloadOptions } from '../importer/safe-download';
 import { maxUploadBytes } from './upload-limits';
+import { readImage } from './image-optimizer';
 import {
   isSafeMediaName, localUploadName, MovableMedia, originOf, replaceLinks, replaceLinksInJson,
 } from './media-move';
@@ -23,6 +24,9 @@ const BATCH_MS = 40_000;
 const MAX_FAILURES_LISTED = 100;
 /** Most files one move may name (the media page sends its selection). */
 export const MAX_MOVE_FILES = 5000;
+
+/** What a file really is, when its library record was wrong. */
+type ImageFacts = { size: number; width: number; height: number };
 
 export type MoveTarget = 'local' | 'cloud';
 
@@ -213,7 +217,7 @@ export class MediaMoveService implements OnModuleInit {
     // Rows after afterId, within the selection when there is one (one `id` filter: two would overwrite each other).
     const idsAfter = (afterId: number) => (Array.isArray(payload.ids) ? { in: payload.ids, gt: afterId } : { gt: afterId });
     const until = Date.now() + BATCH_MS;
-    const done: { media: MovableMedia; from: StorageLocation; url: string; webpUrl: string | null }[] = [];
+    const done: { media: MovableMedia; from: StorageLocation; url: string; webpUrl: string | null; actual?: ImageFacts }[] = [];
     let more = true;
 
     while (done.length < BATCH_FILES && Date.now() < until) {
@@ -249,7 +253,7 @@ export class MediaMoveService implements OnModuleInit {
     state.entriesUpdated += rewritten.entries;
     state.versionsUpdated += rewritten.versions;
     for (const d of done) {
-      await this.prisma.media.update({ where: { id: d.media.id }, data: { url: d.url, webpUrl: d.webpUrl } });
+      await this.prisma.media.update({ where: { id: d.media.id }, data: { url: d.url, webpUrl: d.webpUrl, ...d.actual } });
     }
     state.moved += done.length;
     if (state.removeOld) {
@@ -281,18 +285,19 @@ export class MediaMoveService implements OnModuleInit {
   }
 
   /** Store one file (and its WebP sibling) in the target storage. Returns the new links. */
-  private async copyFile(m: MovableMedia, target: MoveTarget): Promise<{ url: string; webpUrl: string | null }> {
+  private async copyFile(m: MovableMedia, target: MoveTarget): Promise<{ url: string; webpUrl: string | null; actual?: ImageFacts }> {
     if (!isSafeMediaName(m.filename) || (m.webpFilename && !isSafeMediaName(m.webpFilename))) {
       throw new Error('Unsafe file name, skipped');
     }
-    const url = await this.copyOne(m.filename, m.url, m.mimetype, m.size, target);
+    let actual: ImageFacts | undefined;
+    const url = await this.copyOne(m.filename, m.url, m.mimetype, m.size, target, (facts) => { actual = facts; });
     const webpUrl = m.webpFilename && m.webpUrl
       ? await this.copyOne(m.webpFilename, m.webpUrl, 'image/webp', null, target)
       : m.webpUrl;
-    return { url, webpUrl };
+    return { url, webpUrl, actual };
   }
 
-  private async copyOne(name: string, oldUrl: string, mimetype: string, expectedSize: number | null, target: MoveTarget): Promise<string> {
+  private async copyOne(name: string, oldUrl: string, mimetype: string, expectedSize: number | null, target: MoveTarget, onActual?: (facts: ImageFacts) => void): Promise<string> {
     const cloud = this.storages.cloud;
     if (target === 'cloud' && !cloud) throw new Error('No cloud storage is set up');
     const adapter = target === 'cloud' ? cloud!.adapter : this.storages.local;
@@ -320,7 +325,11 @@ export class MediaMoveService implements OnModuleInit {
       const bytes = statSync(staging).size;
       if (bytes === 0) throw new Error(`${oldUrl} is empty`);
       if (expectedSize && bytes !== expectedSize) {
-        throw new Error(`${oldUrl} is ${bytes} bytes, the library expected ${expectedSize}`);
+        // Older versions saved a WebP upload's size from before it was optimized. A
+        // complete image is moved and its record corrected; anything else is refused.
+        const facts = await readImage(staging, mimetype);
+        if (!facts) throw new Error(`${oldUrl} is ${bytes} bytes, the library expected ${expectedSize}`);
+        onActual?.(facts);
       }
       if (target === 'local') {
         renameSync(staging, onDiskPath);

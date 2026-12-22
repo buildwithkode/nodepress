@@ -284,6 +284,29 @@ describe('Move existing media between storages (e2e)', () => {
     expect(missing!.url).toBe(`${bucket.url()}/old/9-missing.jpg`);
   });
 
+  it('moves a WebP whose recorded size is wrong and corrects the record, but refuses a cut-off file', async () => {
+    await boot();
+    await prisma().job.deleteMany();
+    await prisma().media.deleteMany();
+    const webp = await sharp({ create: { width: 60, height: 50, channels: 3, background: 'teal' } }).webp().toBuffer();
+    const row = async (filename: string, body: Buffer, size: number) => {
+      created.push(filename);
+      bucket.objects.set(`/media/${filename}`, { body, type: 'image/webp' });
+      await prisma().media.create({ data: { filename, url: `${bucket.url()}/media/${filename}`, originalName: filename, mimetype: 'image/webp', size } });
+    };
+    await row('wrong-size.webp', webp, webp.length + 5000); // as older versions recorded it
+    await row('cut-off.webp', webp.subarray(0, Math.floor(webp.length / 2)), webp.length);
+
+    await server().post('/api/server-settings/storage/move').set(auth()).send({ to: 'local' }).expect(202);
+    const { run } = await waitForMove();
+    expect(run).toMatchObject({ moved: 1, failed: 1, failures: [expect.objectContaining({ filename: 'cut-off.webp' })] });
+    expect(readFileSync(uploads('wrong-size.webp'))).toEqual(webp);
+    const moved = await prisma().media.findFirst({ where: { filename: 'wrong-size.webp' } });
+    expect(moved).toMatchObject({ size: webp.length, width: 60, height: 50 });
+    expect(moved!.url).toMatch(/\/uploads\/wrong-size\.webp$/);
+    expect(existsSync(uploads('cut-off.webp'))).toBe(false);
+  });
+
   it('runs one move at a time, and needs settings access', async () => {
     await bootBucket('s3');
     await prisma().job.deleteMany();

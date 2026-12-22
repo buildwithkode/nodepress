@@ -6,7 +6,7 @@ import { Request } from 'express';
 import { SubmissionService } from './submission.service';
 import { SubmitFormDto } from './dto/submit-form.dto';
 import { MAX_FILES_PER_SUBMISSION } from './form-files';
-import { maxUploadBytes } from '../media/upload-limits';
+import { formFileMaxBytes } from '../media/upload-limits';
 
 @ApiTags('Forms')
 @Controller('submit')
@@ -30,7 +30,7 @@ export class SubmitController {
    */
   @Throttle({ default: { ttl: 60_000, limit: 20 } })
   @UseInterceptors(AnyFilesInterceptor({
-    limits: { fileSize: maxUploadBytes(), files: MAX_FILES_PER_SUBMISSION },
+    limits: { fileSize: formFileMaxBytes(), files: MAX_FILES_PER_SUBMISSION },
   }))
   @Post(':slug')
   @ApiOperation({

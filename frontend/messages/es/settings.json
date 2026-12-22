@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Usuario",
       "password": "Contraseña",
+      "gmailHint": "Gmail necesita una contraseña de aplicación, no tu contraseña habitual. <link>Crear una contraseña de aplicación</link> (la verificación en dos pasos debe estar activada).",
       "from": "Dirección del remitente",
       "fromHint": "Se muestra como remitente, p. ej. Acme '<'noreply@acme.com'>'. Por defecto, el usuario.",
       "testTo": "Enviar una prueba a",

@@ -48,7 +48,8 @@ type JobStatus = {
   error: string | null;
 };
 
-const MAX_BYTES = 50 * 1024 * 1024;
+// The server default (WP_IMPORT_MAX_MB, 250). A server set higher still refuses past its own limit.
+const MAX_BYTES = 250 * 1024 * 1024;
 
 /** The upload goes through fetch: the axios instance defaults to a JSON body. */
 async function postExport(file: File, query: string, fallback: { tooLarge: string; failed: (status: number) => string }) {

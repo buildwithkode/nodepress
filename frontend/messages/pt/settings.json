@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Usuário",
       "password": "Senha",
+      "gmailHint": "O Gmail precisa de uma senha de app, não da sua senha normal. <link>Criar uma senha de app</link> (a verificação em duas etapas precisa estar ativada).",
       "from": "Endereço do remetente",
       "fromHint": "Exibido como remetente, ex.: Acme '<'noreply@acme.com'>'. O padrão é o usuário.",
       "testTo": "Enviar um teste para",

@@ -50,7 +50,15 @@
     "noneTitle": "暂无提交",
     "noneDescription": "分享表单后，回复将显示在这里。",
     "date": "日期",
-    "fileDownloadFailed": "无法下载此文件"
+    "fileDownloadFailed": "无法下载此文件",
+    "selectPage": "全选本页",
+    "selectRow": "选择此提交",
+    "deleteSelected": "{count, plural, other {删除所选 # 条}}",
+    "deleteOne": "删除提交",
+    "deleteConfirmTitle": "{count, plural, other {删除 # 条提交？}}",
+    "deleteConfirmDescription": "{count, plural, other {这 # 条提交及其附带的文件将被永久删除，且无法撤销。}}",
+    "deleted": "{count, plural, other {已删除 # 条提交}}",
+    "deleteFailed": "删除失败"
   },
   "fieldEditor": {
     "noDuplicates": "不允许重复",

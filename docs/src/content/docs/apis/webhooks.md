@@ -200,3 +200,5 @@ curl -H "Authorization: Bearer <admin JWT>" \
 ```
 
 It's signed like any other delivery, isn't retried and doesn't appear in the delivery log.
+
+The response says what the endpoint answered: `{ "ok": true, "status": 200, "message": "… answered 200" }`, or `ok: false` with the HTTP status it refused with (`"error": "HTTP 401"` — often a signing secret that doesn't match) or, when nothing answered, `status: null` and the network error. The admin shows the same result, and GraphQL's `pingWebhook` returns it as `message`.

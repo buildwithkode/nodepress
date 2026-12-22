@@ -50,7 +50,15 @@
     "noneTitle": "Aún no hay envíos",
     "noneDescription": "Comparte el formulario y las respuestas aparecerán aquí.",
     "date": "Fecha",
-    "fileDownloadFailed": "No se pudo descargar este archivo"
+    "fileDownloadFailed": "No se pudo descargar este archivo",
+    "selectPage": "Seleccionar todo en esta página",
+    "selectRow": "Seleccionar esta entrada",
+    "deleteSelected": "{count, plural, one {Eliminar # seleccionada} other {Eliminar # seleccionadas}}",
+    "deleteOne": "Eliminar entrada",
+    "deleteConfirmTitle": "{count, plural, one {¿Eliminar esta entrada?} other {¿Eliminar # entradas?}}",
+    "deleteConfirmDescription": "{count, plural, one {La entrada y los archivos enviados con ella se eliminarán para siempre. No se puede deshacer.} other {Las # entradas y los archivos enviados con ellas se eliminarán para siempre. No se puede deshacer.}}",
+    "deleted": "{count, plural, one {Entrada eliminada} other {# entradas eliminadas}}",
+    "deleteFailed": "Error al eliminar"
   },
   "fieldEditor": {
     "noDuplicates": "Sin duplicados",

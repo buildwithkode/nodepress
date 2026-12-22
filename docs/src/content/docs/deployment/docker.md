@@ -195,7 +195,7 @@ S3, R2, ImageKit, SMTP and `METRICS_TOKEN` lines are already in the `backend` se
 | `/sitemap.xml`, `/robots.txt` | backend | Served from `/api/sitemap.xml` and `/api/robots.txt`. |
 | everything else | frontend | |
 
-Request bodies are limited to 50 MB (the API's own limit for uploads is 10 MB). nginx also adds `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
+Request bodies are limited to 260 MB (the API's own limits are 250 MB for media and imports, 100 MB for form files). nginx also adds `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
 
 nginx runs on the Docker network, so the backend's default `TRUST_PROXY` already trusts it. If you put a CDN or another proxy on a public IP in front, see [TRUST_PROXY](/deployment/self-hosting/#trust_proxy).
 

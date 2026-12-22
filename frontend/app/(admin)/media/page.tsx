@@ -71,6 +71,7 @@ import api from '../../../lib/axios';
 import { useAuth } from '@/context/AuthContext';
 import { useRealtimeEvents } from '@/lib/useRealtimeEvents';
 import { canEdit as canEditModule } from '@/lib/access';
+import { RetryImage } from '@/components/RetryImage';
 import { transformUrl } from '@/lib/media-url';
 import { FocalPointDialog } from './_components/FocalPointDialog';
 import { MediaUsageList, MediaUsageWarning } from './_components/MediaUsage';
@@ -839,8 +840,9 @@ export default function MediaPage() {
                     title={file.originalName || file.filename}>
                     {isImage(file.filename) ? (
                       // A small square variant (cropped around the focal point) instead of the full original.
-                      <img
+                      <RetryImage
                         src={transformUrl(file.filename, { w: 320, h: 320, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
+                        fallbackSrc={file.webpUrl || file.url}
                         alt={file.originalName || file.filename}
                         loading="lazy"
                         className="h-full w-full object-cover block" />
@@ -918,7 +920,8 @@ export default function MediaPage() {
                       <a href={file.url} target="_blank" rel="noopener noreferrer"
                         className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-md border bg-muted/40">
                         {isImage(file.filename) ? (
-                          <img src={transformUrl(file.filename, { w: 96, h: 96, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
+                          <RetryImage src={transformUrl(file.filename, { w: 96, h: 96, fit: 'cover', focalX: file.focalX, focalY: file.focalY })}
+                            fallbackSrc={file.webpUrl || file.url}
                             alt="" loading="lazy" className="h-full w-full object-cover" />
                         ) : <File className="h-4 w-4 text-muted-foreground" />}
                       </a>

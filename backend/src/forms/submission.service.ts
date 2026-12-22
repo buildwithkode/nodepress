@@ -7,7 +7,7 @@ import { FormField, ActionDef } from './types/form-field.types';
 import { validateSubmission, FormLimits } from './submission-validator';
 import { env } from '../config/env';
 import { attachUploads } from './form-files';
-import { maxUploadBytes } from '../media/upload-limits';
+import { formFileMaxBytes } from '../media/upload-limits';
 
 const FORM_LIMITS: FormLimits = {
   maxDepth:        env.FORM_MAX_DEPTH,
@@ -68,7 +68,7 @@ export class SubmissionService {
     // 4. Validate + coerce submission data against the form schema
     //    (recursive engine: typed scalars, arrays, nested groups/repeaters,
     //     declarative rules, and public-endpoint guardrails)
-    const { values, files } = attachUploads(fields, rawData, uploaded, maxUploadBytes());
+    const { values, files } = attachUploads(fields, rawData, uploaded, formFileMaxBytes());
     const data = validateSubmission(fields, values, FORM_LIMITS);
 
     // A repeat of a `unique` field gets the normal reply and fires no actions, so nobody can use
@@ -113,6 +113,24 @@ export class SubmissionService {
       if (found.length > 0) return true;
     }
     return false;
+  }
+
+  /**
+   * Delete submissions of one form, with their files (FormFile cascades). Ids
+   * from another form are ignored, so a request can't reach another form's
+   * entries. Returns the ids actually deleted.
+   */
+  async removeMany(formId: number, ids: number[]): Promise<number[]> {
+    await this.forms.findOne(formId); // 404 for an unknown form
+    const unique = [...new Set(ids)];
+    const found = await this.prisma.formSubmission.findMany({
+      where: { formId, id: { in: unique } },
+      select: { id: true },
+    });
+    const owned = found.map((r) => r.id);
+    if (owned.length === 0) throw new NotFoundException('Submission not found');
+    await this.prisma.formSubmission.deleteMany({ where: { formId, id: { in: owned } } });
+    return owned;
   }
 
   /** One submission's file, for the admin. The form id must match, so a link can't reach another form's file. */

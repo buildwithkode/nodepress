@@ -1,10 +1,10 @@
 import * as express from 'express';
 import type { RequestHandler } from 'express';
 
-/** Largest site import accepted, in MB (SITE_IMPORT_MAX_MB, default 50). */
+/** Largest site import accepted, in MB (SITE_IMPORT_MAX_MB, default 250). */
 export function siteImportMaxMb(): number {
   const n = Number(process.env.SITE_IMPORT_MAX_MB);
-  return Number.isFinite(n) && n > 0 ? n : 50;
+  return Number.isFinite(n) && n > 0 ? n : 250;
 }
 
 /**

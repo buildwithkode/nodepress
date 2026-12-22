@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Benutzername",
       "password": "Passwort",
+      "gmailHint": "Gmail braucht ein App-Passwort, nicht Ihr normales Passwort. <link>App-Passwort erstellen</link> (die Bestätigung in zwei Schritten muss aktiviert sein).",
       "from": "Absenderadresse",
       "fromHint": "Wird als Absender angezeigt, z. B. Acme '<'noreply@acme.com'>'. Standard: der Benutzername.",
       "testTo": "Test senden an",

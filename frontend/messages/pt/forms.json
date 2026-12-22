@@ -50,7 +50,15 @@
     "noneTitle": "Nenhum envio ainda",
     "noneDescription": "Compartilhe o formulário e as respostas aparecerão aqui.",
     "date": "Data",
-    "fileDownloadFailed": "Não foi possível transferir este ficheiro"
+    "fileDownloadFailed": "Não foi possível transferir este ficheiro",
+    "selectPage": "Selecionar tudo nesta página",
+    "selectRow": "Selecionar esta entrada",
+    "deleteSelected": "{count, plural, one {Excluir # selecionada} other {Excluir # selecionadas}}",
+    "deleteOne": "Excluir entrada",
+    "deleteConfirmTitle": "{count, plural, one {Excluir esta entrada?} other {Excluir # entradas?}}",
+    "deleteConfirmDescription": "{count, plural, one {A entrada e os arquivos enviados com ela serão excluídos permanentemente. Isso não pode ser desfeito.} other {As # entradas e os arquivos enviados com elas serão excluídos permanentemente. Isso não pode ser desfeito.}}",
+    "deleted": "{count, plural, one {Entrada excluída} other {# entradas excluídas}}",
+    "deleteFailed": "Falha ao excluir"
   },
   "fieldEditor": {
     "noDuplicates": "Sem duplicados",

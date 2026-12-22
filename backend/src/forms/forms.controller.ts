@@ -1,6 +1,6 @@
 import {
   Controller, Get, Post, Put, Delete,
-  Param, Body, Query, ParseIntPipe, Res, StreamableFile, UseGuards,
+  Param, Body, Query, ParseIntPipe, Request, Res, StreamableFile, UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import {
@@ -15,6 +15,8 @@ import { contentDisposition } from './form-files';
 import { CreateFormDto } from './dto/create-form.dto';
 import { UpdateFormDto } from './dto/update-form.dto';
 import { ReorderFormsDto } from './dto/reorder-forms.dto';
+import { DeleteSubmissionsDto } from './dto/delete-submissions.dto';
+import { AuditService } from '../audit/audit.service';
 
 // Forms hold submitters' personal data and email/webhook actions, so the
 // whole admin API is for admins and editors. Public submit: SubmitController.
@@ -26,6 +28,7 @@ export class FormsController {
   constructor(
     private readonly forms: FormsService,
     private readonly submissionService: SubmissionService,
+    private readonly audit: AuditService,
   ) {}
 
   // ── Recent submissions across all forms (dashboard) ─────────────────────
@@ -139,6 +142,39 @@ export class FormsController {
       page  ? Math.max(1, parseInt(page, 10))                 : 1,
       limit ? Math.min(200, Math.max(1, parseInt(limit, 10))) : 50,
     );
+  }
+
+  /** Delete one or more submissions of this form, with their files. Permanent. */
+  @Access('forms', 'edit')
+  @Post(':id/submissions/delete')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Delete submissions of a form (and their files), permanently' })
+  @ApiParam({ name: 'id', type: Number })
+  async deleteSubmissions(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: DeleteSubmissionsDto,
+    @Request() req: any,
+  ) {
+    const deleted = await this.submissionService.removeMany(id, dto.ids);
+    await this.audit.log(
+      { id: req.user?.id, email: req.user?.email, ip: req.ip },
+      'deleted', 'form', String(id), { submissions: deleted, count: deleted.length },
+    );
+    return { deleted: deleted.length, ids: deleted };
+  }
+
+  @Access('forms', 'edit')
+  @Delete(':id/submissions/:submissionId')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Delete one submission (and its files), permanently' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiParam({ name: 'submissionId', type: Number })
+  deleteSubmission(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('submissionId', ParseIntPipe) submissionId: number,
+    @Request() req: any,
+  ) {
+    return this.deleteSubmissions(id, { ids: [submissionId] }, req);
   }
 
   /** A submission's uploaded file. Always a download, never shown inline, so a crafted file can't run on this origin. */

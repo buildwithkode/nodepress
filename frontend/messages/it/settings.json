@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Nome utente",
       "password": "Password",
+      "gmailHint": "Gmail richiede una password per le app, non la tua password normale. <link>Crea una password per le app</link> (la verifica in due passaggi deve essere attiva).",
       "from": "Indirizzo mittente",
       "fromHint": "Mostrato come mittente, es. Acme '<'noreply@acme.com'>'. Per impostazione predefinita è il nome utente.",
       "testTo": "Invia un test a",

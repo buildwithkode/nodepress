@@ -50,7 +50,15 @@
     "noneTitle": "Noch keine Einsendungen",
     "noneDescription": "Teilen Sie das Formular – Antworten erscheinen dann hier.",
     "date": "Datum",
-    "fileDownloadFailed": "Diese Datei konnte nicht heruntergeladen werden"
+    "fileDownloadFailed": "Diese Datei konnte nicht heruntergeladen werden",
+    "selectPage": "Alle auf dieser Seite auswählen",
+    "selectRow": "Diesen Eintrag auswählen",
+    "deleteSelected": "{count, plural, one {# ausgewählten löschen} other {# ausgewählte löschen}}",
+    "deleteOne": "Eintrag löschen",
+    "deleteConfirmTitle": "{count, plural, one {Diesen Eintrag löschen?} other {# Einträge löschen?}}",
+    "deleteConfirmDescription": "{count, plural, one {Der Eintrag und alle mitgesendeten Dateien werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.} other {Die # Einträge und alle mitgesendeten Dateien werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.}}",
+    "deleted": "{count, plural, one {Eintrag gelöscht} other {# Einträge gelöscht}}",
+    "deleteFailed": "Löschen fehlgeschlagen"
   },
   "fieldEditor": {
     "noDuplicates": "Keine Duplikate",

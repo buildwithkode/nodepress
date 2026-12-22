@@ -50,7 +50,15 @@
     "noneTitle": "Aucune soumission pour l’instant",
     "noneDescription": "Partagez le formulaire : les réponses apparaîtront ici.",
     "date": "Date",
-    "fileDownloadFailed": "Impossible de télécharger ce fichier"
+    "fileDownloadFailed": "Impossible de télécharger ce fichier",
+    "selectPage": "Tout sélectionner sur cette page",
+    "selectRow": "Sélectionner cette entrée",
+    "deleteSelected": "{count, plural, one {Supprimer # sélectionnée} other {Supprimer # sélectionnées}}",
+    "deleteOne": "Supprimer l'entrée",
+    "deleteConfirmTitle": "{count, plural, one {Supprimer cette entrée ?} other {Supprimer # entrées ?}}",
+    "deleteConfirmDescription": "{count, plural, one {L'entrée et les fichiers envoyés avec elle seront supprimés définitivement. Cette action est irréversible.} other {Les # entrées et les fichiers envoyés avec elles seront supprimés définitivement. Cette action est irréversible.}}",
+    "deleted": "{count, plural, one {Entrée supprimée} other {# entrées supprimées}}",
+    "deleteFailed": "Échec de la suppression"
   },
   "fieldEditor": {
     "noDuplicates": "Sans doublons",

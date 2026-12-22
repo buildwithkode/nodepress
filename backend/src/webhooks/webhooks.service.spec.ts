@@ -251,6 +251,33 @@ describe('WebhooksService', () => {
 
   // ── HMAC signing ───────────────────────────────────────────────────────────
 
+  describe('ping()', () => {
+    beforeEach(() => mockPrisma.webhook.findUnique.mockResolvedValue(mockHook));
+
+    it('reports success with the status the endpoint answered', async () => {
+      mockPost.mockResolvedValue({ ok: true, status: 200 });
+      await expect(service.ping(1)).resolves.toMatchObject({ ok: true, status: 200 });
+    });
+
+    it('reports a refused ping (e.g. wrong signing secret) as failed, with its status', async () => {
+      mockPost.mockResolvedValue({ ok: false, status: 401 });
+      await expect(service.ping(1)).resolves.toMatchObject({ ok: false, status: 401, error: 'HTTP 401' });
+    });
+
+    it('reports an unreachable endpoint as failed with no status', async () => {
+      mockPost.mockRejectedValue(new Error('getaddrinfo ENOTFOUND example.com'));
+      await expect(service.ping(1)).resolves.toMatchObject({ ok: false, status: null, error: 'getaddrinfo ENOTFOUND example.com' });
+    });
+
+    it('signs the ping with the webhook secret', async () => {
+      mockPost.mockResolvedValue({ ok: true, status: 200 });
+      await service.ping(1);
+      const [, opts] = mockPost.mock.calls[0];
+      const expected = 'sha256=' + createHmac('sha256', mockHook.secret).update(opts.body).digest('hex');
+      expect(opts.headers['X-NodePress-Signature']).toBe(expected);
+    });
+  });
+
   describe('HMAC signature', () => {
     it('produces consistent sha256 signature for a known payload', () => {
       const secret  = 'testsecret';

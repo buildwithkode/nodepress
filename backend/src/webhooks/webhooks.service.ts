@@ -110,9 +110,15 @@ export class WebhooksService {
       timestamp: new Date().toISOString(),
       data: { message: 'Test ping from NodePress', webhookId: id, webhookName: hook.name },
     });
-    // Ping is a direct one-shot delivery — not stored in the queue
-    await this.send(hook, 'ping', body, 1);
-    return { message: 'Ping sent to ' + hook.url };
+    // Ping is a direct one-shot delivery — not stored in the queue. Report what the
+    // endpoint actually answered: a refused ping (e.g. a wrong signing secret) must not look sent.
+    const result = await this.send(hook, 'ping', body, 1);
+    return {
+      ...result,
+      message: result.ok
+        ? `${hook.url} answered ${result.status}`
+        : `Ping to ${hook.url} failed: ${result.error}`,
+    };
   }
 
   // ── Delivery log & Dead-Letter Queue (admin UI) ───────────────────────────────

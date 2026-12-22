@@ -58,3 +58,39 @@ describe('SubmissionService: success message', () => {
     expect(await setup(FIELDS, [], own).service.submit('newsletter', { email: 'a@example.com', _honey: 'bot' })).toMatchObject({ submissionId: null, message: own });
   });
 });
+
+describe('SubmissionService: deleting submissions', () => {
+  function del(owned: number[]) {
+    const prisma = {
+      formSubmission: {
+        findMany: jest.fn().mockResolvedValue(owned.map((id) => ({ id }))),
+        deleteMany: jest.fn().mockResolvedValue({ count: owned.length }),
+      },
+    };
+    const forms = { findOne: jest.fn().mockResolvedValue({ id: 3 }) };
+    const service = new SubmissionService(prisma as any, forms as any, {} as any, {} as any);
+    return { service, prisma, forms };
+  }
+
+  it("deletes only this form's submissions, once each", async () => {
+    const { service, prisma } = del([10, 11]);
+    expect(await service.removeMany(3, [10, 11, 11, 99])).toEqual([10, 11]);
+    expect(prisma.formSubmission.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: { formId: 3, id: { in: [10, 11, 99] } },
+    }));
+    expect(prisma.formSubmission.deleteMany).toHaveBeenCalledWith({ where: { formId: 3, id: { in: [10, 11] } } });
+  });
+
+  it('refuses when none of the ids belong to the form', async () => {
+    const { service, prisma } = del([]);
+    await expect(service.removeMany(3, [99])).rejects.toThrow('Submission not found');
+    expect(prisma.formSubmission.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('404s for an unknown form before touching submissions', async () => {
+    const { service, prisma, forms } = del([10]);
+    forms.findOne.mockRejectedValue(new Error('Form not found'));
+    await expect(service.removeMany(42, [10])).rejects.toThrow('Form not found');
+    expect(prisma.formSubmission.findMany).not.toHaveBeenCalled();
+  });
+});

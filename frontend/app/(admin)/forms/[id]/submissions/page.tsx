@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, ChevronRight, Inbox, Download } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Inbox, Download, Loader2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/axios';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,14 @@ import { cn } from '@/lib/utils';
 import { downloadBlob } from '@/lib/download';
 import { PAGE_SIZES, usePageSize } from '@/lib/use-page-size';
 import { ButtonLink } from '@/components/ButtonLink';
+import { Checkbox } from '@/components/ui/checkbox';
+import { useAuth } from '@/context/AuthContext';
+import { canEdit as canEditModule } from '@/lib/access';
+import { apiErrorMessage } from '@/lib/api-error';
+import {
+  AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogFooter,
+  AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel,
+} from '@/components/ui/alert-dialog';
 
 interface Submission {
   id: number;
@@ -110,6 +118,12 @@ export default function SubmissionsPage() {
   const [search,  setSearch]  = useState('');
   const [page,    setPage]    = useState(1);
   const [PAGE_SIZE, setPageSize] = usePageSize('submissions_page_size');
+  const { user } = useAuth();
+  const canEdit = canEditModule(user, 'forms');
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  // Ids waiting for the "delete permanently?" answer; null = dialog closed.
+  const [confirmIds, setConfirmIds] = useState<number[] | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     // Every submission: search and paging below work on the whole list.
@@ -149,6 +163,44 @@ export default function SubmissionsPage() {
     return f?.label ?? key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
+  const toggle = (rowId: number, on: boolean) => setSelected((prev) => {
+    const next = new Set(prev);
+    if (on) next.add(rowId); else next.delete(rowId);
+    return next;
+  });
+  const pageAllSelected = paginated.length > 0 && paginated.every((r) => selected.has(r.id));
+  const togglePage = (on: boolean) => setSelected((prev) => {
+    const next = new Set(prev);
+    for (const r of paginated) { if (on) next.add(r.id); else next.delete(r.id); }
+    return next;
+  });
+
+  const deleteConfirmed = async () => {
+    if (!confirmIds) return;
+    setDeleting(true);
+    try {
+      const res = await api.post(`/forms/${id}/submissions/delete`, { ids: confirmIds });
+      const gone = new Set<number>(res.data.ids);
+      setRows((prev) => prev.filter((r) => !gone.has(r.id)));
+      setSelected((prev) => new Set([...prev].filter((x) => !gone.has(x))));
+      if (expanded !== null && gone.has(expanded)) setExpanded(null);
+      toast.success(t('submissions.deleted', { count: gone.size }));
+      setConfirmIds(null);
+    } catch (err) {
+      toast.error(apiErrorMessage(err, t('submissions.deleteFailed')));
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  // Keep the page in range after rows disappear.
+  useEffect(() => {
+    const last = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (page > last) setPage(last);
+  }, [filtered.length, PAGE_SIZE, page]);
+
+  const gridColumns = `${canEdit ? '28px ' : ''}1fr repeat(${Math.min(columns.length, 3)}, 1fr) 120px 32px`;
+
   const handleExport = () => {
     if (filtered.length === 0) { toast.error(t('submissions.nothingToExport')); return; }
     const csv = toCsv(form?.fields, filtered);
@@ -180,6 +232,16 @@ export default function SubmissionsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+          {canEdit && selected.size > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
+              onClick={() => setConfirmIds([...selected])}
+            >
+              <Trash2 className="h-4 w-4" /> {t('submissions.deleteSelected', { count: selected.size })}
+            </Button>
+          )}
           <Button variant="outline" size="sm" className="gap-1.5" onClick={handleExport} disabled={loading || rows.length === 0}>
             <Download className="h-4 w-4" /> {t('submissions.exportCsv')}
           </Button>
@@ -217,8 +279,17 @@ export default function SubmissionsPage() {
         <div className="rounded-lg border overflow-hidden">
           {/* Header row */}
           <div className="grid bg-muted/50 border-b text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 py-2"
-            style={{ gridTemplateColumns: `1fr repeat(${Math.min(columns.length, 3)}, 1fr) 120px 32px` }}
+            style={{ gridTemplateColumns: gridColumns }}
           >
+            {canEdit && (
+              <span className="flex items-center">
+                <Checkbox
+                  checked={pageAllSelected}
+                  onCheckedChange={(v) => togglePage(v === true)}
+                  aria-label={t('submissions.selectPage')}
+                />
+              </span>
+            )}
             {columns.slice(0, 3).map((col) => (
               <span key={col}>{labelFor(col)}</span>
             ))}
@@ -234,9 +305,19 @@ export default function SubmissionsPage() {
                 {/* Summary row */}
                 <div
                   className="grid items-center px-4 py-3 hover:bg-muted/30 cursor-pointer transition-colors"
-                  style={{ gridTemplateColumns: `1fr repeat(${Math.min(columns.length, 3)}, 1fr) 120px 32px` }}
+                  style={{ gridTemplateColumns: gridColumns }}
                   onClick={() => setExpanded(isOpen ? null : row.id)}
                 >
+                  {canEdit && (
+                    // Its own click target: ticking a row must not open it.
+                    <span className="flex items-center" onClick={(e) => e.stopPropagation()}>
+                      <Checkbox
+                        checked={selected.has(row.id)}
+                        onCheckedChange={(v) => toggle(row.id, v === true)}
+                        aria-label={t('submissions.selectRow')}
+                      />
+                    </span>
+                  )}
                   {columns.slice(0, 3).map((col) => {
                     const v = row.data[col];
                     const text = summarize(v);
@@ -279,6 +360,18 @@ export default function SubmissionsPage() {
                         </div>
                       )}
                     </div>
+                    {canEdit && (
+                      <div className="mt-4 flex justify-end">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
+                          onClick={() => setConfirmIds([row.id])}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" /> {t('submissions.deleteOne')}
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </FoldPanel>
               </div>
@@ -286,6 +379,22 @@ export default function SubmissionsPage() {
           })}
         </div>
       )}
+
+      <AlertDialog open={confirmIds !== null} onOpenChange={(open) => { if (!open && !deleting) setConfirmIds(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('submissions.deleteConfirmTitle', { count: confirmIds?.length ?? 0 })}</AlertDialogTitle>
+            <AlertDialogDescription>{t('submissions.deleteConfirmDescription', { count: confirmIds?.length ?? 0 })}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>{tc('cancel')}</AlertDialogCancel>
+            <Button variant="destructive" disabled={deleting} onClick={deleteConfirmed}>
+              {deleting && <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />}
+              {tc('delete')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <Pagination total={filtered.length} page={page} pageSize={PAGE_SIZE} onPage={setPage} pageSizes={PAGE_SIZES} onPageSize={(n) => { setPageSize(n); setPage(1); }} />
     </div>

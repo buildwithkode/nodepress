@@ -50,7 +50,15 @@
     "noneTitle": "Nog geen inzendingen",
     "noneDescription": "Deel het formulier en reacties verschijnen hier.",
     "date": "Datum",
-    "fileDownloadFailed": "Dit bestand kon niet worden gedownload"
+    "fileDownloadFailed": "Dit bestand kon niet worden gedownload",
+    "selectPage": "Alles op deze pagina selecteren",
+    "selectRow": "Deze inzending selecteren",
+    "deleteSelected": "{count, plural, one {# geselecteerde verwijderen} other {# geselecteerde verwijderen}}",
+    "deleteOne": "Inzending verwijderen",
+    "deleteConfirmTitle": "{count, plural, one {Deze inzending verwijderen?} other {# inzendingen verwijderen?}}",
+    "deleteConfirmDescription": "{count, plural, one {De inzending en de meegestuurde bestanden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.} other {De # inzendingen en de meegestuurde bestanden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.}}",
+    "deleted": "{count, plural, one {Inzending verwijderd} other {# inzendingen verwijderd}}",
+    "deleteFailed": "Verwijderen mislukt"
   },
   "fieldEditor": {
     "noDuplicates": "Geen duplicaten",

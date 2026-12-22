@@ -17,12 +17,13 @@ import { AUTHOR_TYPE, COMMENT_TYPE, ImportPlan, PlanOptions, buildImportPlan, me
 import { WP_REF } from './acf';
 import { DownloadError, SafeDownloadOptions, safeDownload } from './safe-download';
 import { looksLikeSvg } from '../media/svg-sanitize';
-import { maxUploadBytes } from '../media/upload-limits';
+import { maxUploadBytes, wpImportMaxBytes } from '../media/upload-limits';
 import { autoSectionKeys } from '../common/section-keys';
 import { LINK_TITLE_MAX, linkUrlError } from '../fields/link';
 
 export const WORDPRESS_IMPORT_JOB = 'import.wordpress';
-export const MAX_IMPORT_FILE_BYTES = 50 * 1024 * 1024;
+/** Largest WordPress export accepted (WP_IMPORT_MAX_MB, default 250). */
+export const MAX_IMPORT_FILE_BYTES = wpImportMaxBytes();
 const MEDIA_FOLDER = 'WordPress import';
 const MAX_ERRORS = 200;
 const HEARTBEAT_MS = 20_000;                 // well inside the job lease

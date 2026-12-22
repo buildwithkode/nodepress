@@ -50,7 +50,15 @@
     "noneTitle": "送信はまだありません",
     "noneDescription": "フォームを共有すると、ここに回答が表示されます。",
     "date": "日付",
-    "fileDownloadFailed": "このファイルをダウンロードできませんでした"
+    "fileDownloadFailed": "このファイルをダウンロードできませんでした",
+    "selectPage": "このページをすべて選択",
+    "selectRow": "この送信を選択",
+    "deleteSelected": "{count, plural, other {選択した#件を削除}}",
+    "deleteOne": "送信を削除",
+    "deleteConfirmTitle": "{count, plural, other {#件の送信を削除しますか？}}",
+    "deleteConfirmDescription": "{count, plural, other {#件の送信と添付ファイルは完全に削除されます。元に戻すことはできません。}}",
+    "deleted": "{count, plural, other {#件の送信を削除しました}}",
+    "deleteFailed": "削除に失敗しました"
   },
   "fieldEditor": {
     "noDuplicates": "重複なし",

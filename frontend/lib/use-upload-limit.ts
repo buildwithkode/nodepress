@@ -5,9 +5,9 @@ import api from './axios';
 
 let cached: number | undefined;
 
-/** The server's media size limit in MB (MEDIA_MAX_MB, shown before the first answer as the default 10). */
+/** The server's media size limit in MB (MEDIA_MAX_MB, shown before the first answer as the default 250). */
 export function useUploadLimitMb(): number {
-  const [mb, setMb] = useState(cached ?? 10);
+  const [mb, setMb] = useState(cached ?? 250);
   useEffect(() => {
     if (cached !== undefined) return;
     api.get('/media', { params: { limit: 1 } })

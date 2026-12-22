@@ -173,7 +173,7 @@ cat > /etc/caddy/Caddyfile <<'EOF'
 cms.example.com {
 	encode zstd gzip
 	request_body {
-		max_size 50MB
+		max_size 260MB
 	}
 
 	@preview path /api/draft /api/disable-draft

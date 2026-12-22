@@ -92,7 +92,7 @@ cat > /etc/caddy/Caddyfile <<'EOF'
 cms.example.com {
 	encode zstd gzip
 	request_body {
-		max_size 50MB
+		max_size 260MB
 	}
 	handle /api/metrics {
 		respond 403

@@ -226,8 +226,11 @@ export default function WebhooksPage() {
   const handlePing = async (hook: Webhook) => {
     setPinging(hook.id);
     try {
-      await api.post(`/webhooks/${hook.id}/ping`);
-      toast.success(t('webhooks.pingSent', { url: hook.url }));
+      const { data } = await api.post<{ ok: boolean; status: number | null; error?: string }>(`/webhooks/${hook.id}/ping`);
+      // The request itself succeeds whatever the endpoint said — show its real answer.
+      if (data.ok) toast.success(t('webhooks.pingSent', { url: hook.url, status: data.status ?? '' }));
+      else if (data.status) toast.error(t('webhooks.pingRejected', { url: hook.url, status: data.status }));
+      else toast.error(t('webhooks.pingUnreachable', { url: hook.url, error: data.error ?? '' }));
     } catch {
       toast.error(t('webhooks.pingFailed'));
     } finally {

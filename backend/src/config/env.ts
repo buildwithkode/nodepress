@@ -110,8 +110,11 @@ const EnvSchema = z.object({
   OIDC_ROLE_CLAIM:      z.string().optional(),         // e.g. "groups" or "roles"
   OIDC_ROLE_MAP:        z.string().optional(),         // e.g. "cms-admins:admin,cms-editors:editor"
 
-  // Largest media file, by upload or WordPress import (media/upload-limits.ts). Default 10.
-  MEDIA_MAX_MB: z.coerce.number().positive().max(1024).optional(),
+  // Upload and import size limits in MB (media/upload-limits.ts, site-transfer/site-import-body.ts).
+  MEDIA_MAX_MB:       z.coerce.number().positive().max(1024).optional(), // media upload / WordPress media; default 250
+  FORM_FILE_MAX_MB:   z.coerce.number().positive().max(1024).optional(), // a website visitor's form file; default 100
+  SITE_IMPORT_MAX_MB: z.coerce.number().positive().max(1024).optional(), // site export import; default 250
+  WP_IMPORT_MAX_MB:   z.coerce.number().positive().max(1024).optional(), // WordPress .xml import; default 250
 
   // On-the-fly image transforms (media/image-transform.service.ts)
   IMAGE_TRANSFORM_CONCURRENCY: z.coerce.number().int().positive().optional(), // default 2

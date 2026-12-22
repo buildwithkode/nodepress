@@ -71,8 +71,9 @@ export class WebhooksResolver {
   @Access('webhooks', 'edit')
   @Mutation(() => DeleteResult, { name: 'pingWebhook', description: 'Send a test ping to a webhook. Admin only.' })
   async pingWebhook(@Args('id', { type: () => Int }) id: number) {
-    await this.webhooksService.ping(id);
-    return { message: `Ping sent to webhook #${id}` };
+    // The endpoint's real answer, e.g. "https://… answered 200" or "Ping to https://… failed: HTTP 401".
+    const result = await this.webhooksService.ping(id);
+    return { message: result.message };
   }
 
   @UseGuards(GqlJwtAuthGuard, RolesGuard)

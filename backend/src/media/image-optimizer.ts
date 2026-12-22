@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { join, dirname, basename, extname } from 'path';
-import { existsSync, unlinkSync } from 'fs';
+import { existsSync, statSync, unlinkSync } from 'fs';
 
 const logger = new Logger('ImageOptimizer');
 
@@ -33,6 +33,24 @@ const IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif
 
 export function isOptimizableImage(mimetype: string): boolean {
   return IMAGE_MIMES.has(mimetype);
+}
+
+/** Size and dimensions of a complete, readable image; null when it is cut off, not an image, or another kind of file. */
+export async function readImage(
+  localPath: string,
+  mimetype: string,
+): Promise<{ size: number; width: number; height: number } | null> {
+  if (!isOptimizableImage(mimetype)) return null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const sharp = require('sharp');
+    const meta = await sharp(localPath).metadata();
+    if (`image/${meta.format}` !== mimetype) return null;
+    await sharp(localPath).stats(); // decodes every pixel, so a cut-off file throws
+    return { size: statSync(localPath).size, width: meta.width ?? 0, height: meta.height ?? 0 };
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -106,6 +124,13 @@ export async function optimizeImage(
     // Atomically replace the original with the optimized version
     const { renameSync } = require('fs');
     renameSync(localPath + '.tmp', localPath);
+
+    // A WebP upload needs no sibling: it would have the same name, and sharp
+    // refuses to write over the file it is reading.
+    if (mimetype === 'image/webp') {
+      logger.log(`Optimized ${basename(localPath)}: ${result.width}×${result.height}px · ${(result.size / 1024).toFixed(1)}KB`);
+      return { path: localPath, width: result.width, height: result.height, size: result.size, webpPath, webpSize: 0 };
+    }
 
     // 2. Generate WebP sibling
     const webpResult = await pipeline()

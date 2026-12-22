@@ -124,7 +124,7 @@ body.append('resume', fileInput.files[0]);
 await fetch('https://your-api.com/api/submit/career-application', { method: 'POST', body });
 ```
 
-The file's first bytes must match its extension, and it can be at most `MEDIA_MAX_MB` (default 10 MB). Files are stored privately in the database, never under `/uploads`. Admins download them from the submission; email and webhook actions get the file's name and details, not the file.
+The file's first bytes must match its extension, and it can be at most `FORM_FILE_MAX_MB` (default 100 MB). Files are stored privately in the database, never under `/uploads`. Admins download them from the submission; email and webhook actions get the file's name and details, not the file.
 
 ### Limits
 
@@ -209,6 +209,8 @@ Form webhooks are separate from the site-wide [webhooks](/apis/webhooks/), which
 ## Submissions
 
 **Forms** lists each form with its submission count. **View submissions** opens the form's submissions, newest first, with search and **Export CSV**. Each submission stores the data, the submitter's IP address and the time.
+
+Roles that can edit forms can delete submissions: **Delete entry** inside an opened submission, or tick several and choose **Delete selected**. Deleting is permanent and removes the files sent with them; the audit log records who deleted which. Over the API: `DELETE /api/forms/:id/submissions/:submissionId`, or `POST /api/forms/:id/submissions/delete` with `{ "ids": [ … ] }` (up to 500).
 
 Deleting a form deletes all its submissions.
 

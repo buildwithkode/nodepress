@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Nom d’utilisateur",
       "password": "Mot de passe",
+      "gmailHint": "Gmail demande un mot de passe d'application, pas votre mot de passe habituel. <link>Créer un mot de passe d'application</link> (la validation en deux étapes doit être activée).",
       "from": "Adresse d’expédition",
       "fromHint": "Affichée comme expéditeur, par ex. Acme '<'noreply@acme.com'>'. Par défaut : le nom d’utilisateur.",
       "testTo": "Envoyer un test à",

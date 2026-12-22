@@ -34,7 +34,7 @@ const BACKEND_URL = resolveBackendUrl();
 // otherwise (Next's middlewareClientMaxBodySize, which applies because the admin
 // has a middleware.ts); the API then waits for the rest and the upload hangs.
 // Let through the largest body the API accepts: a site import (SITE_IMPORT_MAX_MB,
-// default 50), a WordPress import (50), a media file (MEDIA_MAX_MB) or a plugin
+// default 250), a WordPress import (WP_IMPORT_MAX_MB, 250), a media file (MEDIA_MAX_MB, 250) or a plugin
 // (PLUGIN_MAX_UPLOAD_MB), plus 1 MB for the multipart wrapping. Read from the
 // environment, or from ../backend/.env in local dev like PORT above.
 function apiBodyLimitMb() {
@@ -49,7 +49,7 @@ function apiBodyLimitMb() {
     const n = Number(process.env[name] ?? m?.[1]);
     return Number.isFinite(n) && n > 0 ? n : 0;
   };
-  return Math.ceil(Math.max(50, mb('SITE_IMPORT_MAX_MB'), mb('MEDIA_MAX_MB'), mb('PLUGIN_MAX_UPLOAD_MB'))) + 1;
+  return Math.ceil(Math.max(250, mb('SITE_IMPORT_MAX_MB'), mb('WP_IMPORT_MAX_MB'), mb('MEDIA_MAX_MB'), mb('PLUGIN_MAX_UPLOAD_MB'))) + 1;
 }
 
 // `env` values are inlined into the client bundle at build time. Only do that for a

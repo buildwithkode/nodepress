@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "用户名",
       "password": "密码",
+      "gmailHint": "Gmail 需要使用应用专用密码，而不是你的普通密码。<link>创建应用专用密码</link>（必须先开启两步验证）。",
       "from": "发件地址",
       "fromHint": "显示为发件人，例如 Acme '<'noreply@acme.com'>'。默认为用户名。",
       "testTo": "发送测试邮件至",

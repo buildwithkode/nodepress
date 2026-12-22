@@ -50,7 +50,15 @@
     "noneTitle": "No submissions yet",
     "noneDescription": "Share the form and responses will appear here.",
     "date": "Date",
-    "fileDownloadFailed": "This file couldn't be downloaded"
+    "fileDownloadFailed": "This file couldn't be downloaded",
+    "selectPage": "Select all on this page",
+    "selectRow": "Select this entry",
+    "deleteSelected": "{count, plural, one {Delete # selected} other {Delete # selected}}",
+    "deleteOne": "Delete entry",
+    "deleteConfirmTitle": "{count, plural, one {Delete this entry?} other {Delete # entries?}}",
+    "deleteConfirmDescription": "{count, plural, one {The entry and any files sent with it will be deleted permanently. This can't be undone.} other {The # entries and any files sent with them will be deleted permanently. This can't be undone.}}",
+    "deleted": "{count, plural, one {Entry deleted} other {# entries deleted}}",
+    "deleteFailed": "Delete failed"
   },
   "fieldEditor": {
     "noDuplicates": "No duplicates",

@@ -81,7 +81,7 @@ async function bootstrap() {
 
   // ─── Request body size limits ──────────────────────────────────────────────
   // Prevents memory exhaustion via large JSON payloads.
-  // Multer enforces its own limit on file uploads separately (MEDIA_MAX_MB, default 10).
+  // Multer enforces its own limit on file uploads separately (MEDIA_MAX_MB, default 250; form files FORM_FILE_MAX_MB, default 100).
   // `rawBody` keeps the exact bytes for webhook signature checks (HMAC over the body as sent).
   // Site imports (POST /api/site/import) are parsed first with their own, larger limit.
   app.use(...siteImportBodyParser());

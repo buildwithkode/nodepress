@@ -50,7 +50,15 @@
     "noneTitle": "Ancora nessun invio",
     "noneDescription": "Condividi il modulo e le risposte appariranno qui.",
     "date": "Data",
-    "fileDownloadFailed": "Impossibile scaricare questo file"
+    "fileDownloadFailed": "Impossibile scaricare questo file",
+    "selectPage": "Seleziona tutto in questa pagina",
+    "selectRow": "Seleziona questa voce",
+    "deleteSelected": "{count, plural, one {Elimina # selezionata} other {Elimina # selezionate}}",
+    "deleteOne": "Elimina voce",
+    "deleteConfirmTitle": "{count, plural, one {Eliminare questa voce?} other {Eliminare # voci?}}",
+    "deleteConfirmDescription": "{count, plural, one {La voce e i file inviati con essa verranno eliminati definitivamente. L'operazione non può essere annullata.} other {Le # voci e i file inviati con esse verranno eliminati definitivamente. L'operazione non può essere annullata.}}",
+    "deleted": "{count, plural, one {Voce eliminata} other {# voci eliminate}}",
+    "deleteFailed": "Eliminazione non riuscita"
   },
   "fieldEditor": {
     "noDuplicates": "Nessun duplicato",

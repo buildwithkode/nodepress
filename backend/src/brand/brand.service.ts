@@ -4,6 +4,20 @@ import { PrismaService } from '../prisma/prisma.service';
 /** The brand is a singleton — always stored in row id=1. */
 const SINGLETON_ID = 1;
 
+/**
+ * GET /api/brand is public, and the same row holds the email, storage, SEO and
+ * cookie settings. Only these columns may leave this service.
+ */
+const BRAND_FIELDS = {
+  id: true,
+  brandName: true,
+  brandLogoUrl: true,
+  brandColor: true,
+  buttonColor: true,
+  inputColor: true,
+  updatedAt: true,
+} as const;
+
 export interface Brand {
   brandName: string;
   brandLogoUrl: string | null;
@@ -16,8 +30,8 @@ export class BrandService {
 
   /** Return the brand, creating it with schema defaults on first access. */
   async get() {
-    const existing = await this.prisma.setting.findUnique({ where: { id: SINGLETON_ID } });
-    return existing ?? this.prisma.setting.create({ data: { id: SINGLETON_ID } });
+    const existing = await this.prisma.setting.findUnique({ where: { id: SINGLETON_ID }, select: BRAND_FIELDS });
+    return existing ?? this.prisma.setting.create({ data: { id: SINGLETON_ID }, select: BRAND_FIELDS });
   }
 
   async update(data: {
@@ -37,6 +51,7 @@ export class BrandService {
       where:  { id: SINGLETON_ID },
       update: patch,
       create: { id: SINGLETON_ID, ...patch },
+      select: BRAND_FIELDS,
     });
   }
 }

@@ -23,7 +23,7 @@ export class ImporterController {
   @Post('wordpress')
   @UseInterceptors(FileInterceptor('file', { storage: memoryStorage(), limits: { fileSize: MAX_IMPORT_FILE_BYTES, files: 1 } }))
   @ApiOperation({
-    summary: 'Import a WordPress export (WXR .xml, max 50 MB). ?dryRun=true only reports what would happen; otherwise queues a background job (Admin only)',
+    summary: 'Import a WordPress export (WXR .xml, max WP_IMPORT_MAX_MB, default 250 MB). ?dryRun=true only reports what would happen; otherwise queues a background job (Admin only)',
   })
   @ApiConsumes('multipart/form-data')
   @ApiQuery({ name: 'dryRun', required: false, type: Boolean })

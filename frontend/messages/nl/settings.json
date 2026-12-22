@@ -91,6 +91,7 @@
       "ssl": "SSL/TLS (465)",
       "user": "Gebruikersnaam",
       "password": "Wachtwoord",
+      "gmailHint": "Gmail heeft een app-wachtwoord nodig, niet je gewone wachtwoord. <link>Maak een app-wachtwoord</link> (verificatie in twee stappen moet aan staan).",
       "from": "Afzenderadres",
       "fromHint": "Getoond als afzender, bijv. Acme '<'noreply@acme.com'>'. Standaard de gebruikersnaam.",
       "testTo": "Test versturen naar",
