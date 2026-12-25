@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-This walkthrough builds a small blog: one content type, one post, and the API call that returns it. It assumes NodePress is [installed](/getting-started/installation/) and running at http://localhost:5173.
+This walkthrough builds a small blog: one content type, one post, and the API call that returns it. It assumes KodeCMS is [installed](/getting-started/installation/) and running at http://localhost:5173.
 
 ## 1. Create a content type
 
@@ -97,11 +97,11 @@ curl 'http://localhost:3000/api/blog?fields=title,cover'
 The JavaScript client wraps the API with types:
 
 ```bash
-npm install @nodepress-cms/client
+npm install @kodecms/client
 ```
 
 ```ts
-import { createClient } from '@nodepress-cms/client';
+import { createClient } from '@kodecms/client';
 
 const cms = createClient({ url: 'http://localhost:3000' });
 

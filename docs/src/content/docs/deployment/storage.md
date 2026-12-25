@@ -57,7 +57,7 @@ The secret key is stored encrypted, with a key derived from `SETTINGS_SECRET` (o
 
 R2 speaks the S3 API, so uploads work the same way, but you only enter what R2 needs: the endpoint comes from your account ID and the region is always `auto`.
 
-1. In Cloudflare, create a bucket and turn on public access for it, with an `r2.dev` address or a custom domain. NodePress can't do this for you, because R2 has no per-file public setting.
+1. In Cloudflare, create a bucket and turn on public access for it, with an `r2.dev` address or a custom domain. KodeCMS can't do this for you, because R2 has no per-file public setting.
 2. Create an API token with read and write access to the bucket. It gives you an access key ID and a secret access key.
 3. In **Settings → Email & storage**, choose **Cloudflare R2**, enter the **Cloudflare account ID**, the keys, the **Bucket** and the **Public URL**, then use **Test connection**.
 
@@ -87,7 +87,7 @@ STORAGE_IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your_id
 # STORAGE_IMAGEKIT_FOLDER=my-site
 ```
 
-Deleting a file in NodePress deletes it from ImageKit, but doesn't purge ImageKit's CDN, so its link can keep working until the cached copy expires.
+Deleting a file in KodeCMS deletes it from ImageKit, but doesn't purge ImageKit's CDN, so its link can keep working until the cached copy expires.
 
 To keep R2 as your main storage and use ImageKit only for some files, choose R2 here and paste those ImageKit links through the **Link** tab of the media picker.
 
@@ -149,11 +149,11 @@ The **Details** panel also edits a file's **Alt text** (images) and **Title**. T
 | S3 with an endpoint | `<STORAGE_S3_ENDPOINT>/<bucket>/<file>` |
 | AWS S3 | `https://<bucket>.s3.<region>.amazonaws.com/<file>` |
 
-With an endpoint, NodePress uses path-style addressing. Many providers don't serve public files from their API endpoint, so set `STORAGE_S3_PUBLIC_URL` to the bucket's public or custom domain.
+With an endpoint, KodeCMS uses path-style addressing. Many providers don't serve public files from their API endpoint, so set `STORAGE_S3_PUBLIC_URL` to the bucket's public or custom domain.
 
 ## Public access
 
-Files must be publicly readable, because the media library and your site link to them directly. NodePress uploads every file with the `public-read` ACL.
+Files must be publicly readable, because the media library and your site link to them directly. KodeCMS uploads every file with the `public-read` ACL.
 
 :::caution[ACLs and public buckets]
 - **AWS S3:** new buckets have ACLs turned off and block public access, and S3 then rejects uploads that set an ACL. Under **Object Ownership** choose **ACLs enabled** (bucket owner preferred) and allow public ACLs in the bucket's **Block public access** settings, or uploads fail.

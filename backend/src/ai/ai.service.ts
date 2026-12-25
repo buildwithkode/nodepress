@@ -92,7 +92,7 @@ export class AiService {
     const existing = await this.prisma.contentType.findMany({ select: { name: true } });
     const parsed = await this.ask(
       ContentModel,
-      'You design content models for NodePress, a headless CMS. Return one content type for the request. ' +
+      'You design content models for KodeCMS, a headless CMS. Return one content type for the request. ' +
         'Use the fewest fields that cover it, snake_case names, and the most specific field type: ' +
         'text (short), textarea (plain paragraphs), richtext (formatted body), number, boolean, select (fixed choices), ' +
         'image, date, datetime, color, json, relation (link to another content type), ' +
@@ -143,7 +143,7 @@ export class AiService {
     for (const f of fields) shape[f.name] = draftSchema(f);
     const data = await this.ask(
       z.object(shape),
-      'You write content for a website managed in NodePress. Fill every field for the request in the editor\'s language. ' +
+      'You write content for a website managed in KodeCMS. Fill every field for the request in the editor\'s language. ' +
         'Richtext fields are HTML using only p, h2, h3, ul, ol, li, strong, em, a and blockquote. Dates are YYYY-MM-DD. ' +
         'Keep facts to what the request gives you; don\'t invent names, numbers or quotes.',
       [

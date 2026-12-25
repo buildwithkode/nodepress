@@ -246,7 +246,7 @@
     "pendingUpdate": "Wordt bijgewerkt naar v{version} als de server herstart.",
     "pendingRemove": "Verwijderd — wordt ontladen als de server herstart.",
     "loadErrorHint": "Upload een gerepareerde versie of verwijder hem.",
-    "incompatibleHint": "Werk de plugin of NodePress bij om hem in te schakelen.",
+    "incompatibleHint": "Werk de plugin of KodeCMS bij om hem in te schakelen.",
     "permissions": "Rechten:",
     "notRunning": "Draait niet",
     "incompatible": "Niet compatibel",
@@ -255,7 +255,7 @@
     "deleteDescription": "Het pakket en de instellingen worden verwijderd. Hij wordt ontladen als de server herstart. Content die hij heeft aangemaakt, blijft bestaan.",
     "configure": "Configureren",
     "howTitle": "Hoe plugins draaien",
-    "howBody": "Plugins draaien binnen de NodePress-server, dus installeer alleen plugins die je vertrouwt. De core beperkt wel waar ze op inhaken: een plugin kan zich alleen abonneren op de gebeurtenissen die zijn <strong>opgegeven rechten</strong> toestaan, een falende hook wordt gelogd zonder het verzoek te breken, elke hook heeft een <strong>time-out van 5 seconden</strong>, en als je een plugin uitschakelt, stoppen zijn hooks, taken en API-routes direct — zonder herstart. Installeren, bijwerken of verwijderen van een geüploade plugin wordt actief na een herstart; een plugin die het opstarten breekt, wordt automatisch uitgeschakeld."
+    "howBody": "Plugins draaien binnen de KodeCMS-server, dus installeer alleen plugins die je vertrouwt. De core beperkt wel waar ze op inhaken: een plugin kan zich alleen abonneren op de gebeurtenissen die zijn <strong>opgegeven rechten</strong> toestaan, een falende hook wordt gelogd zonder het verzoek te breken, elke hook heeft een <strong>time-out van 5 seconden</strong>, en als je een plugin uitschakelt, stoppen zijn hooks, taken en API-routes direct — zonder herstart. Installeren, bijwerken of verwijderen van een geüploade plugin wordt actief na een herstart; een plugin die het opstarten breekt, wordt automatisch uitgeschakeld."
   },
   "pluginUpload": {
     "tooLarge": "Het bestand is te groot.",
@@ -273,7 +273,7 @@
     "chooseFile": "Kies een .zip-bestand…",
     "checking": "Pakket controleren…",
     "installedVersion": "geïnstalleerd: v{version}",
-    "meta": "door {author} · werkt met NodePress <mono>{range}</mono> · {files, plural, one {# bestand} other {# bestanden}}",
+    "meta": "door {author} · werkt met KodeCMS <mono>{range}</mono> · {files, plural, one {# bestand} other {# bestanden}}",
     "asksPermission": "Hij vraagt toestemming om:",
     "noPermissions": "Niets behalve draaien binnen de server.",
     "fullAccess": "Plugins draaien binnen de server en hebben er volledige toegang toe.",
@@ -306,7 +306,7 @@
       "browse": "Bladeren"
     },
     "installTitle": "{name} installeren",
-    "installDescription": "NodePress downloadt het pakket uit de plugindirectory, controleert het tegen de sha256 van de directory en beoordeelt het precies zoals een geüploade zip — dezelfde handtekeningregels gelden.",
+    "installDescription": "KodeCMS downloadt het pakket uit de plugindirectory, controleert het tegen de sha256 van de directory en beoordeelt het precies zoals een geüploade zip — dezelfde handtekeningregels gelden.",
     "downloading": "Pakket downloaden en controleren…",
     "verified": "Komt overeen met de checksum van de directory (sha256 <mono>{sha}…</mono>).",
     "loadFailed": "Kon de plugindirectory niet laden",
@@ -333,7 +333,7 @@
     "source": "Broncode",
     "install": "Installeren",
     "update": "Bijwerken",
-    "bundledHint": "Wordt meegeleverd met NodePress — schakel hem in bij Geïnstalleerd",
+    "bundledHint": "Wordt meegeleverd met KodeCMS — schakel hem in bij Geïnstalleerd",
     "getIt": "Downloaden",
     "learnMore": "Meer informatie"
   }

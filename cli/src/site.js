@@ -7,7 +7,7 @@
  *   nodepress site:import <file> [--dry-run] [--keep-existing] [--yes]
  *
  * Talks to GET /api/site/export and POST /api/site/import. Connection as for
- * schema:*: NODEPRESS_URL + NODEPRESS_TOKEN (or --url / --token), an API key with
+ * schema:*: KODECMS_URL + KODECMS_TOKEN (or --url / --token), an API key with
  * "all" access to every content type (np_…) or an admin JWT.
  *
  * Import always previews first and asks before writing (--yes skips the question).
@@ -62,7 +62,7 @@ async function exportCmd(api, opts) {
   const entries = Object.values(bundle.entries || {}).reduce((n, list) => n + list.length, 0);
   console.log(`  ${green('✓')} Saved ${path.relative(process.cwd(), file) || file}: ${plural((bundle.contentTypes || []).length, 'content type')}, ${plural((bundle.components || []).length, 'component')}, ${plural((bundle.choiceLists || []).length, 'choice list')}, ${plural(entries, 'entry', 'entries')}, ${plural((bundle.forms || []).length, 'form')}, ${plural((bundle.webhooks || []).length, 'webhook')}, ${plural((bundle.redirects || []).length, 'redirect')}`);
   console.log(dim('    Media files are not included: copy the uploads folder by hand. Passwords, API keys, webhook secrets and form webhook headers are never in the file.'));
-  if (bundle.partial) console.log(dim('    An API key exports content only. Sign in as an admin (a JWT in NODEPRESS_TOKEN) to include users, roles, media records, settings, plugins, submissions and history.'));
+  if (bundle.partial) console.log(dim('    An API key exports content only. Sign in as an admin (a JWT in KODECMS_TOKEN) to include users, roles, media records, settings, plugins, submissions and history.'));
   else console.log(dim('    The file holds user emails and form submissions: keep it private.'));
   return 0;
 }

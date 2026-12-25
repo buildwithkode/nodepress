@@ -1,13 +1,13 @@
 import { cookies, draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { NodePressError } from '@nodepress-cms/client';
+import { NodePressError } from '@kodecms/client';
 import { config, getPreview, PREVIEW_LOCALE_COOKIE, PREVIEW_TOKEN_COOKIE } from '@/lib/cms';
 import { pagePath } from '@/lib/pages';
 
 /**
- * Entry point for previews. NodePress builds this address from the Website address on its
+ * Entry point for previews. KodeCMS builds this address from the Website address on its
  * SEO page: /api/draft?token=…&slug=…&locale=…&type=<content type path>.
- * The token is checked against NodePress before draft mode is turned on.
+ * The token is checked against KodeCMS before draft mode is turned on.
  */
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;

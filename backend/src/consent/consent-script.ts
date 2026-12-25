@@ -307,5 +307,5 @@ button.ghost{border-color:#30363d}
 export function consentScript(config: PublicConsentConfig, opts: BannerOptions): string {
   // `<` escaped so a value can never close the <script> or start a comment if the source is inlined.
   const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  return `/* NodePress cookie consent */\n(${bannerMain.toString()})(${json(config)}, ${json(opts)});\n`;
+  return `/* KodeCMS cookie consent */\n(${bannerMain.toString()})(${json(config)}, ${json(opts)});\n`;
 }

@@ -101,7 +101,7 @@ export class PluginRegistryService {
       if (listing.error) throw new BadGatewayException(listing.error);
       throw new NotFoundException(`"${id}" is not in the plugin directory`);
     }
-    if (entry.bundled) throw new BadRequestException(`"${id}" ships with NodePress — enable it in the Installed tab`);
+    if (entry.bundled) throw new BadRequestException(`"${id}" ships with KodeCMS — enable it in the Installed tab`);
     if (!entry.latest?.downloadUrl || !entry.latest.sha256) {
       throw new BadRequestException(`"${id}" has no download in the directory${entry.homepage ? ` — see ${entry.homepage}` : ''}`);
     }

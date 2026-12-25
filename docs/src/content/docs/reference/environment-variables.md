@@ -1,6 +1,6 @@
 ---
 title: Environment variables
-description: Every backend and admin environment variable NodePress reads, grouped by area, with its default and meaning.
+description: Every backend and admin environment variable KodeCMS reads, grouped by area, with its default and meaning.
 sidebar:
   order: 1
 ---
@@ -94,7 +94,7 @@ See [Storage](/deployment/storage/) and [Media](/content/media/).
 | `SMTP_SECURE` | `false` | `true` for implicit TLS (port 465), `false` for STARTTLS (port 587). |
 | `SMTP_USER` | none | SMTP user name. |
 | `SMTP_PASS` | none | SMTP password. |
-| `SMTP_FROM` | none | Sender, e.g. `NodePress <noreply@example.com>`. |
+| `SMTP_FROM` | none | Sender, e.g. `KodeCMS <noreply@example.com>`. |
 
 Email is needed for password resets, invitations and form email actions. See [Email](/deployment/email/).
 
@@ -120,7 +120,7 @@ See [Search](/deployment/search/).
 | `FASTLY_SERVICE_ID` | none | Required with `fastly`. |
 | `FASTLY_API_TOKEN` | none | Required with `fastly`. Needs the `purge_select` scope. |
 | `CDN_PURGE_WEBHOOK_URL` | none | Required with `webhook`. Receives a POST with the tags to purge. |
-| `CDN_PURGE_WEBHOOK_SECRET` | none | Signs the webhook body: `X-NodePress-Signature: sha256=<hmac>`. |
+| `CDN_PURGE_WEBHOOK_SECRET` | none | Signs the webhook body: `X-KodeCMS-Signature: sha256=<hmac>`. |
 
 See [CDN](/deployment/cdn/).
 
@@ -173,7 +173,7 @@ SSO is on when `OIDC_ISSUER` is set. See [Single sign-on](/access-control/sso/).
 | `PLUGIN_TRUSTED_KEYS` | none | Comma-separated Ed25519 public keys (base64url) whose signatures are accepted. |
 | `PLUGIN_MAX_UPLOAD_MB` | `25` | Maximum plugin package size. |
 | `PLUGINS_DIR` | `backend/.plugins` | Where uploaded packages are unpacked. |
-| `PLUGIN_REGISTRY_URL` | the NodePress `plugins-registry.json` on GitHub | Plugin directory shown on the **Plugins** page under **Browse**. Fetched by the server and cached for an hour. An empty value turns it off. |
+| `PLUGIN_REGISTRY_URL` | the KodeCMS `plugins-registry.json` on GitHub | Plugin directory shown on the **Plugins** page under **Browse**. Fetched by the server and cached for an hour. An empty value turns it off. |
 
 See [Plugins](/extending/plugins/).
 
@@ -211,9 +211,9 @@ Read by `server.js`, the start file of the [server zip](/deployment/deploy-zip/)
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NODEPRESS_DATA` | `nodepress-data` next to the app folder (`backend/` in a source checkout) | Where `.env`, `uploads/`, uploaded plugins and backups live. |
-| `NODEPRESS_MIGRATE` | on for the zip, off in a source checkout | `0` stops `server.js` applying database updates when it starts; `1` turns that on anywhere. |
-| `NODEPRESS_ADMIN_DIR` | set by `server.js` | The built admin's folder. When set, the API serves the admin on its own port too. |
+| `KODECMS_DATA` | `nodepress-data` next to the app folder (`backend/` in a source checkout) | Where `.env`, `uploads/`, uploaded plugins and backups live. |
+| `KODECMS_MIGRATE` | on for the zip, off in a source checkout | `0` stops `server.js` applying database updates when it starts; `1` turns that on anywhere. |
+| `KODECMS_ADMIN_DIR` | set by `server.js` | The built admin's folder. When set, the API serves the admin on its own port too. |
 
 ## Admin (frontend)
 

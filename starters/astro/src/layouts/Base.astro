@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'A blog powered by NodePress' } = Astro.props;
+const { title, description = 'A blog powered by KodeCMS' } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,6 +19,6 @@ const { title, description = 'A blog powered by NodePress' } = Astro.props;
   <body>
     <header class="site-header"><a href="/">Blog</a></header>
     <main><slot /></main>
-    <footer class="site-footer">Powered by NodePress</footer>
+    <footer class="site-footer">Powered by KodeCMS</footer>
   </body>
 </html>

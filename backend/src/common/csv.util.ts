@@ -1,5 +1,5 @@
 /**
- * RFC 4180 compliant CSV serialization and parsing utilities for NodePress.
+ * RFC 4180 compliant CSV serialization and parsing utilities for KodeCMS.
  */
 
 /**
@@ -16,7 +16,7 @@ export function escapeCsvCell(val: any): string {
 }
 
 /**
- * Convert an array of NodePress entry objects into an RFC 4180 CSV string.
+ * Convert an array of KodeCMS entry objects into an RFC 4180 CSV string.
  *
  * @param entries - Array of entries (with slug, locale, status, publishAt, data)
  * @param schema - Content type schema FieldDef[]

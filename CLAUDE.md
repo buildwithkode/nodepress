@@ -13,6 +13,15 @@ NodePress is a self-hosted headless CMS (WordPress + ACF + Strapi inspired) with
 
 This is an **npm-workspaces** monorepo (`backend`, `frontend`, `cli`). A single root `npm install` installs all three. Most build/test commands still run per-package, so `cd` into the right directory first.
 
+
+## Naming: NodePress is now KodeCMS (renamed 2026-12-25)
+
+The product is **KodeCMS**. Show the new names in anything people read: admin text, emails, docs, CLI messages. Old names stay working so existing installs don't break:
+- Packages: `@kodecms/client` (the old `@nodepress-cms/client` is a re-export bridge in `compat/nodepress-cms-client`), CLI `create-kodecms-app` with bins `kodecms`, `create-kodecms-app`, `create-nodepress-app`, `nodepress`. `KodeCMSClient`/`KodeCMSError` alias the `NodePress*` classes.
+- Settings: `KODECMS_*` env vars are the documented names; every entry point (backend `config/env.ts`, `cli/bin`, `server.js`, `scripts/*.js`, the bash scripts) copies `KODECMS_X` onto `NODEPRESS_X`, so code still reads `NODEPRESS_*`. Compose uses `${KODECMS_X:-${NODEPRESS_X:-default}}`; starters read `KODECMS_X ?? NODEPRESS_X`.
+- Headers: webhooks and CDN purges send every `X-NodePress-*` header also as `X-KodeCMS-*`; `x-kodecms-environment` and `x-nodepress-environment` are both accepted.
+- Unchanged on purpose: cookies (`np_token`, `np_refresh`, `np_access`, `np_oidc`), the `np_` API key prefix, `nodepress:*` preview messages, `x-nodepress-condition`, image names, the repo/folder names, Prisma migrations and the changelog. The settings default brand is `KodeCMS` (migration `20261225120000_brand_default_kodecms`).
+
 ---
 
 ## Commands

@@ -1,15 +1,15 @@
 ---
 title: Create a project
-description: Scaffold a new NodePress project with create-nodepress-app, its options, and every file it generates.
+description: Scaffold a new KodeCMS project with create-kodecms-app, its options, and every file it generates.
 sidebar:
   order: 2
 ---
 
-`npx create-nodepress-app <project-name>` creates a ready-to-run NodePress project from the latest release. This page lists what the command does and what it writes. For the full first-run walkthrough (database, migrations, admin account), see [Installation](/getting-started/installation/).
+`npx create-kodecms-app <project-name>` creates a ready-to-run KodeCMS project from the latest release. This page lists what the command does and what it writes. For the full first-run walkthrough (database, migrations, admin account), see [Installation](/getting-started/installation/).
 
 ```bash
-npx create-nodepress-app my-site
-npx create-nodepress-app my-site --docker --sentry
+npx create-kodecms-app my-site
+npx create-kodecms-app my-site --docker --sentry
 ```
 
 ## Requirements
@@ -31,13 +31,13 @@ The project name becomes the folder name. Characters other than letters, digits,
 ## What it does
 
 1. Finds the newest release tag (`vX.Y.Z`, pre-releases ignored) and clones it. If the repository has no release tags, it clones `main` and warns that `upgrade` will need `--from` later.
-2. Replaces the git history with a fresh repository and adds NodePress as a remote named `nodepress`, which `upgrade` fetches from.
-3. Removes files that are only for developing NodePress: `.claude`, `CLAUDE.md`, `cli/`, `specs/`, `docs/`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `.githooks`, `.github`, `.vercelignore`, `backend/test`, the release checks in `scripts/`, the test scripts in `backend/scripts/` and the root `package-lock.json`. The backup, database-check and password-reset scripts stay.
+2. Replaces the git history with a fresh repository and adds KodeCMS as a remote named `nodepress`, which `upgrade` fetches from.
+3. Removes files that are only for developing KodeCMS: `.claude`, `CLAUDE.md`, `cli/`, `specs/`, `docs/`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `.githooks`, `.github`, `.vercelignore`, `backend/test`, the release checks in `scripts/`, the test scripts in `backend/scripts/` and the root `package-lock.json`. The backup, database-check and password-reset scripts stay.
 4. Without `--docker`, removes `docker-compose.yml`, `docker-compose.prod.yml`, `nginx/`, `monitoring/` and the scripts they mount (`scripts/docker-secrets-init.sh`, `scripts/backup.sh`, `scripts/backup-crontab`).
 5. Without `--sentry`, removes the Sentry config files and packages and replaces the admin's error reporter with a no-op, so the project builds without the SDK.
 6. Writes `nodepress.json`, `backend/.env`, `frontend/.env.local`, a root `package.json` and, with `--docker`, a root `.env`.
 7. Runs `npm install --no-audit --no-fund` in the project root. npm workspaces install the backend and the admin in one go.
-8. Commits everything as `Create NodePress project (vX.Y.Z)`. The generated `.env` files and `node_modules` are git-ignored.
+8. Commits everything as `Create KodeCMS project (vX.Y.Z)`. The generated `.env` files and `node_modules` are git-ignored.
 
 :::caution[First commit]
 The commit fails if git has no `user.name` / `user.email`. The command warns and carries on. Commit the project yourself before your first [upgrade](/cli/upgrade/), which needs a clean working tree.

@@ -8,7 +8,7 @@ Extend the **Forms** feature so a public, headless form can accept a **structure
 payload** (typed scalars, arrays, nested objects, arrays-of-objects) and validate it
 against a **declarative, opt-in rule set** defined per field.
 
-"Headless" means NodePress does **not** render the form UI. It owns:
+"Headless" means KodeCMS does **not** render the form UI. It owns:
 - the **contract** — the field schema (types, nesting, rules) authored in the admin builder, and
 - the **gatekeeper** — `POST /api/forms/:slug/submit`, which validates the JSON the client
   sends, coerces it to typed values, persists it, and fires actions.

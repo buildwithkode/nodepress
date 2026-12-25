@@ -353,7 +353,7 @@ export default function WebhooksPage() {
               <div className="space-y-1.5">
                 <Label htmlFor="wh-secret">
                   {t('webhooks.signingSecret')}{' '}
-                  <span className="text-muted-foreground font-normal">{t('webhooks.signingSecretHint', { header: 'X-NodePress-Signature' })}</span>
+                  <span className="text-muted-foreground font-normal">{t('webhooks.signingSecretHint', { header: 'X-KodeCMS-Signature' })}</span>
                 </Label>
                 <Input
                   id="wh-secret"

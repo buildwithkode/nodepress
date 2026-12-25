@@ -404,7 +404,7 @@ export class PluginService implements OnModuleInit {
   async deletePackage(id: string, userEmail = 'admin') {
     this.assertUploadsAllowed();
     const p = this.registry.get(id);
-    if (p && (p.source ?? 'bundled') === 'bundled') throw new BadRequestException(`"${id}" is bundled with NodePress and can't be deleted`);
+    if (p && (p.source ?? 'bundled') === 'bundled') throw new BadRequestException(`"${id}" is bundled with KodeCMS and can't be deleted`);
     const pkg = (await this.packages()).get(id);
     if (!pkg) throw new NotFoundException(`No uploaded plugin "${id}"`);
     if (p?.enabled) throw new BadRequestException(`Disable "${id}" before deleting it`);

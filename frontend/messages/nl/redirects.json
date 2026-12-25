@@ -1,6 +1,6 @@
 {
   "title": "Doorverwijzingen",
-  "description": "Stuur bezoekers en zoekmachines van oude URL's naar nieuwe. Je site vraagt NodePress via GET /api/redirects/resolve waar een pad naartoe moet.",
+  "description": "Stuur bezoekers en zoekmachines van oude URL's naar nieuwe. Je site vraagt KodeCMS via GET /api/redirects/resolve waar een pad naartoe moet.",
   "importCsv": "CSV importeren",
   "exportCsv": "CSV exporteren",
   "add": "Doorverwijzing toevoegen",
@@ -32,7 +32,7 @@
   "deleteTitle": "Deze doorverwijzing verwijderen?",
   "deleteDescription": "Bezoekers van {from} krijgen dan een 404.",
   "count": "{count, plural, one {# doorverwijzing} other {# doorverwijzingen}}",
-  "autoHint": "Als de slug van een gepubliceerde pagina verandert, voegt NodePress automatisch een 301 toe vanaf het oude pad (uitschakelen met <mono>REDIRECTS_ON_SLUG_CHANGE=false</mono>). Paden worden hoofdletterongevoelig vergeleken; een querystring komt alleen overeen als die deel uitmaakt van de bron.",
+  "autoHint": "Als de slug van een gepubliceerde pagina verandert, voegt KodeCMS automatisch een 301 toe vanaf het oude pad (uitschakelen met <mono>REDIRECTS_ON_SLUG_CHANGE=false</mono>). Paden worden hoofdletterongevoelig vergeleken; een querystring komt alleen overeen als die deel uitmaakt van de bron.",
   "dialog": {
     "addTitle": "Doorverwijzing toevoegen",
     "editTitle": "Doorverwijzing bewerken",

@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-NodePress serves a GraphQL API next to REST. Every content type gets its own typed queries, built from its fields, so you select exactly the values you need and follow relations without `populate`. The schema updates itself when you change a content type.
+KodeCMS serves a GraphQL API next to REST. Every content type gets its own typed queries, built from its fields, so you select exactly the values you need and follow relations without `populate`. The schema updates itself when you change a content type.
 
 ## Endpoint
 
@@ -29,7 +29,7 @@ Open `/graphql` in a browser to get the GraphQL Playground, with autocomplete an
 
 ## Typed queries per content type
 
-For each content type, NodePress adds a single-entry query and a list query, named from the content type:
+For each content type, KodeCMS adds a single-entry query and a list query, named from the content type:
 
 | Content type | Entry type | Single query | List query |
 |---|---|---|---|

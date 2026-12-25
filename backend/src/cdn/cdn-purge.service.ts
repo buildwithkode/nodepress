@@ -107,6 +107,7 @@ export class CdnPurgeService implements OnModuleInit, OnModuleDestroy {
         const headers: Record<string, string> = {};
         if (env.CDN_PURGE_WEBHOOK_SECRET) {
           headers['X-NodePress-Signature'] = `sha256=${createHmac('sha256', env.CDN_PURGE_WEBHOOK_SECRET).update(body).digest('hex')}`;
+          headers['X-KodeCMS-Signature'] = headers['X-NodePress-Signature']; // same value under the current name
         }
         await this.post(env.CDN_PURGE_WEBHOOK_URL!, headers, body);
         break;

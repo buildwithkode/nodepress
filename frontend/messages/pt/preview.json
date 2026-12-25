@@ -17,7 +17,7 @@
     "saveFirst": "Salve a página para vê-la na pré-visualização ao vivo.",
     "invalidUrl": "A URL de pré-visualização deste tipo de conteúdo não é uma URL http(s) válida. Corrija-a nas configurações do tipo de conteúdo.",
     "frameTitle": "Pré-visualização ao vivo de {slug}",
-    "hint": "Suas edições são enviadas à página enquanto você digita. Páginas que usam @nodepress-cms/client/preview são atualizadas sem recarregar; clique em um elemento destacado para ir até o campo dele."
+    "hint": "Suas edições são enviadas à página enquanto você digita. Páginas que usam @kodecms/client/preview são atualizadas sem recarregar; clique em um elemento destacado para ir até o campo dele."
   },
   "needsWebsiteUrl": "Defina o endereço do site na página SEO para usar a pré-visualização ao vivo."
 }

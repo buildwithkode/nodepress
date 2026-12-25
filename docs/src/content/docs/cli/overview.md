@@ -1,24 +1,24 @@
 ---
 title: CLI overview
-description: Every command of create-nodepress-app, the NodePress command-line tool, and how to run it without installing anything.
+description: Every command of create-kodecms-app, the KodeCMS command-line tool, and how to run it without installing anything.
 sidebar:
   order: 1
 ---
 
-`create-nodepress-app` is the NodePress command-line tool. It creates new projects, upgrades them to newer releases, generates TypeScript types, syncs content models between sites, packs plugins and runs an MCP server for AI assistants. It has no dependencies and needs Node.js 18 or newer.
+`create-kodecms-app` is the KodeCMS command-line tool. It creates new projects, upgrades them to newer releases, generates TypeScript types, syncs content models between sites, packs plugins and runs an MCP server for AI assistants. It has no dependencies and needs Node.js 18 or newer.
 
 ## Running it
 
 You don't need to install it. `npx` downloads the latest version and runs it:
 
 ```bash
-npx create-nodepress-app <command> [options]
+npx create-kodecms-app <command> [options]
 ```
 
-Add `-y` (`npx -y create-nodepress-app …`) to skip npx's "Ok to proceed?" prompt, for example in scripts and CI.
+Add `-y` (`npx -y create-kodecms-app …`) to skip npx's "Ok to proceed?" prompt, for example in scripts and CI.
 
-:::note[`npx nodepress` in the help text]
-The built-in help and some generated files say `npx nodepress …`. The package on npm is `create-nodepress-app`, so use `npx create-nodepress-app …` as shown on these pages.
+:::note[`npx kodecms` in the help text]
+The built-in help and some generated files say `npx kodecms …`. The package on npm is `create-kodecms-app`, so use `npx create-kodecms-app …` as shown on these pages.
 :::
 
 ## Commands
@@ -55,9 +55,9 @@ The built-in help and some generated files say `npx nodepress …`. The package 
 
 | Variable | Used by | Meaning |
 |---|---|---|
-| `NODEPRESS_URL` | `schema:*`, `site:*`, `mcp` | The site's backend URL, e.g. `https://cms.example.com` |
-| `NODEPRESS_TOKEN` | `schema:*`, `site:*` | An API key with `all` access to every content type, or an admin JWT |
-| `NODEPRESS_API_KEY` | `mcp`, `schema:*` | API key for the MCP server's writes. `schema:*` uses it when `NODEPRESS_TOKEN` is unset |
-| `NODEPRESS_PLUGIN_KEY` | `plugin pack` | Path to the signing key, instead of `--key` |
-| `NODEPRESS_REPO` | create | Git URL (or local path) of the NodePress repository to clone instead of `https://github.com/buildwithkode/nodepress.git`, for a fork or for testing. The project records it, so later upgrades use it too |
+| `KODECMS_URL` | `schema:*`, `site:*`, `mcp` | The site's backend URL, e.g. `https://cms.example.com` |
+| `KODECMS_TOKEN` | `schema:*`, `site:*` | An API key with `all` access to every content type, or an admin JWT |
+| `KODECMS_API_KEY` | `mcp`, `schema:*` | API key for the MCP server's writes. `schema:*` uses it when `KODECMS_TOKEN` is unset |
+| `KODECMS_PLUGIN_KEY` | `plugin pack` | Path to the signing key, instead of `--key` |
+| `KODECMS_REPO` | create | Git URL (or local path) of the KodeCMS repository to clone instead of `https://github.com/buildwithkode/nodepress.git`, for a fork or for testing. The project records it, so later upgrades use it too |
 | `NO_COLOR` | `schema:*`, `site:*` | Turns off colored output |

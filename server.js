@@ -1,7 +1,7 @@
 // Copyright (c) 2026-present BuildWithKode
 // Licensed under the MIT License. See LICENSE file in the project root for details.
 
-// NodePress in one process: the API also serves the admin, on PORT (default
+// KodeCMS in one process: the API also serves the admin, on PORT (default
 // 3000). This is what the server zip starts, and what PM2 (`pm2 start
 // server.js`), systemd or a host's "Node.js app" panel should run. From source,
 // run `npm run build` first. Docker and `npm run dev` run the two separately.
@@ -18,6 +18,8 @@
 // NODEPRESS_MIGRATE=0 turns that off, NODEPRESS_MIGRATE=1 turns it on anywhere.
 'use strict';
 
+// KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for (const [k, v] of Object.entries(process.env)) if (k.startsWith('KODECMS_') && v !== undefined) process.env['NODEPRESS_' + k.slice(8)] = v;
 const fs = require('fs');
 const path = require('path');
 const { createRequire } = require('module');
@@ -30,7 +32,7 @@ const admin = path.join(__dirname, 'frontend');
 async function main() {
   for (const file of [path.join(backend, 'dist', 'main.js'), path.join(admin, '.next', 'BUILD_ID')]) {
     if (!fs.existsSync(file)) {
-      console.error(`NodePress isn't built yet (${path.relative(__dirname, file)} is missing) — run: npm run build`);
+      console.error(`KodeCMS isn't built yet (${path.relative(__dirname, file)} is missing) — run: npm run build`);
       process.exit(1);
     }
   }
@@ -49,9 +51,9 @@ async function main() {
     justSetUp = true;
     // Phusion Passenger (cPanel's "Setup Node.js App") allows one listen() per
     // process and has already given it to the setup page: exit, and Passenger
-    // starts NodePress on the next request.
+    // starts KodeCMS on the next request.
     if (global.PhusionPassenger) {
-      console.log('✔ Set up — NodePress starts on the next request');
+      console.log('✔ Set up — KodeCMS starts on the next request');
       process.exit(0);
     }
   }
@@ -63,7 +65,7 @@ async function main() {
   if (autoMigrate && !justSetUp) {
     const result = migrate(__dirname, process.env.DIRECT_URL || process.env.DATABASE_URL);
     if (!result.ok) {
-      console.error(`${result.output}\n\nThe database couldn't be updated (prisma migrate deploy, above). NodePress didn't start.`);
+      console.error(`${result.output}\n\nThe database couldn't be updated (prisma migrate deploy, above). KodeCMS didn't start.`);
       process.exit(1);
     }
     console.log('✔ Database up to date');

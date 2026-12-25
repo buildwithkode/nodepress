@@ -31,7 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const image = entry.seo?.image || entry.data?.featured_image || entry.data?.image || undefined;
 
   return {
-    title: `${title} | NodePress CMS`,
+    title: `${title} | KodeCMS CMS`,
     description,
     robots: entry.seo?.noIndex ? 'noindex, nofollow' : 'index, follow',
     alternates: { canonical: `/${params.type}/${params.slug}` },
@@ -98,7 +98,7 @@ export default async function EntryDetailPage(props: Props) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'NodePress',
+      name: 'KodeCMS',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

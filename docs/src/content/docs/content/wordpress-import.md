@@ -1,12 +1,12 @@
 ---
 title: WordPress import
-description: Move posts, pages, custom post types, Advanced Custom Fields, media, authors and comments from a WordPress export file into NodePress.
+description: Move posts, pages, custom post types, Advanced Custom Fields, media, authors and comments from a WordPress export file into KodeCMS.
 draft: true
 sidebar:
   order: 11
 ---
 
-The WordPress importer reads a WordPress export file (WXR) and turns posts, pages and custom post types into NodePress entries. Fields built with Advanced Custom Fields (ACF) become real NodePress fields — flexible content, repeaters, groups, images, links — so a site built in WordPress can move over by exporting and importing one file. It can also bring over attachments, authors and comments. You check a summary first, and the import itself runs in the background.
+The WordPress importer reads a WordPress export file (WXR) and turns posts, pages and custom post types into KodeCMS entries. Fields built with Advanced Custom Fields (ACF) become real KodeCMS fields — flexible content, repeaters, groups, images, links — so a site built in WordPress can move over by exporting and importing one file. It can also bring over attachments, authors and comments. You check a summary first, and the import itself runs in the background.
 
 Admins can import, under **Settings → Import**.
 
@@ -43,7 +43,7 @@ Click **Start import**. The page follows the job's progress (media first, then e
 
 ### Content types
 
-Each WordPress post type becomes a content type with the same name: `post`, `page`, `product`… A post type whose name NodePress reserves for its own routes (such as `media`) gets a `wp_` prefix.
+Each WordPress post type becomes a content type with the same name: `post`, `page`, `product`… A post type whose name KodeCMS reserves for its own routes (such as `media`) gets a `wp_` prefix.
 
 A content type that doesn't exist yet is created with these fields:
 
@@ -65,7 +65,7 @@ If the content type already exists, it keeps its own schema, and only the fields
 
 WordPress exports include ACF's field groups, so the importer knows what every value means. Each field group shown on a post type (by its location rules) adds its fields to that content type:
 
-| ACF field | NodePress field |
+| ACF field | KodeCMS field |
 |---|---|
 | Text, Text area, WYSIWYG, URL, Email, oEmbed | text, textarea, rich text |
 | Number, Range | number |
@@ -84,7 +84,7 @@ WordPress exports include ACF's field groups, so the importer knows what every v
 | Taxonomy, User, Google Map, anything else | JSON |
 
 - Tabs, messages and accordions only arrange ACF's editing screen, so they're left out.
-- Containers nested deeper than NodePress allows (three levels) are stored as JSON, so nothing is lost.
+- Containers nested deeper than KodeCMS allows (three levels) are stored as JSON, so nothing is lost.
 - A field group shown on an **options page** becomes its own content type, named after the page. WordPress doesn't export options values, so it starts empty; fill it in the admin.
 - A flexible field in which one layout is used more than once gets a [section key](/content-modeling/nested-fields/#section-keys) on each of those sections: `real_magic`, `real_magic_2`… You can rename them afterwards.
 - Sites whose ACF fields are registered in theme code (PHP or local JSON) have no field groups in the export. Their values are still structured from the meta key names (`sections_0_heading` → `sections[0].heading`) and kept in `meta`.
@@ -96,13 +96,13 @@ WordPress exports include ACF's field groups, so the importer knows what every v
 - Entries are created in the default language.
 - Entries go through the same validation as entries written in the admin.
 
-| WordPress status | NodePress status |
+| WordPress status | KodeCMS status |
 |---|---|
 | Published | `published` |
 | Pending | `pending_review` |
 | Draft | `draft` |
 | Scheduled | `draft`, with a scheduled publish time, so it publishes itself at the same time |
-| Private | `draft` (NodePress has no private entries) |
+| Private | `draft` (KodeCMS has no private entries) |
 | Trash, auto-draft | skipped |
 
 WordPress internals are skipped: revisions, menu items, block patterns and templates, global styles, custom CSS, WooCommerce orders and similar. ACF field definitions are read to build the fields, not imported as entries.

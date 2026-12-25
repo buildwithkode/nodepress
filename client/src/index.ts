@@ -1,8 +1,8 @@
 /**
- * @nodepress-cms/client — a small typed client for the NodePress public API.
+ * @kodecms/client — a small typed client for the KodeCMS public API.
  *
- *   import { createClient } from '@nodepress-cms/client';
- *   import type { NodePressContentTypes } from './types/nodepress'; // npx nodepress generate:types
+ *   import { createClient } from '@kodecms/client';
+ *   import type { NodePressContentTypes } from './types/nodepress'; // npx kodecms generate:types
  *
  *   const cms = createClient<NodePressContentTypes>({ url: 'https://cms.example.com' });
  *   const { data } = await cms.collection('blog_post').list({ where: { featured: { eq: true } }, limit: 10 });
@@ -119,7 +119,7 @@ export interface ImageOptions {
 }
 
 export interface ClientOptions {
-  /** The NodePress backend, e.g. https://cms.example.com (a trailing /api is fine). */
+  /** The KodeCMS backend, e.g. https://cms.example.com (a trailing /api is fine). */
   url: string;
   /** Sent as X-API-Key — needed for writes and unpublished stages. Keep write keys server-side. */
   apiKey?: string;
@@ -269,10 +269,10 @@ export class NodePressClient<TTypes extends ContentTypeMap<TTypes> = Record<stri
   private readonly fetchImpl: typeof fetch;
 
   constructor(readonly options: ClientOptions) {
-    if (!options?.url) throw new Error('@nodepress-cms/client: `url` is required');
+    if (!options?.url) throw new Error('@kodecms/client: `url` is required');
     this.baseUrl = options.url.replace(/\/+$/, '').replace(/\/api$/, '');
     const f = options.fetch ?? (globalThis as any).fetch;
-    if (typeof f !== 'function') throw new Error('@nodepress-cms/client: no fetch available — pass `fetch` in the options');
+    if (typeof f !== 'function') throw new Error('@kodecms/client: no fetch available — pass `fetch` in the options');
     this.fetchImpl = f.bind(globalThis);
   }
 
@@ -351,6 +351,9 @@ export function createClient<TTypes extends ContentTypeMap<TTypes> = Record<stri
   return new NodePressClient<TTypes>(options);
 }
 
-// Live preview helpers — also importable alone from '@nodepress-cms/client/preview'.
+// Live preview helpers — also importable alone from '@kodecms/client/preview'.
 export { onPreviewUpdate, enableClickToEdit, isInPreviewFrame } from './preview.js';
 export type { PreviewUpdate, PreviewOptions, ClickToEditOptions, PreviewWindow } from './preview.js';
+
+/** The same classes under the product's current name; the NodePress names keep working. */
+export { NodePressClient as KodeCMSClient, NodePressError as KodeCMSError };

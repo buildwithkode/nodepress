@@ -58,7 +58,7 @@ module.exports = async function createProject(name, opts = {}) {
 
   // ── Validate name ──────────────────────────────────────────────────────────
   if (!name) {
-    log(`\n  ${c.bold}Usage:${c.reset} npx create-nodepress-app <project-name> [--docker]\n`);
+    log(`\n  ${c.bold}Usage:${c.reset} npx create-kodecms-app <project-name> [--docker]\n`);
     process.exit(1);
   }
 
@@ -70,7 +70,7 @@ module.exports = async function createProject(name, opts = {}) {
     process.exit(1);
   }
 
-  header(`\n  NodePress — Creating "${safeName}"`);
+  header(`\n  KodeCMS — Creating "${safeName}"`);
   log('');
 
   // ── Check dependencies ─────────────────────────────────────────────────────
@@ -86,7 +86,7 @@ module.exports = async function createProject(name, opts = {}) {
   // next one, so the project must start on a tag.
   const release = latestRelease(REPO_URL);
   if (!release) warn('No release tags found — using the main branch. `upgrade` will need --from later.');
-  info(`Cloning NodePress ${release || '(main)'} into ./${safeName} …`);
+  info(`Cloning KodeCMS ${release || '(main)'} into ./${safeName} …`);
   const branch = release ? `--branch ${release} ` : '';
   const cloneResult = run(`git clone --depth 1 ${branch}${REPO_URL} "${safeName}"`, process.cwd(), 'inherit');
   if (cloneResult.status !== 0) {
@@ -199,7 +199,7 @@ module.exports = async function createProject(name, opts = {}) {
       SITE_URL:      'http://localhost',
       // The project's own builds. Without these, docker-compose.yml names the images
       // after the official GHCR release, and a `docker compose pull` would replace
-      // this project's code with stock NodePress.
+      // this project's code with stock KodeCMS.
       NODEPRESS_IMAGE_PREFIX: `localhost/${safeName}`,
       NODEPRESS_VERSION:      'local',
     };
@@ -274,13 +274,13 @@ module.exports = async function createProject(name, opts = {}) {
   // ── First commit — `upgrade` needs a clean tree to start from ──────────────
   // .gitignore keeps the generated .env files and node_modules out.
   run('git add -A', projectDir);
-  const commit = run(`git commit -q -m "Create NodePress project (${release || 'main'})"`, projectDir);
+  const commit = run(`git commit -q -m "Create KodeCMS project (${release || 'main'})"`, projectDir);
   if (commit.status === 0) ok('First commit created');
   else warn('Could not create the first commit (is git user.name/user.email set?) — commit the project yourself before upgrading.');
 
   // ── Done ───────────────────────────────────────────────────────────────────
   log('');
-  log(`  ${c.green}${c.bold}✓ NodePress "${safeName}" is ready!${c.reset}`);
+  log(`  ${c.green}${c.bold}✓ KodeCMS "${safeName}" is ready!${c.reset}`);
   log('');
 
   if (useDocker) {
@@ -307,7 +307,7 @@ module.exports = async function createProject(name, opts = {}) {
     log(`     npm run migrate                  ${c.dim}# create DB tables${c.reset}`);
     log(`     npm run dev                      ${c.dim}# backend :3000 + admin panel :5173${c.reset}`);
     log('');
-    log(`  ${c.dim}Prefer Docker to run PostgreSQL for you? Re-scaffold with: npx create-nodepress-app <name> --docker${c.reset}`);
+    log(`  ${c.dim}Prefer Docker to run PostgreSQL for you? Re-scaffold with: npx create-kodecms-app <name> --docker${c.reset}`);
   }
 
   // Docker serves everything through nginx on port 80; local dev runs the two servers directly.
@@ -318,7 +318,7 @@ module.exports = async function createProject(name, opts = {}) {
   log(`  ${c.cyan}API docs:${c.reset}     ${api}/docs`);
   log(`  ${c.cyan}Health check:${c.reset} ${api}/health`);
   log('');
-  log(`  ${c.dim}Upgrade later:${c.reset} npx create-nodepress-app upgrade`);
+  log(`  ${c.dim}Upgrade later:${c.reset} npx create-kodecms-app upgrade`);
   log(`  ${c.dim}Docs: https://nodepress-docs.vercel.app${c.reset}`);
   log('');
 };

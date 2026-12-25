@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-NodePress can hold the same content in several languages. Each entry has a `locale`, and translations of an entry share its slug: `hello-world` in English and `hello-world` in French are two entries of one content type, linked by that slug.
+KodeCMS can hold the same content in several languages. Each entry has a `locale`, and translations of an entry share its slug: `hello-world` in English and `hello-world` in French are two entries of one content type, linked by that slug.
 
 ## Enabling languages
 
@@ -75,7 +75,7 @@ The [JS client](/apis/js-client/) can set `locale` and `fallback` once for every
 
 ## Languages in URLs on your site
 
-NodePress doesn't render your site, so how languages appear in your URLs is up to you (`/fr/blog/hello-world`, `fr.example.com`, …). Two features need to know:
+KodeCMS doesn't render your site, so how languages appear in your URLs is up to you (`/fr/blog/hello-world`, `fr.example.com`, …). Two features need to know:
 
 - The content type's [URL pattern](/content/seo/#page-addresses-url-patterns) can include `{locale}` or `{localePrefix}`.
 - [Live preview](/content/live-preview/) sends the entry's language to your site's `/api/draft` route as `locale`.

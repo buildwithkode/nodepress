@@ -319,7 +319,7 @@
     "verifying": "Verifying…",
     "alt": "Alt Text (Recommended for SEO)",
     "altHint": "Accessibility & Google Ranking",
-    "altPlaceholder": "e.g. Performance benchmark comparison between NodePress and WordPress",
+    "altPlaceholder": "e.g. Performance benchmark comparison between KodeCMS and WordPress",
     "caption": "Caption (Optional)",
     "captionHint": "Displayed below the image",
     "captionPlaceholder": "e.g. Figure 1: TTFB benchmark under 1,000 concurrent requests",

@@ -101,10 +101,10 @@ export class SiteTransferService {
 
   async import(bundle: any, opts: SiteImportOptions = {}, actorId?: number) {
     if (!bundle || typeof bundle !== 'object' || bundle.format !== SITE_BUNDLE_FORMAT) {
-      throw new BadRequestException(`Not a NodePress site export (expected "format": "${SITE_BUNDLE_FORMAT}")`);
+      throw new BadRequestException(`Not a KodeCMS site export (expected "format": "${SITE_BUNDLE_FORMAT}")`);
     }
     if (typeof bundle.version !== 'number' || bundle.version > SITE_BUNDLE_VERSION) {
-      throw new BadRequestException(`This site export uses format version ${bundle.version}; this NodePress reads up to ${SITE_BUNDLE_VERSION}`);
+      throw new BadRequestException(`This site export uses format version ${bundle.version}; this KodeCMS reads up to ${SITE_BUNDLE_VERSION}`);
     }
     const dryRun = !!opts.dryRun;
     const overwrite = opts.overwrite !== false;

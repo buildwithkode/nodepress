@@ -246,7 +246,7 @@
     "pendingUpdate": "Wird beim Neustart des Servers auf v{version} aktualisiert.",
     "pendingRemove": "Gelöscht — wird beim Neustart des Servers entladen.",
     "loadErrorHint": "Laden Sie eine korrigierte Version hoch oder löschen Sie es.",
-    "incompatibleHint": "Aktualisieren Sie das Plugin oder NodePress, um es zu aktivieren.",
+    "incompatibleHint": "Aktualisieren Sie das Plugin oder KodeCMS, um es zu aktivieren.",
     "permissions": "Berechtigungen:",
     "notRunning": "Läuft nicht",
     "incompatible": "Inkompatibel",
@@ -255,7 +255,7 @@
     "deleteDescription": "Das Paket und seine Einstellungen werden entfernt. Es wird beim Neustart des Servers entladen. Von ihm erstellte Inhalte bleiben erhalten.",
     "configure": "Konfigurieren",
     "howTitle": "Wie Plugins laufen",
-    "howBody": "Plugins laufen im NodePress-Server, installieren Sie also nur Plugins, denen Sie vertrauen. Der Kern begrenzt dennoch, worauf sie zugreifen: Ein Plugin kann nur die Ereignisse abonnieren, die seine <strong>deklarierten Berechtigungen</strong> erlauben, ein fehlschlagender Hook wird protokolliert, ohne die Anfrage abzubrechen, jeder Hook hat ein <strong>Zeitlimit von 5 Sekunden</strong>, und das Deaktivieren eines Plugins stoppt seine Hooks, Jobs und API-Routen sofort — ohne Neustart. Installieren, Aktualisieren oder Löschen eines hochgeladenen Plugins wird nach einem Neustart wirksam; eines, das den Start verhindert, wird automatisch deaktiviert."
+    "howBody": "Plugins laufen im KodeCMS-Server, installieren Sie also nur Plugins, denen Sie vertrauen. Der Kern begrenzt dennoch, worauf sie zugreifen: Ein Plugin kann nur die Ereignisse abonnieren, die seine <strong>deklarierten Berechtigungen</strong> erlauben, ein fehlschlagender Hook wird protokolliert, ohne die Anfrage abzubrechen, jeder Hook hat ein <strong>Zeitlimit von 5 Sekunden</strong>, und das Deaktivieren eines Plugins stoppt seine Hooks, Jobs und API-Routen sofort — ohne Neustart. Installieren, Aktualisieren oder Löschen eines hochgeladenen Plugins wird nach einem Neustart wirksam; eines, das den Start verhindert, wird automatisch deaktiviert."
   },
   "pluginUpload": {
     "tooLarge": "Die Datei ist zu groß.",
@@ -273,7 +273,7 @@
     "chooseFile": ".zip-Datei auswählen…",
     "checking": "Paket wird geprüft…",
     "installedVersion": "installiert: v{version}",
-    "meta": "von {author} · funktioniert mit NodePress <mono>{range}</mono> · {files, plural, one {# Datei} other {# Dateien}}",
+    "meta": "von {author} · funktioniert mit KodeCMS <mono>{range}</mono> · {files, plural, one {# Datei} other {# Dateien}}",
     "asksPermission": "Es bittet um Berechtigung für:",
     "noPermissions": "Nichts außer der Ausführung im Server.",
     "fullAccess": "Plugins laufen im Server mit vollem Zugriff darauf.",
@@ -306,7 +306,7 @@
       "browse": "Durchsuchen"
     },
     "installTitle": "{name} installieren",
-    "installDescription": "NodePress lädt das Paket aus dem Plugin-Verzeichnis herunter, prüft es gegen die sha256 des Verzeichnisses und prüft es genau wie eine hochgeladene ZIP-Datei — es gelten dieselben Signaturregeln.",
+    "installDescription": "KodeCMS lädt das Paket aus dem Plugin-Verzeichnis herunter, prüft es gegen die sha256 des Verzeichnisses und prüft es genau wie eine hochgeladene ZIP-Datei — es gelten dieselben Signaturregeln.",
     "downloading": "Paket wird heruntergeladen und geprüft…",
     "verified": "Stimmt mit der Prüfsumme des Verzeichnisses überein (sha256 <mono>{sha}…</mono>).",
     "loadFailed": "Das Plugin-Verzeichnis konnte nicht geladen werden",
@@ -333,7 +333,7 @@
     "source": "Quellcode",
     "install": "Installieren",
     "update": "Aktualisieren",
-    "bundledHint": "Mit NodePress geliefert — unter Installiert einschalten",
+    "bundledHint": "Mit KodeCMS geliefert — unter Installiert einschalten",
     "getIt": "Erwerben",
     "learnMore": "Mehr erfahren"
   }

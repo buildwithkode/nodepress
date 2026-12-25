@@ -10,16 +10,16 @@ import {
 
 describe('TOTP Utility (RFC 6238)', () => {
   it('should encode and decode base32 reversibly', () => {
-    const raw = Buffer.from('NodePress CMS 2FA Test String!');
+    const raw = Buffer.from('KodeCMS CMS 2FA Test String!');
     const base32 = toBase32(raw);
     const decoded = fromBase32(base32);
-    expect(decoded.toString()).toBe('NodePress CMS 2FA Test String!');
+    expect(decoded.toString()).toBe('KodeCMS CMS 2FA Test String!');
   });
 
   it('should generate valid Base32 secret and OTPAuth URI', () => {
-    const { secret, otpauthUrl } = generateSecret('admin@nodepress.io', 'NodePress');
+    const { secret, otpauthUrl } = generateSecret('admin@nodepress.io', 'KodeCMS');
     expect(secret).toHaveLength(32);
-    expect(otpauthUrl).toContain('otpauth://totp/NodePress:admin%40nodepress.io');
+    expect(otpauthUrl).toContain('otpauth://totp/KodeCMS:admin%40nodepress.io');
     expect(otpauthUrl).toContain(`secret=${secret}`);
   });
 

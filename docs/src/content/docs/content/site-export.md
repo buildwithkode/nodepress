@@ -1,11 +1,11 @@
 ---
 title: Site export and import
-description: Move a whole site between NodePress installs in one JSON file, with everything except media files and credentials, without breaking relations.
+description: Move a whole site between KodeCMS installs in one JSON file, with everything except media files and credentials, without breaking relations.
 sidebar:
   order: 12
 ---
 
-A site export is one JSON file with everything on the site except media files and credentials. Importing it into another NodePress install rebuilds the site there, or brings an existing one up to date. Typical uses: setting up a staging site from production, moving to a new server, or keeping a copy of the content outside the database.
+A site export is one JSON file with everything on the site except media files and credentials. Importing it into another KodeCMS install rebuilds the site there, or brings an existing one up to date. Typical uses: setting up a staging site from production, moving to a new server, or keeping a copy of the content outside the database.
 
 Admins open **Settings → Export & import**. The [CLI](#from-the-command-line) does the same from a terminal or a script.
 
@@ -60,7 +60,7 @@ When the import finishes, the page shows what was created, updated and kept, and
 How the import matches things:
 
 - **Content types, components and option lists** are matched by name, exactly like a [schema push](/cli/schema/).
-- **Entries** are matched by content type, slug and language. A match is updated, or restored if it's in the trash. Anything else is created. Entries keep the order they had in the old site's pages list; files exported before NodePress saved that order put new entries at the top.
+- **Entries** are matched by content type, slug and language. A match is updated, or restored if it's in the trash. Anything else is created. Entries keep the order they had in the old site's pages list; files exported before KodeCMS saved that order put new entries at the top.
 - **Forms** are matched by slug. A match is updated in place, so it keeps its submissions. Anything else is created. Actions are imported as they are, so a staging site built from production emails the same recipients and calls the same webhooks until you change them.
 - **Webhooks** are matched by name and URL, so a webhook with a new address is a new webhook. They start sending as soon as the import finishes, and the preview lists the addresses. On a test copy of a live site, change or switch them off right after importing.
 - **Redirects** are matched by source path, with the same loop and chain checks as a CSV import. An updated redirect keeps its hit count.
@@ -86,14 +86,14 @@ Most of a large export is history: entry versions, form submissions and the acti
 
 ## From the command line
 
-`site:export` and `site:import` connect like the [schema commands](/cli/schema/#connecting): `NODEPRESS_URL` and `NODEPRESS_TOKEN`, an API key with `all` access to every content type or an admin JWT.
+`site:export` and `site:import` connect like the [schema commands](/cli/schema/#connecting): `KODECMS_URL` and `KODECMS_TOKEN`, an API key with `all` access to every content type or an admin JWT.
 
 ```bash
-export NODEPRESS_URL=https://cms.example.com
-export NODEPRESS_TOKEN=np_…
+export KODECMS_URL=https://cms.example.com
+export KODECMS_TOKEN=np_…
 
-npx create-nodepress-app site:export --out production.json
-NODEPRESS_URL=https://staging.example.com npx create-nodepress-app site:import production.json
+npx create-kodecms-app site:export --out production.json
+KODECMS_URL=https://staging.example.com npx create-kodecms-app site:import production.json
 ```
 
 | Option | Meaning |
@@ -103,7 +103,7 @@ NODEPRESS_URL=https://staging.example.com npx create-nodepress-app site:import p
 | `--keep-existing` | `site:import`: keep content types and entries that already exist |
 | `--yes` | `site:import`: don't ask before importing (needed outside a terminal) |
 
-An API key moves the content only: users, roles, media records, settings, plugins, submissions and history need a signed-in admin, so that a key can't turn itself into an admin login. For a full copy, set `NODEPRESS_TOKEN` to an admin's access token.
+An API key moves the content only: users, roles, media records, settings, plugins, submissions and history need a signed-in admin, so that a key can't turn itself into an admin login. For a full copy, set `KODECMS_TOKEN` to an admin's access token.
 
 `site:import` always shows the preview first and asks before writing. Exit codes: `0` done, `1` problems in the file or the import was cancelled, `2` an error such as a wrong URL or token.
 

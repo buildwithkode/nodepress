@@ -1,11 +1,11 @@
 ---
 title: Self-hosting
-description: Build NodePress for production, run it under a process manager behind a reverse proxy, and set the environment it needs.
+description: Build KodeCMS for production, run it under a process manager behind a reverse proxy, and set the environment it needs.
 sidebar:
   order: 1
 ---
 
-NodePress is two Node.js programs: the API (`backend/`, NestJS) and the admin panel (`frontend/`, Next.js). In production you build both, run them under a process manager and put a reverse proxy in front. You also need PostgreSQL 14 or newer and, on most hosts, [outside storage](/deployment/storage/) for uploads.
+KodeCMS is two Node.js programs: the API (`backend/`, NestJS) and the admin panel (`frontend/`, Next.js). In production you build both, run them under a process manager and put a reverse proxy in front. You also need PostgreSQL 14 or newer and, on most hosts, [outside storage](/deployment/storage/) for uploads.
 
 ## Ways to deploy
 
@@ -19,7 +19,7 @@ NodePress is two Node.js programs: the API (`backend/`, NestJS) and the admin pa
 
 ## One-line installer
 
-On a Linux server with Docker and Docker Compose v2, this downloads NodePress, writes `.env`, pulls the [ready-made images](/deployment/docker/#ready-made-images) for the release and starts the Docker stack:
+On a Linux server with Docker and Docker Compose v2, this downloads KodeCMS, writes `.env`, pulls the [ready-made images](/deployment/docker/#ready-made-images) for the release and starts the Docker stack:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/scripts/install.sh | bash
@@ -36,9 +36,9 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 |---|---|---|
 | `DOMAIN` | none | Public hostname. Without it the site runs on `http://<server-ip>`. |
 | `ACME_EMAIL` | none | Email for Let's Encrypt expiry notices. |
-| `NODEPRESS_DIR` | `./nodepress` | Install directory. |
-| `NODEPRESS_REF` | the newest release | Git branch or tag to install. Without it, the newest `vX.Y.Z` release. Installs made before this followed `main` and stay on it (`NODEPRESS_TRACK=main` in `.env`). |
-| `NODEPRESS_BUILD` | none | `1` builds the images on the server instead of pulling them. A branch such as `main`, and a release without images, are always built. |
+| `KODECMS_DIR` | `./nodepress` | Install directory. |
+| `KODECMS_REF` | the newest release | Git branch or tag to install. Without it, the newest `vX.Y.Z` release. Installs made before this followed `main` and stay on it (`KODECMS_TRACK=main` in `.env`). |
+| `KODECMS_BUILD` | none | `1` builds the images on the server instead of pulling them. A branch such as `main`, and a release without images, are always built. |
 
 When it finishes, open `/setup` on your site to create the admin account. The installer pins the release in `.env` (`NODEPRESS_VERSION`), so the server keeps running exactly that version. Running the installer again in the same place updates to the newest release and restarts the stack; `DOMAIN` and `ACME_EMAIL` are remembered, so you don't need to pass them again. For a full walkthrough, from renting the server to backups, see [Deploy on a server with Docker](/deployment/deploy-vps/). See [Docker](/deployment/docker/) for what it runs.
 
@@ -74,7 +74,7 @@ Without it the backend allows CORS from any `localhost` origin, returns password
 
 ### Process manager
 
-Use a process manager that restarts the programs when they exit. NodePress relies on it: **Restart now** after a plugin or storage change stops the server and expects it to be started again. If a newly uploaded plugin breaks startup, NodePress switches it off and exits, so the next start comes up without it.
+Use a process manager that restarts the programs when they exit. KodeCMS relies on it: **Restart now** after a plugin or storage change stops the server and expects it to be started again. If a newly uploaded plugin breaks startup, KodeCMS switches it off and exits, so the next start comes up without it.
 
 With [PM2](https://pm2.keymetrics.io/):
 
@@ -108,7 +108,7 @@ With systemd, one unit per program:
 
 ```ini title="/etc/systemd/system/nodepress-api.service"
 [Unit]
-Description=NodePress API
+Description=KodeCMS API
 After=network.target
 
 [Service]
@@ -229,7 +229,7 @@ With this layout, `APP_URL`, `SITE_URL` and `CORS_ORIGIN` are all `https://cms.e
 
 Run `npx prisma migrate deploy` in `backend/` on every deploy, before starting the new backend. It applies only migrations that haven't run yet and never resets data. It connects with `DIRECT_URL`, because migrations can't run through a transaction-mode pooler.
 
-Don't use `prisma migrate dev` or `prisma db push` in production. `migrate dev` can reset the database, and `db push` fails on NodePress's schema.
+Don't use `prisma migrate dev` or `prisma db push` in production. `migrate dev` can reset the database, and `db push` fails on KodeCMS's schema.
 
 ## Create the first admin
 

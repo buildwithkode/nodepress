@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Everyone who signs in to the admin is a **user** with exactly one **role**. The role's [permissions](/access-control/permissions/) decide which parts of the admin they can open and what they can do there. NodePress has four built-in roles, and you can add custom roles based on them.
+Everyone who signs in to the admin is a **user** with exactly one **role**. The role's [permissions](/access-control/permissions/) decide which parts of the admin they can open and what they can do there. KodeCMS has four built-in roles, and you can add custom roles based on them.
 
 Admins manage users, and can let another role do it with **Users → Edit** on the permissions page. Only admins manage roles.
 
@@ -26,7 +26,7 @@ The **Role Permissions** card below the list shows what each role can use right 
 The invite link is valid for 7 days. Sending a new invite (the **Send invitation email** button on a user's row) makes any earlier link stop working.
 
 :::note[No email server yet?]
-When SMTP isn't configured, NodePress can't send the invite. The admin copies the invite link to your clipboard instead, so you can send it yourself. Outside production (`NODE_ENV` not `production`), the link is always returned this way, even when email works. Configure email under **Settings → Email & storage** or with `SMTP_*` variables; see [Email](/deployment/email/).
+When SMTP isn't configured, KodeCMS can't send the invite. The admin copies the invite link to your clipboard instead, so you can send it yourself. Outside production (`NODE_ENV` not `production`), the link is always returned this way, even when email works. Configure email under **Settings → Email & storage** or with `SMTP_*` variables; see [Email](/deployment/email/).
 :::
 
 The same thing through the API (admin JWT):

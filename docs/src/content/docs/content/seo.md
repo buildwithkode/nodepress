@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-NodePress stores the SEO data your site needs, works out every page's address on your website, and checks the whole site for SEO problems. Your site still renders the `<title>` and `<meta>` tags, because NodePress doesn't render pages, but one API call gives it everything for a page's `<head>`.
+KodeCMS stores the SEO data your site needs, works out every page's address on your website, and checks the whole site for SEO problems. Your site still renders the `<title>` and `<meta>` tags, because KodeCMS doesn't render pages, but one API call gives it everything for a page's `<head>`.
 
 ## Site settings
 
@@ -18,11 +18,11 @@ The **SEO** page in the admin (module access **SEO**, see [Permissions](/access-
 | **Default share image** | Used when a page has no image of its own. 1200×630 works best. |
 | **X (Twitter) handle** | Your site's account, such as `@example`, added to X cards. |
 
-Set **Website address** when the website and the admin live at different addresses. Without it, NodePress uses `SITE_URL`, which is the admin's address.
+Set **Website address** when the website and the admin live at different addresses. Without it, KodeCMS uses `SITE_URL`, which is the admin's address.
 
 ## Page addresses (URL patterns)
 
-NodePress needs to know where each entry lives on your website for sitemaps, canonical links, [slug-change redirects](/content/redirects/) and the audit. Set it per content type under **Pages on your website → URL pattern** in the content type editor:
+KodeCMS needs to know where each entry lives on your website for sitemaps, canonical links, [slug-change redirects](/content/redirects/) and the audit. Set it per content type under **Pages on your website → URL pattern** in the content type editor:
 
 ```text
 /blog/{slug}
@@ -39,7 +39,7 @@ https://shop.example.com/p/{slug}
 
 A pattern is a path starting with `/` (or `{localePrefix}`), or a full `http(s)` address for a page on another site. It can't contain `?` or `#`, or placeholders in the host name.
 
-Without a pattern, NodePress uses `{localePrefix}/<type>/{slug}` (or, on older installs, the path of a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) that contains `{slug}`), the same path as the public API, such as `/blog-posts/hello-world`.
+Without a pattern, KodeCMS uses `{localePrefix}/<type>/{slug}` (or, on older installs, the path of a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) that contains `{slug}`), the same path as the public API, such as `/blog-posts/hello-world`.
 
 ### A page's own URL
 
@@ -49,7 +49,7 @@ The page editor shows the entry's full address under the Page URL field and in i
 
 ### Reserved slugs
 
-If your website shows every page at its slug (`/{slug}`) and also has fixed pages of its own — `/blog`, `/contact` — a page with the slug `blog` would never appear: the fixed page wins. List those addresses under **Pages on your website → Reserved slugs** (separated by commas or spaces), and NodePress refuses them as slugs for that content type: creating a page with one, renaming a page to one, the public write API and CSV imports all fail with *The slug "blog" is reserved*. Entries that already have a reserved slug keep it and still save. The list is stored as `reservedSlugs` and travels with schema and site exports.
+If your website shows every page at its slug (`/{slug}`) and also has fixed pages of its own — `/blog`, `/contact` — a page with the slug `blog` would never appear: the fixed page wins. List those addresses under **Pages on your website → Reserved slugs** (separated by commas or spaces), and KodeCMS refuses them as slugs for that content type: creating a page with one, renaming a page to one, the public write API and CSV imports all fail with *The slug "blog" is reserved*. Entries that already have a reserved slug keep it and still save. The list is stored as `reservedSlugs` and travels with schema and site exports.
 
 Turn off **Include in sitemap.xml** for content types that aren't pages of their own, such as testimonials or FAQ items. Their entries are then left out of the sitemap and the audit.
 
@@ -88,14 +88,14 @@ The API returns these in the entry's `seo` object, or `seo: null` when none are 
 ```json
 {
   "title": "Hello world | Example",
-  "description": "How we built our first post with NodePress.",
+  "description": "How we built our first post with KodeCMS.",
   "url": "https://www.example.com/blog/hello-world",
   "canonical": "https://www.example.com/blog/hello-world",
   "robots": "index, follow",
   "openGraph": {
     "type": "website",
     "title": "Hello world",
-    "description": "How we built our first post with NodePress.",
+    "description": "How we built our first post with KodeCMS.",
     "image": "https://cdn.example.com/og/hello-world.jpg",
     "url": "https://www.example.com/blog/hello-world",
     "siteName": "Example",
@@ -104,7 +104,7 @@ The API returns these in the entry's `seo` object, or `seo: null` when none are 
   "twitter": {
     "card": "summary_large_image",
     "title": "Hello world",
-    "description": "How we built our first post with NodePress.",
+    "description": "How we built our first post with KodeCMS.",
     "image": "https://cdn.example.com/og/hello-world.jpg",
     "site": "@example"
   },
@@ -117,7 +117,7 @@ The API returns these in the entry's `seo` object, or `seo: null` when none are 
 }
 ```
 
-When a value isn't set, NodePress falls back to the entry's own fields:
+When a value isn't set, KodeCMS falls back to the entry's own fields:
 
 - **Title**: SEO title, then the first of the fields `title`, `name`, `heading`, `headline`, then the slug. The title template is applied to `title` only.
 - **Description**: meta description, then the first of `description`, `excerpt`, `summary`, `meta_description`, `intro`, `subtitle`, as plain text cut to 160 characters.
@@ -130,7 +130,7 @@ A Next.js page might use it like this:
 ```tsx
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const head = await fetch(`${process.env.NODEPRESS_URL}/api/seo/head?type=blog&slug=${slug}`).then((r) => r.json());
+  const head = await fetch(`${process.env.KODECMS_URL}/api/seo/head?type=blog&slug=${slug}`).then((r) => r.json());
   return {
     title: head.title,
     description: head.description,
@@ -145,7 +145,7 @@ export async function generateMetadata({ params }) {
 
 ## Structured data (JSON-LD)
 
-Each content type can have a JSON-LD template, for Google rich results such as articles, products and events. Pick **Article**, **WebPage**, **Event** or **Product** in the content type editor to start from a template, then edit it. NodePress fills it in for each page and returns it as `jsonLd` in the head data.
+Each content type can have a JSON-LD template, for Google rich results such as articles, products and events. Pick **Article**, **WebPage**, **Event** or **Product** in the content type editor to start from a template, then edit it. KodeCMS fills it in for each page and returns it as `jsonLd` in the head data.
 
 ```json
 {
@@ -199,7 +199,7 @@ Sitemap: https://www.example.com/sitemap.xml
 
 The `Disallow` lines come from the `ROBOTS_DISALLOW` environment variable, a comma-separated list of paths. The `Sitemap` line uses the website address.
 
-Search engines look for these files at the root of your site, but NodePress serves them under `/api/`. Proxy or rewrite `/sitemap.xml` and `/robots.txt` on your site to the API's `/api/sitemap.xml` and `/api/robots.txt`, or serve your own.
+Search engines look for these files at the root of your site, but KodeCMS serves them under `/api/`. Proxy or rewrite `/sitemap.xml` and `/robots.txt` on your site to the API's `/api/sitemap.xml` and `/api/robots.txt`, or serve your own.
 
 ## Site audit
 
@@ -231,5 +231,5 @@ Page lists only include content types the user may read.
 
 ## Related
 
-- When a published entry's slug changes, NodePress adds a 301 redirect from the old address so links and rankings carry over. It uses the content type's URL pattern. See [Redirects](/content/redirects/).
+- When a published entry's slug changes, KodeCMS adds a 301 redirect from the old address so links and rankings carry over. It uses the content type's URL pattern. See [Redirects](/content/redirects/).
 - Alt text for images is stored in each `image` field. See [Media](/content/media/#images-in-entries).

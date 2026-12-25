@@ -1,11 +1,11 @@
 ---
 title: Deploy on a server with Docker
-description: Step by step — rent a Linux server, point your domain at it, run one command, and get NodePress with automatic HTTPS, then set up email and backups.
+description: Step by step — rent a Linux server, point your domain at it, run one command, and get KodeCMS with automatic HTTPS, then set up email and backups.
 sidebar:
   order: -2
 ---
 
-This guide puts NodePress on a Linux server you rent (a VPS) with automatic HTTPS. It takes about 20 minutes, most of it waiting. You copy and paste every command; no programming is needed.
+This guide puts KodeCMS on a Linux server you rent (a VPS) with automatic HTTPS. It takes about 20 minutes, most of it waiting. You copy and paste every command; no programming is needed.
 
 The installer uses Docker to set everything up, but you don't need to know Docker: you install it with one command in step 4 and never touch it again. If you'd rather not use Docker, follow [Deploy on a server without Docker](/deployment/deploy-vps-node/) instead.
 
@@ -77,7 +77,7 @@ sudo usermod -aG docker $USER
 exit
 ```
 
-**Server with 1 GB of memory?** Add 2 GB of swap first. NodePress normally arrives ready-made, but if it ever has to be built on the server, 1 GB isn't enough:
+**Server with 1 GB of memory?** Add 2 GB of swap first. KodeCMS normally arrives ready-made, but if it ever has to be built on the server, 1 GB isn't enough:
 
 ```bash
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
@@ -90,7 +90,7 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ufw allow OpenSSH && ufw allow 80 && ufw allow 443
 ```
 
-## 5. Install NodePress
+## 5. Install KodeCMS
 
 Replace the domain and email, then run:
 
@@ -101,15 +101,15 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 
 The installer:
 
-1. downloads the latest NodePress release into a `nodepress` folder;
+1. downloads the latest KodeCMS release into a `nodepress` folder;
 2. generates the secrets (login signing key, database password);
-3. downloads NodePress ready-made for that release and starts the database, API, admin, nginx and Caddy;
+3. downloads KodeCMS ready-made for that release and starts the database, API, admin, nginx and Caddy;
 4. waits until the API is healthy.
 
 This usually takes a few minutes. (Releases made before ready-made images existed are built on the server instead, which takes 5–10 minutes.) When it's done you'll see:
 
 ```
-✔ NodePress is running at https://cms.example.com
+✔ KodeCMS is running at https://cms.example.com
   Open https://cms.example.com/setup to create the admin account.
 ```
 
@@ -125,7 +125,7 @@ The setup wizard asks for the site name and the first admin's email and password
 
 ## 7. Set up email
 
-NodePress sends invitations, password resets and form notifications by email. In the admin open **Settings → Email & storage** and fill in the **Email** card with your provider's SMTP details:
+KodeCMS sends invitations, password resets and form notifications by email. In the admin open **Settings → Email & storage** and fill in the **Email** card with your provider's SMTP details:
 
 | Provider | SMTP server | Port |
 |---|---|---|

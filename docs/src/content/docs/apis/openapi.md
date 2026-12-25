@@ -1,11 +1,11 @@
 ---
 title: OpenAPI
-description: The generated OpenAPI 3.1 document for your content API, and the two Swagger UIs that come with NodePress.
+description: The generated OpenAPI 3.1 document for your content API, and the two Swagger UIs that come with KodeCMS.
 sidebar:
   order: 4
 ---
 
-NodePress describes your content API as an OpenAPI 3.1 document, generated from your content types. Use it to browse and try the endpoints, generate a client in any language, or import the API into tools such as Postman or Insomnia.
+KodeCMS describes your content API as an OpenAPI 3.1 document, generated from your content types. Use it to browse and try the endpoints, generate a client in any language, or import the API into tools such as Postman or Insomnia.
 
 ## The document
 
@@ -22,7 +22,7 @@ The server URL in the document is `APP_URL` + `/api`, so set `APP_URL` to your b
 For each content type, the document has:
 
 - **Paths** for the operations its **API Endpoints** allow: `GET` and `POST` on `/{type}`, and `GET`, `PUT` and `DELETE` on `/{type}/{slug}`. Private content types are left out entirely.
-- **Parameters** for each operation: paging, sorting, `where`, `search`, `fields`, `populate`, `locale`, `fallback`, `stage` and the `X-NodePress-Environment` header on reads.
+- **Parameters** for each operation: paging, sorting, `where`, `search`, `fields`, `populate`, `locale`, `fallback`, `stage` and the `X-KodeCMS-Environment` header on reads.
 - **Schemas** built from its fields, named after the content type (`blog_post` → `BlogPost`):
 
   | Schema | Describes |
@@ -45,7 +45,7 @@ Two interactive references come with the backend:
 | URL | Shows |
 |---|---|
 | `/api/docs/content` | your content API, from `/api/openapi.json` |
-| `/api/docs` | the full NodePress API: authentication, content types, entries, media, forms, webhooks and the rest of the admin API |
+| `/api/docs` | the full KodeCMS API: authentication, content types, entries, media, forms, webhooks and the rest of the admin API |
 
 ![Swagger UI at /api/docs/content listing the endpoints of each content type](../../../assets/screenshots/openapi-swagger.png)
 

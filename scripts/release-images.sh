@@ -22,6 +22,8 @@
 # on Linux install qemu: docker run --privileged --rm tonistiigi/binfmt --install all),
 # which is slow — expect 20–40 minutes for the first run.
 set -euo pipefail
+# KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for _kc in $(env | sed -n 's/^KODECMS_\([A-Z0-9_]*\)=.*/\1/p'); do eval "export NODEPRESS_${_kc}=\"\${KODECMS_${_kc}}\""; done
 
 cd "$(dirname "$0")/.."
 PREFIX="${NODEPRESS_IMAGE_PREFIX:-ghcr.io/buildwithkode}"

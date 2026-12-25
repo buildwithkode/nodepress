@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>⚡ NodePress</h1>
+<h1>⚡ KodeCMS</h1>
 
 <p><strong>The self-hosted headless CMS that's actually easy to run.</strong><br/>
 Open source · Free forever · Production ready in 10 minutes</p>
@@ -8,7 +8,7 @@ Open source · Free forever · Production ready in 10 minutes</p>
 <p>Anyone on your team can create a content API in minutes — no backend code needed.</p>
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![npm](https://img.shields.io/npm/v/create-nodepress-app)](https://www.npmjs.com/package/create-nodepress-app)
+[![npm](https://img.shields.io/npm/v/create-kodecms-app)](https://www.npmjs.com/package/create-kodecms-app)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
 [![Tests](https://img.shields.io/badge/e2e%20tests-173%20passing-brightgreen)](#)
@@ -32,14 +32,14 @@ https://github.com/user-attachments/assets/fdaefcff-d976-428b-8f0c-f41925cdf000
 
 **Sanity** — Vendor lock-in, CDN pricing surprises, and a learning curve nobody warned you about.
 
-**NodePress is different.** It's a headless CMS built specifically for frontend developers who need a backend for their clients — not a platform to build a career on.
+**KodeCMS is different.** It's a headless CMS built specifically for frontend developers who need a backend for their clients — not a platform to build a career on.
 
 ---
 
 ## Get running in 60 seconds
 
 ```bash
-npx create-nodepress-app my-project
+npx create-kodecms-app my-project
 ```
 
 That's it. The CLI scaffolds the project, generates cryptographically secure secrets, installs all dependencies, and tells you exactly what to do next.
@@ -54,9 +54,9 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/buildwithkode/nodepress)
 
-**Putting it live for a client?** The [deploy guides](https://nodepress-docs.vercel.app/deployment/deploy/) walk through it step by step: your own server (DigitalOcean, Hetzner, Lightsail…) [with Docker](https://nodepress-docs.vercel.app/deployment/deploy-vps/) or [without Docker](https://nodepress-docs.vercel.app/deployment/deploy-vps-node/), [Railway or DigitalOcean App Platform](https://nodepress-docs.vercel.app/deployment/deploy-platforms/), and a go-live checklist. Shared hosting (cPanel) can't run NodePress.
+**Putting it live for a client?** The [deploy guides](https://nodepress-docs.vercel.app/deployment/deploy/) walk through it step by step: your own server (DigitalOcean, Hetzner, Lightsail…) [with Docker](https://nodepress-docs.vercel.app/deployment/deploy-vps/) or [without Docker](https://nodepress-docs.vercel.app/deployment/deploy-vps-node/), [Railway or DigitalOcean App Platform](https://nodepress-docs.vercel.app/deployment/deploy-platforms/), and a go-live checklist. Shared hosting (cPanel) can't run KodeCMS.
 
-**From your frontend:** `npm install @nodepress-cms/client` — see [the client README](https://github.com/buildwithkode/nodepress/blob/main/client/README.md). **From AI assistants:** `npx create-nodepress-app mcp` (MCP server).
+**From your frontend:** `npm install @kodecms/client` — see [the client README](https://github.com/buildwithkode/nodepress/blob/main/client/README.md). **From AI assistants:** `npx create-kodecms-app mcp` (MCP server).
 
 ---
 
@@ -89,12 +89,12 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 ### Developer Experience & Tooling
 | Feature | What it does |
 |---|---|
-| **TypeScript Codegen** | Run `npx nodepress generate:types` to generate 100% type-safe TypeScript interfaces |
-| **`@nodepress-cms/client`** | Typed, dependency-free JS/TS client — lists, entries, GraphQL, forms, image URLs, live preview |
-| **Starter sites** | Next.js, Astro and Nuxt starters in [the NodePress repo](https://github.com/buildwithkode/nodepress/tree/main/starters) |
+| **TypeScript Codegen** | Run `npx kodecms generate:types` to generate 100% type-safe TypeScript interfaces |
+| **`@kodecms/client`** | Typed, dependency-free JS/TS client — lists, entries, GraphQL, forms, image URLs, live preview |
+| **Starter sites** | Next.js, Astro and Nuxt starters in [the KodeCMS repo](https://github.com/buildwithkode/nodepress/tree/main/starters) |
 | **OpenAPI 3.1** | `/api/openapi.json` describes your own content types — generate clients with any OpenAPI tool |
 | **Schema as code** | `schema:pull` / `schema:diff` / `schema:push` keep the content model in git and check it in CI |
-| **MCP server** | Let AI assistants read your content and create drafts (`create-nodepress-app mcp`) |
+| **MCP server** | Let AI assistants read your content and create drafts (`create-kodecms-app mcp`) |
 | **Real-time WebSocket** | Socket.io gateway — subscribe to `entry:created`, `entry:updated`, `media:uploaded`, and more |
 | **Collaborative Presence & Locking** | Live user presence bubbles & 60s renewable soft-locks preventing concurrent edit collisions |
 | **Plugin Hook & Filter Bus** | `PluginHookBus` with priority lifecycle actions (`beforeCreate`, `afterUpdate`) and data filters |
@@ -151,9 +151,9 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 
 ---
 
-## How NodePress compares
+## How KodeCMS compares
 
-| Feature | **NodePress** | Strapi v4/v5 | WordPress Headless | Payload CMS | Directus |
+| Feature | **KodeCMS** | Strapi v4/v5 | WordPress Headless | Payload CMS | Directus |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Price** | **Free forever** | Free / $499+/mo | Free / Plugin fees | Free / Enterprise | Free / $99+/mo |
 | **Self-hosted** | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -174,7 +174,7 @@ curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/script
 | **Custom roles** | ✅ | ✅ | ✅ | ✅ Access functions | ✅ |
 | **TypeScript end-to-end** | ✅ | ✅ | N/A | ✅ | ✅ |
 
-Where others are ahead: NodePress is new — the plugin ecosystem, community and hosted cloud of Strapi, WordPress, Payload and Directus are far larger, and NodePress runs on PostgreSQL only.
+Where others are ahead: KodeCMS is new — the plugin ecosystem, community and hosted cloud of Strapi, WordPress, Payload and Directus are far larger, and KodeCMS runs on PostgreSQL only.
 
 ---
 
@@ -186,7 +186,7 @@ You need three things. **Already have them? Jump to [Quick Start](#get-running-i
 ```bash
 node -v   # must show v18 or higher
 ```
-Download from [nodejs.org](https://nodejs.org) — install the LTS version. npm 12 (bundled with newer Node releases) needs Node.js 22.22+, 24.15+ or 26+; NodePress installs cleanly with it.
+Download from [nodejs.org](https://nodejs.org) — install the LTS version. npm 12 (bundled with newer Node releases) needs Node.js 22.22+, 24.15+ or 26+; KodeCMS installs cleanly with it.
 
 **2. Git**
 ```bash
@@ -209,7 +209,7 @@ Download from [postgresql.org](https://www.postgresql.org/download/).
 Pass `--docker` to include the Docker setup — it manages PostgreSQL and Redis for you.
 
 ```bash
-npx create-nodepress-app my-project --docker
+npx create-kodecms-app my-project --docker
 cd my-project
 docker-compose up -d             # starts PostgreSQL + Redis
 npm run migrate                  # creates all DB tables
@@ -219,7 +219,7 @@ npm run dev                      # backend :3000 + admin panel :5173 (one comman
 ### Option B — Local PostgreSQL (default)
 
 ```bash
-npx create-nodepress-app my-project
+npx create-kodecms-app my-project
 cd my-project
 ```
 
@@ -276,7 +276,7 @@ Everything else — `JWT_SECRET`, `CORS_ORIGIN`, `PORT` — is unchanged. Since 
 | `--sentry` | Include [Sentry](https://sentry.io) error tracking (`@sentry/*` packages, ~100 MB). **Off by default** — without it the scaffold is lighter and ships no error-tracking code. Enable later by re-scaffolding with `--sentry`, or set `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` once the packages are installed. |
 
 ```bash
-npx create-nodepress-app my-project --docker --sentry   # both
+npx create-kodecms-app my-project --docker --sentry   # both
 ```
 
 ### Option C — Clone from GitHub
@@ -300,7 +300,7 @@ npm run dev
 
 ### First-time setup
 
-Open `http://localhost:5173` — you'll see the NodePress setup screen.
+Open `http://localhost:5173` — you'll see the KodeCMS setup screen.
 
 Enter your site name, email, and password. **Save these credentials** — password reset requires SMTP to be configured. If you lose access before setting up SMTP, run `npx prisma studio` in the `backend/` folder to reset directly.
 
@@ -503,7 +503,7 @@ const post = await fetchEntry({
 // SSG build or external microservice
 const res = await fetch('http://localhost:3001/api/entries?contentTypeId=articles', {
   headers: {
-    'X-API-Key': process.env.NODEPRESS_API_KEY, // e.g. np_live_...
+    'X-API-Key': process.env.KODECMS_API_KEY, // e.g. np_live_...
   },
   next: { revalidate: 3600 },
 });
@@ -584,20 +584,20 @@ Add `Authorization: Bearer YOUR_JWT_TOKEN` header for authenticated mutations. P
 
 ## Upgrading
 
-A project made with `create-nodepress-app` starts on a release and records it in `nodepress.json`. To move it to a newer release, commit your work, then:
+A project made with `create-kodecms-app` starts on a release and records it in `nodepress.json`. To move it to a newer release, commit your work, then:
 
 ```bash
-npx create-nodepress-app upgrade --dry-run   # what would change (default target: the latest release)
-npx create-nodepress-app upgrade             # or: upgrade 1.9.0
+npx create-kodecms-app upgrade --dry-run   # what would change (default target: the latest release)
+npx create-kodecms-app upgrade             # or: upgrade 1.9.0
 # fix any conflicts it lists, then:
 npm install                                  # workspaces — backend + frontend
 cd backend && npx prisma migrate deploy && cd ..
 # restart, check the admin, commit
 ```
 
-The upgrade applies the changes between your release and the new one to your code, keeping your own edits; where you and NodePress changed the same lines it leaves conflict markers. It skips files your project doesn't have (tests, the CLI, files you deleted) and lists them. Your project's root `package.json` is its own, so when NodePress's changes, the command shows how to compare them. Back up the database before `migrate deploy`. Prisma applies only the new migrations, so skipping releases is fine, e.g. 1.7.0 straight to 1.10.0.
+The upgrade applies the changes between your release and the new one to your code, keeping your own edits; where you and KodeCMS changed the same lines it leaves conflict markers. It skips files your project doesn't have (tests, the CLI, files you deleted) and lists them. Your project's root `package.json` is its own, so when KodeCMS's changes, the command shows how to compare them. Back up the database before `migrate deploy`. Prisma applies only the new migrations, so skipping releases is fine, e.g. 1.7.0 straight to 1.10.0.
 
-**Projects created before `nodepress.json` existed** say once which release they started from: `npx create-nodepress-app upgrade --from 1.7.0` (`backend/package.json` has the version). If you started from an unreleased `main`, use the release before it; the extra changes show up as conflicts you can resolve.
+**Projects created before `nodepress.json` existed** say once which release they started from: `npx create-kodecms-app upgrade --from 1.7.0` (`backend/package.json` has the version). If you started from an unreleased `main`, use the release before it; the extra changes show up as conflicts you can resolve.
 
 See [CHANGELOG.md](./CHANGELOG.md) for what changed in each version, including upgrade notes for major versions.
 
@@ -676,7 +676,7 @@ Browser cached an old response with stale security headers. Open an **Incognito 
 
 ## Contributing
 
-NodePress is open source and contributions are welcome.
+KodeCMS is open source and contributions are welcome.
 
 - [Contributing guide](./CONTRIBUTING.md) — local setup, code style, PR checklist
 - [Bug reports](https://github.com/buildwithkode/nodepress/issues/new?template=bug_report.md)
@@ -687,7 +687,7 @@ NodePress is open source and contributions are welcome.
 ## Links
 
 - **Documentation:** [nodepress-docs.vercel.app](https://nodepress-docs.vercel.app/), or `/docs` in your running admin panel
-- **npm package:** [npmjs.com/package/create-nodepress-app](https://www.npmjs.com/package/create-nodepress-app)
+- **npm package:** [npmjs.com/package/create-kodecms-app](https://www.npmjs.com/package/create-kodecms-app)
 - **GitHub:** [github.com/buildwithkode/nodepress](https://github.com/buildwithkode/nodepress)
 - **Issues:** [github.com/buildwithkode/nodepress/issues](https://github.com/buildwithkode/nodepress/issues)
 - **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
@@ -705,4 +705,4 @@ NodePress is open source and contributions are welcome.
 
 Copyright © 2026-present BuildWithKode.
 
-NodePress is open source software licensed under the **[MIT License](./LICENSE)**. Free to use, modify, and distribute — forever.
+KodeCMS is open source software licensed under the **[MIT License](./LICENSE)**. Free to use, modify, and distribute — forever.

@@ -1,6 +1,6 @@
-# Upgrading NodePress
+# Upgrading KodeCMS
 
-How to move an existing install to a newer NodePress version. Read the notes
+How to move an existing install to a newer KodeCMS version. Read the notes
 for every version between yours and the target before you start.
 
 
@@ -10,18 +10,18 @@ for every version between yours and the target before you start.
 
 ```bash
 npm run backup                 # 1. database + uploads → backups/nodepress-<time>.tar.gz
-npx create-nodepress-app upgrade   # 2. new code — commit first; --dry-run to preview
+npx create-kodecms-app upgrade   # 2. new code — commit first; --dry-run to preview
 npm install                    # 3. dependencies (also regenerates the Prisma client)
 cd backend && npx prisma migrate deploy && cd ..   # 4. database migrations
 npm run build                  # 5. backend + frontend
 # 6. restart your process manager (pm2 / systemd / …)
 ```
 
-A project made with `create-nodepress-app` has its own git history, so step 2
+A project made with `create-kodecms-app` has its own git history, so step 2
 applies the release's changes to your code instead of pulling: your edits are
-kept, and lines you and NodePress both changed get conflict markers to resolve.
+kept, and lines you and KodeCMS both changed get conflict markers to resolve.
 Projects created before `nodepress.json` existed add `--from <version>` once.
-A clone of the NodePress repository itself can still `git pull`. A scaffolded
+A clone of the KodeCMS repository itself can still `git pull`. A scaffolded
 project has no `npm run backup` script; use `pg_dump` and copy
 `backend/uploads/` instead.
 
@@ -29,7 +29,7 @@ project has no `npm run backup` script; use `pg_dump` and copy
 
 ```bash
 npm run backup                 # or rely on the nightly backup container
-npx create-nodepress-app upgrade   # or git pull in a clone of the repository
+npx create-kodecms-app upgrade   # or git pull in a clone of the repository
 docker compose build
 docker compose up -d           # the backend applies migrations on start
 ```
@@ -48,7 +48,7 @@ npm run restore -- backups/nodepress-<time>.tar.gz --force
 `--force` is needed because the target database already has users. Restore runs
 in one transaction, so a failed restore leaves the database as it was.
 
-### Rules NodePress follows
+### Rules KodeCMS follows
 
 - Migrations are additive within a major version: no column is dropped or
   renamed without a deprecation window.
@@ -60,7 +60,7 @@ in one transaction, so a failed restore leaves the database as it was.
 
 ## npm 12
 
-Nothing to do: NodePress installs and runs with npm 12's install-script
+Nothing to do: KodeCMS installs and runs with npm 12's install-script
 blocking (the root `package.json` lists which dependency scripts may run).
 npm 12 itself needs Node.js `^22.22.2`, `^24.15.0` or `>=26` — upgrade Node
 before npm. If you add a dependency with an install script, decide it with
@@ -110,7 +110,7 @@ No database migrations and no new dependencies.
 
 - **Site code reading `<field>_by_key`.** Public REST reads leave the lookup
   out unless the request has `?byKey=true` (`{ byKey: true }` in
-  `@nodepress-cms/client`). Add it to those requests, or read the field's
+  `@kodecms/client`). Add it to those requests, or read the field's
   ordered list and switch on `_layout`. The section keys themselves (`_key`)
   are unchanged.
 
@@ -147,7 +147,7 @@ to sign in again).
 **Without Docker**
 
 - New: the server zip (`nodepress-linux-x64.zip` / `-arm64.zip` on the
-  release) — NodePress already built, started with `node server.js`, set up in
+  release) — KodeCMS already built, started with `node server.js`, set up in
   the browser. See *Install from the server zip* in the docs. Existing installs
   can keep upgrading as before.
 
@@ -181,14 +181,14 @@ Existing roles keep the access they had.
   (`ghcr.io/buildwithkode/nodepress-backend` / `-frontend`). Running the
   installer again pulls 1.8.0 instead of building it (or builds it when the
   images can't be pulled), and pins
-  `NODEPRESS_VERSION=1.8.0` in `.env`.
-- Docker without the installer: set `NODEPRESS_VERSION=1.8.0` in `.env` and run
+  `KODECMS_VERSION=1.8.0` in `.env`.
+- Docker without the installer: set `KODECMS_VERSION=1.8.0` in `.env` and run
   `docker compose pull && docker compose up -d`, or keep building your own
   images with `docker compose build`.
-- A project from `create-nodepress-app --docker` has its own code, so keep
-  building (`docker compose build`). Add `NODEPRESS_IMAGE_PREFIX=localhost/<project>`
-  and `NODEPRESS_VERSION=local` to its root `.env`, so a `docker compose pull`
-  can never replace its images with stock NodePress.
+- A project from `create-kodecms-app --docker` has its own code, so keep
+  building (`docker compose build`). Add `KODECMS_IMAGE_PREFIX=localhost/<project>`
+  and `KODECMS_VERSION=local` to its root `.env`, so a `docker compose pull`
+  can never replace its images with stock KodeCMS.
 
 **Servers without Docker**
 
@@ -209,7 +209,7 @@ No migrations. **Behaviour changes** (security fixes):
 - `/api/draft?redirect=` accepts only paths on the same site.
 
 Projects created before 1.7.1 have no `nodepress.json`: run
-`npx create-nodepress-app upgrade --from <your version>` once.
+`npx create-kodecms-app upgrade --from <your version>` once.
 
 ## 1.7.0 (from 1.6.x)
 
@@ -259,7 +259,7 @@ Projects created before 1.7.1 have no `nodepress.json`: run
   is needed; custom pages that read route `params` in server components must
   `await` them (`const { slug } = await props.params`).
 - **Previewing staging/draft content now needs credentials.** `?stage=staging|draft|all`
-  and the `X-NodePress-Environment: staging` header used to work anonymously,
+  and the `X-KodeCMS-Environment: staging` header used to work anonymously,
   which exposed unpublished content to anyone. Preview frontends must now send
   an `X-API-Key` (any access level, covering the content type) or a JWT.
   Published reads are unchanged.

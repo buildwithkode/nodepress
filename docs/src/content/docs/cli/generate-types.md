@@ -1,6 +1,6 @@
 ---
 title: Generate types
-description: Generate TypeScript interfaces for your content types with create-nodepress-app generate:types and use them with the JavaScript client.
+description: Generate TypeScript interfaces for your content types with create-kodecms-app generate:types and use them with the JavaScript client.
 sidebar:
   order: 4
 ---
@@ -8,13 +8,13 @@ sidebar:
 `generate:types` writes a TypeScript declaration file with one interface per content type, so your site's code knows the shape of every entry. Run it again whenever you change a content type.
 
 ```bash
-npx create-nodepress-app generate:types
-npx create-nodepress-app generate:types --out src/types/nodepress.d.ts
+npx create-kodecms-app generate:types
+npx create-kodecms-app generate:types --out src/types/nodepress.d.ts
 ```
 
 ## Where it reads from
 
-The command reads the content types straight from the database, through the backend's Prisma client. Run it in your NodePress project's root folder, after `npm install`, with `DATABASE_URL` set. It loads `DATABASE_URL` from `backend/.env` (or `.env` in the current folder) when it isn't already in the environment.
+The command reads the content types straight from the database, through the backend's Prisma client. Run it in your KodeCMS project's root folder, after `npm install`, with `DATABASE_URL` set. It loads `DATABASE_URL` from `backend/.env` (or `.env` in the current folder) when it isn't already in the environment.
 
 If it can't reach the database, it still writes the file, with the base types only and no content types. Check the summary line it prints:
 
@@ -23,7 +23,7 @@ If it can't reach the database, it still writes the file, with the base types on
 ```
 
 :::note[Generating types in a separate site repository]
-The command doesn't fetch types over HTTP. To use them in a site that lives in another repository, generate the file in the NodePress project and copy it over, or commit it somewhere both can reach.
+The command doesn't fetch types over HTTP. To use them in a site that lives in another repository, generate the file in the KodeCMS project and copy it over, or commit it somewhere both can reach.
 :::
 
 ## Options
@@ -94,7 +94,7 @@ Groups, repeaters and flexible fields are typed all the way down, at every [nest
 Pass `NodePressContentTypes` to the JavaScript client, and `collection()` returns typed entries:
 
 ```ts
-import { createClient } from '@nodepress-cms/client';
+import { createClient } from '@kodecms/client';
 import type { NodePressContentTypes } from './types/nodepress';
 
 const cms = createClient<NodePressContentTypes>({ url: 'https://cms.example.com' });
@@ -110,7 +110,7 @@ To keep the file current, add a script and run it after schema changes:
 ```json title="package.json"
 {
   "scripts": {
-    "types": "npx -y create-nodepress-app generate:types"
+    "types": "npx -y create-kodecms-app generate:types"
   }
 }
 ```

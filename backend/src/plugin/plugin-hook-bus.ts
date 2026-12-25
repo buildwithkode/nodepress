@@ -20,7 +20,7 @@ export interface RegisteredFilter {
 }
 
 /**
- * High-performance, sandboxed lifecycle hook and filter bus for NodePress plugins.
+ * High-performance, sandboxed lifecycle hook and filter bus for KodeCMS plugins.
  * Features:
  *  - Capability-based permission enforcement (Layer 1)
  *  - Crash isolation error boundaries (Layer 2)

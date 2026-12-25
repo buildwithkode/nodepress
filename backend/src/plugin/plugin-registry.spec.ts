@@ -64,7 +64,7 @@ describe('parseRegistry', () => {
 describe('registryCompatibility', () => {
   it('uses the same semver rule as installed plugins', () => {
     expect(registryCompatibility({ nodepress: '^1.6.0' }, '1.7.2')).toBeNull();
-    expect(registryCompatibility({ nodepress: '^2.0.0' }, '1.7.2')).toMatch(/Requires NodePress \^2\.0\.0/);
+    expect(registryCompatibility({ nodepress: '^2.0.0' }, '1.7.2')).toMatch(/Requires KodeCMS \^2\.0\.0/);
     expect(registryCompatibility({ nodepress: '>=1.6.0' }, '1.8.0-beta.1')).toBeNull();
   });
 });

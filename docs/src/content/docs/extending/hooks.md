@@ -125,7 +125,7 @@ Data changes in `beforePublish` aren't saved; use `beforeUpdate` for that. Use `
 
 `ctx.addFilter(name, handler)` adds a handler to a named pipeline: each handler gets the value, returns a new one, and the next handler gets that. Errors are logged and the value passes through unchanged.
 
-NodePress doesn't run any filter pipelines of its own yet, so filters only do something when another plugin applies them. Use events for core behaviour.
+KodeCMS doesn't run any filter pipelines of its own yet, so filters only do something when another plugin applies them. Use events for core behaviour.
 
 ## Seeing what's registered
 
@@ -141,6 +141,6 @@ The **Plugins** page shows the same counts as **Lifecycle Action Hooks** and **D
 
 | Use | When |
 |---|---|
-| Plugin hooks | Code inside NodePress that changes or rejects content, or reacts to every write |
+| Plugin hooks | Code inside KodeCMS that changes or rejects content, or reacts to every write |
 | [Webhooks](/apis/webhooks/) | Another service reacts to changes over HTTP, with retries |
 | [Realtime](/apis/realtime/) | A browser or app shows changes live |

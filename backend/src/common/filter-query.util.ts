@@ -1,10 +1,10 @@
 /**
- * Advanced Dynamic Query & Filter Parser for NodePress Dynamic API.
+ * Advanced Dynamic Query & Filter Parser for KodeCMS Dynamic API.
  * Supports standard REST operators, type coercion, JSON field paths,
  * top-level column mapping, and logical combinators (AND/OR).
  *
  * Supported syntaxes:
- *   - NodePress standard:   ?where[price][gte]=100&where[category][eq]=tech
+ *   - KodeCMS standard:   ?where[price][gte]=100&where[category][eq]=tech
  *   - Strapi compatibility: ?filters[price][$gte]=100&filters[category][$eq]=tech
  *   - Legacy simple filter: ?filter[category]=tech
  */

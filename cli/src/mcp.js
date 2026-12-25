@@ -1,12 +1,12 @@
 'use strict';
 
 /**
- * `mcp` — a Model Context Protocol server (stdio) for a NodePress site, so AI
+ * `mcp` — a Model Context Protocol server (stdio) for a KodeCMS site, so AI
  * assistants (Claude Desktop, Claude Code, Cursor…) can read content and draft
  * entries through the public API. Zero dependencies: JSON-RPC 2.0 over
  * newline-delimited stdin/stdout.
  *
- *   NODEPRESS_URL=https://cms.example.com NODEPRESS_API_KEY=np_… npx create-nodepress-app mcp
+ *   KODECMS_URL=https://cms.example.com KODECMS_API_KEY=np_… npx create-kodecms-app mcp
  *
  * Reads work without a key (published content only). Writes need a write/all
  * API key, and new entries are drafts unless the assistant is told otherwise.
@@ -188,7 +188,7 @@ async function handle(message, api, version) {
         protocolVersion: (params && params.protocolVersion) || PROTOCOL_VERSION,
         capabilities: { tools: {} },
         serverInfo: { name: 'nodepress', version },
-        instructions: 'NodePress CMS. Call list_content_types first. Only published content is readable; created entries are drafts by default.',
+        instructions: 'KodeCMS CMS. Call list_content_types first. Only published content is readable; created entries are drafts by default.',
       });
     case 'ping':
       return reply({});
@@ -249,9 +249,9 @@ module.exports = function mcp() {
   const url = process.env.NODEPRESS_URL;
   if (!url) {
     process.stderr.write(
-      '\n  Set NODEPRESS_URL (and NODEPRESS_API_KEY for writes), e.g. in your MCP client config:\n\n' +
-        '  { "mcpServers": { "nodepress": { "command": "npx", "args": ["-y", "create-nodepress-app", "mcp"],\n' +
-        '      "env": { "NODEPRESS_URL": "https://cms.example.com", "NODEPRESS_API_KEY": "np_…" } } } }\n\n',
+      '\n  Set KODECMS_URL (and KODECMS_API_KEY for writes), e.g. in your MCP client config:\n\n' +
+        '  { "mcpServers": { "nodepress": { "command": "npx", "args": ["-y", "create-kodecms-app", "mcp"],\n' +
+        '      "env": { "KODECMS_URL": "https://cms.example.com", "KODECMS_API_KEY": "np_…" } } } }\n\n',
     );
     process.exit(1);
   }

@@ -1,5 +1,5 @@
 /**
- * NodePress ACF-like field type system.
+ * KodeCMS ACF-like field type system.
  *
  * Each field stored in a ContentType's schema JSONB column is a FieldDef.
  * Entry data is a Record<string, FieldValue> keyed by field.name.

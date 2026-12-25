@@ -100,7 +100,7 @@ export class SeoSettingsService {
       settings,
       websiteUrl: (settings.websiteUrl ?? process.env.SITE_URL ?? 'http://localhost:5173').replace(/\/+$/, ''),
       defaultLocale: row?.defaultLocale ?? 'en',
-      siteName: row?.brandName ?? 'NodePress',
+      siteName: row?.brandName ?? 'KodeCMS',
     };
     await this.cache.set(CACHE_KEY, ctx, CACHE_TTL);
     return ctx;

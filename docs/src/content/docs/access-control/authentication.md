@@ -1,6 +1,6 @@
 ---
 title: Authentication
-description: How signing in works in NodePress, from the first admin account and login tokens to refresh cookies, password resets and two-factor authentication.
+description: How signing in works in KodeCMS, from the first admin account and login tokens to refresh cookies, password resets and two-factor authentication.
 sidebar:
   order: 5
 ---
@@ -81,7 +81,7 @@ The admin calls `/api/auth/refresh` by itself when an API call returns `401`, so
 ## Password reset
 
 1. On the login page, the user clicks **Forgot password?** and enters their email.
-2. NodePress emails a reset link to `/reset-password?token=…`, valid for 15 minutes.
+2. KodeCMS emails a reset link to `/reset-password?token=…`, valid for 15 minutes.
 3. The user sets a new password.
 
 | Endpoint | Body | What it does |
@@ -105,7 +105,7 @@ Signed-in users change their own password with `PUT /api/users/me/password` (`{ 
 
 ## Security emails
 
-When email is set up, NodePress tells people about changes to their account. Each email is in the site's brand, says when it happened, and says what to do if it wasn't them.
+When email is set up, KodeCMS tells people about changes to their account. Each email is in the site's brand, says when it happened, and says what to do if it wasn't them.
 
 | What happened | Who gets the email |
 |---|---|
@@ -163,7 +163,7 @@ In the admin, the **Two-Factor Authentication (2FA)** card is on your [Profile](
 
 To turn it off, click **Disable 2FA** and enter a code from the app or a recovery code.
 
-Until someone turns 2FA on, their dashboard shows a reminder with **Set up** (opens the Profile page) and **Not now** (hides it for 30 days in that browser). On the **Users** page, the **2FA** column shows who has it on. Passwords never expire: NodePress follows current guidance (NIST SP 800-63B) and asks for a new password only when there's a reason, such as a reset or a breached password.
+Until someone turns 2FA on, their dashboard shows a reminder with **Set up** (opens the Profile page) and **Not now** (hides it for 30 days in that browser). On the **Users** page, the **2FA** column shows who has it on. Passwords never expire: KodeCMS follows current guidance (NIST SP 800-63B) and asks for a new password only when there's a reason, such as a reset or a breached password.
 
 :::note
 The **Users** page is admin-only, so in the admin only admins can manage their own 2FA. Other roles can turn it on through the API below.
@@ -201,7 +201,7 @@ All but `verify-login` need the user's access token.
 
 Codes are standard TOTP (SHA-1, 6 digits, 30-second steps); a code from the step before or after is accepted too, to allow for clock drift.
 
-People who sign in through [SSO](/access-control/sso/) aren't asked for a NodePress 2FA code. Enforce two-factor at your identity provider instead.
+People who sign in through [SSO](/access-control/sso/) aren't asked for a KodeCMS 2FA code. Enforce two-factor at your identity provider instead.
 
 ## Summary of endpoints
 

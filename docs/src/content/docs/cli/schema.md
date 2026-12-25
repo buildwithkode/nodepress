@@ -8,12 +8,12 @@ sidebar:
 The `schema:*` commands save a site's content model (content types, components and option lists) to a JSON file, show how a site differs from the file, and apply the file to a site. Use them to keep the model in git, review changes in pull requests, and move a model from development to staging to production without rebuilding it by hand.
 
 ```bash
-export NODEPRESS_URL=https://cms.example.com
-export NODEPRESS_TOKEN=np_…
+export KODECMS_URL=https://cms.example.com
+export KODECMS_TOKEN=np_…
 
-npx create-nodepress-app schema:pull     # site → nodepress.schema.json
-npx create-nodepress-app schema:diff     # what would a push change?
-npx create-nodepress-app schema:push     # nodepress.schema.json → site
+npx create-kodecms-app schema:pull     # site → nodepress.schema.json
+npx create-kodecms-app schema:diff     # what would a push change?
+npx create-kodecms-app schema:push     # nodepress.schema.json → site
 ```
 
 They move the model only, never entries. To move entries too, use a [site export](/content/site-export/).
@@ -22,8 +22,8 @@ They move the model only, never entries. To move entries too, use a [site export
 
 | Setting | Flag | Environment variable |
 |---|---|---|
-| Site URL | `--url <url>` | `NODEPRESS_URL` |
-| Credentials | `--token <token>` | `NODEPRESS_TOKEN`, or `NODEPRESS_API_KEY` |
+| Site URL | `--url <url>` | `KODECMS_URL` |
+| Credentials | `--token <token>` | `KODECMS_TOKEN`, or `KODECMS_API_KEY` |
 
 The URL is the backend's address, with or without `/api`. The token is one of:
 
@@ -42,7 +42,7 @@ Flags can go before or after the command, and take `--flag value` or `--flag=val
 ## schema:pull
 
 ```bash
-npx create-nodepress-app schema:pull [--out <file>]
+npx create-kodecms-app schema:pull [--out <file>]
 ```
 
 Writes the site's model to `nodepress.schema.json` in the current folder, or to `--out` (`-o`). The file is overwritten.
@@ -79,7 +79,7 @@ The file is written for clean git diffs: no export timestamp, content types, com
 ## schema:diff
 
 ```bash
-npx create-nodepress-app schema:diff [--file <file>]
+npx create-kodecms-app schema:diff [--file <file>]
 ```
 
 Compares the file (default `nodepress.schema.json`, or `--file` / `-f`) with the site and prints what a push would do. Nothing is changed.
@@ -121,7 +121,7 @@ The server validates the file exactly as it would on a push, so a clean diff mea
 ## schema:push
 
 ```bash
-npx create-nodepress-app schema:push [--file <file>] [--yes]
+npx create-kodecms-app schema:push [--file <file>] [--yes]
 ```
 
 Prints the same diff, asks `Apply these changes to <url>? [y/N]`, then applies the file.
@@ -147,7 +147,7 @@ A push compares fields by name. A renamed field shows up as one field removed an
 2. Pull it and commit the file with the code that uses it:
 
    ```bash
-   npx create-nodepress-app schema:pull
+   npx create-kodecms-app schema:pull
    git add nodepress.schema.json && git commit -m "Add reading time to blog"
    ```
 
@@ -155,14 +155,14 @@ A push compares fields by name. A renamed field shows up as one field removed an
 4. After merging, check and apply it on each site:
 
    ```bash
-   NODEPRESS_URL=https://staging-cms.example.com NODEPRESS_TOKEN=$STAGING_KEY \
-     npx create-nodepress-app schema:push --yes
+   KODECMS_URL=https://staging-cms.example.com KODECMS_TOKEN=$STAGING_KEY \
+     npx create-kodecms-app schema:push --yes
    ```
 
 In CI, `schema:diff` doubles as a drift check: it exits `1` when a site has fallen behind the committed file, and `2` when the file is invalid.
 
 ```bash
-npx -y create-nodepress-app schema:diff || echo "Production differs from nodepress.schema.json"
+npx -y create-kodecms-app schema:diff || echo "Production differs from nodepress.schema.json"
 ```
 
 Keep the token in your CI's secret store. A key with `all` access to `*` can change the whole content model.

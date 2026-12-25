@@ -1,17 +1,17 @@
 ---
 title: Building plugins
-description: Write a NodePress plugin, from the manifest and Nest module to hooks, vetoes, settings, background jobs and API routes.
+description: Write a KodeCMS plugin, from the manifest and Nest module to hooks, vetoes, settings, background jobs and API routes.
 sidebar:
   order: 2
 ---
 
-A NodePress plugin is a [NestJS](https://docs.nestjs.com/) module plus a **manifest** that describes it. The module's services talk to NodePress through a **plugin context**: they subscribe to entry events, read their settings and queue background jobs.
+A KodeCMS plugin is a [NestJS](https://docs.nestjs.com/) module plus a **manifest** that describes it. The module's services talk to KodeCMS through a **plugin context**: they subscribe to entry events, read their settings and queue background jobs.
 
 There are two ways to ship one:
 
 | | Bundled | Uploaded |
 |---|---|---|
-| Lives in | your NodePress code, `backend/src/plugins/<id>/` | a `.zip` package, stored in the database |
+| Lives in | your KodeCMS code, `backend/src/plugins/<id>/` | a `.zip` package, stored in the database |
 | Installed by | registering it in `backend/src/plugin/plugins.config.ts` | an admin, under **Plugins → Upload plugin** or **Browse** |
 | Written in | TypeScript, compiled with the backend | compiled JavaScript (CommonJS) |
 | Imports the SDK from | `../../plugin/plugin-sdk` | `@nodepress/plugin-sdk` |
@@ -99,7 +99,7 @@ The bundled `word-count` and `seo-analyzer` plugins in `backend/src/plugins/` fo
 | `version` | yes | Semver version, such as `1.2.0` |
 | `description` | yes | One or two sentences for the Plugins page |
 | `permissions` | yes | What the plugin needs; see [Permissions](#permissions). Can be `[]`. |
-| `nodepress` | uploads | NodePress versions it works with, as a semver range (`^1.7.0`). On another version it's listed as **Incompatible** and stays off. |
+| `nodepress` | uploads | KodeCMS versions it works with, as a semver range (`^1.7.0`). On another version it's listed as **Incompatible** and stays off. |
 | `author`, `homepage` | | Shown on the Plugins page |
 | `category` | | `content`, `seo`, `analytics`, `security`, `integrations` or `utilities` |
 | `icon` | | A [Lucide](https://lucide.dev/icons/) icon name, such as `FileText` |
@@ -131,7 +131,7 @@ The first four are enforced. Subscribing without the permission throws at startu
 Plugin "excerpt" needs the "entries:write" permission to subscribe to "entry.beforeCreate" — add it to "permissions" in its manifest
 ```
 
-The rest are not enforced by NodePress, because a plugin's code can reach the database and the network directly. Declare them anyway: they're how admins know what your plugin does. An uploaded package with an unknown permission name is refused.
+The rest are not enforced by KodeCMS, because a plugin's code can reach the database and the network directly. Declare them anyway: they're how admins know what your plugin does. An uploaded package with an unknown permission name is refused.
 
 ## The plugin context
 
@@ -243,7 +243,7 @@ export class ExcerptController {
 
 The route is served under `/api`: `GET /api/excerpt/status`.
 
-- **Routes are public unless you add a guard.** To require a NodePress login, use `@UseGuards(AuthGuard('jwt'))` from `@nestjs/passport`, the same guard the core uses; `req.user` then has `id`, `email` and `role`. Declare `routes:public` if any route needs no login.
+- **Routes are public unless you add a guard.** To require a KodeCMS login, use `@UseGuards(AuthGuard('jwt'))` from `@nestjs/passport`, the same guard the core uses; `req.user` then has `id`, `email` and `role`. Declare `routes:public` if any route needs no login.
 - **To let admins decide who can use a route**, declare a module in the manifest and check it with `@Access`:
 
   ```ts
@@ -314,13 +314,13 @@ nodepress-plugin.sig    the signature, added by `plugin pack --key`
 
 **Dependencies.** The running server provides `@nodepress/plugin-sdk`, every `@nestjs/*` package, `@prisma/client`, `rxjs`, `reflect-metadata`, `class-validator` and `class-transformer`. A plugin always gets the server's copies, even if it bundles its own, so leave them out of the zip and mark them as peer or dev dependencies. Anything else your code needs goes in the zip's `node_modules`.
 
-`@nodepress/plugin-sdk` isn't published to npm; it's resolved to the server's plugin SDK at runtime. For TypeScript, declare it in your project (for example a `declare module '@nodepress/plugin-sdk';` file) or copy the types from `backend/src/plugin/` in the NodePress repository.
+`@nodepress/plugin-sdk` isn't published to npm; it's resolved to the server's plugin SDK at runtime. For TypeScript, declare it in your project (for example a `declare module '@nodepress/plugin-sdk';` file) or copy the types from `backend/src/plugin/` in the KodeCMS repository.
 
 To build the zip and sign it, see [Publishing plugins](/extending/publishing-plugins/).
 
 ## Registering a bundled plugin
 
-For a plugin that lives in your own NodePress code, put it in `backend/src/plugins/<id>/`, import the SDK from `../../plugin/plugin-sdk`, and add it to `ENABLED_PLUGINS`:
+For a plugin that lives in your own KodeCMS code, put it in `backend/src/plugins/<id>/`, import the SDK from `../../plugin/plugin-sdk`, and add it to `ENABLED_PLUGINS`:
 
 ```ts title="backend/src/plugin/plugins.config.ts"
 import { ExcerptManifest, ExcerptModule } from '../plugins/excerpt';

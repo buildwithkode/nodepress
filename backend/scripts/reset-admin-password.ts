@@ -31,7 +31,7 @@ async function main() {
   const generated = !passwordArg;
   const newPassword = passwordArg ?? randomBytes(15).toString('base64url');
 
-  console.log(`\n🔐 NodePress Admin Password Tool`);
+  console.log(`\n🔐 KodeCMS Admin Password Tool`);
   console.log(`──────────────────────────────────────────`);
   console.log(`Target Email: ${targetEmail}`);
 

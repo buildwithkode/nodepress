@@ -13,7 +13,7 @@ import { compatibilityProblem, PluginManifest } from './plugin.registry';
  *   node_modules/…         the plugin's own runtime dependencies, if any
  *
  * The entry file exports `manifest` and `module` (the Nest module). @nestjs/*,
- * Prisma and `@nodepress/plugin-sdk` come from the running NodePress, never the
+ * Prisma and `@nodepress/plugin-sdk` come from the running KodeCMS, never the
  * package (see plugin-loader.ts).
  */
 export const MANIFEST_FILE = 'nodepress-plugin.json';
@@ -57,7 +57,7 @@ export interface InspectedPackage {
   /** sha256 of the uploaded archive bytes. */
   sha256: string;
   signature: { status: SignatureStatus; keyId?: string };
-  /** Why it can't run on this NodePress, or null. */
+  /** Why it can't run on this KodeCMS, or null. */
   incompatible: string | null;
 }
 

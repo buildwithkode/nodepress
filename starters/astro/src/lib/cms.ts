@@ -1,13 +1,13 @@
-import { createClient, type Entry } from '@nodepress-cms/client';
+import { createClient, type Entry } from '@kodecms/client';
 
 // .env values (via Vite) or real environment variables.
 const env = (name: string): string | undefined => import.meta.env[name] ?? process.env[name];
 
 export const config = {
-  url: env('NODEPRESS_URL') || 'http://localhost:3000',
-  type: env('NODEPRESS_TYPE') || 'blog',
-  populate: (env('NODEPRESS_POPULATE') ?? 'author').split(',').map((s) => s.trim()).filter(Boolean),
-  apiKey: env('NODEPRESS_API_KEY') || undefined,
+  url: (env('KODECMS_URL') ?? env('NODEPRESS_URL')) || 'http://localhost:3000',
+  type: (env('KODECMS_TYPE') ?? env('NODEPRESS_TYPE')) || 'blog',
+  populate: ((env('KODECMS_POPULATE') ?? env('NODEPRESS_POPULATE')) ?? 'author').split(',').map((s) => s.trim()).filter(Boolean),
+  apiKey: (env('KODECMS_API_KEY') ?? env('NODEPRESS_API_KEY')) || undefined,
 };
 
 export const cms = createClient({ url: config.url, apiKey: config.apiKey });
@@ -25,7 +25,7 @@ let cached: Promise<{ pages: PostPage[]; error: string | null }> | undefined;
 
 /**
  * Every page of posts, fetched once per build by following meta.nextCursor.
- * If NodePress can't be reached the build still succeeds, with an empty blog
+ * If KodeCMS can't be reached the build still succeeds, with an empty blog
  * and the error shown on the home page.
  */
 export function loadPages() {

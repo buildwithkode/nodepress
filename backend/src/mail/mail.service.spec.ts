@@ -11,7 +11,7 @@ jest.mock('../config/env', () => ({
     SMTP_SECURE: 'false',
     SMTP_USER:   'user@test.local',
     SMTP_PASS:   'secret',
-    SMTP_FROM:   'NodePress <noreply@test.local>',
+    SMTP_FROM:   'KodeCMS <noreply@test.local>',
   },
 }));
 
@@ -36,7 +36,7 @@ describe('MailService', () => {
           provide: BrandService,
           useValue: {
             get: jest.fn().mockResolvedValue({
-              brandName: 'NodePress',
+              brandName: 'KodeCMS',
               brandLogoUrl: null,
               brandColor: '#4f46e5',
             }),
@@ -62,7 +62,7 @@ describe('MailService', () => {
       expect(mockSendMail).toHaveBeenCalledWith(
         expect.objectContaining({
           to:      'user@example.com',
-          subject: 'Reset your NodePress password',
+          subject: 'Reset your KodeCMS password',
         }),
       );
     });
@@ -85,7 +85,7 @@ describe('MailService', () => {
       expect(mockSendMail).toHaveBeenCalledWith(
         expect.objectContaining({
           to:      'newuser@example.com',
-          subject: `You've been invited to NodePress`,
+          subject: `You've been invited to KodeCMS`,
         }),
       );
       const call = mockSendMail.mock.calls[0][0];
@@ -100,22 +100,22 @@ describe('MailService', () => {
       (service as any).brand.get = jest.fn().mockResolvedValue({ brandName: 'Wellness', brandLogoUrl: null, brandColor: '#0f766e' });
     });
 
-    it('names the brand, not NodePress, and gives the invite its real 7-day expiry', async () => {
+    it('names the brand, not KodeCMS, and gives the invite its real 7-day expiry', async () => {
       await service.sendInvitation('new@example.com', 'https://cms.local/reset-password?token=t', 'admin@example.com');
       const call = mockSendMail.mock.calls[0][0];
       expect(call.subject).toBe(`You've been invited to Wellness`);
       expect(call.html).toContain('Wellness');
       expect(call.html).toContain('#0f766e');
-      expect(call.html).not.toContain('NodePress');
+      expect(call.html).not.toContain('KodeCMS');
       expect(call.text).toContain('7 days');
-      expect(call.text).not.toContain('NodePress');
+      expect(call.text).not.toContain('KodeCMS');
     });
 
     it('brands the password reset email', async () => {
       await service.sendPasswordReset('user@example.com', 'https://cms.local/reset-password?token=r');
       const call = mockSendMail.mock.calls[0][0];
       expect(call.subject).toBe('Reset your Wellness password');
-      expect(call.html).not.toContain('NodePress');
+      expect(call.html).not.toContain('KodeCMS');
       expect(call.text).toContain('15 minutes');
     });
 
@@ -140,7 +140,7 @@ describe('MailService', () => {
 
       const mail = mockSendMail.mock.calls[0][0];
       expect(mail.to).toBe('utsav@example.com');
-      expect(mail.subject).toBe('Your role on NodePress has changed');
+      expect(mail.subject).toBe('Your role on KodeCMS has changed');
       expect(mail.replyTo).toBe('karthik@example.com');
       expect(mail.text).toContain('Before: Editor\nNow: Admin');
       expect(mail.text).toContain('<b>Karthik</b> (karthik@example.com) changed your role');
@@ -158,7 +158,7 @@ describe('MailService', () => {
     it('password changed: how and when, a reset button, names escaped', async () => {
       await service.sendPasswordChanged({ to: 'a@example.com', recipientName: '<i>Asha</i>', via: 'profile', when });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('Your password on NodePress was changed');
+      expect(mail.subject).toBe('Your password on KodeCMS was changed');
       expect(mail.text).toContain('How: From your profile');
       expect(mail.text).toContain('When: Mon, 16 Nov 2026 10:05 UTC');
       expect(mail.text).toContain("Wasn't you? Reset your password: https://cms.example.com/forgot-password");
@@ -169,7 +169,7 @@ describe('MailService', () => {
     it('two-step sign-in off points to the profile to turn it back on', async () => {
       await service.sendTwoFactorChanged({ to: 'a@example.com', recipientName: 'Asha', enabled: false, when });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('Two-step sign-in was turned off on NodePress');
+      expect(mail.subject).toBe('Two-step sign-in was turned off on KodeCMS');
       expect(mail.text).toContain('Turn it back on:');
       expect(mail.text).toContain('https://cms.example.com/profile');
     });
@@ -177,7 +177,7 @@ describe('MailService', () => {
     it('server reset lists what the tool did', async () => {
       await service.sendServerReset({ to: 'a@example.com', recipientName: 'Asha', twoFactorWasOn: true, when });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('Your NodePress account was reset from the server');
+      expect(mail.subject).toBe('Your KodeCMS account was reset from the server');
       expect(mail.text).toContain('Two-step sign-in: Turned off');
       expect(mail.text).toContain('Sessions: Signed out everywhere');
     });
@@ -185,8 +185,8 @@ describe('MailService', () => {
     it('account removed says who did it and replies go to them', async () => {
       await service.sendAccountRemoved({ to: 'u@example.com', recipientName: 'Utsav', removedByName: 'Karthik', removedByEmail: 'k@example.com', when });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('Your account on NodePress was removed');
-      expect(mail.text).toContain('Karthik (k@example.com) removed your account on NodePress.');
+      expect(mail.subject).toBe('Your account on KodeCMS was removed');
+      expect(mail.text).toContain('Karthik (k@example.com) removed your account on KodeCMS.');
       expect(mail.replyTo).toBe('k@example.com');
     });
 
@@ -196,8 +196,8 @@ describe('MailService', () => {
         byName: 'Karthik', byEmail: 'k@example.com', how: 'promoted', previousRole: 'Editor', when,
       });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('New admin on NodePress: u@example.com');
-      expect(mail.text).toContain('Karthik (k@example.com) made Utsav (u@example.com) an admin on NodePress.');
+      expect(mail.subject).toBe('New admin on KodeCMS: u@example.com');
+      expect(mail.text).toContain('Karthik (k@example.com) made Utsav (u@example.com) an admin on KodeCMS.');
       expect(mail.text).toContain('Role before: Editor');
       expect(mail.replyTo).toBe('k@example.com');
     });
@@ -205,7 +205,7 @@ describe('MailService', () => {
     it('signed out everywhere offers a password reset', async () => {
       await service.sendSignedOutEverywhere({ to: 'a@example.com', recipientName: 'Asha', when });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('You were signed out on all devices on NodePress');
+      expect(mail.subject).toBe('You were signed out on all devices on KodeCMS');
       expect(mail.text).toContain('https://cms.example.com/forgot-password');
     });
 
@@ -214,7 +214,7 @@ describe('MailService', () => {
         to: 'k@example.com', recipientName: 'Karthik', memberName: 'Utsav', memberEmail: 'u@example.com', role: 'Editor', sentByRecipient: true, when,
       });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('u@example.com can now sign in to NodePress');
+      expect(mail.subject).toBe('u@example.com can now sign in to KodeCMS');
       expect(mail.text).toContain('Utsav (u@example.com) set a password with the invitation link you sent');
       expect(mail.text).toContain('Role: Editor');
     });
@@ -225,8 +225,8 @@ describe('MailService', () => {
         access: 'Read only', contentTypes: 'All', byName: 'Karthik', byEmail: 'k@example.com', when,
       });
       const mail = mockSendMail.mock.calls[0][0];
-      expect(mail.subject).toBe('API key created on NodePress: <script>x</script>');
-      expect(mail.text).toContain('Karthik (k@example.com) created an API key on NodePress.');
+      expect(mail.subject).toBe('API key created on KodeCMS: <script>x</script>');
+      expect(mail.text).toContain('Karthik (k@example.com) created an API key on KodeCMS.');
       expect(mail.text).toContain('Key: np_1a2…9f0e');
       expect(mail.html).not.toContain('<script>');
       expect(mail.replyTo).toBe('k@example.com');
@@ -301,7 +301,7 @@ describe('MailService', () => {
             provide: BrandServiceFresh,
             useValue: {
               get: jest.fn().mockResolvedValue({
-                brandName: 'NodePress',
+                brandName: 'KodeCMS',
                 brandLogoUrl: null,
                 brandColor: '#4f46e5',
               }),

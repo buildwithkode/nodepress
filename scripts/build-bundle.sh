@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the server zips — NodePress without Docker:
+# Builds the server zips — KodeCMS without Docker:
 #
 #   bundles/nodepress-linux-x64.zip
 #   bundles/nodepress-linux-arm64.zip   (+ .sha256 for each)
@@ -24,6 +24,8 @@
 #
 # Working files go to bundles/.work (next to the output, gitignored).
 set -euo pipefail
+# KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for _kc in $(env | sed -n 's/^KODECMS_\([A-Z0-9_]*\)=.*/\1/p'); do eval "export NODEPRESS_${_kc}=\"\${KODECMS_${_kc}}\""; done
 
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
@@ -59,7 +61,7 @@ export npm_config_cache="$OUT/.cache/npm"
 # Source: tracked + untracked-but-not-ignored files (no node_modules, builds or .env).
 git ls-files -z --cached --others --exclude-standard | xargs -0 tar -cf - | tar -xf - -C "$WORK/build"
 
-say "Installing and building NodePress $VERSION${BUNDLE_FROM_WORKTREE:+ from the working tree} (a few minutes)"
+say "Installing and building KodeCMS $VERSION${BUNDLE_FROM_WORKTREE:+ from the working tree} (a few minutes)"
 cd "$WORK/build"
 npm ci --no-audit --no-fund --loglevel=error >/dev/null
 NODEPRESS_BUNDLE=1 npm run build >"$WORK/build.log" 2>&1 || { tail -40 "$WORK/build.log"; fail "Build failed"; }

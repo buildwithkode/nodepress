@@ -156,7 +156,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         slug: 'fetching-posts',
         data: {
           title: 'Fetching posts from your site',
-          excerpt: 'Two lines with @nodepress-cms/client.',
+          excerpt: 'Two lines with @kodecms/client.',
           body: '<p><code>cms.collection(\'post\').list({ populate: [\'author\'] })</code> returns published posts with their author.</p>',
           author: '@author/alex-morgan',
           categories: ['@category/guides'],
@@ -249,8 +249,8 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         data: {
           title: 'Home',
           sections: [
-            { _layout: 'hero', heading: 'Welcome', subheading: 'This page is built from sections in NodePress.', button: { url: '/about', title: 'About us' } },
-            { _layout: 'text', heading: 'Edit me', body: '<p>Open <strong>Pages → Home</strong> in NodePress to change, add or reorder these sections.</p>' },
+            { _layout: 'hero', heading: 'Welcome', subheading: 'This page is built from sections in KodeCMS.', button: { url: '/about', title: 'About us' } },
+            { _layout: 'text', heading: 'Edit me', body: '<p>Open <strong>Pages → Home</strong> in KodeCMS to change, add or reorder these sections.</p>' },
             { _layout: 'cta', heading: 'Need another page?', text: 'Duplicate this one, change its slug and publish it.', button: { url: '/about', title: 'See an example' } },
           ],
         },

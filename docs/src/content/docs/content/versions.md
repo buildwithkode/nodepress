@@ -5,11 +5,11 @@ sidebar:
   order: 2
 ---
 
-NodePress keeps a copy of an entry each time it changes, so you can see when it was edited and put an earlier version back. Content type schemas keep a similar history.
+KodeCMS keeps a copy of an entry each time it changes, so you can see when it was edited and put an earlier version back. Content type schemas keep a similar history.
 
 ## Entry versions
 
-Before an entry is updated, NodePress saves its current state as a version. That happens on every save from the editor (autosaves included), on **Promote to Staging (QA)**, **Publish to Production**, **Approve & Publish** and **Return to Draft**, and when a version is restored.
+Before an entry is updated, KodeCMS saves its current state as a version. That happens on every save from the editor (autosaves included), on **Promote to Staging (QA)**, **Publish to Production**, **Approve & Publish** and **Return to Draft**, and when a version is restored.
 
 Status changes made in bulk (the bulk action buttons, [releases](/content/releases/) and scheduled publishing) don't add a version, and neither do writes through the public API.
 
@@ -55,7 +55,7 @@ A version looks like this:
 
 ## Content type schema history
 
-Each time a content type is saved with a schema, NodePress keeps the previous schema. An update that doesn't send a schema, for example one that only changes the preview URL, doesn't add one.
+Each time a content type is saved with a schema, KodeCMS keeps the previous schema. An update that doesn't send a schema, for example one that only changes the preview URL, doesn't add one.
 
 Admins can read the history through the API:
 

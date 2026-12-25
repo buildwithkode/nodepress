@@ -8,7 +8,7 @@ import { compatibilityProblem, NODEPRESS_VERSION, PluginManifest } from './plugi
 
 /**
  * The plugin directory (Plugins → Browse): a JSON file listing plugins, by
- * default plugins-registry.json at the root of the NodePress repo. Pure parts
+ * default plugins-registry.json at the root of the KodeCMS repo. Pure parts
  * (validation, compatibility) and the guarded HTTP fetch live here; caching and
  * installing are in PluginRegistryService.
  */
@@ -82,7 +82,7 @@ export function parseRegistry(doc: unknown): ParsedRegistry {
   return { plugins: out, skipped };
 }
 
-/** Reason the plugin can't run on this NodePress version, or null (same rule as installed plugins). */
+/** Reason the plugin can't run on this KodeCMS version, or null (same rule as installed plugins). */
 export function registryCompatibility(p: Pick<RegistryPlugin, 'nodepress'>, coreVersion = NODEPRESS_VERSION): string | null {
   return compatibilityProblem({ nodepress: p.nodepress } as PluginManifest, coreVersion);
 }
@@ -193,7 +193,7 @@ function getOnce(
       return reject(new FetchError(`${host} is a private or reserved address`));
     }
     const client = parsed.protocol === 'https:' ? https : http;
-    const req = client.get(parsed, { lookup, agent: false, headers: { 'user-agent': `NodePress/${NODEPRESS_VERSION}`, accept: '*/*' } }, (res) => {
+    const req = client.get(parsed, { lookup, agent: false, headers: { 'user-agent': `KodeCMS/${NODEPRESS_VERSION}`, accept: '*/*' } }, (res) => {
       const status = res.statusCode ?? 0;
       if (status >= 300 && status < 400 && res.headers.location) {
         res.resume();

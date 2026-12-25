@@ -16,7 +16,7 @@ export interface MovableMedia {
 }
 
 /**
- * Names NodePress gives uploads (`{timestamp}-{hex}{ext}`) and anything else that
+ * Names KodeCMS gives uploads (`{timestamp}-{hex}{ext}`) and anything else that
  * is one plain path segment. A move writes files under these names, so a record
  * imported with "../x" or "a/b" is refused rather than written outside the folder.
  */

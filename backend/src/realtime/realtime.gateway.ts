@@ -19,7 +19,7 @@ import { hashToken } from '../auth/token-hash';
 import { AdminPresence } from './admin-presence';
 
 /**
- * NodePress Real-time Gateway
+ * KodeCMS Real-time Gateway
  *
  * Clients connect at ws://host/api/realtime
  * Events sent TO clients:

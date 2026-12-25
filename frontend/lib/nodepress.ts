@@ -1,5 +1,5 @@
 /**
- * NodePress Frontend SDK for Next.js App Router & React applications.
+ * KodeCMS Frontend SDK for Next.js App Router & React applications.
  * Provides clean helpers for fetching entries, handling draft mode, and querying dynamic APIs.
  */
 
@@ -89,14 +89,14 @@ export async function fetchEntry<T = any>(options: FetchEntryOptions): Promise<T
     if (res.status === 404) return null;
     if (!res.ok) {
       const errBody = await res.text();
-      throw new Error(`NodePress API error (${res.status}): ${errBody}`);
+      throw new Error(`KodeCMS API error (${res.status}): ${errBody}`);
     }
 
     const json = await res.json();
     return json.data || json;
   } catch (error) {
     if (draft) {
-      console.warn(`[NodePress] Failed to fetch draft for ${type}/${slug}:`, error);
+      console.warn(`[KodeCMS] Failed to fetch draft for ${type}/${slug}:`, error);
     }
     return null;
   }
@@ -170,7 +170,7 @@ export async function fetchEntries<T = any>(options: FetchEntriesOptions): Promi
 
   if (!res.ok) {
     const errBody = await res.text();
-    throw new Error(`NodePress API list error (${res.status}): ${errBody}`);
+    throw new Error(`KodeCMS API list error (${res.status}): ${errBody}`);
   }
 
   return res.json();

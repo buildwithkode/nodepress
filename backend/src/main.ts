@@ -146,7 +146,7 @@ async function bootstrap() {
 
   // ─── Swagger ───────────────────────────────────────────────────────────────
   const config = new DocumentBuilder()
-    .setTitle('NodePress CMS API')
+    .setTitle('KodeCMS CMS API')
     .setDescription(
       `Headless CMS REST API.\n\n` +
       `**Auth:** Click "Authorize" and paste your Bearer token from POST /api/auth/login.\n\n` +

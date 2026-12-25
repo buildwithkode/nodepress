@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-A webhook sends an HTTP `POST` to a URL of yours when something happens in NodePress: an entry is published, a file is uploaded, a release goes out. Use them to rebuild a static site, sync a search index, or notify a chat channel. Deliveries are queued, signed if you set a secret, and retried when your endpoint fails.
+A webhook sends an HTTP `POST` to a URL of yours when something happens in KodeCMS: an entry is published, a file is uploaded, a release goes out. Use them to rebuild a static site, sync a search index, or notify a chat channel. Deliveries are queued, signed if you set a secret, and retried when your endpoint fails.
 
 Webhooks are managed by admins.
 
@@ -13,7 +13,7 @@ Webhooks are managed by admins.
 
 1. Open **Developer → Webhooks** and click **Add Webhook**.
 2. Give it a name and an **Endpoint URL**.
-3. Optionally set a **Signing Secret**. NodePress then signs every delivery so you can check it came from your site.
+3. Optionally set a **Signing Secret**. KodeCMS then signs every delivery so you can check it came from your site.
 4. Pick the **Trigger Events**, or **All Events (Wildcard)**.
 5. Click **Register Webhook**.
 
@@ -44,7 +44,7 @@ curl -X POST http://localhost:3000/api/webhooks \
 | `name` | yes | a label for you |
 | `url` | yes | where deliveries are sent |
 | `events` | yes | event names, or `["*"]` for all |
-| `secret` | no | enables the `X-NodePress-Signature` header |
+| `secret` | no | enables the `X-KodeCMS-Signature` header |
 | `enabled` | no | default `true` |
 
 | Method | Path | Does |
@@ -103,28 +103,28 @@ Every delivery is a `POST` with a JSON body:
 | Header | Value |
 |---|---|
 | `Content-Type` | `application/json` |
-| `X-NodePress-Event` | the event name, e.g. `entry.updated` |
-| `X-NodePress-Delivery` | a random ID for this attempt |
-| `X-NodePress-Attempt` | `1`, `2` or `3` |
-| `X-NodePress-Signature` | `sha256=<hex>`, when the webhook has a secret |
-| `X-NodePress-Redelivery` | `true`, on a manual re-delivery |
+| `X-KodeCMS-Event` | the event name, e.g. `entry.updated` |
+| `X-KodeCMS-Delivery` | a random ID for this attempt |
+| `X-KodeCMS-Attempt` | `1`, `2` or `3` |
+| `X-KodeCMS-Signature` | `sha256=<hex>`, when the webhook has a secret |
+| `X-KodeCMS-Redelivery` | `true`, on a manual re-delivery |
 
 Answer with any `2xx` status within 10 seconds. Anything else, or no answer, counts as a failure.
 
 ## Verifying the signature
 
-With a secret set, `X-NodePress-Signature` is `sha256=` followed by the hex HMAC-SHA256 of the **raw request body**, keyed with the secret. Compute it over the bytes you received, before parsing the JSON: re-serializing the parsed body can change spacing or key order and break the match.
+With a secret set, `X-KodeCMS-Signature` is `sha256=` followed by the hex HMAC-SHA256 of the **raw request body**, keyed with the secret. Compute it over the bytes you received, before parsing the JSON: re-serializing the parsed body can change spacing or key order and break the match.
 
 ```ts title="Express"
 import express from 'express';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const app = express();
-const SECRET = process.env.NODEPRESS_WEBHOOK_SECRET!;
+const SECRET = process.env.KODECMS_WEBHOOK_SECRET!;
 
 app.post('/hooks/nodepress', express.raw({ type: 'application/json' }), (req, res) => {
   const expected = 'sha256=' + createHmac('sha256', SECRET).update(req.body).digest('hex');
-  const received = req.get('X-NodePress-Signature') ?? '';
+  const received = req.get('X-KodeCMS-Signature') ?? '';
 
   const ok =
     received.length === expected.length &&
@@ -142,7 +142,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export async function POST(req: Request) {
   const body = await req.text();
-  const expected = 'sha256=' + createHmac('sha256', process.env.NODEPRESS_WEBHOOK_SECRET!).update(body).digest('hex');
+  const expected = 'sha256=' + createHmac('sha256', process.env.KODECMS_WEBHOOK_SECRET!).update(body).digest('hex');
   const received = req.headers.get('x-nodepress-signature') ?? '';
 
   if (received.length !== expected.length || !timingSafeEqual(Buffer.from(received), Buffer.from(expected))) {
@@ -174,7 +174,7 @@ Every backend instance sends deliveries, up to `WEBHOOK_CONCURRENCY` (default 10
 
 ## Delivery log
 
-The **Delivery Logs & DLQ** tab on the Webhooks page lists every delivery with its event, destination, attempts and time. Filter by **All**, **Failed (DLQ)**, **Delivered** or **Pending**, or open one webhook's log from its row. **Inspect Payload & Error** shows the payload, the response status and the error. **Re-deliver** sends the payload again immediately, as a new attempt with `X-NodePress-Redelivery: true`.
+The **Delivery Logs & DLQ** tab on the Webhooks page lists every delivery with its event, destination, attempts and time. Filter by **All**, **Failed (DLQ)**, **Delivered** or **Pending**, or open one webhook's log from its row. **Inspect Payload & Error** shows the payload, the response status and the error. **Re-deliver** sends the payload again immediately, as a new attempt with `X-KodeCMS-Redelivery: true`.
 
 ![The Delivery Logs & DLQ tab with one pending and one failed delivery and their Re-deliver buttons](../../../assets/screenshots/webhook-deliveries.png)
 
@@ -195,7 +195,7 @@ curl -H "Authorization: Bearer <admin JWT>" \
 {
   "event": "ping",
   "timestamp": "2026-10-26T09:00:00.000Z",
-  "data": { "message": "Test ping from NodePress", "webhookId": 3, "webhookName": "Rebuild site" }
+  "data": { "message": "Test ping from KodeCMS", "webhookId": 3, "webhookName": "Rebuild site" }
 }
 ```
 

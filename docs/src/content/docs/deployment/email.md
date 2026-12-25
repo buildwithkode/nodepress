@@ -1,13 +1,13 @@
 ---
 title: Email
-description: Connect NodePress to an SMTP server so password resets, invitations and form notifications are delivered.
+description: Connect KodeCMS to an SMTP server so password resets, invitations and form notifications are delivered.
 sidebar:
   order: 4
 ---
 
-NodePress sends email through any SMTP server: your provider's, a transactional service such as Resend, Postmark, Mailgun or SendGrid, or Gmail for testing. Set it up with environment variables or in the admin under **Settings → Email & storage**. Without it, NodePress still runs, but sends nothing.
+KodeCMS sends email through any SMTP server: your provider's, a transactional service such as Resend, Postmark, Mailgun or SendGrid, or Gmail for testing. Set it up with environment variables or in the admin under **Settings → Email & storage**. Without it, KodeCMS still runs, but sends nothing.
 
-## What NodePress sends
+## What KodeCMS sends
 
 | Email | When | Link valid for |
 |---|---|---|
@@ -16,7 +16,7 @@ NodePress sends email through any SMTP server: your provider's, a transactional 
 | Form notification | A form with an email action gets a submission. See [Forms](/content/forms/). | |
 | Test email | An admin clicks **Send test** | |
 
-Reset and invitation links point at `SITE_URL`, so set it to the admin panel's public URL. Every email uses the name, logo and color from **Settings → Admin branding**, so people see your site's name, not NodePress. When `SMTP_FROM` (or **From** in the Email card) is empty, the sender name is the brand name too.
+Reset and invitation links point at `SITE_URL`, so set it to the admin panel's public URL. Every email uses the name, logo and color from **Settings → Admin branding**, so people see your site's name, not KodeCMS. When `SMTP_FROM` (or **From** in the Email card) is empty, the sender name is the brand name too.
 
 ## Set it up in the admin
 
@@ -62,7 +62,7 @@ The backend checks the SMTP connection at startup and logs a warning if it fails
 
 ### The sender address
 
-Without a **From address** or `SMTP_FROM`, emails come from `NodePress <username>` when the username is an email address, or `noreply@<SMTP host>` otherwise. Most providers only accept a sender on a domain you've verified with them, so set one.
+Without a **From address** or `SMTP_FROM`, emails come from `KodeCMS <username>` when the username is an email address, or `noreply@<SMTP host>` otherwise. Most providers only accept a sender on a domain you've verified with them, so set one.
 
 ### Gmail
 

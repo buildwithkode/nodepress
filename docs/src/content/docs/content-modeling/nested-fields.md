@@ -144,7 +144,7 @@ page.data.sections_by_key.closing_quote.text;
 - A layout used **more than once** needs a **section key** on each of its sections. The page editor marks the **Section key** box as required and won't save without it; the API refuses the entry with `422`.
 - Keys use lowercase letters, digits and underscores, start with a letter, and are unique within the field. They're stored as `_key` and stay with their section when sections are reordered.
 - A key wins over a layout name of the same spelling. `sections` itself keeps the editor's order, for rendering the page.
-- `<field>_by_key` is only added by REST reads with `?byKey=true` (`{ byKey: true }` in `@nodepress-cms/client`), and never when the content type has a real field of that name. GraphQL exposes `_key` on each section; OpenAPI and [generated types](/cli/generate-types/) describe both.
+- `<field>_by_key` is only added by REST reads with `?byKey=true` (`{ byKey: true }` in `@kodecms/client`), and never when the content type has a real field of that name. GraphQL exposes `_key` on each section; OpenAPI and [generated types](/cli/generate-types/) describe both.
 
 ## Nesting
 

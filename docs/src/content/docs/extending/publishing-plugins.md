@@ -10,14 +10,14 @@ Once your plugin is built ([Building plugins](/extending/building-plugins/)), yo
 The CLI does both with two commands, and has no dependencies:
 
 ```bash
-npx create-nodepress-app plugin keygen
-npx create-nodepress-app plugin pack ./my-plugin --key nodepress-plugin-key.pem
+npx create-kodecms-app plugin keygen
+npx create-kodecms-app plugin pack ./my-plugin --key nodepress-plugin-key.pem
 ```
 
 ## 1. Create a signing key
 
 ```bash
-npx create-nodepress-app plugin keygen --out nodepress-plugin-key.pem
+npx create-kodecms-app plugin keygen --out nodepress-plugin-key.pem
 ```
 
 ```text
@@ -39,12 +39,12 @@ Do this once and keep using the same key, so servers that trust you keep trustin
 Compile your plugin first, so the entry file exists. Then, from the plugin's folder (the one with `nodepress-plugin.json`):
 
 ```bash
-npx create-nodepress-app plugin pack . --key nodepress-plugin-key.pem
+npx create-kodecms-app plugin pack . --key nodepress-plugin-key.pem
 ```
 
 ```text
   ✔ excerpt-1.0.0.zip  (6 files, 4.2 KB)
-    Auto Excerpt v1.0.0 · NodePress ^1.7.0
+    Auto Excerpt v1.0.0 · KodeCMS ^1.7.0
     Signed with key 3f9a0c1d2e4b5a69
 
   Upload it at Plugins → Upload plugin.
@@ -53,7 +53,7 @@ npx create-nodepress-app plugin pack . --key nodepress-plugin-key.pem
 | Option | Default | Meaning |
 |---|---|---|
 | `[dir]` | `.` | The plugin folder |
-| `--key <file>` | `NODEPRESS_PLUGIN_KEY` | Private key to sign with. Without one the package is unsigned. |
+| `--key <file>` | `KODECMS_PLUGIN_KEY` | Private key to sign with. Without one the package is unsigned. |
 | `--out <file>`, `-o <file>` | `<id>-<version>.zip` | Where to write the zip |
 
 What goes in the zip:
@@ -69,7 +69,7 @@ What goes in the zip:
 Servers run with `PLUGIN_UPLOADS=signed` by default and refuse unsigned packages. An admin can only install an unsigned plugin after switching to `PLUGIN_UPLOADS=unsigned`.
 :::
 
-In CI, put the key in a secret file and point `NODEPRESS_PLUGIN_KEY` at it instead of passing `--key`.
+In CI, put the key in a secret file and point `KODECMS_PLUGIN_KEY` at it instead of passing `--key`.
 
 ## What the signature covers
 
@@ -95,7 +95,7 @@ When an admin uploads the package, the server checks the signature and compares 
 ## Releasing an update
 
 1. Bump `version` in `nodepress-plugin.json` and in the manifest your code exports. They must match.
-2. Widen `nodepress` if the new version supports newer NodePress releases.
+2. Widen `nodepress` if the new version supports newer KodeCMS releases.
 3. Build, pack and sign with the same key.
 
 Uploading a higher version shows as an update and keeps the plugin's on/off state and settings. A lower version shows as a downgrade, and the same version as a reinstall.
@@ -104,7 +104,7 @@ Be careful when adding permissions in an update: admins see the new list in the 
 
 ## The plugin directory
 
-The **Browse** tab on the Plugins page reads a JSON directory of plugins. NodePress's default is `plugins-registry.json` in the NodePress repository; anyone can host their own and point servers at it with `PLUGIN_REGISTRY_URL`.
+The **Browse** tab on the Plugins page reads a JSON directory of plugins. KodeCMS's default is `plugins-registry.json` in the KodeCMS repository; anyone can host their own and point servers at it with `PLUGIN_REGISTRY_URL`.
 
 ```json title="plugins-registry.json"
 {
@@ -137,7 +137,7 @@ The **Browse** tab on the Plugins page reads a JSON directory of plugins. NodePr
 | `version` (top level) | yes | Must be `1` |
 | `id` | yes | The plugin's id, as in its manifest |
 | `name` | yes | Display name |
-| `nodepress` | yes | Semver range of supported NodePress versions; servers outside it show **Incompatible** |
+| `nodepress` | yes | Semver range of supported KodeCMS versions; servers outside it show **Incompatible** |
 | `description` | | Up to 1,000 characters |
 | `author`, `license` | | Shown on the card |
 | `homepage`, `repository` | | http(s) links shown on the card |
@@ -147,7 +147,7 @@ The **Browse** tab on the Plugins page reads a JSON directory of plugins. NodePr
 | `latest.signedBy` | | Free text about the signer, shown for information |
 | `tags` | | Up to 20 short tags |
 | `pricing` | | `free` (default) or `paid` |
-| `bundled` | | `true` for plugins that ship with NodePress |
+| `bundled` | | `true` for plugins that ship with KodeCMS |
 
 Get the checksum of the exact file you upload:
 
@@ -167,4 +167,4 @@ Every new release needs a new `downloadUrl` (or new file at the same URL) **and*
 
 ### Listing a plugin in the default directory
 
-To have your plugin listed in NodePress's default directory, add an entry to `plugins-registry.json` in the [NodePress repository](https://github.com/buildwithkode/nodepress) through a pull request.
+To have your plugin listed in KodeCMS's default directory, add an entry to `plugins-registry.json` in the [KodeCMS repository](https://github.com/buildwithkode/nodepress) through a pull request.

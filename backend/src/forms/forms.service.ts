@@ -137,10 +137,10 @@ export class FormsService {
   /** Import a forms export. All or nothing on problems in the file; a dry run only reports. */
   async importFile(file: any, opts: { dryRun?: boolean; overwrite?: boolean } = {}) {
     if (!file || typeof file !== 'object' || file.format !== FORMS_FILE_FORMAT) {
-      throw new BadRequestException(`Not a NodePress forms export (expected "format": "${FORMS_FILE_FORMAT}")`);
+      throw new BadRequestException(`Not a KodeCMS forms export (expected "format": "${FORMS_FILE_FORMAT}")`);
     }
     if (typeof file.version !== 'number' || file.version > FORMS_FILE_VERSION) {
-      throw new BadRequestException(`This forms export uses format version ${file.version}; this NodePress reads up to ${FORMS_FILE_VERSION}`);
+      throw new BadRequestException(`This forms export uses format version ${file.version}; this KodeCMS reads up to ${FORMS_FILE_VERSION}`);
     }
     const existing = await this.prisma.form.findMany({ select: { slug: true } });
     const plan = planForms(file.forms, new Set(existing.map((f) => f.slug)), opts.overwrite !== false);

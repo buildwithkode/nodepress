@@ -1,8 +1,8 @@
-# NodePress Frontend
+# KodeCMS Frontend
 
-Next.js 14 admin panel for the NodePress headless CMS.
+Next.js 14 admin panel for the KodeCMS headless CMS.
 
-> **New to NodePress?** Use the CLI instead: `npx create-nodepress-app my-project`
+> **New to KodeCMS?** Use the CLI instead: `npx create-kodecms-app my-project`
 > Full setup guide: [nodepress-docs.vercel.app](https://nodepress-docs.vercel.app/)
 
 ---
@@ -10,7 +10,7 @@ Next.js 14 admin panel for the NodePress headless CMS.
 ## Prerequisites
 
 - Node.js 18+
-- NodePress backend running on port `3001` (or `3000`, see `backend/README.md`)
+- KodeCMS backend running on port `3001` (or `3000`, see `backend/README.md`)
 
 ---
 
@@ -74,12 +74,12 @@ const { data: articles } = await fetchEntries({ type: 'blog' });
 For static site generation (SSG) or CI/CD pipelines needing scoped access:
 ```typescript
 fetch('http://localhost:3001/api/entries?contentTypeId=articles', {
-  headers: { 'X-API-Key': process.env.NODEPRESS_API_KEY },
+  headers: { 'X-API-Key': process.env.KODECMS_API_KEY },
 });
 ```
 
 ### 3. Admin Panel (JWT Bearer + Silent Refresh)
-When running the NodePress admin panel, client-side requests go through the `/api` rewrite proxy. On login, the backend issues a 7-day JWT access token (`np_token`) and a 30-day `HttpOnly` refresh cookie (`np_refresh`). The Axios client automatically handles 401 transparent refreshes.
+When running the KodeCMS admin panel, client-side requests go through the `/api` rewrite proxy. On login, the backend issues a 7-day JWT access token (`np_token`) and a 30-day `HttpOnly` refresh cookie (`np_refresh`). The Axios client automatically handles 401 transparent refreshes.
 
 ---
 

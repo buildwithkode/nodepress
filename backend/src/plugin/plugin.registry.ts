@@ -2,7 +2,7 @@ import { Injectable, Logger, Type } from '@nestjs/common';
 import * as semver from 'semver';
 import { isKnownPermission } from './plugin-permissions';
 
-/** The running NodePress version (all manifests carry the same version). */
+/** The running KodeCMS version (all manifests carry the same version). */
 export const NODEPRESS_VERSION: string = require('../../package.json').version;
 
 export interface PluginConfigField {
@@ -31,7 +31,7 @@ export interface PluginManifest {
   configSchema?: PluginConfigField[];
   defaultConfig?: Record<string, any>;
   /**
-   * NodePress versions this plugin works with, as a semver range (e.g. "^1.6.0").
+   * KodeCMS versions this plugin works with, as a semver range (e.g. "^1.6.0").
    * An incompatible plugin is loaded disabled, with the reason on the Plugins page.
    */
   nodepress?: string;
@@ -56,7 +56,7 @@ export interface RegisteredPlugin {
   config: Record<string, any>;
   /** bundled (plugins.config.ts) or uploaded (admin → Plugins → Upload). Default bundled. */
   source?: 'bundled' | 'uploaded';
-  /** Why the plugin can't run on this NodePress (it stays disabled), if any. */
+  /** Why the plugin can't run on this KodeCMS (it stays disabled), if any. */
   incompatible?: string;
   /** Why an uploaded package isn't running (it stays disabled), if any. */
   loadError?: string;
@@ -65,12 +65,12 @@ export interface RegisteredPlugin {
 /** Why a registered plugin can't be enabled, or undefined when it can. */
 export const blockedReason = (p: RegisteredPlugin): string | undefined => p.loadError || p.incompatible;
 
-/** Reason a manifest can't run on this NodePress version, or null when it can. */
+/** Reason a manifest can't run on this KodeCMS version, or null when it can. */
 export function compatibilityProblem(manifest: PluginManifest, coreVersion = NODEPRESS_VERSION): string | null {
   if (!manifest.nodepress) return null;
   if (!semver.validRange(manifest.nodepress)) return `Invalid "nodepress" range "${manifest.nodepress}" in manifest`;
   if (!semver.satisfies(coreVersion, manifest.nodepress, { includePrerelease: true })) {
-    return `Requires NodePress ${manifest.nodepress}; this install runs ${coreVersion}`;
+    return `Requires KodeCMS ${manifest.nodepress}; this install runs ${coreVersion}`;
   }
   return null;
 }

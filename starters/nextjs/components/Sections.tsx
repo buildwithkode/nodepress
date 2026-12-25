@@ -5,9 +5,9 @@ import { sanitizeRichText } from '@/lib/sanitize';
 
 /*
  * One component per section type (the flexible field's layouts). A page from
- * NodePress is drawn by looking each of its sections up here, so editors can add,
+ * KodeCMS is drawn by looking each of its sections up here, so editors can add,
  * reorder, duplicate and publish pages without a code change. To add a section
- * type: add the layout to the page type in NodePress, then a component here.
+ * type: add the layout to the page type in KodeCMS, then a component here.
  * Layouts match the "Website" and "Agency" starter templates.
  */
 

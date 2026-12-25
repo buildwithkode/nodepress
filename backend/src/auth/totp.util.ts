@@ -95,7 +95,7 @@ export function verifyTotp(token: string, secret: string, window = 1, time = Dat
 /**
  * Generates a 20-byte cryptographically random Base32 secret & OTPAuth URL.
  */
-export function generateSecret(accountEmail: string, issuer = 'NodePress'): {
+export function generateSecret(accountEmail: string, issuer = 'KodeCMS'): {
   secret: string;
   otpauthUrl: string;
 } {

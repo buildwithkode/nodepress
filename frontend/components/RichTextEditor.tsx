@@ -525,7 +525,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: Props) 
             </span>
           )}
           <span className="font-mono text-[10px] text-muted-foreground/70">
-            NodePress WYSIWYG Editor
+            KodeCMS WYSIWYG Editor
           </span>
         </div>
       </div>

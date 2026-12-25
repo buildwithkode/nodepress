@@ -8,7 +8,7 @@ export default defineConfig({
   site: 'https://nodepress-docs.vercel.app',
   integrations: [
     starlight({
-      title: 'NodePress',
+      title: 'KodeCMS',
       description: 'The open-source, self-hosted headless CMS built on NestJS, Next.js and PostgreSQL.',
       favicon: '/favicon.ico',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/buildwithkode/nodepress' }],

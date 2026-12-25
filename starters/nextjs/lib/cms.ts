@@ -1,13 +1,13 @@
-import { createClient, type Entry } from '@nodepress-cms/client';
+import { createClient, type Entry } from '@kodecms/client';
 
 export const config = {
-  url: process.env.NODEPRESS_URL || 'http://localhost:3000',
-  type: process.env.NODEPRESS_TYPE || 'blog',
+  url: (process.env.KODECMS_URL ?? process.env.NODEPRESS_URL) || 'http://localhost:3000',
+  type: (process.env.KODECMS_TYPE ?? process.env.NODEPRESS_TYPE) || 'blog',
   /** The content type whose entries are the site's pages (each at /<slug>; `home` at /). */
-  pagesType: process.env.NODEPRESS_PAGES_TYPE || 'page',
-  populate: (process.env.NODEPRESS_POPULATE ?? 'author').split(',').map((s) => s.trim()).filter(Boolean),
-  apiKey: process.env.NODEPRESS_API_KEY || undefined,
-  adminUrl: process.env.NODEPRESS_ADMIN_URL || 'http://localhost:5173',
+  pagesType: (process.env.KODECMS_PAGES_TYPE ?? process.env.NODEPRESS_PAGES_TYPE) || 'page',
+  populate: ((process.env.KODECMS_POPULATE ?? process.env.NODEPRESS_POPULATE) ?? 'author').split(',').map((s) => s.trim()).filter(Boolean),
+  apiKey: (process.env.KODECMS_API_KEY ?? process.env.NODEPRESS_API_KEY) || undefined,
+  adminUrl: (process.env.KODECMS_ADMIN_URL ?? process.env.NODEPRESS_ADMIN_URL) || 'http://localhost:5173',
 };
 
 /** Published content, cached for a minute (Next.js fetch cache). */

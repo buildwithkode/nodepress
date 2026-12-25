@@ -1,22 +1,22 @@
 ---
 title: JavaScript client
-description: Read and write NodePress content from JavaScript or TypeScript with @nodepress-cms/client, typed from your content types.
+description: Read and write KodeCMS content from JavaScript or TypeScript with @kodecms/client, typed from your content types.
 sidebar:
   order: 5
 ---
 
-`@nodepress-cms/client` is a small, typed client for the NodePress API. It has no dependencies and only needs `fetch`, so it runs in Node 18+, browsers, Deno, Bun and edge runtimes. It builds the query strings for you, including nested `where` filters, and gives you typed entries when you generate types from your content types.
+`@kodecms/client` is a small, typed client for the KodeCMS API. It has no dependencies and only needs `fetch`, so it runs in Node 18+, browsers, Deno, Bun and edge runtimes. It builds the query strings for you, including nested `where` filters, and gives you typed entries when you generate types from your content types.
 
 ## Install
 
 ```bash
-npm install @nodepress-cms/client
+npm install @kodecms/client
 ```
 
 ## Create a client
 
 ```ts
-import { createClient } from '@nodepress-cms/client';
+import { createClient } from '@kodecms/client';
 
 const cms = createClient({ url: 'https://cms.example.com' });
 ```
@@ -28,7 +28,7 @@ const cms = createClient({ url: 'https://cms.example.com' });
 | `token` | A JWT, sent as `Authorization: Bearer …` |
 | `locale` | Default language for every read |
 | `fallback` | Default for `fallback` on every read |
-| `environment` | `'staging'` reads the staging environment (`X-NodePress-Environment`); needs credentials |
+| `environment` | `'staging'` reads the staging environment (`X-KodeCMS-Environment`); needs credentials |
 | `headers` | Extra headers for every request |
 | `fetch` | A custom `fetch`, e.g. one with Next.js cache options, or a mock in tests |
 
@@ -90,11 +90,11 @@ It fetches 100 entries per request unless you pass `limit`.
 Generate TypeScript types for your content types, then pass them to `createClient`:
 
 ```bash
-npx create-nodepress-app generate:types
+npx create-kodecms-app generate:types
 ```
 
 ```ts
-import { createClient } from '@nodepress-cms/client';
+import { createClient } from '@kodecms/client';
 import type { NodePressContentTypes } from './types/nodepress';
 
 const cms = createClient<NodePressContentTypes>({ url: 'https://cms.example.com' });
@@ -127,7 +127,7 @@ await posts.delete('from-the-client');
 `create` takes `slug`, `data` and optionally `locale` and `status`. `update` and `delete` take `{ locale }` as their last argument.
 
 :::note
-`update` changes only the fields you pass; send `null` to clear one. Before NodePress 1.7.2 it replaced the whole `data`. See [Writing entries](/apis/rest/#writing-entries).
+`update` changes only the fields you pass; send `null` to clear one. Before KodeCMS 1.7.2 it replaced the whole `data`. See [Writing entries](/apis/rest/#writing-entries).
 :::
 
 ## Images
@@ -164,7 +164,7 @@ const data = await cms.graphql<{ blogPosts: { data: { slug: string }[] } }>(
 A response other than 2xx throws a `NodePressError` with the HTTP `status` and the parsed response `body`:
 
 ```ts
-import { NodePressError } from '@nodepress-cms/client';
+import { NodePressError } from '@kodecms/client';
 
 try {
   await cms.collection('blog_post').create({ slug: 'hello', data: {} });
@@ -195,7 +195,7 @@ For a complete Next.js, Astro or Nuxt site built on the client, start from a [fr
 The client also ships the helpers your site needs to show live edits in the page editor's preview pane:
 
 ```ts
-import { onPreviewUpdate, enableClickToEdit } from '@nodepress-cms/client/preview';
+import { onPreviewUpdate, enableClickToEdit } from '@kodecms/client/preview';
 
 onPreviewUpdate((update) => render(update.data), { adminOrigin: 'https://cms.example.com' });
 enableClickToEdit({ adminOrigin: 'https://cms.example.com' });

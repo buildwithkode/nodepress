@@ -91,6 +91,9 @@ describe('Webhook delivery queue (e2e)', () => {
 
     const hit = received.find((r) => r.body.event === 'entry.created');
     expect(hit?.headers['x-nodepress-signature']).toMatch(/^sha256=[a-f0-9]{64}$/);
+    // The same headers go out under the current product name too.
+    expect(hit?.headers['x-kodecms-signature']).toBe(hit?.headers['x-nodepress-signature']);
+    expect(hit?.headers['x-kodecms-event']).toBe(hit?.headers['x-nodepress-event']);
     expect(hit?.headers['x-nodepress-attempt']).toBe('1');
   });
 

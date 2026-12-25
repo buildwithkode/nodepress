@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
 
   const backendUrl = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3000').replace(/\/$/, '');
 
-  // Validate the preview token against NodePress backend
+  // Validate the preview token against KodeCMS backend
   try {
     const res = await fetch(
       `${backendUrl}/api/${type}/${encodeURIComponent(slug)}/preview?token=${encodeURIComponent(secret)}`,
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
       return new NextResponse('Entry not found for draft preview', { status: 404 });
     }
   } catch (err) {
-    return new NextResponse(`Error validating preview with NodePress: ${(err as Error).message}`, {
+    return new NextResponse(`Error validating preview with KodeCMS: ${(err as Error).message}`, {
       status: 500,
     });
   }

@@ -319,7 +319,7 @@
     "verifying": "正在验证…",
     "alt": "替代文本（建议填写，有利于 SEO）",
     "altHint": "无障碍访问与 Google 排名",
-    "altPlaceholder": "例如 NodePress 与 WordPress 的性能基准对比",
+    "altPlaceholder": "例如 KodeCMS 与 WordPress 的性能基准对比",
     "caption": "图片说明（可选）",
     "captionHint": "显示在图片下方",
     "captionPlaceholder": "例如 图 1：1,000 个并发请求下的 TTFB 基准",

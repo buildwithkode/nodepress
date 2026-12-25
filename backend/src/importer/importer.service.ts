@@ -164,7 +164,7 @@ export class ImporterService implements OnModuleInit {
       t.total++;
       t.byStatus[e.status] = (t.byStatus[e.status] ?? 0) + 1;
     }
-    // Entries already in NodePress (skipped, or updated with `overwrite`).
+    // Entries already in KodeCMS (skipped, or updated with `overwrite`).
     for (const ct of existingTypes) {
       const slugs = writes.filter((e) => e.contentType === ct.name).map((e) => e.slug);
       byType[ct.name].existing = await this.prisma.entry.count({

@@ -1,6 +1,6 @@
 ---
 title: REST API
-description: The REST endpoints NodePress generates for every content type, how to authenticate, read unpublished stages, write entries, and handle errors, rate limits and caching.
+description: The REST endpoints KodeCMS generates for every content type, how to authenticate, read unpublished stages, write entries, and handle errors, rate limits and caching.
 sidebar:
   order: 1
 ---
@@ -101,7 +101,7 @@ Public reads return published entries only. Add `?stage=` to include other statu
 | `draft` | `draft`, `pending_review`, `staging`, `published` |
 | `all` | every status, including `archived` |
 
-The header `X-NodePress-Environment: staging` is the same as `?stage=staging`. `?stage=` wins when you send both.
+The header `X-KodeCMS-Environment: staging` is the same as `?stage=staging`. `?stage=` wins when you send both.
 
 Any stage other than `published` needs credentials: a valid JWT (any role) or an API key of any access level that covers the content type. Without them the API answers `401`.
 
@@ -157,7 +157,7 @@ curl -X PUT http://localhost:3000/api/blog/my-first-post \
 :::note[`data` is merged]
 The fields you send replace those fields; fields you leave out keep their values. Send `null` to clear a field. The merge is top-level: a group, repeater or flexible field you send is replaced as a whole. The merged result is then checked in full: an update that would leave a required field, or a list below its minimum, empty is refused with `422`, so sending `null` for one doesn't work.
 
-Before NodePress 1.7.2, `PUT` replaced the whole `data` and fields you left out were removed.
+Before KodeCMS 1.7.2, `PUT` replaced the whole `data` and fields you left out were removed.
 :::
 
 The REST update doesn't change the slug or status. Use the admin or the admin API for that.

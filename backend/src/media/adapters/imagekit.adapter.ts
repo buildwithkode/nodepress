@@ -118,7 +118,7 @@ export class ImageKitStorageAdapter implements StorageAdapter {
     const form = new FormData();
     form.append('file', new Blob([new Uint8Array(bytes)], { type: mimetype }), filename);
     form.append('fileName', filename);
-    // NodePress names files itself and builds their links from that name.
+    // KodeCMS names files itself and builds their links from that name.
     form.append('useUniqueFileName', 'false');
     if (this.folder) form.append('folder', `/${this.folder}`);
     const res = await fetch(UPLOAD_URL, {

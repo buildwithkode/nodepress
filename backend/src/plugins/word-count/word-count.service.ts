@@ -9,7 +9,7 @@ import { PluginEvents, EntryLifecyclePayload, InjectPluginContext, PluginContext
  *  - `_reading_time_minutes`: Estimated reading time based on user-configured WPM
  *
  * Declares required permission: `entries:write`
- * Fully crash-isolated: If text parsing fails, it logs an error and NodePress continues uninterrupted.
+ * Fully crash-isolated: If text parsing fails, it logs an error and KodeCMS continues uninterrupted.
  */
 @Injectable()
 export class WordCountService implements OnModuleInit {

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-One backend instance handles a lot: public reads are cached, and the database does the heavy lifting with indexes. When you need more, NodePress scales horizontally. Run more backend instances behind a load balancer and give them a shared Redis and shared file storage.
+One backend instance handles a lot: public reads are cached, and the database does the heavy lifting with indexes. When you need more, KodeCMS scales horizontally. Run more backend instances behind a load balancer and give them a shared Redis and shared file storage.
 
 ## What multiple instances need
 
@@ -74,7 +74,7 @@ Filters on fields inside an entry's data (`?where[category][eq]=news`) scan ever
 
 ## Caching in front
 
-The cheapest request is the one that never reaches NodePress. Public reads of published content carry `s-maxage` and cache tags, so a CDN can serve them and is purged on every write. See [CDN caching](/deployment/cdn/).
+The cheapest request is the one that never reaches KodeCMS. Public reads of published content carry `s-maxage` and cache tags, so a CDN can serve them and is purged on every write. See [CDN caching](/deployment/cdn/).
 
 ## Restarts
 

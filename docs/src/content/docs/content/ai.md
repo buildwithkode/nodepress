@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-NodePress can use the Claude API to help in the admin. It does two things: suggest a content type from a description, and draft an entry's fields from a short brief. Both only fill in the form. Nothing is saved until a person reviews it and saves.
+KodeCMS can use the Claude API to help in the admin. It does two things: suggest a content type from a description, and draft an entry's fields from a short brief. Both only fill in the form. Nothing is saved until a person reviews it and saves.
 
 AI help is off until you add an API key, and the buttons don't appear without one.
 
@@ -19,7 +19,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 AI_MODEL=claude-opus-5-5
 ```
 
-Requests go from your NodePress server to the Claude API and are billed to that key.
+Requests go from your KodeCMS server to the Claude API and are billed to that key.
 
 ## Suggesting a content type
 

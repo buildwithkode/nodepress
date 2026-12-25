@@ -1,16 +1,16 @@
-# create-nodepress-app
+# create-kodecms-app
 
-Scaffold a self-hosted [NodePress](https://nodepress.buildwithkode.com) headless CMS in one command.
+Scaffold a self-hosted [KodeCMS](https://nodepress.buildwithkode.com) headless CMS in one command.
 
 ```bash
 # Local PostgreSQL (default)
-npx create-nodepress-app my-project
+npx create-kodecms-app my-project
 
 # Or with Docker (bundles PostgreSQL + Redis + nginx)
-npx create-nodepress-app my-project --docker
+npx create-kodecms-app my-project --docker
 
 # Include Sentry error tracking (~100 MB; off by default)
-npx create-nodepress-app my-project --sentry
+npx create-kodecms-app my-project --sentry
 ```
 
 By default the project is scaffolded for a **local PostgreSQL** database — Docker files are left out. Add `--docker` to include `docker-compose.yml`, the `nginx/` + `monitoring/` configs, and the `docker:*` npm scripts.
@@ -23,19 +23,19 @@ By default the project is scaffolded for a **local PostgreSQL** database — Doc
 | `--no-install` | Skip `npm install` — run it yourself afterwards. |
 | `--sentry` | Include [Sentry](https://sentry.io) error tracking (`@sentry/nestjs`, `@sentry/profiling-node`, `@sentry/nextjs` — ~100 MB). **Off by default**: scaffolds omit these packages and ship no error-tracking code, so the install is smaller. With the flag, set `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` to activate. |
 
-Flags can be combined: `npx create-nodepress-app my-project --docker --sentry`.
+Flags can be combined: `npx create-kodecms-app my-project --docker --sentry`.
 
 ## Upgrading a project
 
 Commit your work, then from the project folder:
 
 ```bash
-npx create-nodepress-app upgrade --dry-run   # preview (default target: the latest release)
-npx create-nodepress-app upgrade             # or: upgrade 1.9.0
+npx create-kodecms-app upgrade --dry-run   # preview (default target: the latest release)
+npx create-kodecms-app upgrade             # or: upgrade 1.9.0
 npm install && cd backend && npx prisma migrate deploy
 ```
 
-Your own edits are kept, and lines that both you and NodePress changed get conflict markers. Files your project doesn't have are skipped and listed. Projects created before `nodepress.json` existed add `--from <version>` once (the version in `backend/package.json`).
+Your own edits are kept, and lines that both you and KodeCMS changed get conflict markers. Files your project doesn't have are skipped and listed. Projects created before `nodepress.json` existed add `--from <version>` once (the version in `backend/package.json`).
 
 ---
 
@@ -132,17 +132,17 @@ Backend runs at `http://localhost:3000` and the admin panel at `http://localhost
 
 Open `http://localhost:5173` in your browser. You will be taken to the setup page automatically. Enter your site name, email, and password.
 
-That's it — NodePress is running!
+That's it — KodeCMS is running!
 
 ---
 
 ## What the CLI does automatically
 
-1. Downloads the latest NodePress release from GitHub into a new folder
+1. Downloads the latest KodeCMS release from GitHub into a new folder
 2. Removes dev-only files (`.claude`, `cli/`, `docs/`, `.github/`, the release checks in `scripts/`, etc.) — the backup and password-reset scripts stay
 3. Without `--docker`, also removes the Docker files (`docker-compose*.yml`, `nginx/`, `monitoring/`, the scripts they mount) and the `docker:*` scripts
 4. Without `--sentry`, removes the Sentry packages (`@sentry/*`) and config files, and swaps the client error reporter for a no-op (~100 MB lighter, no error-tracking code)
-5. Generates a fresh git repository with NodePress as the `nodepress` remote, and records the release in `nodepress.json` (used by `upgrade`)
+5. Generates a fresh git repository with KodeCMS as the `nodepress` remote, and records the release in `nodepress.json` (used by `upgrade`)
 6. Creates `backend/.env` and `frontend/.env.local` with random secret keys (plus a root `.env` for Docker Compose when `--docker` is used)
 7. Generates a workspace-enabled root `package.json` and runs a single `npm install` (installs backend + frontend together via npm workspaces)
 8. Makes the first commit
@@ -160,4 +160,4 @@ That's it — NodePress is running!
 
 Copyright (c) 2026-present BuildWithKode.
 
-NodePress is open source software licensed under the **[MIT License](https://github.com/buildwithkode/nodepress/blob/main/LICENSE)**. You are free to use, modify, and distribute it.
+KodeCMS is open source software licensed under the **[MIT License](https://github.com/buildwithkode/nodepress/blob/main/LICENSE)**. You are free to use, modify, and distribute it.

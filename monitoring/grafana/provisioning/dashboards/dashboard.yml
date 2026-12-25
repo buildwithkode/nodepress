@@ -1,8 +1,8 @@
 apiVersion: 1
 
 providers:
-  - name: NodePress
-    folder: NodePress
+  - name: KodeCMS
+    folder: KodeCMS
     type: file
     disableDeletion: false
     editable: true

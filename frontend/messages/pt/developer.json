@@ -246,7 +246,7 @@
     "pendingUpdate": "Atualiza para v{version} quando o servidor reiniciar.",
     "pendingRemove": "Excluído — descarrega quando o servidor reiniciar.",
     "loadErrorHint": "Envie uma versão corrigida ou exclua-o.",
-    "incompatibleHint": "Atualize o plugin ou o NodePress para ativá-lo.",
+    "incompatibleHint": "Atualize o plugin ou o KodeCMS para ativá-lo.",
     "permissions": "Permissões:",
     "notRunning": "Não está em execução",
     "incompatible": "Incompatível",
@@ -255,7 +255,7 @@
     "deleteDescription": "O pacote e as configurações dele são removidos. Ele é descarregado quando o servidor reiniciar. O conteúdo que ele criou permanece.",
     "configure": "Configurar",
     "howTitle": "Como os plugins são executados",
-    "howBody": "Os plugins são executados dentro do servidor do NodePress, então instale apenas plugins em que você confia. Mesmo assim, o núcleo limita onde eles podem se conectar: um plugin só pode assinar os eventos que suas <strong>permissões declaradas</strong> permitem, um hook com falha é registrado sem interromper a requisição, cada hook tem um <strong>tempo limite de 5 segundos</strong> e desativar um plugin interrompe imediatamente seus hooks, tarefas e rotas de API — sem reiniciar. Instalar, atualizar ou excluir um plugin enviado entra em vigor após reiniciar; um plugin que impede a inicialização é desativado automaticamente."
+    "howBody": "Os plugins são executados dentro do servidor do KodeCMS, então instale apenas plugins em que você confia. Mesmo assim, o núcleo limita onde eles podem se conectar: um plugin só pode assinar os eventos que suas <strong>permissões declaradas</strong> permitem, um hook com falha é registrado sem interromper a requisição, cada hook tem um <strong>tempo limite de 5 segundos</strong> e desativar um plugin interrompe imediatamente seus hooks, tarefas e rotas de API — sem reiniciar. Instalar, atualizar ou excluir um plugin enviado entra em vigor após reiniciar; um plugin que impede a inicialização é desativado automaticamente."
   },
   "pluginUpload": {
     "tooLarge": "O arquivo é grande demais.",
@@ -273,7 +273,7 @@
     "chooseFile": "Escolha um arquivo .zip…",
     "checking": "Verificando o pacote…",
     "installedVersion": "instalado: v{version}",
-    "meta": "por {author} · funciona com NodePress <mono>{range}</mono> · {files, plural, one {# arquivo} other {# arquivos}}",
+    "meta": "por {author} · funciona com KodeCMS <mono>{range}</mono> · {files, plural, one {# arquivo} other {# arquivos}}",
     "asksPermission": "Ele pede permissão para:",
     "noPermissions": "Nada além de ser executado dentro do servidor.",
     "fullAccess": "Os plugins são executados dentro do servidor com acesso total a ele.",
@@ -306,7 +306,7 @@
       "browse": "Explorar"
     },
     "installTitle": "Instalar {name}",
-    "installDescription": "O NodePress baixa o pacote do diretório de plugins, confere o sha256 informado pelo diretório e o analisa exatamente como um zip enviado — as mesmas regras de assinatura se aplicam.",
+    "installDescription": "O KodeCMS baixa o pacote do diretório de plugins, confere o sha256 informado pelo diretório e o analisa exatamente como um zip enviado — as mesmas regras de assinatura se aplicam.",
     "downloading": "Baixando e verificando o pacote…",
     "verified": "Corresponde ao checksum do diretório (sha256 <mono>{sha}…</mono>).",
     "loadFailed": "Não foi possível carregar o diretório de plugins",
@@ -333,7 +333,7 @@
     "source": "Código-fonte",
     "install": "Instalar",
     "update": "Atualizar",
-    "bundledHint": "Vem com o NodePress — ative-o em Instalados",
+    "bundledHint": "Vem com o KodeCMS — ative-o em Instalados",
     "getIt": "Obter",
     "learnMore": "Saiba mais"
   }

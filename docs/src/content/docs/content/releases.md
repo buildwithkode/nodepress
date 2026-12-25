@@ -40,7 +40,7 @@ Entries that are in the trash when the release goes out are skipped.
 On the release's page:
 
 - **Publish now** applies every change at once.
-- **Schedule** sets a date and time in the future. The release then goes live by itself; NodePress checks every minute. **Unschedule** takes the time off again.
+- **Schedule** sets a date and time in the future. The release then goes live by itself; KodeCMS checks every minute. **Unschedule** takes the time off again.
 
 | Release status | Meaning |
 |---|---|
@@ -54,7 +54,7 @@ All changes are made in one transaction, so a release either applies completely 
 
 Deleting a release removes the release only. Its entries stay exactly as they are.
 
-When a release goes out, NodePress fires the `entry.published` or `entry.updated` [webhook](/apis/webhooks/) for each entry it changed, then `release.published` for the release.
+When a release goes out, KodeCMS fires the `entry.published` or `entry.updated` [webhook](/apis/webhooks/) for each entry it changed, then `release.published` for the release.
 
 ## Who can use releases
 

@@ -58,7 +58,7 @@ Some things stay admin-only whatever the levels say: managing roles and permissi
 A role with edit on Users can invite people and change roles, but it can't give anyone the `admin` role, change, delete or re-invite an admin, or change its own role.
 :::
 
-Plugins can add their own modules. EcommPress, for example, adds **Commerce**. A plugin's module is listed under **Plugins** while the plugin is enabled. Plugin authors declare them with `adminModules` in the manifest; see [Building plugins](/extending/building-plugins/).
+Plugins can add their own modules. KodeCommerce, for example, adds **Commerce**. A plugin's module is listed under **Plugins** while the plugin is enabled. Plugin authors declare them with `adminModules` in the manifest; see [Building plugins](/extending/building-plugins/).
 
 ## Content
 

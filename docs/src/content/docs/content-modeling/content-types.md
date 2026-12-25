@@ -11,7 +11,7 @@ A content type is the template for one kind of content. It has a name, a list of
 
 ## Names and URLs
 
-You can type any name. NodePress stores it in `snake_case` and uses hyphens in URLs:
+You can type any name. KodeCMS stores it in `snake_case` and uses hyphens in URLs:
 
 | You type | Stored as | API URL |
 |---|---|---|
@@ -21,7 +21,7 @@ You can type any name. NodePress stores it in `snake_case` and uses hyphens in U
 
 The underscore form (`/api/team_members`) works too, and API key scopes and permissions accept either. The editor shows the endpoint as you type. A content type can also have a **display name**, the label the admin shows; the stored name doesn't change.
 
-Names that would clash with NodePress's own routes are refused: `ai`, `api-keys`, `audit-log`, `auth`, `brand`, `choice-lists`, `components`, `content-types`, `entries`, `forms`, `graphql`, `health`, `import`, `jobs`, `locales`, `media`, `metrics`, `permissions`, `plugins`, `redirects`, `releases`, `roles`, `search`, `server-settings`, `submit`, `templates`, `uploads`, `users` and `webhooks`.
+Names that would clash with KodeCMS's own routes are refused: `ai`, `api-keys`, `audit-log`, `auth`, `brand`, `choice-lists`, `components`, `content-types`, `entries`, `forms`, `graphql`, `health`, `import`, `jobs`, `locales`, `media`, `metrics`, `permissions`, `plugins`, `redirects`, `releases`, `roles`, `search`, `server-settings`, `submit`, `templates`, `uploads`, `users` and `webhooks`.
 
 ## API endpoints
 
@@ -83,7 +83,7 @@ The page lists every content type at once. Search results come in pages and can'
 | **Start from a template** | Creates a ready-made blog, agency, website or docs setup, optionally with sample entries. |
 | **Delete** | Deletes the content type **and all its entries**. |
 
-To keep schemas in git and copy them between sites, use the CLI: `npx create-nodepress-app schema:pull` saves them to `nodepress.schema.json`, and `schema:push` applies the file to another site.
+To keep schemas in git and copy them between sites, use the CLI: `npx create-kodecms-app schema:pull` saves them to `nodepress.schema.json`, and `schema:push` applies the file to another site.
 
 ## Defining one through the API
 

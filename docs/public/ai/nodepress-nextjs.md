@@ -1,12 +1,12 @@
-# NodePress integration guide for Next.js
+# KodeCMS integration guide for Next.js
 
-> **For AI coding assistants (Claude Code, Cursor, Codex…) and developers.** Put this file in the root of a Next.js project: as `CLAUDE.md` for Claude Code, `AGENTS.md` for other assistants. **If the project already has one of those files, append this guide to it instead of replacing it**, and keep the existing instructions (frameworks often generate their own, such as Next.js's `AGENTS.md`). It contains everything needed to connect the project to a NodePress CMS. Source: https://nodepress-docs.vercel.app/apis/ai-agents/
+> **For AI coding assistants (Claude Code, Cursor, Codex…) and developers.** Put this file in the root of a Next.js project: as `CLAUDE.md` for Claude Code, `AGENTS.md` for other assistants. **If the project already has one of those files, append this guide to it instead of replacing it**, and keep the existing instructions (frameworks often generate their own, such as Next.js's `AGENTS.md`). It contains everything needed to connect the project to a KodeCMS CMS. Source: https://nodepress-docs.vercel.app/apis/ai-agents/
 
 **Scope:** Next.js App Router (13.4+, including 15 and 16). For the Pages Router, the same API applies: fetch in `getStaticProps`/`getServerSideProps` and use `res.revalidate()` in the webhook route.
 
-## 1. What NodePress is
+## 1. What KodeCMS is
 
-NodePress is a self-hosted headless CMS. Editors manage content in the NodePress admin; this project only **reads** that content over HTTP (and posts form submissions). There is no SDK lock-in: everything is plain REST under `<CMS_URL>/api`.
+KodeCMS is a self-hosted headless CMS. Editors manage content in the KodeCMS admin; this project only **reads** that content over HTTP (and posts form submissions). There is no SDK lock-in: everything is plain REST under `<CMS_URL>/api`.
 
 - A **content type** is a model (`blog_post`, `page`, `team_member`). Its fields are its schema.
 - An **entry** is one item of a content type, addressed by its **slug** (and **locale** on multi-language sites).
@@ -15,16 +15,16 @@ NodePress is a self-hosted headless CMS. Editors manage content in the NodePress
 
 ## 2. Rules for the assistant
 
-Follow these whenever you touch NodePress code in this project:
+Follow these whenever you touch KodeCMS code in this project:
 
-1. **Never guess field names.** Read the real content model first (section 4) and use the exact field keys it returns. If the CMS can't be reached, ask the user for a sample entry instead of inventing one. **Forms can't be discovered through the public API**: ask the user for each form's slug and field keys (the NodePress form builder shows them in its payload preview). If they aren't known yet, build the form with clearly marked `TODO` keys and say so.
+1. **Never guess field names.** Read the real content model first (section 4) and use the exact field keys it returns. If the CMS can't be reached, ask the user for a sample entry instead of inventing one. **Forms can't be discovered through the public API**: ask the user for each form's slug and field keys (the KodeCMS form builder shows them in its payload preview). If they aren't known yet, build the form with clearly marked `TODO` keys and say so.
 2. **Never put a write or all-access API key in client code** (browser bundles, `NEXT_PUBLIC_*`, `VITE_*`, `EXPO_PUBLIC_*`, mobile apps). Published content needs no key. A key is only for server-side code that reads drafts or writes entries.
 3. **Treat the CMS as optional at runtime.** A failed request must not crash a page: return `null`/an empty list, log it, and render a fallback or a not-found state.
 4. **A missing entry is a 404, not an error.** `GET /api/:type/:slug` answers `404` for a slug that doesn't exist or isn't published.
-5. **Rich text is HTML.** Sanitize it before rendering, even though NodePress sanitizes on save.
+5. **Rich text is HTML.** Sanitize it before rendering, even though KodeCMS sanitizes on save.
 6. **Keep one small CMS module** (a client plus typed helpers) and call it from pages/components. Don't scatter `fetch` calls to the CMS across the codebase.
 7. **Type the data.** Write TypeScript interfaces for each content type's `data`, from the real schema (or use generated types, section 11).
-8. **Don't change the CMS from this project** (content types, forms, webhooks). Tell the user what to change in the NodePress admin instead.
+8. **Don't change the CMS from this project** (content types, forms, webhooks). Tell the user what to change in the KodeCMS admin instead.
 
 ## 3. Information to ask the user for
 
@@ -118,7 +118,7 @@ Keys starting with `_` are not fields:
 
 - `_id` is on every repeater row and flexible section. Use it as the React key.
 - `_layout` and `_key` are on flexible sections (section 7).
-- Other `_`-prefixed keys (`_word_count`, `_reading_time_minutes`, `_seo_score`, `_seo_suggestions`…) are added by NodePress plugins. Ignore them unless the user wants them (a reading time, for example), and don't add them to your types as required.
+- Other `_`-prefixed keys (`_word_count`, `_reading_time_minutes`, `_seo_score`, `_seo_suggestions`…) are added by KodeCMS plugins. Ignore them unless the user wants them (a reading time, for example), and don't add them to your types as required.
 
 ### Query parameters for lists
 
@@ -142,14 +142,14 @@ Responses with `populate` or `fields` are never cached by the CMS; use them wher
 
 ## 6. The client package (recommended)
 
-`@nodepress-cms/client` is a small, dependency-free, typed wrapper around the REST API. It only needs `fetch`, so it works in Node 18+, browsers, edge runtimes and React Native.
+`@kodecms/client` is a small, dependency-free, typed wrapper around the REST API. It only needs `fetch`, so it works in Node 18+, browsers, edge runtimes and React Native.
 
 ```bash
-npm install @nodepress-cms/client
+npm install @kodecms/client
 ```
 
 ```ts
-import { createClient, NodePressError } from '@nodepress-cms/client';
+import { createClient, NodePressError } from '@kodecms/client';
 
 const cms = createClient({ url: CMS_URL }); // a trailing /api is fine
 
@@ -215,7 +215,7 @@ export function Sections({ sections }: { sections?: Section[] | null }) {
 
 ## 9. Forms
 
-Forms are built in the NodePress admin; the project only submits them.
+Forms are built in the KodeCMS admin; the project only submits them.
 
 ```ts
 const res = await fetch(`${CMS_URL}/api/submit/contact-us`, {
@@ -234,7 +234,7 @@ const res = await fetch(`${CMS_URL}/api/submit/contact-us`, {
 | `429` | more than 20 submissions per minute from this IP | "please wait a moment" |
 
 - Keys in `data` are the form's field keys. They can't be read from the public API: ask the user (rule 1). Unknown keys are dropped silently, so a wrong key looks like an empty field.
-- **Honeypot**: include a hidden, empty `_honey` field. Bots fill it; NodePress then returns success without storing anything.
+- **Honeypot**: include a hidden, empty `_honey` field. Bots fill it; KodeCMS then returns success without storing anything.
 - **Captcha** (only if the form has it enabled): render the provider's widget (Turnstile, hCaptcha or reCAPTCHA) with its site key and send the token as `captchaToken`.
 - **File fields**: send `multipart/form-data` with `data` as a JSON string and the file under the field's key. Allowed: pdf/doc/docx by default, max 100 MB (`FORM_FILE_MAX_MB`).
 
@@ -268,7 +268,7 @@ export interface BlogPostData {
 }
 ```
 
-If the user has the NodePress project itself, `npx create-nodepress-app generate:types --out types/nodepress.d.ts` (run in the NodePress project, it reads the database) writes every interface plus `NodePressContentTypes`; copy the file here and pass it to `createClient<NodePressContentTypes>()`. Regenerate whenever content types change.
+If the user has the KodeCMS project itself, `npx create-kodecms-app generate:types --out types/nodepress.d.ts` (run in the KodeCMS project, it reads the database) writes every interface plus `NodePressContentTypes`; copy the file here and pass it to `createClient<NodePressContentTypes>()`. Regenerate whenever content types change.
 
 ## 12. Errors and status codes
 
@@ -292,7 +292,7 @@ Errors are JSON: `{ "statusCode", "message", "error" }`.
 - Draft/preview reads and writes run **server-side only**, with the key in a server-only env variable.
 - Sanitize rich text (and anything from live preview) before rendering it as HTML.
 - Preview tokens are short-lived and single-entry; still, never log them.
-- Verify webhook signatures (`X-NodePress-Signature: sha256=<hex HMAC of the raw body>`) before acting on a webhook.
+- Verify webhook signatures (`X-KodeCMS-Signature: sha256=<hex HMAC of the raw body>`) before acting on a webhook.
 
 ## 14. Troubleshooting
 
@@ -315,11 +315,11 @@ Errors are JSON: `{ "statusCode", "message", "error" }`.
 
 ```bash
 # .env.local (and the same names in Vercel → Settings → Environment Variables)
-NODEPRESS_URL=https://cms.example.com          # server-side reads
+KODECMS_URL=https://cms.example.com          # server-side reads
 NEXT_PUBLIC_NODEPRESS_URL=https://cms.example.com   # only if the browser calls the CMS (forms)
-NODEPRESS_REVALIDATE_SECRET=<long random string>    # must equal the CMS webhook's secret
-NODEPRESS_API_KEY=                               # optional, server-only: drafts/writes. Never NEXT_PUBLIC_
-NODEPRESS_ADMIN_URL=https://cms.example.com      # optional: live preview (the admin's origin)
+KODECMS_REVALIDATE_SECRET=<long random string>    # must equal the CMS webhook's secret
+KODECMS_API_KEY=                               # optional, server-only: drafts/writes. Never NEXT_PUBLIC_
+KODECMS_ADMIN_URL=https://cms.example.com      # optional: live preview (the admin's origin)
 ```
 
 If the project already uses other names (e.g. `CMS_API_URL`), keep them; don't rename working variables.
@@ -335,14 +335,14 @@ First check the Next.js version (`package.json`) and whether `cacheComponents: t
 ```ts
 // lib/nodepress.ts
 import 'server-only'; // npm i server-only
-import { createClient, type Entry, type ListQuery, type ListResult, type ReadOptions } from '@nodepress-cms/client';
+import { createClient, type Entry, type ListQuery, type ListResult, type ReadOptions } from '@kodecms/client';
 
-export const NODEPRESS_TAG = 'nodepress';
+export const KODECMS_TAG = 'nodepress';
 
 export const cms = createClient({
-  url: process.env.NODEPRESS_URL!,
+  url: process.env.KODECMS_URL!,
   fetch: (input, init) =>
-    fetch(input, { ...init, next: { revalidate: 300, tags: [NODEPRESS_TAG] } }),
+    fetch(input, { ...init, next: { revalidate: 300, tags: [KODECMS_TAG] } }),
 });
 
 /** One published entry, or null when it doesn't exist or the CMS can't be reached. */
@@ -350,7 +350,7 @@ export async function getEntry<T>(type: string, slug: string, opts: ReadOptions 
   try {
     return (await cms.collection(type).get(slug, opts)) as Entry<T> | null;
   } catch (err) {
-    console.error(`NodePress: ${type}/${slug}`, err);
+    console.error(`KodeCMS: ${type}/${slug}`, err);
     return null;
   }
 }
@@ -360,7 +360,7 @@ export async function listEntries<T>(type: string, query: ListQuery = {}): Promi
   try {
     return (await cms.collection(type).list(query)) as ListResult<Entry<T>>;
   } catch (err) {
-    console.error(`NodePress: list ${type}`, err);
+    console.error(`KodeCMS: list ${type}`, err);
     return { data: [], meta: { limit: 0 } };
   }
 }
@@ -372,20 +372,20 @@ export async function listEntries<T>(type: string, query: ListQuery = {}): Promi
 // lib/nodepress.ts
 import 'server-only'; // npm i server-only
 import { cacheLife, cacheTag } from 'next/cache';
-import { createClient, type Entry, type ListResult } from '@nodepress-cms/client';
+import { createClient, type Entry, type ListResult } from '@kodecms/client';
 
-export const NODEPRESS_TAG = 'nodepress';
-export const cms = createClient({ url: process.env.NODEPRESS_URL! });
+export const KODECMS_TAG = 'nodepress';
+export const cms = createClient({ url: process.env.KODECMS_URL! });
 
 /** One published entry, or null when it doesn't exist or the CMS can't be reached. */
 export async function getEntry<T>(type: string, slug: string, locale?: string, populate?: string): Promise<Entry<T> | null> {
   'use cache';
   cacheLife('minutes');
-  cacheTag(NODEPRESS_TAG);
+  cacheTag(KODECMS_TAG);
   try {
     return (await cms.collection(type).get(slug, { locale, populate: populate?.split(',') })) as Entry<T> | null;
   } catch (err) {
-    console.error(`NodePress: ${type}/${slug}`, err);
+    console.error(`KodeCMS: ${type}/${slug}`, err);
     return null;
   }
 }
@@ -394,11 +394,11 @@ export async function getEntry<T>(type: string, slug: string, locale?: string, p
 export async function listEntries<T>(type: string, limit = 20, page = 1, locale?: string): Promise<ListResult<Entry<T>>> {
   'use cache';
   cacheLife('minutes');
-  cacheTag(NODEPRESS_TAG);
+  cacheTag(KODECMS_TAG);
   try {
     return (await cms.collection(type).list({ limit, page, locale })) as ListResult<Entry<T>>;
   } catch (err) {
-    console.error(`NodePress: list ${type}`, err);
+    console.error(`KodeCMS: list ${type}`, err);
     return { data: [], meta: { limit: 0 } };
   }
 }
@@ -480,8 +480,8 @@ Add `serverExternalPackages: ['sanitize-html']` to `next.config` (Next 15+) so i
 
 ```ts
 // next.config.ts
-const cms = new URL(process.env.NODEPRESS_URL ?? 'http://localhost:3000');
-const mediaHosts = (process.env.NODEPRESS_MEDIA_URLS ?? '') // e.g. "https://pub-xxxx.r2.dev,https://ik.imagekit.io/acme"
+const cms = new URL(process.env.KODECMS_URL ?? 'http://localhost:3000');
+const mediaHosts = (process.env.KODECMS_MEDIA_URLS ?? '') // e.g. "https://pub-xxxx.r2.dev,https://ik.imagekit.io/acme"
   .split(',').map((s) => s.trim()).filter(Boolean).map((u) => new URL(u));
 
 import type { NextConfig } from 'next';
@@ -519,10 +519,10 @@ Without this, pages update only when the cache expires. With it, publishing in t
 import { createHmac, timingSafeEqual } from 'crypto';
 import { revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
-import { NODEPRESS_TAG } from '@/lib/nodepress';
+import { KODECMS_TAG } from '@/lib/nodepress';
 
 export async function POST(request: Request) {
-  const secret = process.env.NODEPRESS_REVALIDATE_SECRET;
+  const secret = process.env.KODECMS_REVALIDATE_SECRET;
   if (!secret) return NextResponse.json({ revalidated: false, message: 'secret not set' }, { status: 500 });
 
   // The signature covers the raw body: read it as text before parsing.
@@ -533,18 +533,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ revalidated: false, message: 'Invalid signature' }, { status: 401 });
   }
 
-  revalidateTag(NODEPRESS_TAG, 'max'); // Next 16. On Next 13–15: revalidateTag(NODEPRESS_TAG)
+  revalidateTag(KODECMS_TAG, 'max'); // Next 16. On Next 13–15: revalidateTag(KODECMS_TAG)
   return NextResponse.json({ revalidated: true });
 }
 ```
 
-Then the **user** creates the webhook in the NodePress admin (Developer → Webhooks → New):
+Then the **user** creates the webhook in the KodeCMS admin (Developer → Webhooks → New):
 
 | Setting | Value |
 |---|---|
 | URL | `https://<site domain>/api/revalidate` |
 | Events | `*` (all), or at least `entry.created`, `entry.updated`, `entry.deleted`, `entry.published` |
-| Secret | the same value as `NODEPRESS_REVALIDATE_SECRET` |
+| Secret | the same value as `KODECMS_REVALIDATE_SECRET` |
 
 Check it: `curl -X POST https://<site>/api/revalidate -d '{}'` must answer `401 Invalid signature` (route live, secret set). After publishing an entry, the webhook's delivery log in the admin should show `200`.
 
@@ -604,7 +604,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname + req.nextUrl.search;
-  const res = await fetch(`${process.env.NODEPRESS_URL}/api/redirects/resolve?path=${encodeURIComponent(path)}`);
+  const res = await fetch(`${process.env.KODECMS_URL}/api/redirects/resolve?path=${encodeURIComponent(path)}`);
   if (!res.ok) return NextResponse.next();
   const { to, statusCode } = await res.json();
   if (statusCode === 410) return new NextResponse('Gone', { status: 410 });
@@ -618,7 +618,7 @@ This adds one cached lookup per page view. On busy sites, call it only from `app
 
 ## N8. Draft mode and live preview (optional)
 
-Needs `NODEPRESS_ADMIN_URL`, HTTPS in production, and the content type's **Preview URL** set in the CMS to:
+Needs `KODECMS_ADMIN_URL`, HTTPS in production, and the content type's **Preview URL** set in the CMS to:
 
 ```text
 https://<site>/api/draft?token={token}&slug={slug}&locale={locale}
@@ -635,7 +635,7 @@ export async function GET(request: Request) {
   if (!token || !slug) return new Response('Missing token or slug', { status: 400 });
 
   const check = await fetch(
-    `${process.env.NODEPRESS_URL}/api/blog_post/${encodeURIComponent(slug)}/preview?token=${encodeURIComponent(token)}&locale=${locale}`,
+    `${process.env.KODECMS_URL}/api/blog_post/${encodeURIComponent(slug)}/preview?token=${encodeURIComponent(token)}&locale=${locale}`,
     { cache: 'no-store' },
   );
   if (!check.ok) return new Response('Invalid or expired preview token', { status: 401 });
@@ -651,7 +651,7 @@ export async function GET(request: Request) {
 
 - In the page: if `(await draftMode()).isEnabled`, read the token cookie and fetch `/api/<type>/<slug>/preview?token=…` with `cache: 'no-store'` instead of the cached read.
 - Add `app/api/disable-draft/route.ts` that calls `(await draftMode()).disable()` and redirects home.
-- For as-you-type updates, render the entry in a client component and use `onPreviewUpdate(cb, { adminOrigin: process.env.NEXT_PUBLIC_NODEPRESS_ADMIN_URL })` and `enableClickToEdit({ adminOrigin })` from `@nodepress-cms/client/preview`; add `data-np-field="<field key>"` to rendered elements. Sanitize HTML from `update.data` in the browser.
+- For as-you-type updates, render the entry in a client component and use `onPreviewUpdate(cb, { adminOrigin: process.env.NEXT_PUBLIC_NODEPRESS_ADMIN_URL })` and `enableClickToEdit({ adminOrigin })` from `@kodecms/client/preview`; add `data-np-field="<field key>"` to rendered elements. Sanitize HTML from `update.data` in the browser.
 - Don't send `X-Frame-Options: DENY`; if a CSP sets `frame-ancestors`, include the admin origin.
 - A complete working example: `starters/nextjs` in https://github.com/buildwithkode/nodepress.
 
@@ -675,7 +675,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 ## N10. Step-by-step checklist (do these in order)
 
 1. Ask for the CMS URL; run the three discovery commands (section 4) and note the content types, field keys and media hosts.
-2. `npm install @nodepress-cms/client sanitize-html` (+ `@types/sanitize-html`).
+2. `npm install @kodecms/client sanitize-html` (+ `@types/sanitize-html`).
 3. Add the env variables (N1) to `.env.local` and `.env.example`.
 4. Create `lib/nodepress.ts` (N2, choosing style A or B) and `lib/sanitize.ts` (N3).
 5. Write `types/nodepress.ts` with an interface per content type used (section 11).
@@ -686,6 +686,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 10. Optional: redirects (N7), preview (N8), sitemap (N9).
 11. Run `npx tsc --noEmit` and `npm run build`; open the pages locally against the CMS.
 12. Give the user the deployment list:
-    - Vercel env variables: `NODEPRESS_URL`, `NEXT_PUBLIC_NODEPRESS_URL`, `NODEPRESS_REVALIDATE_SECRET`, media URLs; then redeploy.
+    - Vercel env variables: `KODECMS_URL`, `NEXT_PUBLIC_NODEPRESS_URL`, `KODECMS_REVALIDATE_SECRET`, media URLs; then redeploy.
     - CMS: `CORS_ORIGIN` includes the site's domain(s); the revalidate webhook points at the production domain with the same secret.
     - Test: publish an edit → page updates in seconds and the webhook log shows `200`; submit a form → it appears under Forms → Submissions.

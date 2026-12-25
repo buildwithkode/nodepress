@@ -440,7 +440,7 @@ describe('Site export / import (e2e)', () => {
       await prisma.permission.deleteMany({ where: { role: 'reviewer' } });
       await prisma.webhook.deleteMany({});
       await wipeContent();
-      await prisma.setting.update({ where: { id: 1 }, data: { brandName: 'NodePress', mail: Prisma.DbNull } });
+      await prisma.setting.update({ where: { id: 1 }, data: { brandName: 'KodeCMS', mail: Prisma.DbNull } });
       await request(server).put('/api/seo/settings').set(auth).send({ websiteUrl: null, titleTemplate: null, twitterSite: null, defaultImage: null }).expect(200);
       await prisma.setting.update({ where: { id: 1 }, data: { consent: Prisma.DbNull } });
       const file = { ...full, siteUrl: 'http://old.example.test', seo: { ...full.seo, defaultImage: 'http://old.example.test/uploads/og.png' }, media: full.media.map((m: any) => ({ ...m, url: 'http://old.example.test/uploads/a.png' })) };

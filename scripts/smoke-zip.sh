@@ -7,7 +7,7 @@
 # 1. without settings, the setup page answers (/api/health → 503 "setup") and
 #    writes setup-code.txt;
 # 2. with a .env pointing at DATABASE_URL (an EMPTY database — the zip creates
-#    its tables), NodePress applies the migrations and serves /api/health and
+#    its tables), KodeCMS applies the migrations and serves /api/health and
 #    the admin's /setup.
 #
 # Runs on Linux only (the zip's binaries are Linux ones), with Node.js 22,
@@ -71,4 +71,4 @@ for _ in $(seq 1 60); do
   sleep 5
 done
 tail -60 "$TMP/server.log"
-fail "NodePress didn't come up from the zip"
+fail "KodeCMS didn't come up from the zip"

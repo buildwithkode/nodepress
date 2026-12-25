@@ -86,7 +86,7 @@ function Section({ id, title, icon: Icon, children }: { id: string; title: strin
 // ─── Docs site topics (sidebar order of docs/) ───────────────────────────────
 const TOPICS: { title: string; pages: [string, string][] }[] = [
   { title: 'Getting started', pages: [
-    ['What is NodePress?', 'getting-started/what-is-nodepress'], ['Installation', 'getting-started/installation'],
+    ['What is KodeCMS?', 'getting-started/what-is-nodepress'], ['Installation', 'getting-started/installation'],
     ['Quick start', 'getting-started/quick-start'], ['Project structure', 'getting-started/project-structure'],
     ['Core concepts', 'getting-started/concepts'],
   ] },
@@ -223,7 +223,7 @@ export default function DocsPage() {
               <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground text-xs font-extrabold">N</span>
               </div>
-              <span className="font-semibold text-sm group-hover:text-primary transition-colors">NodePress</span>
+              <span className="font-semibold text-sm group-hover:text-primary transition-colors">KodeCMS</span>
             </a>
             <span className="text-muted-foreground/40">/</span>
             <span className="text-muted-foreground text-sm">Documentation</span>
@@ -257,7 +257,7 @@ export default function DocsPage() {
 
           {/* Hero */}
           <div className="mb-14">
-            <h1 className="text-4xl font-extrabold mb-3">NodePress CMS</h1>
+            <h1 className="text-4xl font-extrabold mb-3">KodeCMS CMS</h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mb-5">
               A self-hosted headless CMS. Define your content structure, fill it in the admin panel, then
               read it over REST or GraphQL from any site or app.
@@ -296,7 +296,7 @@ export default function DocsPage() {
   -H "Content-Type: application/json" \\
   -d '{ "slug": "hello-world", "status": "draft", "data": { "title": "Hello" } }'`} />
             <p className="text-sm text-muted-foreground">
-              From JavaScript, use the typed client: <IC>npm install @nodepress-cms/client</IC> (
+              From JavaScript, use the typed client: <IC>npm install @kodecms/client</IC> (
               <a href={`${DOCS_URL}/apis/js-client/`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">JavaScript client</a>).
             </p>
           </Section>

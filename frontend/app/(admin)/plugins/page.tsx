@@ -528,7 +528,7 @@ export default function PluginsPage() {
                   />
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {plugin.enabled ? tc('enabled') : plugin.loadError ? t('plugins.notRunning') : plugin.incompatible ? t('plugins.incompatible') : tc('disabled')}
-                    {plugin.nodepress && <span className="ml-1.5 font-mono text-muted-foreground/70">NodePress {plugin.nodepress}</span>}
+                    {plugin.nodepress && <span className="ml-1.5 font-mono text-muted-foreground/70">KodeCMS {plugin.nodepress}</span>}
                   </span>
                 </div>
 

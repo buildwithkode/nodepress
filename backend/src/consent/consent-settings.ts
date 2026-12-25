@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AppCacheService } from '../cache/app-cache.service';
 
 /**
- * Cookie consent, stored in `Setting.consent` (row id 1). NodePress doesn't render
+ * Cookie consent, stored in `Setting.consent` (row id 1). KodeCMS doesn't render
  * the website, so the banner is a script the site includes (consent-script.ts):
  * it asks the visitor, remembers the answer in a first-party cookie, and only
  * then loads Google Analytics, Tag Manager and the other scripts listed here.

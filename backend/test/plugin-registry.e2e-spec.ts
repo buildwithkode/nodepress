@@ -116,7 +116,7 @@ describe('Plugin directory (e2e)', () => {
     expect(byId['word-count']).toMatchObject({ bundled: true, installed: true, installable: false, compatible: true });
     expect(byId.hello).toMatchObject({ installed: false, installable: true, compatible: true, tags: ['demo'], pricing: 'free' });
     expect(byId.future).toMatchObject({ compatible: false, installable: false });
-    expect(byId.future.incompatible).toMatch(/Requires NodePress \^99/);
+    expect(byId.future.incompatible).toMatch(/Requires KodeCMS \^99/);
     expect(byId['paid-thing']).toMatchObject({ pricing: 'paid', installable: false, homepage: 'https://example.com/buy' });
   });
 

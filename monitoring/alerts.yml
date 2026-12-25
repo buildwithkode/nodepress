@@ -63,5 +63,5 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "NodePress backend is unreachable"
+          summary: "KodeCMS backend is unreachable"
           description: "Prometheus cannot scrape the /api/metrics endpoint. The backend may be down."

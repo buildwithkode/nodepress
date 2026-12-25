@@ -1,11 +1,11 @@
 ---
 title: Installation
-description: Create a NodePress project with one command, connect it to PostgreSQL and open the admin.
+description: Create a KodeCMS project with one command, connect it to PostgreSQL and open the admin.
 sidebar:
   order: 2
 ---
 
-`create-nodepress-app` creates a ready-to-run project: it downloads the latest release, generates secret keys and installs the dependencies.
+`create-kodecms-app` creates a ready-to-run project: it downloads the latest release, generates secret keys and installs the dependencies.
 
 ## Requirements
 
@@ -18,19 +18,19 @@ sidebar:
 Not installing PostgreSQL? Use [Docker](#option-b-docker) or a hosted database such as [Supabase](#hosted-postgresql-supabase-neon-railway) instead.
 
 :::note[npm 12]
-npm 12 only runs dependency install scripts that the root `package.json` allows under `allowScripts`. NodePress already lists its own. If you add a dependency with an install script, approve or deny it with `npx npm approve-scripts`.
+npm 12 only runs dependency install scripts that the root `package.json` allows under `allowScripts`. KodeCMS already lists its own. If you add a dependency with an install script, approve or deny it with `npx npm approve-scripts`.
 :::
 
 ## 1. Create the project
 
 ```bash
-npx create-nodepress-app my-site
+npx create-kodecms-app my-site
 ```
 
 This takes two to five minutes. The command:
 
-1. clones the latest NodePress release into `my-site/`;
-2. removes files that only matter for developing NodePress itself (its tests, CLI and changelog);
+1. clones the latest KodeCMS release into `my-site/`;
+2. removes files that only matter for developing KodeCMS itself (its tests, CLI and changelog);
 3. writes `backend/.env` and `frontend/.env.local` with random secrets;
 4. writes a root `package.json` with workspace scripts and runs `npm install`;
 5. starts a git repository, records the release in `nodepress.json` (used to [upgrade](#upgrading) later) and makes the first commit.
@@ -100,7 +100,7 @@ cd backend && npx prisma migrate deploy
 
 An authentication error here means the user or password in `DATABASE_URL` is wrong.
 
-## 4. Start NodePress
+## 4. Start KodeCMS
 
 ```bash
 npm run dev
@@ -139,13 +139,13 @@ Run these from the project folder:
 Commit your work, then run this in the project folder:
 
 ```bash
-npx create-nodepress-app upgrade --dry-run   # preview
-npx create-nodepress-app upgrade             # apply the latest release
+npx create-kodecms-app upgrade --dry-run   # preview
+npx create-kodecms-app upgrade             # apply the latest release
 npm install
 cd backend && npx prisma migrate deploy
 ```
 
-Your own code changes are kept. Where you and NodePress changed the same lines, the command leaves conflict markers for you to resolve. Back up the database before migrating.
+Your own code changes are kept. Where you and KodeCMS changed the same lines, the command leaves conflict markers for you to resolve. Back up the database before migrating.
 
 ## Next steps
 

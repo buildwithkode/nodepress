@@ -1,5 +1,5 @@
 ---
-title: What is NodePress?
+title: What is KodeCMS?
 description: An open-source, self-hosted headless CMS. Define your content in an admin panel and read it from any frontend over REST or GraphQL.
 sidebar:
   order: 1
@@ -8,7 +8,7 @@ sidebar:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 
-NodePress is an open-source **headless CMS** that you host yourself. You define the shape of your content in an admin panel, your team writes and publishes it there, and your website, app or anything else reads it through an API.
+KodeCMS is an open-source **headless CMS** that you host yourself. You define the shape of your content in an admin panel, your team writes and publishes it there, and your website, app or anything else reads it through an API.
 
 It takes ideas from WordPress with ACF (flexible content, repeaters, plugins) and from Strapi (content types and APIs generated for you), and runs on a modern TypeScript stack:
 
@@ -24,7 +24,7 @@ A traditional CMS stores your content *and* renders your pages. A headless CMS o
 
 ```text
 ┌──────────────────┐   define & edit    ┌──────────────┐
-│  Admin panel     │ ─────────────────▶ │  NodePress   │
+│  Admin panel     │ ─────────────────▶ │  KodeCMS   │
 │  (your team)     │                    │  + Postgres  │
 └──────────────────┘                    └──────┬───────┘
                                                │  REST · GraphQL
@@ -45,9 +45,9 @@ Create a content type called `blog`, and `GET /api/blog` serves its published po
 - **Extending**: plugins with lifecycle hooks, signed webhooks, forms with email and webhook actions, and a JavaScript client.
 - **Production basics**: Redis caching, CDN purging, read replicas, Prometheus metrics, audit logs, backups and Docker setups.
 
-## When NodePress fits
+## When KodeCMS fits
 
-NodePress is a good fit when you want:
+KodeCMS is a good fit when you want:
 
 - your content in **your own PostgreSQL database**, on your own servers;
 - editors to change content **structure** in a UI, without a deploy;

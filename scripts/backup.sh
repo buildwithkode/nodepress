@@ -1,5 +1,5 @@
 #!/bin/sh
-# NodePress automated database backup
+# KodeCMS automated database backup
 # Runs via crond inside the backup container (every day at 2am UTC).
 # Retains the last 30 daily backups locally.
 # If BACKUP_S3_BUCKET is set, also uploads to S3.

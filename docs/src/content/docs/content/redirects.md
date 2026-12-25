@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-Redirects send visitors and search engines from an old address to a new one. You manage them in NodePress, and your site asks NodePress where a path should go. NodePress also adds a redirect by itself when a published entry's slug changes.
+Redirects send visitors and search engines from an old address to a new one. You manage them in KodeCMS, and your site asks KodeCMS where a path should go. KodeCMS also adds a redirect by itself when a published entry's slug changes.
 
 ## Managing redirects
 
@@ -40,11 +40,11 @@ The list shows each redirect's **Hits** and when it was last used, so you can te
 
 ### Loops and chains
 
-NodePress refuses a redirect that would create a loop (`/a` → `/b` → `/a`) or a chain of more than 5 redirects. Point redirects straight at the final page instead.
+KodeCMS refuses a redirect that would create a loop (`/a` → `/b` → `/a`) or a chain of more than 5 redirects. Point redirects straight at the final page instead.
 
 ## Automatic redirects on slug change
 
-When you change the slug of an entry that is published, or was published before, NodePress adds a 301 from its old path to the new one. It also points existing redirects that led to the old path straight at the new path, so no chain builds up, and removes any redirect away from the new path.
+When you change the slug of an entry that is published, or was published before, KodeCMS adds a 301 from its old path to the new one. It also points existing redirects that led to the old path straight at the new path, so no chain builds up, and removes any redirect away from the new path.
 
 The paths come from the content type's [URL pattern](/content/seo/#page-addresses-url-patterns), the same page addresses the sitemap uses. Without a pattern, they come from a saved [Preview URL](/content-modeling/content-types/#preview-url-older-installs) when its path contains `{slug}` (older installs only):
 
@@ -62,7 +62,7 @@ To turn automatic redirects off, set `REDIRECTS_ON_SLUG_CHANGE=false` on the ser
 
 ## Using redirects on your site
 
-NodePress doesn't serve your site, so your site has to ask. `GET /api/redirects/resolve` is public:
+KodeCMS doesn't serve your site, so your site has to ask. `GET /api/redirects/resolve` is public:
 
 ```bash
 GET /api/redirects/resolve?path=/old-page
@@ -78,12 +78,12 @@ GET /api/redirects/resolve?path=/old-page
 | `200` `{ "to": null, "statusCode": 410 }` | The page is gone |
 | `404` | No redirect for this path |
 
-Responses carry `Cache-Control: public, max-age=60`. NodePress also caches lookups itself, misses included, so calling it often is cheap. A common setup is to call it from your site's middleware for paths that would otherwise be a 404. In Next.js:
+Responses carry `Cache-Control: public, max-age=60`. KodeCMS also caches lookups itself, misses included, so calling it often is cheap. A common setup is to call it from your site's middleware for paths that would otherwise be a 404. In Next.js:
 
 ```ts title="middleware.ts"
 import { NextResponse, type NextRequest } from 'next/server';
 
-const CMS = process.env.NODEPRESS_URL!; // e.g. https://cms.example.com
+const CMS = process.env.KODECMS_URL!; // e.g. https://cms.example.com
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname + req.nextUrl.search;

@@ -119,11 +119,11 @@ describe('OpenAPI content document (e2e)', () => {
     const html = await request(server).get('/api/docs/content').expect(200);
     expect(html.text).toContain('swagger-ui');
     const init = await request(server).get('/api/docs/content/swagger-ui-init.js').expect(200);
-    expect(init.text).toContain('NodePress Content API');
+    expect(init.text).toContain('KodeCMS Content API');
     expect(init.text).toContain('/blog/{slug}');
     // The core docs are untouched and document the JSON route.
     const core = await request(server).get('/api/docs/swagger-ui-init.js').expect(200);
     expect(core.text).toContain('/api/openapi.json');
-    expect(core.text).not.toContain('NodePress Content API');
+    expect(core.text).not.toContain('KodeCMS Content API');
   });
 });

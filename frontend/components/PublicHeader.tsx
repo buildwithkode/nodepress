@@ -66,7 +66,7 @@ export default function PublicHeader({ types }: PublicHeaderProps) {
               N
             </span>
             <span>
-              NodePress
+              KodeCMS
               <span className="text-blue-600 text-xs font-semibold uppercase tracking-wider ml-1.5 px-1.5 py-0.5 rounded bg-blue-50 border border-blue-100">
                 Live
               </span>

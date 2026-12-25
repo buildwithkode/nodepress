@@ -1,6 +1,6 @@
 ---
 title: API endpoints
-description: Every static REST endpoint of the NodePress backend, grouped by area, with method, path, who can call it and what it does.
+description: Every static REST endpoint of the KodeCMS backend, grouped by area, with method, path, who can call it and what it does.
 sidebar:
   order: 2
 ---

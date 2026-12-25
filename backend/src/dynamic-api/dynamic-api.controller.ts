@@ -62,8 +62,9 @@ export class DynamicApiController {
     @Query('fallback') fallback?: string,
     @Query('byKey') byKey?: string,
     @Headers('x-nodepress-environment') envHeader?: string,
+    @Headers('x-kodecms-environment') kodecmsEnvHeader?: string,
   ) {
-    const effectiveStage = stage || (envHeader === 'staging' ? 'staging' : undefined);
+    const effectiveStage = stage || ((kodecmsEnvHeader ?? envHeader) === 'staging' ? 'staging' : undefined);
     const result = await this.dynamicApiService.findAll(type, {
       fallback: fallback === 'true' || fallback === '1',
       page: page ? parseInt(page, 10) : 1,
@@ -110,8 +111,9 @@ export class DynamicApiController {
     @Query('fallback') fallback?: string,
     @Query('byKey') byKey?: string,
     @Headers('x-nodepress-environment') envHeader?: string,
+    @Headers('x-kodecms-environment') kodecmsEnvHeader?: string,
   ) {
-    const effectiveStage = stage || (envHeader === 'staging' ? 'staging' : undefined);
+    const effectiveStage = stage || ((kodecmsEnvHeader ?? envHeader) === 'staging' ? 'staging' : undefined);
     const result = await this.dynamicApiService.findOne(type, slug, {
       fallback: fallback === 'true' || fallback === '1',
       locale: locale?.trim() || undefined,

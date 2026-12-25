@@ -11,7 +11,7 @@ const stars = await repoStars();
 const links = [
   { label: 'Docs', href: '/getting-started/what-is-nodepress/' },
   { label: 'Changelog', href: `${REPO_URL}/blob/main/CHANGELOG.md` },
-  { label: 'npm', href: 'https://www.npmjs.com/package/create-nodepress-app' },
+  { label: 'npm', href: 'https://www.npmjs.com/package/create-kodecms-app' },
 ];
 ---
 
@@ -25,7 +25,7 @@ const links = [
   </nav>
 
   <div class="right sl-flex print:hidden">
-    <a class="github sl-hidden md:sl-flex" href={REPO_URL} aria-label="NodePress on GitHub">
+    <a class="github sl-hidden md:sl-flex" href={REPO_URL} aria-label="KodeCMS on GitHub">
       <Icon name="github" size="1.35rem" />
       {stars && <span>{stars}</span>}
     </a>

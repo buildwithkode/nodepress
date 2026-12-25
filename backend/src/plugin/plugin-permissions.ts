@@ -5,7 +5,7 @@ import { PluginEvents } from './plugin.events';
  * plugin does (shown on the admin Plugins page) and gate what it can subscribe
  * to through its PluginContext.
  *
- * Plugins run in the NodePress process with full Node.js access, so these are
+ * Plugins run in the KodeCMS process with full Node.js access, so these are
  * guardrails and transparency, not a sandbox: only install plugins you trust.
  */
 export const PLUGIN_PERMISSIONS = {

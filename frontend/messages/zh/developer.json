@@ -246,7 +246,7 @@
     "pendingUpdate": "服务器重启后更新至 v{version}。",
     "pendingRemove": "已删除——服务器重启后卸载。",
     "loadErrorHint": "请上传修复后的版本或将其删除。",
-    "incompatibleHint": "请更新插件或 NodePress 以启用它。",
+    "incompatibleHint": "请更新插件或 KodeCMS 以启用它。",
     "permissions": "权限：",
     "notRunning": "未运行",
     "incompatible": "不兼容",
@@ -255,7 +255,7 @@
     "deleteDescription": "插件包及其设置将被移除，并在服务器重启后卸载。它创建的内容将保留。",
     "configure": "配置",
     "howTitle": "插件如何运行",
-    "howBody": "插件运行在 NodePress 服务器内部，因此请只安装您信任的插件。核心仍会限制它们可挂接的内容：插件只能订阅其<strong>声明的权限</strong>所允许的事件；出错的钩子会被记录，但不会中断请求；每个钩子有 <strong>5 秒超时</strong>；关闭插件会立即停止其钩子、任务和 API 路由——无需重启。安装、更新或删除上传的插件需要重启后才会生效；导致启动失败的插件会被自动关闭。"
+    "howBody": "插件运行在 KodeCMS 服务器内部，因此请只安装您信任的插件。核心仍会限制它们可挂接的内容：插件只能订阅其<strong>声明的权限</strong>所允许的事件；出错的钩子会被记录，但不会中断请求；每个钩子有 <strong>5 秒超时</strong>；关闭插件会立即停止其钩子、任务和 API 路由——无需重启。安装、更新或删除上传的插件需要重启后才会生效；导致启动失败的插件会被自动关闭。"
   },
   "pluginUpload": {
     "tooLarge": "文件过大。",
@@ -273,7 +273,7 @@
     "chooseFile": "选择 .zip 文件…",
     "checking": "正在检查插件包…",
     "installedVersion": "已安装：v{version}",
-    "meta": "作者：{author} · 兼容 NodePress <mono>{range}</mono> · {files, plural, other {# 个文件}}",
+    "meta": "作者：{author} · 兼容 KodeCMS <mono>{range}</mono> · {files, plural, other {# 个文件}}",
     "asksPermission": "它请求以下权限：",
     "noPermissions": "除在服务器内运行外无其他权限。",
     "fullAccess": "插件在服务器内运行，拥有对服务器的完全访问权限。",
@@ -306,7 +306,7 @@
       "browse": "浏览"
     },
     "installTitle": "安装 {name}",
-    "installDescription": "NodePress 会从插件目录下载插件包，根据目录中的 sha256 进行校验，并像上传的 zip 一样进行审查——适用相同的签名规则。",
+    "installDescription": "KodeCMS 会从插件目录下载插件包，根据目录中的 sha256 进行校验，并像上传的 zip 一样进行审查——适用相同的签名规则。",
     "downloading": "正在下载并检查插件包…",
     "verified": "与目录的校验和一致（sha256 <mono>{sha}…</mono>）。",
     "loadFailed": "无法加载插件目录",
@@ -333,7 +333,7 @@
     "source": "源代码",
     "install": "安装",
     "update": "更新",
-    "bundledHint": "随 NodePress 附带——在“已安装”中启用",
+    "bundledHint": "随 KodeCMS 附带——在“已安装”中启用",
     "getIt": "获取",
     "learnMore": "了解更多"
   }

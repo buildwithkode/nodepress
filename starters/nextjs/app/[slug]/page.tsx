@@ -6,7 +6,7 @@ import { HOME_SLUG, loadPage, pageSections, pageTitle } from '@/lib/pages';
 type Props = { params: Promise<{ slug: string }> };
 
 /**
- * Every page from NodePress at /<slug>: a new page, or a duplicated one, shows
+ * Every page from KodeCMS at /<slug>: a new page, or a duplicated one, shows
  * here as soon as it's published — no code change. Fixed routes (/posts…) win.
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

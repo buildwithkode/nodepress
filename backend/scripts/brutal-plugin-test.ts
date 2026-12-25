@@ -108,7 +108,7 @@ async function runBrutalTestSuite() {
       'Crash Isolation (Layer 2)',
       passed,
       Date.now() - t0,
-      passed ? 'Hook threw fatal Error, but NodePress caught it and created the entry flawlessly.' : 'Fatal error bubbled and crashed the request.',
+      passed ? 'Hook threw fatal Error, but KodeCMS caught it and created the entry flawlessly.' : 'Fatal error bubbled and crashed the request.',
       passed ? 10 : 0,
     );
   }

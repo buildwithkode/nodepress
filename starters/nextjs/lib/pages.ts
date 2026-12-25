@@ -1,11 +1,11 @@
 import { cookies, draftMode } from 'next/headers';
-import { NodePressError, type Entry } from '@nodepress-cms/client';
+import { NodePressError, type Entry } from '@kodecms/client';
 import { config, getPreview, pages, PREVIEW_LOCALE_COOKIE, PREVIEW_TOKEN_COOKIE } from '@/lib/cms';
 
 /** The page shown at `/`. Every other page is at /<slug> (app/[slug]). */
 export const HOME_SLUG = 'home';
 
-/** Where a page lives on this site. Set the page type's URL pattern in NodePress to match: `/{slug}`. */
+/** Where a page lives on this site. Set the page type's URL pattern in KodeCMS to match: `/{slug}`. */
 export function pagePath(slug: string): string {
   return slug === HOME_SLUG ? '/' : `/${slug}`;
 }

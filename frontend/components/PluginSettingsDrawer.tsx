@@ -27,11 +27,11 @@ export interface PluginItem {
   category: string;
   icon?: string;
   permissions: string[];
-  /** semver range of NodePress versions the plugin supports, if declared. */
+  /** semver range of KodeCMS versions the plugin supports, if declared. */
   nodepress?: string | null;
   /** Why the plugin can't run on this install (it stays disabled), if any. */
   incompatible?: string | null;
-  /** bundled with NodePress, or uploaded by an admin. */
+  /** bundled with KodeCMS, or uploaded by an admin. */
   source?: 'bundled' | 'uploaded';
   /** Why an uploaded plugin isn't running (it stays disabled), if any. */
   loadError?: string | null;

@@ -43,7 +43,7 @@ English stemming applies: `publishing` also finds `published`. Results come newe
 
 ## Meilisearch
 
-Meilisearch adds typo tolerance (`nodpress` finds `NodePress`) and orders results by relevance. NodePress keeps its own index of published entries in Meilisearch and falls back to PostgreSQL whenever Meilisearch is unavailable.
+Meilisearch adds typo tolerance (`nodpress` finds `KodeCMS`) and orders results by relevance. KodeCMS keeps its own index of published entries in Meilisearch and falls back to PostgreSQL whenever Meilisearch is unavailable.
 
 ### Turn it on
 

@@ -16,9 +16,9 @@ Open **Media** and drop files on the upload area, or click it to browse. Admins 
 | Allowed types | JPEG, PNG, GIF, WebP, SVG, PDF, MP4 |
 | Maximum size | 250 MB per file, or what [`MEDIA_MAX_MB`](/reference/environment-variables/) sets |
 
-Behind nginx, `client_max_body_size` (260 MB in the shipped `nginx/proxy.conf`) must be at least `MEDIA_MAX_MB`, or larger uploads are refused before they reach NodePress.
+Behind nginx, `client_max_body_size` (260 MB in the shipped `nginx/proxy.conf`) must be at least `MEDIA_MAX_MB`, or larger uploads are refused before they reach KodeCMS.
 
-NodePress checks each file's first bytes, so a file whose content doesn't match its type is refused. Uploaded files get a new name: the upload time and a random suffix, such as `1730000000000-9f86d081884c7d65.jpg`. The original name is kept in the library.
+KodeCMS checks each file's first bytes, so a file whose content doesn't match its type is refused. Uploaded files get a new name: the upload time and a random suffix, such as `1730000000000-9f86d081884c7d65.jpg`. The original name is kept in the library.
 
 ### What happens to images
 
@@ -105,7 +105,7 @@ Clicking a file's card selects it; shift-click selects a range, and clicking aga
 
 ## Where files are stored
 
-By default, files are stored on the server's disk in `backend/uploads/` and served from `/uploads/<file>`. NodePress can store them elsewhere instead: S3-compatible storage (AWS S3, DigitalOcean Spaces, MinIO, Backblaze B2), Cloudflare R2 or ImageKit.
+By default, files are stored on the server's disk in `backend/uploads/` and served from `/uploads/<file>`. KodeCMS can store them elsewhere instead: S3-compatible storage (AWS S3, DigitalOcean Spaces, MinIO, Backblaze B2), Cloudflare R2 or ImageKit.
 
 :::caution
 On most hosting platforms and containers, the local disk is wiped when you redeploy, and every uploaded file is lost while the entries that use them remain. Use S3-compatible storage, R2, ImageKit or a persistent volume in production. See [Storage](/deployment/storage/).

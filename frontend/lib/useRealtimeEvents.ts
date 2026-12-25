@@ -45,7 +45,7 @@ export interface RealtimeEventHandlers {
 }
 
 /**
- * Connect to the NodePress real-time WebSocket gateway and subscribe to events.
+ * Connect to the KodeCMS real-time WebSocket gateway and subscribe to events.
  *
  * @param handlers - Event callbacks. Stable refs are used — no need to memoize.
  * @param contentTypes - Optional list of content type names to subscribe to

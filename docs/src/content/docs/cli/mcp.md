@@ -1,20 +1,20 @@
 ---
 title: MCP server
-description: Connect AI assistants such as Claude Desktop, Claude Code or Cursor to a NodePress site with the built-in Model Context Protocol server.
+description: Connect AI assistants such as Claude Desktop, Claude Code or Cursor to a KodeCMS site with the built-in Model Context Protocol server.
 sidebar:
   order: 6
 ---
 
-`create-nodepress-app mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server for a NodePress site. An AI assistant that supports MCP can then look up your content types, read and search published content, run GraphQL queries and, with an API key, draft new entries.
+`create-kodecms-app mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server for a KodeCMS site. An AI assistant that supports MCP can then look up your content types, read and search published content, run GraphQL queries and, with an API key, draft new entries.
 
-The server talks to the site's public API over HTTP, so it runs on your computer (or wherever the assistant runs), not on the NodePress server. It needs Node.js 18 or newer.
+The server talks to the site's public API over HTTP, so it runs on your computer (or wherever the assistant runs), not on the KodeCMS server. It needs Node.js 18 or newer.
 
 ## Configuration
 
 | Variable | Required | Meaning |
 |---|---|---|
-| `NODEPRESS_URL` | yes | The backend's URL, e.g. `https://cms.example.com` (a trailing `/api` is fine) |
-| `NODEPRESS_API_KEY` | no | An API key (`np_…`), sent as `X-API-Key`. Needed for writes. |
+| `KODECMS_URL` | yes | The backend's URL, e.g. `https://cms.example.com` (a trailing `/api` is fine) |
+| `KODECMS_API_KEY` | no | An API key (`np_…`), sent as `X-API-Key`. Needed for writes. |
 
 Without a key, the server is read-only and sees published content only. To let the assistant create and update entries, give it a key with `write` or `all` access, limited to the content types it should touch. See [API keys](/access-control/api-keys/).
 
@@ -29,25 +29,25 @@ Most MCP clients take the same JSON block. For **Claude Desktop**, add it to `cl
   "mcpServers": {
     "nodepress": {
       "command": "npx",
-      "args": ["-y", "create-nodepress-app", "mcp"],
+      "args": ["-y", "create-kodecms-app", "mcp"],
       "env": {
-        "NODEPRESS_URL": "https://cms.example.com",
-        "NODEPRESS_API_KEY": "np_…"
+        "KODECMS_URL": "https://cms.example.com",
+        "KODECMS_API_KEY": "np_…"
       }
     }
   }
 }
 ```
 
-Leave out `NODEPRESS_API_KEY` for read-only access. Restart the assistant after editing the file.
+Leave out `KODECMS_API_KEY` for read-only access. Restart the assistant after editing the file.
 
 For **Claude Code**:
 
 ```bash
 claude mcp add nodepress \
-  -e NODEPRESS_URL=https://cms.example.com \
-  -e NODEPRESS_API_KEY=np_… \
-  -- npx -y create-nodepress-app mcp
+  -e KODECMS_URL=https://cms.example.com \
+  -e KODECMS_API_KEY=np_… \
+  -- npx -y create-kodecms-app mcp
 ```
 
 ## Tools
@@ -75,7 +75,7 @@ The server tells the assistant to call `list_content_types` first and to prefer 
 ## Running it by hand
 
 ```bash
-NODEPRESS_URL=https://cms.example.com npx create-nodepress-app mcp
+KODECMS_URL=https://cms.example.com npx create-kodecms-app mcp
 ```
 
-The server speaks JSON-RPC over stdin and stdout and prints `[nodepress-mcp] serving <url> (read-only)` (or `(with API key)`) to stderr. Started without `NODEPRESS_URL`, it prints a sample client configuration and exits.
+The server speaks JSON-RPC over stdin and stdout and prints `[nodepress-mcp] serving <url> (read-only)` (or `(with API key)`) to stderr. Started without `KODECMS_URL`, it prints a sample client configuration and exits.

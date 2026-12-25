@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# NodePress pre-publish validation.
+# KodeCMS pre-publish validation.
 #
 # Catches the classes of regression that would otherwise reach users, since
 # GitHub Actions / CI is disabled on this account. Run this before every

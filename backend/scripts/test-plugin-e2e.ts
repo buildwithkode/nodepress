@@ -54,7 +54,7 @@ async function runPluginE2ETest() {
   }
 
   const testSlug = `plugin-test-${Date.now()}`;
-  const sampleText = 'NodePress is a modern enterprise-grade headless CMS written with NestJS and Next.js. Plugins allow custom extensions.';
+  const sampleText = 'KodeCMS is a modern enterprise-grade headless CMS written with NestJS and Next.js. Plugins allow custom extensions.';
   
   console.log(`Creating test entry with slug: ${testSlug}`);
   const createdEntry = await entriesService.create({
@@ -62,7 +62,7 @@ async function runPluginE2ETest() {
     slug: testSlug,
     status: 'published',
     data: {
-      title: 'Guide to NodePress Plugins & Security Architecture',
+      title: 'Guide to KodeCMS Plugins & Security Architecture',
       content: sampleText,
     },
   });

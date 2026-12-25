@@ -1,13 +1,13 @@
 ---
 title: Upgrading
-description: Move a production NodePress install to a newer version, with Docker or without, and roll back if something goes wrong.
+description: Move a production KodeCMS install to a newer version, with Docker or without, and roll back if something goes wrong.
 sidebar:
   order: 9
 ---
 
 Upgrading a live site is the same few steps every time: back up, get the new code, install, migrate, build and restart. Before you start, read the notes for every version between yours and the target in [UPGRADING.md](https://github.com/buildwithkode/nodepress/blob/main/UPGRADING.md). Anything that needs action from you is listed there under **Action required**.
 
-## What NodePress promises
+## What KodeCMS promises
 
 - Within a major version, migrations only add: no column is dropped or renamed without a deprecation period.
 - New environment variables always have safe defaults, so an existing `.env` keeps working.
@@ -17,27 +17,27 @@ Upgrading a live site is the same few steps every time: back up, get the new cod
 
 ### 1. Back up
 
-Back up the database and uploads first. See [Backups](/deployment/backups/). In a clone of the NodePress repository:
+Back up the database and uploads first. See [Backups](/deployment/backups/). In a clone of the KodeCMS repository:
 
 ```bash
 npm run backup
 ```
 
-In a project made with `create-nodepress-app`, which has no backup script, use [pg_dump](/deployment/backups/#with-pg_dump).
+In a project made with `create-kodecms-app`, which has no backup script, use [pg_dump](/deployment/backups/#with-pg_dump).
 
 ### 2. Get the new code
 
-In a project made with `create-nodepress-app`, commit your work, then:
+In a project made with `create-kodecms-app`, commit your work, then:
 
 ```bash
-npx create-nodepress-app upgrade --dry-run    # see what would change
-npx create-nodepress-app upgrade              # latest release
-npx create-nodepress-app upgrade 1.10.0       # or a specific one
+npx create-kodecms-app upgrade --dry-run    # see what would change
+npx create-kodecms-app upgrade              # latest release
+npx create-kodecms-app upgrade 1.10.0       # or a specific one
 ```
 
-It applies the release's changes to your code instead of replacing it: your edits are kept, and lines that both you and NodePress changed get conflict markers to resolve. See [create-nodepress-app upgrade](/cli/upgrade/) for the details, including projects made before `nodepress.json` existed (`--from <version>`).
+It applies the release's changes to your code instead of replacing it: your edits are kept, and lines that both you and KodeCMS changed get conflict markers to resolve. See [create-kodecms-app upgrade](/cli/upgrade/) for the details, including projects made before `nodepress.json` existed (`--from <version>`).
 
-In a clone of the NodePress repository, pull or check out the release instead:
+In a clone of the KodeCMS repository, pull or check out the release instead:
 
 ```bash
 git fetch --tags && git checkout v1.10.0
@@ -61,7 +61,7 @@ Restart both programs with your process manager, for example `pm2 restart all` o
 
 ```bash
 npm run backup                     # in a clone of the repository; or rely on the nightly backup
-npx create-nodepress-app upgrade   # or git pull in a clone of the repository
+npx create-kodecms-app upgrade   # or git pull in a clone of the repository
 docker compose build
 docker compose up -d
 ```
@@ -96,7 +96,7 @@ Going back to older code without restoring the database usually works too, becau
 
 ## Databases built with db push
 
-A database created with `prisma db push` has no migration history, and `migrate deploy` can't tell which migrations it already has. Apply each new migration's `migration.sql` from `backend/prisma/migrations/` with `psql -f` instead. NodePress's migrations use `IF NOT EXISTS`, so running one twice is harmless.
+A database created with `prisma db push` has no migration history, and `migrate deploy` can't tell which migrations it already has. Apply each new migration's `migration.sql` from `backend/prisma/migrations/` with `psql -f` instead. KodeCMS's migrations use `IF NOT EXISTS`, so running one twice is harmless.
 
 ## After upgrading
 

@@ -13,7 +13,8 @@ export function requestedStage(req: Request): string {
   const q = req.query?.stage;
   const stage = Array.isArray(q) ? q[0] : q;
   if (typeof stage === 'string' && stage) return stage;
-  return req.headers['x-nodepress-environment'] === 'staging' ? 'staging' : 'published';
+  const header = req.headers['x-kodecms-environment'] ?? req.headers['x-nodepress-environment'];
+  return header === 'staging' ? 'staging' : 'published';
 }
 
 /**

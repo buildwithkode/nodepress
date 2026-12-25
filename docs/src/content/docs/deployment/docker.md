@@ -1,11 +1,11 @@
 ---
 title: Docker
-description: Run NodePress with Docker Compose, from a single-server stack to the production stack with PgBouncer, monitoring and nightly backups.
+description: Run KodeCMS with Docker Compose, from a single-server stack to the production stack with PgBouncer, monitoring and nightly backups.
 sidebar:
   order: 2
 ---
 
-NodePress ships Docker Compose files that run the whole stack on one machine: PostgreSQL, Redis, the API, the admin panel and nginx in front. Use them on a VPS, or locally to try a production-like setup.
+KodeCMS ships Docker Compose files that run the whole stack on one machine: PostgreSQL, Redis, the API, the admin panel and nginx in front. Use them on a VPS, or locally to try a production-like setup.
 
 ## Compose files
 
@@ -30,12 +30,12 @@ Every release is published as two images, for `linux/amd64` and `linux/arm64`:
 Each release is tagged with its version (`1.9.0`), its minor line (`1.9`), its major line (`1`) and `latest`; pre-releases such as `1.9.0-rc.1` get only their own tag. Every image includes an SBOM and build provenance. Set the version to run in `.env`, so the server doesn't move to a new release by itself:
 
 ```bash title=".env"
-NODEPRESS_VERSION=1.10.0
+KODECMS_VERSION=1.10.0
 ```
 
 Then `docker compose pull && docker compose up -d` runs it without building. The [one-line installer](/deployment/self-hosting/#one-line-installer) does this for you.
 
-Releases built by GitHub Actions are signed with [Sigstore](https://www.sigstore.dev/). Releases published by hand with `scripts/release-images.sh` (1.8.0 to 1.10.0 among them) are not, so the check below fails for them; their SBOM and provenance are still attached. To check a signed image came from the NodePress repository:
+Releases built by GitHub Actions are signed with [Sigstore](https://www.sigstore.dev/). Releases published by hand with `scripts/release-images.sh` (1.8.0 to 1.10.0 among them) are not, so the check below fails for them; their SBOM and provenance are still attached. To check a signed image came from the KodeCMS repository:
 
 ```bash
 cosign verify ghcr.io/buildwithkode/nodepress-backend:1.10.0 \
@@ -43,12 +43,12 @@ cosign verify ghcr.io/buildwithkode/nodepress-backend:1.10.0 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-The ready-made images contain stock NodePress only. Build your own when you've changed the code or added bundled plugins (plugins uploaded in the admin work with both). The admin's error reporting to Sentry (`NEXT_PUBLIC_SENTRY_DSN`) is fixed when the admin is built, so it also needs your own build; the API's `SENTRY_DSN` works with either.
+The ready-made images contain stock KodeCMS only. Build your own when you've changed the code or added bundled plugins (plugins uploaded in the admin work with both). The admin's error reporting to Sentry (`NEXT_PUBLIC_SENTRY_DSN`) is fixed when the admin is built, so it also needs your own build; the API's `SENTRY_DSN` works with either.
 
-:::caution[Projects created with create-nodepress-app]
-`--docker` keeps the Compose files and `nginx/`, but a scaffolded project has no `scripts/` folder, and the Compose files mount files from it: `docker-compose.yml` needs `scripts/docker-secrets-init.sh`, and the backup service in `docker-compose.prod.yml` needs `scripts/backup.sh` and `scripts/backup-crontab`. Copy them from the [NodePress repository](https://github.com/buildwithkode/nodepress/tree/main/scripts) before the first `up`.
+:::caution[Projects created with create-kodecms-app]
+`--docker` keeps the Compose files and `nginx/`, but a scaffolded project has no `scripts/` folder, and the Compose files mount files from it: `docker-compose.yml` needs `scripts/docker-secrets-init.sh`, and the backup service in `docker-compose.prod.yml` needs `scripts/backup.sh` and `scripts/backup-crontab`. Copy them from the [KodeCMS repository](https://github.com/buildwithkode/nodepress/tree/main/scripts) before the first `up`.
 
-A project has its own code, so build its images (`up -d --build`) rather than pulling the ready-made ones. New projects name their images `localhost/<project>/…` in `.env` (`NODEPRESS_IMAGE_PREFIX`, `NODEPRESS_VERSION=local`), so a stray `docker compose pull` can't replace them. In a project created before that, add those two lines to `.env` yourself.
+A project has its own code, so build its images (`up -d --build`) rather than pulling the ready-made ones. New projects name their images `localhost/<project>/…` in `.env` (`KODECMS_IMAGE_PREFIX`, `KODECMS_VERSION=local`), so a stray `docker compose pull` can't replace them. In a project created before that, add those two lines to `.env` yourself.
 :::
 
 ## The standard stack

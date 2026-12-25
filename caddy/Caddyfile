@@ -1,4 +1,4 @@
-# Automatic HTTPS for NodePress (docker-compose.https.yml).
+# Automatic HTTPS for KodeCMS (docker-compose.https.yml).
 # Caddy gets and renews a Let's Encrypt certificate for $DOMAIN and forwards
 # everything to nginx, which keeps its routing, rate limits and realtime rules.
 # The DNS A/AAAA record for $DOMAIN must point at this server, with ports 80

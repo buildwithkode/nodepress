@@ -319,7 +319,7 @@
     "verifying": "確認中…",
     "alt": "代替テキスト (SEO のため推奨)",
     "altHint": "アクセシビリティと Google の検索順位",
-    "altPlaceholder": "例: NodePress と WordPress のパフォーマンスベンチマーク比較",
+    "altPlaceholder": "例: KodeCMS と WordPress のパフォーマンスベンチマーク比較",
     "caption": "キャプション (任意)",
     "captionHint": "画像の下に表示されます",
     "captionPlaceholder": "例: 図 1: 同時リクエスト 1,000 件での TTFB ベンチマーク",

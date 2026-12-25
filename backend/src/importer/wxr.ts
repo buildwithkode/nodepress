@@ -152,7 +152,7 @@ function parseItem(el: XmlElement): WxrItem {
   };
 }
 
-// ── Mapping to NodePress ────────────────────────────────────────────────────
+// ── Mapping to KodeCMS ────────────────────────────────────────────────────
 
 /** Post types that are WordPress internals, not content. */
 const SKIPPED_POST_TYPES = new Set([
@@ -265,7 +265,7 @@ export interface PlannedEntry {
     meta: Record<string, unknown>;
     category_paths?: string[];
     taxonomies?: Record<string, string[]>;
-    /** ACF fields, by their NodePress names. */
+    /** ACF fields, by their KodeCMS names. */
     [field: string]: unknown;
   };
   /** The attachment the featured image comes from (rewritten after a media import). */
@@ -355,14 +355,14 @@ export function contentTypeNameFor(postType: string): string {
   return !name || RESERVED_TYPE_NAMES.has(name) ? `wp_${name || 'type'}` : name;
 }
 
-/** WordPress status → NodePress status, or null to skip the item. */
+/** WordPress status → KodeCMS status, or null to skip the item. */
 export function mapStatus(wpStatus: string): ImportStatus | null {
   switch (wpStatus) {
     case 'publish': return 'published';
     case 'pending': return 'pending_review';
     case 'draft':
     case 'future':  // published later by the scheduler via publishAt
-    case 'private': // no private entries in NodePress — kept as a draft
+    case 'private': // no private entries in KodeCMS — kept as a draft
       return 'draft';
     default: return null;
   }

@@ -16,7 +16,7 @@ Only admins can create and revoke keys.
 1. Open **API Keys** and click **New API Key**.
 2. Enter a **Key Name**, such as "Next.js Frontend".
 3. Pick an **Access Level** and the **Allowed Content Types**.
-4. Click **Create Key** and copy the key. **It's shown only this once**: NodePress stores only a hash of it, so nobody can see it again, admins included. If it's lost, revoke it and create a new one.
+4. Click **Create Key** and copy the key. **It's shown only this once**: KodeCMS stores only a hash of it, so nobody can see it again, admins included. If it's lost, revoke it and create a new one.
 
 ![The New API Key form with key name, access level and allowed content types](../../../assets/screenshots/api-key-new.png)
 

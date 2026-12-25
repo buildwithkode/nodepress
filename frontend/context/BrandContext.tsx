@@ -13,7 +13,7 @@ export interface Brand {
 }
 
 export const DEFAULT_BRAND: Brand = {
-  brandName: 'NodePress',
+  brandName: 'KodeCMS',
   brandLogoUrl: null,
   brandColor: '#4f46e5',
   buttonColor: null,

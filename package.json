@@ -1,7 +1,7 @@
 {
   "name": "nodepress",
   "version": "1.10.0",
-  "description": "NodePress — self-hosted headless CMS (NestJS + Next.js)",
+  "description": "KodeCMS — self-hosted headless CMS (NestJS + Next.js)",
   "private": true,
   "license": "MIT",
   "author": "BuildWithKode <https://buildwithkode.com>",

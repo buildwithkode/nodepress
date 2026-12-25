@@ -1,4 +1,4 @@
-# NodePress — Meilisearch for ?search= (typo-tolerant, ranked search).
+# KodeCMS — Meilisearch for ?search= (typo-tolerant, ranked search).
 #
 #   MEILI_MASTER_KEY=$(openssl rand -hex 24) \
 #     docker compose -f docker-compose.yml -f docker-compose.search.yml up -d --build

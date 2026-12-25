@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Content types, fields, entries, statuses, locales and API access — the ideas the rest of NodePress builds on.
+description: Content types, fields, entries, statuses, locales and API access — the ideas the rest of KodeCMS builds on.
 sidebar:
   order: 5
 ---
@@ -42,7 +42,7 @@ A **page**, called an **entry** in the API, is one piece of content of a content
 }
 ```
 
-- **`slug`** is the entry's address, unique within its content type and language. It's generated from the first text field, and you can edit it. When a slug changes, NodePress can add a redirect from the old address.
+- **`slug`** is the entry's address, unique within its content type and language. It's generated from the first text field, and you can edit it. When a slug changes, KodeCMS can add a redirect from the old address.
 - **`id`** is a permanent UUID. It never changes, which is why [relations](/content-modeling/relations/) point at it instead of the slug.
 - Every save keeps a **version**, so you can restore an earlier one.
 - Deleting an entry moves it to the **trash** first.

@@ -137,7 +137,7 @@ function fetchOnce(
 
     const req = client.get(url, {
       lookup: guardedLookup(!!options.allowPrivate) as any,
-      headers: { 'User-Agent': 'NodePress-Importer/1.0', Accept: '*/*' },
+      headers: { 'User-Agent': 'KodeCMS-Importer/1.0', Accept: '*/*' },
     }, (res) => {
       const status = res.statusCode ?? 0;
       if (status >= 300 && status < 400 && res.headers.location) {

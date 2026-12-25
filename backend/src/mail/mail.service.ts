@@ -128,7 +128,7 @@ function renderValueHtml(v: unknown): string {
  *   SMTP_SECURE  'true' for TLS (port 465), 'false' for STARTTLS (default)
  *   SMTP_USER    auth username
  *   SMTP_PASS    auth password
- *   SMTP_FROM    from address, e.g. "NodePress <noreply@example.com>"
+ *   SMTP_FROM    from address, e.g. "KodeCMS <noreply@example.com>"
  */
 /** SMTP settings, from SMTP_* env vars or saved in the admin (Settings → Email & storage). */
 export interface SmtpConfig {
@@ -237,7 +237,7 @@ export class MailService implements OnModuleInit {
 
   /** A short test message — through the running transporter, or a one-off one for unsaved settings. */
   async sendTest(to: string, config?: SmtpConfig): Promise<void> {
-    const brandName = (await this.brand.get().catch(() => null))?.brandName ?? 'NodePress';
+    const brandName = (await this.brand.get().catch(() => null))?.brandName ?? 'KodeCMS';
     const message = {
       to,
       subject: `${brandName}: test email`,
@@ -317,7 +317,7 @@ export class MailService implements OnModuleInit {
 
     // Branding from the install's brand settings (managed at /brand).
     const brand = await this.brand.get();
-    const brandName = brand.brandName || 'NodePress';
+    const brandName = brand.brandName || 'KodeCMS';
     const brandColor = brand.brandColor || '#4f46e5';
     // A relative logo (/uploads/...) must be absolute in an email — prefix APP_URL.
     const rawLogo = brand.brandLogoUrl || undefined;
@@ -379,7 +379,7 @@ export class MailService implements OnModuleInit {
     }
 
     const brand = await this.brand.get().catch(() => null);
-    const brandName = brand?.brandName || 'NodePress';
+    const brandName = brand?.brandName || 'KodeCMS';
     const brandColor = brand?.brandColor || '#4f46e5';
     const appUrl = (env.APP_URL || '').replace(/\/$/, '');
     // A relative logo (/uploads/...) must be absolute in an email — prefix APP_URL.
@@ -435,7 +435,7 @@ export class MailService implements OnModuleInit {
   /** Brand name, colour, header markup and the admin's address, shared by account notices. */
   private async brandParts() {
     const brand = await this.brand.get().catch(() => null);
-    const brandName = brand?.brandName || 'NodePress';
+    const brandName = brand?.brandName || 'KodeCMS';
     const brandColor = brand?.brandColor || '#4f46e5';
     const appUrl = (env.APP_URL || '').replace(/\/$/, '');
     const rawLogo = brand?.brandLogoUrl || undefined;
@@ -449,7 +449,7 @@ export class MailService implements OnModuleInit {
 
   /** The install's brand name (Settings → Brand), for anything that names the site to a person. */
   async brandName(): Promise<string> {
-    return (await this.brand.get().catch(() => null))?.brandName || 'NodePress';
+    return (await this.brand.get().catch(() => null))?.brandName || 'KodeCMS';
   }
 
   /**

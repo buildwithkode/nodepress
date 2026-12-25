@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return home?.seo?.description ? { description: home.seo.description } : {};
 }
 
-/** The `home` page from NodePress when there is one; otherwise the latest posts. */
+/** The `home` page from KodeCMS when there is one; otherwise the latest posts. */
 export default async function HomePage() {
   const home = await loadPage(HOME_SLUG);
   if (home) return <Sections sections={pageSections(home)} />;

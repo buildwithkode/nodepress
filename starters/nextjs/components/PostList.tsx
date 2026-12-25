@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { Entry, ListResult } from '@nodepress-cms/client';
+import type { Entry, ListResult } from '@kodecms/client';
 import { cms, config, posts } from '@/lib/cms';
 import { formatDate, readPost } from '@/lib/post';
 
@@ -21,7 +21,7 @@ export async function PostList({ cursor, base }: { cursor?: string; base: string
       <div className="notice">
         <h1>Couldn&apos;t load posts</h1>
         <p>
-          Is NodePress running at <code>{config.url}</code> with a content type <code>{config.type}</code>?
+          Is KodeCMS running at <code>{config.url}</code> with a content type <code>{config.type}</code>?
         </p>
         <p className="muted">{error}</p>
       </div>

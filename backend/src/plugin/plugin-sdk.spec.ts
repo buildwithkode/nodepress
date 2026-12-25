@@ -61,14 +61,14 @@ describe('Plugin SDK', () => {
     it('checks the manifest "nodepress" range against the core version', () => {
       expect(compatibilityProblem(manifest('a'), '2.0.0')).toBeNull();
       expect(compatibilityProblem(manifest('a', { nodepress: '^2.0.0' }), '2.3.1')).toBeNull();
-      expect(compatibilityProblem(manifest('a', { nodepress: '^3.0.0' }), '2.3.1')).toMatch(/Requires NodePress \^3\.0\.0/);
+      expect(compatibilityProblem(manifest('a', { nodepress: '^3.0.0' }), '2.3.1')).toMatch(/Requires KodeCMS \^3\.0\.0/);
       expect(compatibilityProblem(manifest('a', { nodepress: 'not a range' }), '2.3.1')).toMatch(/Invalid/);
     });
 
     it('an incompatible plugin registers disabled, stays disabled after a DB sync, and cannot be enabled', () => {
       register(registry, manifest('future', { nodepress: '>=999.0.0' }));
       expect(registry.isEnabled('future')).toBe(false);
-      expect(registry.get('future')?.incompatible).toMatch(/Requires NodePress/);
+      expect(registry.get('future')?.incompatible).toMatch(/Requires KodeCMS/);
       registry.syncWithDb([{ id: 'future', enabled: true }]);
       expect(registry.isEnabled('future')).toBe(false);
       expect(registry.enable('future')).toBe(false);

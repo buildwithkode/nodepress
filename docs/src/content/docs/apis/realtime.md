@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-NodePress pushes events over [Socket.io](https://socket.io) when entries and media change. The admin uses them to refresh lists live and to show who else is editing an entry. You can connect from your own tools too, for example a dashboard or a script that reacts to new uploads.
+KodeCMS pushes events over [Socket.io](https://socket.io) when entries and media change. The admin uses them to refresh lists live and to show who else is editing an entry. You can connect from your own tools too, for example a dashboard or a script that reacts to new uploads.
 
 For notifying other servers, such as rebuilding a static site, use [webhooks](/apis/webhooks/) instead: they're delivered even when nothing is connected, and they're retried.
 

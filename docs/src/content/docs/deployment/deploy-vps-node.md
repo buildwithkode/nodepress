@@ -1,11 +1,11 @@
 ---
 title: Deploy on a server without Docker
-description: Step by step — install Node.js, PostgreSQL and Caddy on a Linux server, then run NodePress as two system services with automatic HTTPS.
+description: Step by step — install Node.js, PostgreSQL and Caddy on a Linux server, then run KodeCMS as two system services with automatic HTTPS.
 sidebar:
   order: -1
 ---
 
-This guide puts NodePress on a Linux server you rent (a VPS) **without Docker**: you install each part yourself and the server runs NodePress as two services. It takes about 45 minutes. You copy and paste every command.
+This guide puts KodeCMS on a Linux server you rent (a VPS) **without Docker**: you install each part yourself and the server runs KodeCMS as two services. It takes about 45 minutes. You copy and paste every command.
 
 If you don't need to avoid Docker, [Deploy on a server with Docker](/deployment/deploy-vps/) is shorter: one command installs everything.
 
@@ -66,9 +66,9 @@ sudo -u postgres createdb -O nodepress nodepress
 echo "Database password: $DB_PASSWORD"
 ```
 
-## 5. Download NodePress
+## 5. Download KodeCMS
 
-NodePress runs as its own user, `nodepress`, not as `root`, so a fault in it can't take over the server:
+KodeCMS runs as its own user, `nodepress`, not as `root`, so a fault in it can't take over the server:
 
 ```bash
 useradd --system --create-home --home-dir /srv/nodepress --shell /bin/bash nodepress
@@ -104,7 +104,7 @@ echo "BACKEND_URL=http://127.0.0.1:3000" > frontend/.env.local
 
 `JWT_SECRET` is generated for you. It signs logins and encrypts the email and storage passwords you save in the admin, so it must stay the same: keep a copy of `backend/.env` somewhere safe.
 
-## 7. Build NodePress
+## 7. Build KodeCMS
 
 ```bash
 npm ci
@@ -113,16 +113,16 @@ cd backend && npx prisma migrate deploy && cd ..
 exit
 ```
 
-`npm ci` installs exactly the versions NodePress was tested with, `npm run build` builds the API and the admin (5–10 minutes), and `prisma migrate deploy` creates the database tables. `exit` takes you back to `root`.
+`npm ci` installs exactly the versions KodeCMS was tested with, `npm run build` builds the API and the admin (5–10 minutes), and `prisma migrate deploy` creates the database tables. `exit` takes you back to `root`.
 
-## 8. Run NodePress as services
+## 8. Run KodeCMS as services
 
 Create the two services:
 
 ```bash
 cat > /etc/systemd/system/nodepress-api.service <<'EOF'
 [Unit]
-Description=NodePress API
+Description=KodeCMS API
 After=network.target postgresql.service
 
 [Service]
@@ -138,7 +138,7 @@ EOF
 
 cat > /etc/systemd/system/nodepress-admin.service <<'EOF'
 [Unit]
-Description=NodePress admin
+Description=KodeCMS admin
 After=network.target nodepress-api.service
 
 [Service]
@@ -162,7 +162,7 @@ Check both say `active (running)`:
 systemctl status nodepress-api nodepress-admin --no-pager
 ```
 
-`Restart=always` matters: NodePress stops itself after some admin changes (**Restart now** after a plugin or storage change) and expects to be started again.
+`Restart=always` matters: KodeCMS stops itself after some admin changes (**Restart now** after a plugin or storage change) and expects to be started again.
 
 ## 9. Turn on HTTPS
 

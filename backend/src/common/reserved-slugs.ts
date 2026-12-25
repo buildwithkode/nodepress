@@ -5,7 +5,7 @@ import { SLUG_PATTERN, SLUG_MAX } from './slug-locale.util';
  * Reserved slugs: addresses a content type's entries may not take because the
  * website uses them for its own pages. A site that shows every page at /<slug>
  * (a catch-all route) can't show a page whose slug is one of its fixed routes —
- * /blog, /contact… — so NodePress refuses those slugs instead of letting an
+ * /blog, /contact… — so KodeCMS refuses those slugs instead of letting an
  * editor publish a page that never appears. Stored on ContentType.reservedSlugs.
  */
 export const RESERVED_SLUGS_MAX = 200;

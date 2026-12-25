@@ -121,7 +121,7 @@ export async function isBreachedPassword(plain: string, fetchImpl: typeof fetch 
   const suffix = sha1.slice(5);
   try {
     const res = await fetchImpl(`https://api.pwnedpasswords.com/range/${prefix}`, {
-      headers: { 'Add-Padding': 'true', 'User-Agent': 'NodePress' },
+      headers: { 'Add-Padding': 'true', 'User-Agent': 'KodeCMS' },
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) {

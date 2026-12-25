@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Backup and restore for a NodePress install — database + local uploads.
+ * Backup and restore for a KodeCMS install — database + local uploads.
  *
  *   npm run backup                          → backups/nodepress-<timestamp>.tar.gz
  *                                             (in the data folder for the server zip)
@@ -11,7 +11,7 @@
  *   db.dump        pg_dump custom-format dump (schema + data, no owners/grants)
  *   uploads/       the data folder's uploads/ when files are stored there. Media on S3, R2 or
  *                  ImageKit is not copied — back it up with your provider's tooling
- *   manifest.json  NodePress version, time, applied migrations, what's included
+ *   manifest.json  KodeCMS version, time, applied migrations, what's included
  *
  * The data folder is backend/ in a source checkout, ../nodepress-data for the
  * server zip, or NODEPRESS_DATA (scripts/data-dir.js).
@@ -24,7 +24,7 @@
  *   - prints the target host/database and asks you to type the database name
  *     (skip with --yes for scripts)
  *   - refuses a database that already has users unless --force
- *   - refuses a backup from a newer NodePress version, or one containing
+ *   - refuses a backup from a newer KodeCMS version, or one containing
  *     migrations this code doesn't have, unless --force
  *   - restores in a single transaction (all or nothing), then runs
  *     `prisma migrate deploy` so an older backup is brought up to date
@@ -35,6 +35,8 @@
  * Requires the PostgreSQL client tools (pg_dump, pg_restore, psql) and tar.
  * Environment overrides: NODEPRESS_DATA, UPLOADS_DIR (default <data folder>/uploads).
  */
+// KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for (const [k, v] of Object.entries(process.env)) if (k.startsWith('KODECMS_') && v !== undefined) process.env['NODEPRESS_' + k.slice(8)] = v;
 
 const { spawnSync } = require('child_process');
 const fs = require('fs');
@@ -169,7 +171,7 @@ function codeMigrations() {
     .sort();
 }
 
-// The NodePress release: nodepress.json in a scaffolded project (its own
+// The KodeCMS release: nodepress.json in a scaffolded project (its own
 // package.json carries the project's version), else the root package.json.
 const version = () => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'nodepress.json'), 'utf8')).version || require(path.join(ROOT, 'package.json')).version; }
@@ -278,19 +280,19 @@ async function restore(args) {
     mustRun('tar', ['-xzf', file, '-C', stage], 'Reading the archive');
     const manifestPath = path.join(stage, 'manifest.json');
     if (!fs.existsSync(manifestPath) || !fs.existsSync(path.join(stage, 'db.dump'))) {
-      die('Not a NodePress backup (manifest.json or db.dump missing)');
+      die('Not a KodeCMS backup (manifest.json or db.dump missing)');
     }
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     const target = databaseTarget();
 
-    console.log(`Backup:  NodePress ${manifest.nodepressVersion}, taken ${manifest.createdAt}`);
+    console.log(`Backup:  KodeCMS ${manifest.nodepressVersion}, taken ${manifest.createdAt}`);
     console.log(`         from "${manifest.database?.name}" on ${manifest.database?.host}; ${manifest.uploads || 0} uploaded file(s)`);
     console.log(`Target:  "${target.database}" on ${target.host}:${target.port}`);
 
     // Compatibility: never load data into code that's older than the backup.
     const problems = [];
     if (compareVersions(manifest.nodepressVersion, version()) > 0) {
-      problems.push(`the backup is from NodePress ${manifest.nodepressVersion}, newer than this code (${version()}) — upgrade first`);
+      problems.push(`the backup is from KodeCMS ${manifest.nodepressVersion}, newer than this code (${version()}) — upgrade first`);
     }
     if (Array.isArray(manifest.migrations)) {
       const known = new Set(codeMigrations());

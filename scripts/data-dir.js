@@ -11,6 +11,8 @@
  *      an upgrade replaces the app folder and leaves this one alone (like
  *      wp-content in WordPress).
  */
+// KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for (const [k, v] of Object.entries(process.env)) if (k.startsWith('KODECMS_') && v !== undefined) process.env['NODEPRESS_' + k.slice(8)] = v;
 const fs = require('fs');
 const path = require('path');
 

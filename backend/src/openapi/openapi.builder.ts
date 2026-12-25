@@ -513,7 +513,7 @@ export function buildOpenApiDocument(contentTypes: OpenApiContentType[], opts: O
   return {
     openapi: '3.1.0',
     info: {
-      title: 'NodePress Content API',
+      title: 'KodeCMS Content API',
       version: opts.version ?? '1.0.0',
       description:
         'The REST API generated from this site\'s content types. Reads of published content are public; ' +

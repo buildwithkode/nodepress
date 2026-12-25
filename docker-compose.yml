@@ -1,4 +1,4 @@
-# NodePress — Docker Compose (One-Click & Production Deployment)
+# KodeCMS — Docker Compose (One-Click & Production Deployment)
 # Usage:
 #   docker compose pull && docker compose up -d   # prebuilt release images (GHCR)
 #   docker compose up -d --build                  # build from this checkout instead
@@ -70,7 +70,7 @@ services:
 
   # ── NestJS Backend ──────────────────────────────────────────────────────────
   backend:
-    image: ${NODEPRESS_IMAGE_PREFIX:-ghcr.io/buildwithkode}/nodepress-backend:${NODEPRESS_VERSION:-latest}
+    image: ${KODECMS_IMAGE_PREFIX:-${NODEPRESS_IMAGE_PREFIX:-ghcr.io/buildwithkode}}/nodepress-backend:${KODECMS_VERSION:-${NODEPRESS_VERSION:-latest}}
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -110,7 +110,7 @@ services:
 
   # ── Next.js Frontend ─────────────────────────────────────────────────────────
   frontend:
-    image: ${NODEPRESS_IMAGE_PREFIX:-ghcr.io/buildwithkode}/nodepress-frontend:${NODEPRESS_VERSION:-latest}
+    image: ${KODECMS_IMAGE_PREFIX:-${NODEPRESS_IMAGE_PREFIX:-ghcr.io/buildwithkode}}/nodepress-frontend:${KODECMS_VERSION:-${NODEPRESS_VERSION:-latest}}
     build:
       context: ./frontend
       dockerfile: Dockerfile

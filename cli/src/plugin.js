@@ -180,9 +180,9 @@ function pack(argv, positionals) {
   const shared = [...files.keys()].filter((f) => /^node_modules\/(@nestjs\/|@prisma\/|rxjs\/|reflect-metadata\/)/.test(f));
   console.log(`
   ✔ ${path.relative(process.cwd(), out) || out}  (${files.size} files, ${(zip.length / 1024).toFixed(1)} KB)
-    ${manifest.name} v${manifest.version} · NodePress ${manifest.nodepress}
+    ${manifest.name} v${manifest.version} · KodeCMS ${manifest.nodepress}
     ${signedBy ? `Signed with key ${sha256(Buffer.from(signedBy, 'base64url')).slice(0, 16)}` : 'Not signed — servers with PLUGIN_UPLOADS=signed (the default) will refuse it. Use --key.'}
-${shared.length ? `\n  ⚠ It bundles packages NodePress provides (@nestjs, @prisma, rxjs, reflect-metadata) — they are ignored at runtime; leave them out to save space.\n` : ''}
+${shared.length ? `\n  ⚠ It bundles packages KodeCMS provides (@nestjs, @prisma, rxjs, reflect-metadata) — they are ignored at runtime; leave them out to save space.\n` : ''}
   Upload it at Plugins → Upload plugin.
 `);
 }
@@ -195,7 +195,7 @@ const HELP = `
 
   The plugin directory needs nodepress-plugin.json (id, name, version, nodepress,
   permissions, main) and its built files; "files" lists what to include (default ["dist"]).
-  NODEPRESS_PLUGIN_KEY can point at the key instead of --key.
+  KODECMS_PLUGIN_KEY can point at the key instead of --key.
 `;
 
 /** `argv` without the leading "plugin"; flag values (--key x) aren't positionals. */

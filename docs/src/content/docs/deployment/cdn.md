@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-Public reads of published content are built to be cached by a CDN. Every response says how long a shared cache may keep it and which content type it belongs to. With a purge driver configured, NodePress purges only the changed content types after every write, so the CDN can cache for an hour and still show a publish within seconds.
+Public reads of published content are built to be cached by a CDN. Every response says how long a shared cache may keep it and which content type it belongs to. With a purge driver configured, KodeCMS purges only the changed content types after every write, so the CDN can cache for an hour and still show a publish within seconds.
 
 ## What gets cached
 
@@ -27,7 +27,7 @@ Surrogate-Key: np-all np-ct-4
 
 Every response carries two tags: `np-all`, and `np-ct-<id>` for its content type.
 
-Reads of unpublished content (`?stage=draft|staging|all` or the `X-NodePress-Environment: staging` header) are sent with `Cache-Control: private, no-store` and no tags, so no CDN keeps them. GraphQL responses don't get these headers. Uploaded files are not part of this: the bundled nginx serves `/uploads/` with a 7-day `immutable` cache, which is safe because every upload gets a new file name.
+Reads of unpublished content (`?stage=draft|staging|all` or the `X-KodeCMS-Environment: staging` header) are sent with `Cache-Control: private, no-store` and no tags, so no CDN keeps them. GraphQL responses don't get these headers. Uploaded files are not part of this: the bundled nginx serves `/uploads/` with a 7-day `immutable` cache, which is safe because every upload gets a new file name.
 
 ## How long
 
@@ -42,7 +42,7 @@ Without purging, content can be up to `s-maxage` seconds old at the CDN, so the 
 
 ## Purging
 
-Set `CDN_PURGE_DRIVER` to have NodePress purge the CDN when content changes:
+Set `CDN_PURGE_DRIVER` to have KodeCMS purge the CDN when content changes:
 
 | Driver | Purges with | Needs |
 |---|---|---|
@@ -87,7 +87,7 @@ Fastly reads `Surrogate-Key` and honors `s-maxage`.
 
 ### Webhook
 
-For a CDN without a built-in driver (Varnish, a hosting platform's cache, your own purger), NodePress posts the tags to your URL:
+For a CDN without a built-in driver (Varnish, a hosting platform's cache, your own purger), KodeCMS posts the tags to your URL:
 
 ```bash title="backend/.env"
 CDN_PURGE_DRIVER=webhook
@@ -99,7 +99,7 @@ CDN_PURGE_WEBHOOK_SECRET=<random string>
 { "event": "cdn.purge", "tags": ["np-ct-4"], "timestamp": "2026-10-26T09:00:00.000Z" }
 ```
 
-With a secret, the request carries `X-NodePress-Signature: sha256=<hex>`, an HMAC-SHA256 of the raw body. Check it before purging, and answer with a `2xx` status; anything else counts as a failure and is retried.
+With a secret, the request carries `X-KodeCMS-Signature: sha256=<hex>`, an HMAC-SHA256 of the raw body. Check it before purging, and answer with a `2xx` status; anything else counts as a failure and is retried.
 
 ```ts title="purge-endpoint.ts"
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -116,4 +116,4 @@ Compute the HMAC over the body exactly as received, not over re-serialized JSON.
 
 ## Without a CDN
 
-The headers help even with no CDN in front. Browsers get `304` responses for unchanged content, and NodePress also caches public reads in its own memory or Redis, cleared per content type on every write. See [Scaling](/deployment/scaling/#redis).
+The headers help even with no CDN in front. Browsers get `304` responses for unchanged content, and KodeCMS also caches public reads in its own memory or Redis, cleared per content type on every write. See [Scaling](/deployment/scaling/#redis).

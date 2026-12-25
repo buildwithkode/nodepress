@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-NodePress gives you four ways to see how a site is doing: a health check for load balancers and uptime monitors, Prometheus metrics, JSON logs, and optional error tracking with Sentry. The Docker production stack adds Prometheus and a Grafana dashboard out of the box.
+KodeCMS gives you four ways to see how a site is doing: a health check for load balancers and uptime monitors, Prometheus metrics, JSON logs, and optional error tracking with Sentry. The Docker production stack adds Prometheus and a Grafana dashboard out of the box.
 
 ## Health check
 
@@ -70,18 +70,18 @@ scrape_configs:
 
 ## The monitoring stack
 
-`docker-compose.prod.yml` runs Prometheus and Grafana next to NodePress, configured from the `monitoring/` folder:
+`docker-compose.prod.yml` runs Prometheus and Grafana next to KodeCMS, configured from the `monitoring/` folder:
 
 | File | What it holds |
 |---|---|
 | `monitoring/prometheus.yml` | Scrapes the backend every 15 seconds. Metrics are kept for 15 days. |
 | `monitoring/alerts.yml` | Alert rules (below). |
 | `monitoring/grafana/provisioning/` | Adds Prometheus as Grafana's data source and loads the dashboard. |
-| `monitoring/grafana/dashboards/nodepress.json` | The **NodePress Overview** dashboard. |
+| `monitoring/grafana/dashboards/nodepress.json` | The **KodeCMS Overview** dashboard. |
 
 The dashboard shows the request rate, the 5xx error rate, P99 latency, memory used, requests by path, response time percentiles, heap usage and event loop lag.
 
-<!-- screenshot: the NodePress Overview dashboard in Grafana -->
+<!-- screenshot: the KodeCMS Overview dashboard in Grafana -->
 
 Grafana's login is `GRAFANA_USER` / `GRAFANA_PASSWORD` from `.env` (default `admin` / `changeme`: change it). Neither Grafana nor Prometheus publishes a port, so they aren't reachable from outside by default. To open Grafana, add a port mapping to the `grafana` service (for example `127.0.0.1:3002:3000`, then use an SSH tunnel), or add a `/grafana/` location to nginx: Grafana is already configured to serve from that sub-path.
 
@@ -121,12 +121,12 @@ For failures that don't show up as errors in the log, check the admin: failed ba
 | Backend | `SENTRY_DSN` | Unhandled errors and 5xx responses (4xx responses are not sent), plus performance traces: 20% of transactions in production, all of them otherwise. |
 | Frontend | `NEXT_PUBLIC_SENTRY_DSN` | Errors in the admin panel, performance traces (20% in production), and session replays: 10% of sessions and every session with an error. |
 
-The Sentry packages add about 100 MB, so a project made with `create-nodepress-app` only includes them with `--sentry`:
+The Sentry packages add about 100 MB, so a project made with `create-kodecms-app` only includes them with `--sentry`:
 
 ```bash
-npx create-nodepress-app my-site --sentry
+npx create-kodecms-app my-site --sentry
 ```
 
-Without the packages, a DSN does nothing except log a warning that Sentry isn't installed. To add backend error tracking to a project created without `--sentry`, install `@sentry/nestjs` and `@sentry/profiling-node` in `backend/` and set `SENTRY_DSN`. The frontend also needs the Sentry config files (`frontend/sentry.*.config.ts`) and `frontend/lib/report-error.ts` that such a project leaves out; copy them from the NodePress repository and install `@sentry/nextjs`. `NEXT_PUBLIC_SENTRY_DSN` is read when the frontend is built, so rebuild after setting it.
+Without the packages, a DSN does nothing except log a warning that Sentry isn't installed. To add backend error tracking to a project created without `--sentry`, install `@sentry/nestjs` and `@sentry/profiling-node` in `backend/` and set `SENTRY_DSN`. The frontend also needs the Sentry config files (`frontend/sentry.*.config.ts`) and `frontend/lib/report-error.ts` that such a project leaves out; copy them from the KodeCMS repository and install `@sentry/nextjs`. `NEXT_PUBLIC_SENTRY_DSN` is read when the frontend is built, so rebuild after setting it.
 
 The backend doesn't send personal data such as IP addresses or emails, and session replays mask all text and block media.

@@ -2,8 +2,8 @@ import { env } from '../config/env';
 
 /**
  * Publisher keys trusted on every install, in addition to PLUGIN_TRUSTED_KEYS.
- * Official NodePress / NodePress Pro keys go here (public keys only — base64url
- * of the raw Ed25519 key, as printed by `create-nodepress-app plugin keygen`).
+ * Official KodeCMS / KodeCMS Pro keys go here (public keys only — base64url
+ * of the raw Ed25519 key, as printed by `create-kodecms-app plugin keygen`).
  */
 export const BUILTIN_TRUSTED_KEYS: string[] = [];
 

@@ -2,7 +2,7 @@
 /**
  * Licence gate for production dependencies (pre-push + CI).
  *
- * NodePress is MIT and EcommPress is sold commercially, so nothing that ships
+ * KodeCMS is MIT and KodeCommerce is sold commercially, so nothing that ships
  * may carry a licence that would force either to be open-sourced, restrict use,
  * or is simply unknown. Dev-only tools are not shipped and are ignored.
  *

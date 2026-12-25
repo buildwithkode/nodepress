@@ -2,7 +2,7 @@
   "name": "nodepress-docs",
   "private": true,
   "type": "module",
-  "description": "NodePress documentation site (nodepress-docs.vercel.app) — Astro Starlight",
+  "description": "KodeCMS documentation site (nodepress-docs.vercel.app) — Astro Starlight",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

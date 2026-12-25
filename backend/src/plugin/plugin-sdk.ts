@@ -1,7 +1,7 @@
 /**
- * NodePress Plugin SDK
+ * KodeCMS Plugin SDK
  *
- * Import everything you need to build a NodePress plugin from this single entry point.
+ * Import everything you need to build a KodeCMS plugin from this single entry point.
  *
  * @example
  * import { PluginManifest, PluginEvents, PluginContextModule, InjectPluginContext, PluginContext } from 'src/plugin/plugin-sdk';

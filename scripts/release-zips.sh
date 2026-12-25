@@ -18,6 +18,8 @@
 #
 # SKIP_BUILD=1 uses the zips already in bundles/ (the workflow downloads them).
 set -euo pipefail
+# KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for _kc in $(env | sed -n 's/^KODECMS_\([A-Z0-9_]*\)=.*/\1/p'); do eval "export NODEPRESS_${_kc}=\"\${KODECMS_${_kc}}\""; done
 
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
@@ -71,7 +73,7 @@ else
   say "Creating release $TAG"
   flags=()
   [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || flags+=(--prerelease)
-  gh release create "$TAG" -R "$REPO" "${files[@]}" --verify-tag --title "NodePress $VERSION" --notes-file "$notes" ${flags[@]+"${flags[@]}"}
+  gh release create "$TAG" -R "$REPO" "${files[@]}" --verify-tag --title "KodeCMS $VERSION" --notes-file "$notes" ${flags[@]+"${flags[@]}"}
 fi
 rm -f "$notes"
 printf '\n\033[1;32m✔ %s has the server zips: https://github.com/%s/releases/tag/%s\033[0m\n' "$TAG" "$REPO" "$TAG"

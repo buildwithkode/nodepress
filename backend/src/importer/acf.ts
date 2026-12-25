@@ -4,7 +4,7 @@ import { decodeEntities } from './xml';
 import { MAX_NESTING } from '../fields/schema.validator';
 
 /**
- * Advanced Custom Fields → NodePress fields. Pure functions: no database.
+ * Advanced Custom Fields → KodeCMS fields. Pure functions: no database.
  *
  * ACF keeps its field definitions as posts (`acf-field-group`, `acf-field`)
  * that the WordPress exporter includes, and stores values as flat post meta:
@@ -16,8 +16,8 @@ import { MAX_NESTING } from '../fields/schema.validator';
  *   _sections_0_heading         "field_hero_heading"                    ← which field a value belongs to
  *
  * The definitions say what every key means, so a field group becomes real
- * NodePress fields — flexible, repeater, group, image, select, relation… —
- * and the values nested data. What doesn't fit a NodePress field (unknown
+ * KodeCMS fields — flexible, repeater, group, image, select, relation… —
+ * and the values nested data. What doesn't fit a KodeCMS field (unknown
  * field types, containers deeper than MAX_NESTING) is still converted to
  * structured JSON, so nothing is lost. Sites whose ACF fields live in theme
  * code (PHP or local JSON) have no definitions in the export: their meta is
@@ -147,16 +147,16 @@ type Kind =
 
 interface Layout { name: string; acf: string; label: string; children: AcfNode[] }
 
-/** One converted field: how it reads from meta and the NodePress field it becomes. */
+/** One converted field: how it reads from meta and the KodeCMS field it becomes. */
 export interface AcfNode {
-  name: string;                   // NodePress field name
+  name: string;                   // KodeCMS field name
   acf: string;                    // meta key segment
   label: string;
   description?: string;
   acfType: string;
   kind: Kind;
   config: Record<string, any>;
-  /** Container nested deeper than NodePress allows: its value is kept as JSON. */
+  /** Container nested deeper than KodeCMS allows: its value is kept as JSON. */
   asJson?: boolean;
   children?: AcfNode[];           // group, repeater
   /** Group: prefix of its children's keys, after the group's own key ('' for a seamless clone). */
@@ -191,7 +191,7 @@ const KIND_OF: Record<string, Kind> = {
   group: 'group', repeater: 'repeater', flexible_content: 'flexible',
 };
 
-/** ACF name → a valid NodePress field name (lowercase letters, digits, underscores). */
+/** ACF name → a valid KodeCMS field name (lowercase letters, digits, underscores). */
 export function fieldName(acfName: string): string {
   const n = acfName.toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '');
   return !n ? 'field' : /^[0-9]/.test(n) ? `f_${n}` : n;
@@ -520,7 +520,7 @@ function readContainer(node: AcfNode, key: string, raw: string | undefined, ctx:
 // ── Final shape ─────────────────────────────────────────────────────────────
 
 /**
- * After pass 1: settle each field's NodePress type from what its values were —
+ * After pass 1: settle each field's KodeCMS type from what its values were —
  * select choices extended with the values used, relations pointed at the one
  * content type they link to (or kept as snapshots), non-conforming numbers,
  * dates and colors kept as text.
@@ -561,7 +561,7 @@ export function finalizeNodes(nodes: AcfNode[], importedTypeFor: (postType: stri
   }
 }
 
-/** The NodePress field definitions for a list of nodes. */
+/** The KodeCMS field definitions for a list of nodes. */
 export function nodeSchema(nodes: AcfNode[]): Record<string, unknown>[] {
   return nodes.map((node) => {
     const base = { name: node.name, label: node.label, ...(node.description ? { description: node.description } : {}) };
@@ -586,7 +586,7 @@ export function nodeSchema(nodes: AcfNode[]): Record<string, unknown>[] {
           options: {
             layouts: (node.layouts ?? []).map((l) => ({
               name: l.name, label: l.label,
-              // NodePress layouts need a field; WordPress allows empty ones.
+              // KodeCMS layouts need a field; WordPress allows empty ones.
               fields: l.children.length ? nodeSchema(l.children) : [{ name: 'note', type: 'text', label: 'Note', description: 'This layout has no fields in WordPress' }],
             })),
           },

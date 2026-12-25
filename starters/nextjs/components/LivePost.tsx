@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { createClient } from '@nodepress-cms/client';
-import { onPreviewUpdate, enableClickToEdit } from '@nodepress-cms/client/preview';
+import { createClient } from '@kodecms/client';
+import { onPreviewUpdate, enableClickToEdit } from '@kodecms/client/preview';
 import { readPost } from '@/lib/post';
 import { sanitizeInBrowser } from '@/lib/sanitize-dom';
 import { PostArticle } from './PostArticle';
@@ -13,9 +13,9 @@ interface Props {
   /** The draft as the server loaded it, with HTML sanitized on the server. */
   initialData: Record<string, any>;
   initialBodyHtml: string;
-  /** NODEPRESS_URL — only used to build image URLs. */
+  /** KODECMS_URL — only used to build image URLs. */
   cmsUrl: string;
-  /** NODEPRESS_ADMIN_URL — messages from other origins are ignored. */
+  /** KODECMS_ADMIN_URL — messages from other origins are ignored. */
   adminOrigin: string;
 }
 

@@ -319,6 +319,7 @@ describe('Dynamic API (e2e)', () => {
       await request(server).get(`/api/article?stage=${stage}`).expect(401);
     }
     await request(server).get('/api/article').set('x-nodepress-environment', 'staging').expect(401);
+    await request(server).get('/api/article').set('x-kodecms-environment', 'staging').expect(401);
     await request(server).get('/api/article/draft-post?stage=draft').expect(401);
     // The default (published) stage stays public.
     const pub = await request(server).get('/api/article?stage=published').expect(200);

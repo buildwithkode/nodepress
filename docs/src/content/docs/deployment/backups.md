@@ -1,11 +1,11 @@
 ---
 title: Backups
-description: Back up and restore the NodePress database and uploads, with the backup script, the Docker backup service, or pg_dump.
+description: Back up and restore the KodeCMS database and uploads, with the backup script, the Docker backup service, or pg_dump.
 sidebar:
   order: 8
 ---
 
-A NodePress site is its PostgreSQL database plus its uploaded files. Content types, entries, versions, users, settings, API keys and uploaded plugins all live in the database; uploads live on disk or with your storage provider (S3, R2 or ImageKit). Back up both, and keep a copy of your secrets.
+A KodeCMS site is its PostgreSQL database plus its uploaded files. Content types, entries, versions, users, settings, API keys and uploaded plugins all live in the database; uploads live on disk or with your storage provider (S3, R2 or ImageKit). Back up both, and keep a copy of your secrets.
 
 ## What to back up
 
@@ -19,7 +19,7 @@ Backups contain password hashes, API keys and webhook secrets. Store them somewh
 
 ## The backup script
 
-A clone of the NodePress repository has a backup and restore script:
+A clone of the KodeCMS repository has a backup and restore script:
 
 ```bash
 npm run backup                          # → backups/nodepress-<timestamp>.tar.gz
@@ -29,7 +29,7 @@ npm run backup -- --out /mnt/backups    # choose the folder
 The [server zip](/deployment/deploy-zip/) includes it too: run it in the app folder, and it reads `nodepress-data/.env` and writes to `nodepress-data/backups/`.
 
 :::note[Scaffolded projects]
-A project made with `create-nodepress-app` doesn't include the `scripts/` folder, so it has no `npm run backup` or `npm run restore`. Use [pg_dump](#with-pg_dump) instead.
+A project made with `create-kodecms-app` doesn't include the `scripts/` folder, so it has no `npm run backup` or `npm run restore`. Use [pg_dump](#with-pg_dump) instead.
 :::
 
 The archive holds:
@@ -38,7 +38,7 @@ The archive holds:
 |---|---|
 | `db.dump` | A `pg_dump` in custom format: schema and data, without owners or privileges. |
 | `uploads/` | `backend/uploads/`, when storage is local, whether that comes from `STORAGE_DRIVER` or **Settings → Email & storage**. Files on S3, R2 or ImageKit are not copied; back them up with your provider's tools. If you switched storage and older media rows still point at `/uploads/`, the local folder is copied too, because those are the only copies. |
-| `manifest.json` | The NodePress version, the time, the applied migrations and what's included. |
+| `manifest.json` | The KodeCMS version, the time, the applied migrations and what's included. |
 
 The archive is created readable by you only (mode `0600`).
 
@@ -59,7 +59,7 @@ npm run restore -- backups/nodepress-20261026-020000.tar.gz
 Restore is guarded, so it can't overwrite data by accident:
 
 - It shows the backup and the target database, and asks you to type the target database's name. `--yes` skips the question in scripts.
-- It refuses a database that already has users, a backup from a newer NodePress version, and a backup with migrations the current code doesn't have. `--force` overrides all three.
+- It refuses a database that already has users, a backup from a newer KodeCMS version, and a backup with migrations the current code doesn't have. `--force` overrides all three.
 - It restores the database in a single transaction: if anything fails, the database is left as it was.
 - It copies the uploads back, then runs `prisma migrate deploy`, so a backup from an older version is brought up to date.
 

@@ -1,6 +1,6 @@
 ---
 title: Project structure
-description: What's in a NodePress project folder and where to make changes.
+description: What's in a KodeCMS project folder and where to make changes.
 sidebar:
   order: 4
 ---
@@ -21,7 +21,7 @@ my-site/
 │   ├── components/          UI components
 │   ├── messages/            admin translations, one folder per language
 │   └── .env.local           admin settings (not committed)
-├── nodepress.json           the NodePress release this project is on (used by upgrade)
+├── nodepress.json           the KodeCMS release this project is on (used by upgrade)
 └── package.json             workspace scripts: dev, build, migrate…
 ```
 
@@ -39,7 +39,7 @@ In the browser, the admin calls its own `/api/...`, and Next.js forwards those c
 
 ## Configuration
 
-Settings live in environment files that `create-nodepress-app` generates and git ignores:
+Settings live in environment files that `create-kodecms-app` generates and git ignores:
 
 - **`backend/.env`** holds the database connection (`DATABASE_URL`, `DIRECT_URL`), `JWT_SECRET` (32 characters or more, or the API refuses to start), the public URLs (`APP_URL` for the API, `SITE_URL` and `CORS_ORIGIN` for the admin) and optional services: Redis, S3 storage, SMTP, Sentry, search.
 - **`frontend/.env.local`** holds `BACKEND_URL`, where the admin finds the API.
@@ -58,4 +58,4 @@ When you do change code, these are the usual places:
 | Change the admin UI | `frontend/app/` and `frontend/components/` |
 | Change the database schema | `backend/prisma/schema.prisma`, then `npm run migrate` to create a migration |
 
-Plugins are the least likely to conflict when you [upgrade](/getting-started/installation/#upgrading), because NodePress itself rarely changes those files.
+Plugins are the least likely to conflict when you [upgrade](/getting-started/installation/#upgrading), because KodeCMS itself rarely changes those files.

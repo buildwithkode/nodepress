@@ -108,7 +108,7 @@ export class WebhooksService {
     const body = JSON.stringify({
       event: 'ping',
       timestamp: new Date().toISOString(),
-      data: { message: 'Test ping from NodePress', webhookId: id, webhookName: hook.name },
+      data: { message: 'Test ping from KodeCMS', webhookId: id, webhookName: hook.name },
     });
     // Ping is a direct one-shot delivery — not stored in the queue. Report what the
     // endpoint actually answered: a refused ping (e.g. a wrong signing secret) must not look sent.
@@ -347,6 +347,8 @@ export class WebhooksService {
       const sig = createHmac('sha256', hook.secret).update(body).digest('hex');
       headers['X-NodePress-Signature'] = `sha256=${sig}`;
     }
+    // Every X-NodePress-* header is also sent as X-KodeCMS-* (the product's current name); receivers may check either.
+    for (const [k, v] of Object.entries(headers)) if (k.startsWith('X-NodePress-')) headers['X-KodeCMS-' + k.slice(12)] = v;
 
     try {
       const res = await outboundPost(hook.url, { method: 'POST', headers, body, timeoutMs: 10_000, allowPrivate: env.WEBHOOK_ALLOW_PRIVATE === 'true' });

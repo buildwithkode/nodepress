@@ -164,7 +164,7 @@ export default function BrandPage() {
                   ) : (
                     <span className="h-6 w-6 rounded shrink-0" style={{ backgroundColor: colorValid ? color : '#4f46e5' }} />
                   )}
-                  <span className="font-semibold text-sm truncate">{name || 'NodePress'}</span>
+                  <span className="font-semibold text-sm truncate">{name || 'KodeCMS'}</span>
                 </div>
               </div>
             </CardContent>

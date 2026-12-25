@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are released for the latest minor version of NodePress. Upgrade
+Security fixes are released for the latest minor version of KodeCMS. Upgrade
 to the newest release before reporting, if you can.
 
 | Version | Supported |
@@ -35,7 +35,7 @@ that you give us a chance to release a fix before disclosing publicly.
 
 ## Scope
 
-In scope: the NodePress backend, admin frontend, `create-nodepress-app` CLI,
+In scope: the KodeCMS backend, admin frontend, `create-kodecms-app` CLI,
 the Docker and nginx configuration in this repository, and the bundled plugins.
 
 Out of scope: vulnerabilities in your own deployment configuration (for
@@ -49,4 +49,4 @@ issues that need an already-compromised admin account.
 - Set `TRUST_PROXY` correctly when behind a load balancer or CDN.
 - Enable two-factor authentication for every admin account.
 - Use `STORAGE_DRIVER=s3` or a persistent volume for uploads.
-- Keep NodePress updated; production dependencies are audited on every push.
+- Keep KodeCMS updated; production dependencies are audited on every push.

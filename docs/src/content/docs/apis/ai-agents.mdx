@@ -1,13 +1,13 @@
 ---
 title: Use with AI coding agents
-description: Add one file to your Next.js, React or React Native project and your AI coding assistant can connect it to NodePress.
+description: Add one file to your Next.js, React or React Native project and your AI coding assistant can connect it to KodeCMS.
 sidebar:
   order: 7
 ---
 
 import { Steps, Tabs, TabItem, LinkCard, Aside } from '@astrojs/starlight/components';
 
-Add one file to your project, then ask your AI coding assistant to connect it to NodePress. The file teaches the assistant how NodePress works, so it writes the right code the first time.
+Add one file to your project, then ask your AI coding assistant to connect it to KodeCMS. The file teaches the assistant how KodeCMS works, so it writes the right code the first time.
 
 It works with **Claude Code**, **Cursor**, **Codex**, **GitHub Copilot** and any assistant that reads `CLAUDE.md` or `AGENTS.md`.
 
@@ -21,7 +21,7 @@ Download the guide for your framework:
 
 You need two things:
 
-- **A running NodePress** with some content, and its URL, for example `https://cms.example.com`.
+- **A running KodeCMS** with some content, and its URL, for example `https://cms.example.com`.
 - **An AI coding assistant** opened in your project's folder.
 
 Check that your CMS answers:
@@ -57,7 +57,7 @@ Pick your framework:
    Copy this prompt, then change the URL and names to match your project:
 
    ```text title="Prompt" wrap
-   Connect this site to NodePress at https://cms.example.com.
+   Connect this site to KodeCMS at https://cms.example.com.
    - The "page" content type is the site's pages at /[slug].
    - The "blog_post" content type is the blog at /blog/[slug].
    - The contact form's slug is "contact-us".
@@ -68,7 +68,7 @@ Pick your framework:
 
 3. **Set up the CMS**
 
-   In the NodePress admin and server settings:
+   In the KodeCMS admin and server settings:
 
    - Add your website's address to `CORS_ORIGIN`, then restart the CMS.
    - Go to **Developer → Webhooks → New** and create a webhook:
@@ -77,7 +77,7 @@ Pick your framework:
      |---|---|
      | URL | `https://your-site.com/api/revalidate` |
      | Events | `*` |
-     | Secret | the same value as `NODEPRESS_REVALIDATE_SECRET` in your site |
+     | Secret | the same value as `KODECMS_REVALIDATE_SECRET` in your site |
 
 4. **Add the environment variables to your host**
 
@@ -115,7 +115,7 @@ New Next.js projects include their own `AGENTS.md`. Keep it. If you use Cursor, 
    Copy this prompt, then change the URL and names to match your project:
 
    ```text title="Prompt" wrap
-   Connect this app to NodePress at https://cms.example.com.
+   Connect this app to KodeCMS at https://cms.example.com.
    - Show the "blog_post" entries at /blog and /blog/:slug.
    - Show the "page" content type at /:slug.
    Follow CLAUDE.md.
@@ -165,7 +165,7 @@ A React app renders in the browser, which isn't ideal for SEO. If search ranking
    Copy this prompt, then change the URL and names to match your project:
 
    ```text title="Prompt" wrap
-   Connect this app to NodePress at https://cms.example.com.
+   Connect this app to KodeCMS at https://cms.example.com.
    - Add a Blog tab that lists "blog_post" entries with infinite scroll.
    - Add a detail screen for each post.
    - Add a contact screen that submits to the "contact-us" form.
@@ -219,9 +219,9 @@ Each file is complete on its own and covers:
 
 ## Keep the guide up to date
 
-- **After upgrading NodePress**, download the guide again and replace the old copy in `CLAUDE.md`. Running the `>>` command again would add a second copy.
+- **After upgrading KodeCMS**, download the guide again and replace the old copy in `CLAUDE.md`. Running the `>>` command again would add a second copy.
 - **When you change content types**, you don't need to change anything. The assistant reads them from your CMS each time.
-- **For typed code**, run [`generate:types`](/cli/generate-types/) in your NodePress project and copy the file into your site.
+- **For typed code**, run [`generate:types`](/cli/generate-types/) in your KodeCMS project and copy the file into your site.
 
 ## Related
 

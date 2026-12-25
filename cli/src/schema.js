@@ -8,7 +8,7 @@
  *   nodepress schema:push [--file nodepress.schema.json] [--yes]
  *
  * Talks to GET /api/content-types/export and POST /api/content-types/import.
- * Connection: NODEPRESS_URL + NODEPRESS_TOKEN (or --url / --token). The token
+ * Connection: KODECMS_URL + KODECMS_TOKEN (or --url / --token). The token
  * is either an API key with "all" access to every content type (np_…, sent as
  * X-API-Key) or an admin JWT (sent as a Bearer token).
  *
@@ -57,9 +57,9 @@ function parseArgs(args) {
 function connection(opts) {
   const url = (opts.url || process.env.NODEPRESS_URL || '').replace(/\/+$/, '');
   const token = opts.token || process.env.NODEPRESS_TOKEN || process.env.NODEPRESS_API_KEY || '';
-  if (!url) throw new CliError('Set NODEPRESS_URL (or pass --url), e.g. https://cms.example.com');
+  if (!url) throw new CliError('Set KODECMS_URL (or pass --url), e.g. https://cms.example.com');
   if (!token) {
-    throw new CliError('Set NODEPRESS_TOKEN (or pass --token): an API key with "all" access to every content type (np_…) or an admin JWT');
+    throw new CliError('Set KODECMS_TOKEN (or pass --token): an API key with "all" access to every content type (np_…) or an admin JWT');
   }
   return { url, token };
 }

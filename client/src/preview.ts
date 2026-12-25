@@ -1,8 +1,8 @@
 /**
- * Live preview helpers for a site shown in the NodePress entry editor's
+ * Live preview helpers for a site shown in the KodeCMS entry editor's
  * preview pane (an iframe of the content type's preview URL).
  *
- *   import { onPreviewUpdate, enableClickToEdit } from '@nodepress-cms/client/preview';
+ *   import { onPreviewUpdate, enableClickToEdit } from '@kodecms/client/preview';
  *
  *   const stop = onPreviewUpdate((msg) => render(msg.data), { adminOrigin: 'https://cms.example.com' });
  *   enableClickToEdit({ adminOrigin: 'https://cms.example.com' }); // <h1 data-np-field="title">
@@ -35,7 +35,7 @@ export interface PreviewWindow {
 }
 
 export interface PreviewOptions {
-  /** The NodePress admin's origin, e.g. "https://cms.example.com". Several are allowed; "*" is not. */
+  /** The KodeCMS admin's origin, e.g. "https://cms.example.com". Several are allowed; "*" is not. */
   adminOrigin: string | string[];
   /** Default: globalThis.window. */
   window?: PreviewWindow;
@@ -52,13 +52,13 @@ const noop = () => {};
 
 function origins(adminOrigin: string | string[]): string[] {
   const list = (Array.isArray(adminOrigin) ? adminOrigin : [adminOrigin]).filter(Boolean);
-  if (!list.length) throw new Error('@nodepress-cms/client/preview: `adminOrigin` is required');
+  if (!list.length) throw new Error('@kodecms/client/preview: `adminOrigin` is required');
   return list.map((o) => {
-    if (o === '*') throw new Error('@nodepress-cms/client/preview: `adminOrigin` must be an origin, not "*"');
+    if (o === '*') throw new Error('@kodecms/client/preview: `adminOrigin` must be an origin, not "*"');
     try {
       return new URL(o).origin;
     } catch {
-      throw new Error(`@nodepress-cms/client/preview: invalid adminOrigin "${o}"`);
+      throw new Error(`@kodecms/client/preview: invalid adminOrigin "${o}"`);
     }
   });
 }

@@ -36,7 +36,7 @@ The slug is the entry's address: `/api/blog/hello-world`.
 
 Under the slug, **Page URL** is the page's address on your website, after the website address (`/about-us`). Leave it empty to use the content type's URL pattern. See [A page's own URL](/content/seo/#a-pages-own-url).
 
-When the slug of a published entry changes, NodePress adds a 301 redirect from the old path to the new one. See [Redirects](/content/redirects/#automatic-redirects-on-slug-change).
+When the slug of a published entry changes, KodeCMS adds a 301 redirect from the old path to the new one. See [Redirects](/content/redirects/#automatic-redirects-on-slug-change).
 
 :::note
 An entry in the trash still holds its slug. To reuse the slug, purge the trashed entry first.
@@ -92,7 +92,7 @@ A draft can publish itself at a set time.
 1. Set the status to **Draft**. The **Scheduled Publish** field appears.
 2. Pick a date and time, and save.
 
-NodePress checks every minute and publishes drafts whose time has passed. The pages list marks scheduled entries with **Scheduled** and the date. To cancel, clear the field and save. Publishing the entry by hand also clears the schedule.
+KodeCMS checks every minute and publishes drafts whose time has passed. The pages list marks scheduled entries with **Scheduled** and the date. To cancel, clear the field and save. Publishing the entry by hand also clears the schedule.
 
 Through the API, send `publishAt` (an ISO date-time) with `status: "draft"` to `POST /api/entries` or `PUT /api/entries/:id`, and `publishAt: null` to clear it.
 
@@ -213,7 +213,7 @@ Editors and admins can export a content type's entries (everything except the tr
 - Rows are matched to existing entries by slug and language. With **Update duplicate pages** on (the default), matching entries are updated; otherwise they're skipped.
 - Imported rows without a status become drafts.
 
-To move every content type and entry to another NodePress site at once, use a [site export](/content/site-export/).
+To move every content type and entry to another KodeCMS site at once, use a [site export](/content/site-export/).
 
 ## Admin API
 

@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-The audit log records changes made in NodePress: who did it, what they did, to which item, from which IP address and when. Use it to answer "who unpublished this page?" or "when was this API key created?".
+The audit log records changes made in KodeCMS: who did it, what they did, to which item, from which IP address and when. Use it to answer "who unpublished this page?" or "when was this API key created?".
 
 Only admins can view it.
 
@@ -89,4 +89,4 @@ curl -H "Authorization: Bearer $TOKEN" \
 }
 ```
 
-The IP address is only right when NodePress knows the client's address behind your proxy; set `TRUST_PROXY` for your deployment ([Self-hosting](/deployment/self-hosting/)).
+The IP address is only right when KodeCMS knows the client's address behind your proxy; set `TRUST_PROXY` for your deployment ([Self-hosting](/deployment/self-hosting/)).

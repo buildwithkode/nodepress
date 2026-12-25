@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const title = params.type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${title} | NodePress CMS`,
+    title: `${title} | KodeCMS CMS`,
     description: `Browse all published stories and articles under ${title}.`,
   };
 }

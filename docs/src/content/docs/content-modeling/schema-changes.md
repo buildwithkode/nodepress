@@ -11,7 +11,7 @@ Entries keep their values as JSON, keyed by field name. So changing a schema doe
 - **Retype** `price` from text to number, and existing entries still hold strings.
 - **Remove** a field, and its values stay in the database.
 
-NodePress handles this for you. When you save a content type whose changed fields already hold data, the admin shows a **confirm dialog**: what changes, how many entries each change affects, and how many values a conversion would lose. You choose whether to rename, convert or delete the stored values along with the schema.
+KodeCMS handles this for you. When you save a content type whose changed fields already hold data, the admin shows a **confirm dialog**: what changes, how many entries each change affects, and how many values a conversion would lose. You choose whether to rename, convert or delete the stored values along with the schema.
 
 ![The Update existing entries dialog shown when a saved schema change affects existing entries](../../../assets/screenshots/schema-change-confirm.png)
 

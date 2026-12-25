@@ -170,6 +170,9 @@ function validateEnv(raw: NodeJS.ProcessEnv) {
     }
   }
 
+  // KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+  for (const [k, v] of Object.entries(envToValidate)) if (k.startsWith('KODECMS_') && v !== undefined) envToValidate['NODEPRESS_' + k.slice(8)] = v;
+
   const result = EnvSchema.safeParse(envToValidate);
 
   if (!result.success) {

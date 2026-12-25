@@ -6,7 +6,7 @@
  * folder has no .env: a small page (no framework, no build) that asks for the
  * PostgreSQL connection and the site address, tests the connection, writes
  * .env with fresh secrets, creates the tables (`prisma migrate deploy`), and
- * then hands over to NodePress on the same port, where /setup creates the
+ * then hands over to KodeCMS on the same port, where /setup creates the
  * first admin as usual.
  *
  * Security:
@@ -106,7 +106,7 @@ function backendRequire(root) {
 /**
  * Loading the Prisma client copies any backend/.env it finds into process.env
  * (keys not already set). Setup must leave the environment as it found it, or
- * NodePress would start on that file's database instead of the one just set up.
+ * KodeCMS would start on that file's database instead of the one just set up.
  */
 async function withCleanEnv(fn) {
   const before = new Set(Object.keys(process.env));
@@ -117,7 +117,7 @@ async function withCleanEnv(fn) {
   }
 }
 
-/** Connects and checks the server version and that the database is empty or already NodePress. */
+/** Connects and checks the server version and that the database is empty or already KodeCMS. */
 function testDatabase(root, url) {
   return withCleanEnv(() => connectAndCheck(root, url));
 }
@@ -137,13 +137,13 @@ async function connectAndCheck(root, url) {
     }
     const major = parseInt(version, 10);
     if (major < MIN_POSTGRES_MAJOR) {
-      throw new UserError(`This is PostgreSQL ${version}. NodePress needs ${MIN_POSTGRES_MAJOR} or newer (16 recommended).`);
+      throw new UserError(`This is PostgreSQL ${version}. KodeCMS needs ${MIN_POSTGRES_MAJOR} or newer (16 recommended).`);
     }
     const names = tables.map((t) => t.table_name);
     const nodepress = names.includes('_prisma_migrations');
     if (names.length && !nodepress) {
       throw new UserError(
-        `This database already has other tables (${names.slice(0, 3).join(', ')}${names.length > 3 ? '…' : ''}). Use an empty database for NodePress.`,
+        `This database already has other tables (${names.slice(0, 3).join(', ')}${names.length > 3 ? '…' : ''}). Use an empty database for KodeCMS.`,
       );
     }
     return { version, existing: nodepress };
@@ -173,10 +173,10 @@ function migrate(root, url) {
 
 function envFile({ url, site, port }) {
   for (const v of [url, site]) {
-    if (/["\n\r\\]/.test(v)) throw new UserError('The details contain a character NodePress can\'t store (", \\ or a line break).');
+    if (/["\n\r\\]/.test(v)) throw new UserError('The details contain a character KodeCMS can\'t store (", \\ or a line break).');
   }
   return [
-    `# Written by the NodePress setup page on ${new Date().toISOString()}.`,
+    `# Written by the KodeCMS setup page on ${new Date().toISOString()}.`,
     '# Every setting is explained in backend/.env.example. Keep this file private:',
     '# JWT_SECRET signs logins and encrypts the passwords saved in the admin.',
     'NODE_ENV=production',
@@ -228,14 +228,14 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
 }
 
 /**
- * Serves the setup page on `port` until NodePress is set up, then resolves
- * (with the listener closed) so server.js can start NodePress on the same port.
+ * Serves the setup page on `port` until KodeCMS is set up, then resolves
+ * (with the listener closed) so server.js can start KodeCMS on the same port.
  */
 function runSetup({ root, data, port }) {
   const code = oneTimeCode();
   const target = path.join(data, '.env');
   // Also in a file, for hosts where the log is hard to reach (cPanel's File
-  // Manager can open it). Removed once NodePress is set up.
+  // Manager can open it). Removed once KodeCMS is set up.
   const codeFile = path.join(data, 'setup-code.txt');
   fs.writeFileSync(codeFile, `${code}\n`, { mode: 0o600 });
   let wrong = 0;
@@ -259,13 +259,13 @@ function runSetup({ root, data, port }) {
           return send(res, 404, { message: 'Not found' });
         }
         if (wrong >= MAX_WRONG_CODES) {
-          return send(res, 429, { message: 'Too many wrong codes. Restart NodePress to get a new code.' });
+          return send(res, 429, { message: 'Too many wrong codes. Restart KodeCMS to get a new code.' });
         }
         const body = await readJson(req);
         if (!codeMatches(body.code, code)) {
           wrong++;
-          if (wrong >= MAX_WRONG_CODES) console.error('⚠ Setup page locked after too many wrong codes — restart NodePress for a new code.');
-          return send(res, 403, { message: "That code isn't right. It's printed in NodePress's log and saved in setup-code.txt in its data folder." });
+          if (wrong >= MAX_WRONG_CODES) console.error('⚠ Setup page locked after too many wrong codes — restart KodeCMS for a new code.');
+          return send(res, 403, { message: "That code isn't right. It's printed in KodeCMS's log and saved in setup-code.txt in its data folder." });
         }
         if (busy) return send(res, 409, { message: 'Setup is already running — wait a moment.' });
 
@@ -280,7 +280,7 @@ function runSetup({ root, data, port }) {
           const result = migrate(root, dbUrl);
           if (!result.ok) {
             console.error(result.output);
-            return send(res, 500, { message: "The database tables couldn't be created. The details are in NodePress's log." });
+            return send(res, 500, { message: "The database tables couldn't be created. The details are in KodeCMS's log." });
           }
           const pending = `${target}.pending`;
           fs.writeFileSync(pending, content, { mode: 0o600 });
@@ -288,7 +288,7 @@ function runSetup({ root, data, port }) {
           console.log(`✔ Settings saved to ${target}`);
           fs.rmSync(codeFile, { force: true });
           send(res, 200, { ok: true });
-          // Hand over to NodePress once the response is out.
+          // Hand over to KodeCMS once the response is out.
           setImmediate(() => {
             server.close(() => resolve());
             server.closeAllConnections();
@@ -299,14 +299,14 @@ function runSetup({ root, data, port }) {
       } catch (err) {
         if (err instanceof UserError) return send(res, 400, { message: err.message });
         console.error(err);
-        send(res, 500, { message: "Something went wrong. The details are in NodePress's log." });
+        send(res, 500, { message: "Something went wrong. The details are in KodeCMS's log." });
       }
     });
 
     server.on('error', reject);
     server.listen(port, () => {
       const line = '─'.repeat(54);
-      console.log(`\n${line}\n  NodePress isn't set up yet.\n\n  Open your site in a browser and enter this code:\n\n      ${code}\n\n  It's also in ${codeFile}\n  (Local test: http://localhost:${port}/install)\n${line}\n`);
+      console.log(`\n${line}\n  KodeCMS isn't set up yet.\n\n  Open your site in a browser and enter this code:\n\n      ${code}\n\n  It's also in ${codeFile}\n  (Local test: http://localhost:${port}/install)\n${line}\n`);
     });
   });
 }
@@ -327,7 +327,7 @@ function page(req) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Set up NodePress</title>
+<title>Set up KodeCMS</title>
 <style>
   :root { --bg:#f5f6f8; --card:#fff; --fg:#161a22; --muted:#5d6574; --line:#d9dde4; --accent:#4f5bd5; --bad:#b42318; --good:#1d7a46; color-scheme: light dark; }
   @media (prefers-color-scheme: dark) { :root { --bg:#101318; --card:#181c23; --fg:#e7eaf0; --muted:#9aa3b2; --line:#2a303b; --accent:#8b95ff; --bad:#ff8a80; --good:#6cd39a; } }
@@ -360,13 +360,13 @@ function page(req) {
 </head>
 <body>
 <main>
-  <h1>Set up NodePress</h1>
-  <p class="muted">Connect a PostgreSQL database and NodePress is ready. This takes about a minute.</p>
+  <h1>Set up KodeCMS</h1>
+  <p class="muted">Connect a PostgreSQL database and KodeCMS is ready. This takes about a minute.</p>
 
   <form id="f" novalidate>
     <div class="card">
       <h2>1. Setup code</h2>
-      <p class="muted">Printed in NodePress's log when it started, and saved in <code>setup-code.txt</code> in its data folder (<code>nodepress-data</code>, next to the app folder).</p>
+      <p class="muted">Printed in KodeCMS's log when it started, and saved in <code>setup-code.txt</code> in its data folder (<code>nodepress-data</code>, next to the app folder).</p>
       <label>Code <input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" required></label>
     </div>
 
@@ -395,14 +395,14 @@ function page(req) {
 
     <div class="card">
       <h2>3. Site address</h2>
-      <label>Address <small>Where you'll open NodePress. Use https:// once your domain has a certificate.</small>
+      <label>Address <small>Where you'll open KodeCMS. Use https:// once your domain has a certificate.</small>
         <input type="url" name="siteUrl" value="${esc(guessSite(req))}" spellcheck="false" required>
       </label>
     </div>
 
     <div class="card">
       <div id="msg" class="msg" role="status" hidden></div>
-      <div class="actions"><button type="submit" id="go">Install NodePress</button></div>
+      <div class="actions"><button type="submit" id="go">Install KodeCMS</button></div>
     </div>
   </form>
 </main>
@@ -441,7 +441,7 @@ function page(req) {
     busy(true); show('Connecting…', 'good');
     try {
       const r = await post('/install/test');
-      show('Connected to PostgreSQL ' + r.version + (r.existing ? '. It already has NodePress tables: they will be kept and updated.' : '. The database is empty and ready.'), 'good');
+      show('Connected to PostgreSQL ' + r.version + (r.existing ? '. It already has KodeCMS tables: they will be kept and updated.' : '. The database is empty and ready.'), 'good');
     } catch (e) { show(e.message, 'bad'); }
     busy(false);
   });
@@ -450,7 +450,7 @@ function page(req) {
     busy(true); show('Creating the database tables… this can take a minute.', 'good');
     try {
       await post('/install');
-      show('Done. Starting NodePress…', 'good');
+      show('Done. Starting KodeCMS…', 'good');
       const wait = async () => {
         try { const r = await fetch('/api/health', { cache: 'no-store' }); if (r.ok) return location.assign('/setup'); } catch {}
         setTimeout(wait, 1500);

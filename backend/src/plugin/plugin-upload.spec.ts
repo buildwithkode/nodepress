@@ -81,7 +81,7 @@ describe('plugin packages', () => {
     const files = pluginFiles();
     files.delete(MANIFEST_FILE);
     expect(() => inspect(writeZip(files))).toThrow(/nodepress-plugin.json is missing/);
-    expect(inspect(withManifest({ nodepress: '^9.0.0' })).incompatible).toMatch(/Requires NodePress \^9\.0\.0/);
+    expect(inspect(withManifest({ nodepress: '^9.0.0' })).incompatible).toMatch(/Requires KodeCMS \^9\.0\.0/);
   });
 
   it('the signature file itself is not covered', () => {

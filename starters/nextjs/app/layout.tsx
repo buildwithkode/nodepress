@@ -6,7 +6,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Blog', template: '%s · Blog' },
-  description: 'A blog powered by NodePress',
+  description: 'A blog powered by KodeCMS',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </nav>
         </header>
         <main>{children}</main>
-        <footer className="site-footer">Powered by NodePress</footer>
+        <footer className="site-footer">Powered by KodeCMS</footer>
       </body>
     </html>
   );

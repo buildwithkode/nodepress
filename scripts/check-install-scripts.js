@@ -6,7 +6,7 @@
  * Why this exists:
  *   npm 12 no longer runs dependency install scripts (preinstall, install,
  *   postinstall, implicit node-gyp builds) unless `allowScripts` allows them.
- *   NodePress works with all of them blocked — Prisma ships or fetches what
+ *   KodeCMS works with all of them blocked — Prisma ships or fetches what
  *   it needs — but a new dependency might not, and npm only says so in a
  *   warning at the end of an install. Every package with a script must be
  *   listed as true (allowed) or false (reviewed, not needed) so a new one shows

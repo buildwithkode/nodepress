@@ -12,10 +12,10 @@ export const CONTENT_DOCS_PATH = 'api/docs/content';
  */
 export function setupContentDocs(app: INestApplication) {
   const service = app.get(OpenApiService);
-  const placeholder = { openapi: '3.1.0', info: { title: 'NodePress Content API', version: '1' }, paths: {} };
+  const placeholder = { openapi: '3.1.0', info: { title: 'KodeCMS Content API', version: '1' }, paths: {} };
   SwaggerModule.setup(CONTENT_DOCS_PATH, app, placeholder as any, {
     raw: false, // the JSON lives at /api/openapi.json
-    customSiteTitle: 'NodePress Content API',
+    customSiteTitle: 'KodeCMS Content API',
     swaggerOptions: { persistAuthorization: true },
     patchDocumentOnRequest: () => service.document() as any,
   });

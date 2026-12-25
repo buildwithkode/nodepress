@@ -13,7 +13,7 @@ import './globals.css';
 // to localhost in production.
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'http://localhost:5173'),
-  title: 'NodePress CMS',
+  title: 'KodeCMS CMS',
   description: 'Headless CMS Admin Panel',
 };
 

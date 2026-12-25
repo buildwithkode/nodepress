@@ -5,7 +5,7 @@ sidebar:
   order: 7.5
 ---
 
-NodePress gives your website a cookie banner. Visitors choose which kinds of cookies they allow, and Google Analytics, Google Tag Manager and your other tracking scripts load only after they do. You set it up in the admin and add one tag to your site.
+KodeCMS gives your website a cookie banner. Visitors choose which kinds of cookies they allow, and Google Analytics, Google Tag Manager and your other tracking scripts load only after they do. You set it up in the admin and add one tag to your site.
 
 ## Set it up
 

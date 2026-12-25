@@ -24,7 +24,7 @@ What actually happened. Include any error messages or screenshots.
 
 ## Environment
 
-- NodePress version: <!-- check package.json -->
+- KodeCMS version: <!-- check package.json -->
 - Node.js version: <!-- run: node -v -->
 - OS: <!-- e.g. macOS 14, Ubuntu 22.04 -->
 - Storage driver: <!-- local / s3 -->

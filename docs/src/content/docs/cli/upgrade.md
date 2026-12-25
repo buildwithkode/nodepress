@@ -1,11 +1,11 @@
 ---
 title: Upgrade
-description: Update a scaffolded project's code to a newer NodePress release with create-nodepress-app upgrade, keeping your own changes.
+description: Update a scaffolded project's code to a newer KodeCMS release with create-kodecms-app upgrade, keeping your own changes.
 sidebar:
   order: 3
 ---
 
-`npx create-nodepress-app upgrade` brings a project's code up to a newer NodePress release. It applies only what changed between your release and the target, so your own edits stay, and lines that both you and NodePress changed get conflict markers for you to resolve.
+`npx create-kodecms-app upgrade` brings a project's code up to a newer KodeCMS release. It applies only what changed between your release and the target, so your own edits stay, and lines that both you and KodeCMS changed get conflict markers for you to resolve.
 
 It changes code only. Installing packages, migrating the database, restarting and committing stay with you, and the command tells you what to run. For upgrading a live site end to end (backups, rollback, Docker), see [Upgrading](/deployment/upgrading/).
 
@@ -14,8 +14,8 @@ It changes code only. Installing packages, migrating the database, restarting an
 Commit your work, then run this in the project's root folder:
 
 ```bash
-npx create-nodepress-app upgrade --dry-run   # preview
-npx create-nodepress-app upgrade             # apply the latest release
+npx create-kodecms-app upgrade --dry-run   # preview
+npx create-kodecms-app upgrade             # apply the latest release
 ```
 
 | Argument | Meaning |
@@ -30,7 +30,7 @@ Then:
 npm install
 cd backend && npx prisma migrate deploy && cd ..
 # restart, check the admin, then:
-git add -A && git commit -m "Upgrade NodePress to v1.9.0"
+git add -A && git commit -m "Upgrade KodeCMS to v1.9.0"
 ```
 
 Back up the database before `migrate deploy`. It changes the database, and undoing the code doesn't undo a migration.
@@ -60,8 +60,8 @@ Changed files fall into four groups:
 |---|---|
 | Applied | The change is merged into your file. |
 | Skipped | Paths a project doesn't carry: the development files the scaffold removed (tests, CLI, docs, changelog…), the root `package.json`, the Docker files when the project was created without `--docker`, and the Sentry files without `--sentry`. Only the count is shown. |
-| Deleted in your project | Changed in NodePress, but you deleted the file. Listed, not applied. |
-| Already exists | New in NodePress, but your project already has a file at that path. Listed, not applied. Compare with `git show refs/nodepress/<tag>:<file>`. |
+| Deleted in your project | Changed in KodeCMS, but you deleted the file. Listed, not applied. |
+| Already exists | New in KodeCMS, but your project already has a file at that path. Listed, not applied. Compare with `git show refs/nodepress/<tag>:<file>`. |
 
 The skip list comes from `nodepress.json`. For a project without it, `upgrade` works it out from your files: it treats the project as a Docker project if `docker-compose.yml` exists and as a Sentry project if `frontend/sentry.server.config.ts` exists.
 
@@ -69,7 +69,7 @@ Projects created before 1.7.2 were scaffolded without `scripts/` and `backend/sc
 
 ### The root `package.json`
 
-Your project has its own root `package.json` (the scaffold writes it), so NodePress's is never applied. When it changed in the new release (for example new `overrides` or `allowScripts` entries), the command says so and prints the command to compare:
+Your project has its own root `package.json` (the scaffold writes it), so KodeCMS's is never applied. When it changed in the new release (for example new `overrides` or `allowScripts` entries), the command says so and prints the command to compare:
 
 ```bash
 git diff refs/nodepress/v1.8.0 refs/nodepress/v1.9.0 -- package.json
@@ -80,11 +80,11 @@ Copy over what applies to you by hand.
 ## Dry run
 
 ```bash
-npx create-nodepress-app upgrade 1.9.0 --dry-run
+npx create-kodecms-app upgrade 1.9.0 --dry-run
 ```
 
 ```text
-  NodePress v1.8.0 → v1.9.0  42 file(s) to update
+  KodeCMS v1.8.0 → v1.9.0  42 file(s) to update
 
     backend/src/entries/entries.service.ts |  18 ++++---
     frontend/components/RichTextEditor.tsx |   6 +-
@@ -97,10 +97,10 @@ The dry run prints a `git diff --stat` of the files that would be applied, plus 
 
 ## Conflicts
 
-Where you and NodePress changed the same lines, the file gets standard git conflict markers and the command lists it:
+Where you and KodeCMS changed the same lines, the file gets standard git conflict markers and the command lists it:
 
 ```text
-  ⚠  2 file(s) have conflicts (you and NodePress changed the same lines). Fix the <<<<<<< markers, then `git add` them:
+  ⚠  2 file(s) have conflicts (you and KodeCMS changed the same lines). Fix the <<<<<<< markers, then `git add` them:
        backend/src/app.module.ts
        frontend/app/(admin)/layout.tsx
 ```
@@ -122,7 +122,7 @@ git reset --hard && git clean -fd
 Older projects have no `nodepress.json`. The command stops and asks for the release the project was created from, and suggests the version in `backend/package.json`:
 
 ```bash
-npx create-nodepress-app upgrade --from 1.6.2
+npx create-kodecms-app upgrade --from 1.6.2
 ```
 
 Use that version unless you've upgraded by hand since. After the first run the project has a `nodepress.json`, so later upgrades don't need `--from`.

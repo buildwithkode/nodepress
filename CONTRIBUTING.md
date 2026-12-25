@@ -1,6 +1,6 @@
-# Contributing to NodePress
+# Contributing to KodeCMS
 
-Thank you for considering a contribution! NodePress is open source and community contributions are what make it better.
+Thank you for considering a contribution! KodeCMS is open source and community contributions are what make it better.
 
 ---
 
@@ -58,7 +58,7 @@ Visit `http://localhost:5173` → create your admin account.
 ```
 backend/   NestJS API (port 3000)
 frontend/  Next.js admin panel + public routes (port 5173)
-cli/       create-nodepress-app scaffolding CLI
+cli/       create-kodecms-app scaffolding CLI
 docs/      Static documentation site
 ```
 

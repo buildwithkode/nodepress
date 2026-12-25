@@ -1,14 +1,14 @@
 {
-  "name": "create-nodepress-app",
+  "name": "create-kodecms-app",
   "version": "1.10.0",
-  "description": "Scaffold a self-hosted NodePress headless CMS in one command",
+  "description": "Scaffold a self-hosted KodeCMS headless CMS in one command",
   "keywords": [
     "cms",
     "headless",
     "nestjs",
     "nextjs",
-    "nodepress",
-    "self-hosted"
+    "self-hosted",
+    "kodecms"
   ],
   "license": "MIT",
   "author": "BuildWithKode <https://buildwithkode.com>",
@@ -18,7 +18,10 @@
     "url": "git+https://github.com/buildwithkode/nodepress.git"
   },
   "bin": {
-    "create-nodepress-app": "bin/nodepress.js"
+    "create-kodecms-app": "bin/nodepress.js",
+    "kodecms": "bin/nodepress.js",
+    "create-kodecms-app": "bin/nodepress.js",
+    "nodepress": "bin/nodepress.js"
   },
   "files": [
     "bin/",

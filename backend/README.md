@@ -1,8 +1,8 @@
-# NodePress Backend
+# KodeCMS Backend
 
-NestJS + PostgreSQL + Prisma — REST, GraphQL, and WebSocket API for the NodePress headless CMS.
+NestJS + PostgreSQL + Prisma — REST, GraphQL, and WebSocket API for the KodeCMS headless CMS.
 
-> **New to NodePress?** Use the CLI instead: `npx create-nodepress-app my-project`
+> **New to KodeCMS?** Use the CLI instead: `npx create-kodecms-app my-project`
 > Full setup guide: [nodepress-docs.vercel.app](https://nodepress-docs.vercel.app/)
 
 ---
@@ -38,7 +38,7 @@ CORS_ORIGIN=http://localhost:5173
 
 > **Didn't set a PostgreSQL password?** Try: `postgresql://postgres@localhost:5432/YOUR_NODEPRESS_DATABASE`
 
-> **Using the CLI (`npx create-nodepress-app`)?** The `.env` is auto-generated but uses a random password. Update `DATABASE_URL` with your actual PostgreSQL password before running migrations.
+> **Using the CLI (`npx create-kodecms-app`)?** The `.env` is auto-generated but uses a random password. Update `DATABASE_URL` with your actual PostgreSQL password before running migrations.
 
 ---
 
@@ -160,7 +160,7 @@ See `.env.example` for all available variables.
 
 ## Dynamic REST API & Advanced Filtering
 
-Every content type created in NodePress gets high-performance REST endpoints under `/api/:typeName`:
+Every content type created in KodeCMS gets high-performance REST endpoints under `/api/:typeName`:
 
 ### Filtering & Query Parameters
 
@@ -180,7 +180,7 @@ Every content type created in NodePress gets high-performance REST endpoints und
 
 ## Dynamic Image Optimization Pipeline
 
-NodePress includes on-the-fly Sharp image processing with disk caching:
+KodeCMS includes on-the-fly Sharp image processing with disk caching:
 
 ```http
 GET /api/media/:filename/transform?w=800&h=600&q=80&format=webp&fit=cover
@@ -250,7 +250,7 @@ STORAGE_S3_PUBLIC_URL=https://my-space-name.nyc3.cdn.digitaloceanspaces.com
 
 ## Automated SEO & Structured Data (JSON-LD)
 
-NodePress delivers automatic SEO metadata, dynamic sitemaps, and Schema.org rich snippets:
+KodeCMS delivers automatic SEO metadata, dynamic sitemaps, and Schema.org rich snippets:
 
 - **Dynamic Sitemap**: `GET /api/sitemap.xml` (excludes entries flagged `seo.noIndex`)
 - **Dynamic Robots**: `GET /api/robots.txt` (configured via `ROBOTS_DISALLOW`)
@@ -313,7 +313,7 @@ export class MyPluginService implements OnModuleInit {
 
 ## Two-Factor Authentication (2FA / TOTP)
 
-NodePress supports RFC 6238 Time-based One-Time Passwords compatible with Google Authenticator, 1Password, Microsoft Authenticator, and Authy:
+KodeCMS supports RFC 6238 Time-based One-Time Passwords compatible with Google Authenticator, 1Password, Microsoft Authenticator, and Authy:
 
 - **Setup**: `GET /api/auth/2fa/setup` generates a Base32 secret, `otpauth://` URI, and 8 single-use emergency backup recovery codes (`XXXX-XXXX`).
 - **Activation**: `POST /api/auth/2fa/enable` verifies a 6-digit TOTP code before activating.
@@ -328,7 +328,7 @@ Webhooks notify external consumers on content changes with HMAC-SHA256 request s
 - **Auto-Retries**: 3 automatic attempts with exponential backoff (0s, 5m, 30m).
 - **Dead-Letter Queue**: Exhausted or failed deliveries are moved to DLQ (`status: failed`).
 - **1-Click UI Re-Delivery**: Dispatches recorded payload immediately via `POST /api/webhooks/deliveries/:id/retry`.
-- **Signed Headers**: `X-NodePress-Signature` (HMAC-SHA256), `X-NodePress-Event`, `X-NodePress-Delivery`, and `X-NodePress-Redelivery: true`.
+- **Signed Headers**: `X-KodeCMS-Signature` (HMAC-SHA256), `X-KodeCMS-Event`, `X-KodeCMS-Delivery`, and `X-KodeCMS-Redelivery: true`.
 
 ---
 

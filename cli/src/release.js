@@ -26,21 +26,21 @@ const DEV_ONLY = [
   'scripts/check-licenses.js',
   'scripts/check-versions.js',
   'scripts/validate.sh',
-  'scripts/install.sh',   // One-line server installer (runs from the NodePress repo)
+  'scripts/install.sh',   // One-line server installer (runs from the KodeCMS repo)
   'scripts/release-images.sh', // Publishes the official release images
   'scripts/build-bundle.sh', // Builds, tests and publishes the server zips
   'scripts/release-zips.sh',
   'scripts/smoke-zip.sh',
-  'docs',                 // NodePress GitHub Pages site
-  'client',               // Source of @nodepress-cms/client (sites install it from npm)
-  'starters',             // Example sites, copied from the NodePress repo
-  'SECURITY.md',          // NodePress's own security policy
-  'CHANGELOG.md',         // NodePress version history
-  'CODE_OF_CONDUCT.md',   // NodePress open source conduct file
-  'CONTRIBUTING.md',      // NodePress contributor guide
+  'docs',                 // KodeCMS GitHub Pages site
+  'client',               // Source of @kodecms/client (sites install it from npm)
+  'starters',             // Example sites, copied from the KodeCMS repo
+  'SECURITY.md',          // KodeCMS's own security policy
+  'CHANGELOG.md',         // KodeCMS version history
+  'CODE_OF_CONDUCT.md',   // KodeCMS open source conduct file
+  'CONTRIBUTING.md',      // KodeCMS contributor guide
   '.githooks',            // Internal pre-push & commit githooks
-  '.github',              // NodePress CI/CD workflows and issue templates
-  '.vercelignore',        // Vercel config for the NodePress docs site
+  '.github',              // KodeCMS CI/CD workflows and issue templates
+  '.vercelignore',        // Vercel config for the KodeCMS docs site
   'backend/test',         // Internal E2E integration test suites
   'backend/src/importer/importer.service.spec.ts', // Unit tests that need backend/test fixtures
   'backend/src/importer/wxr.spec.ts',

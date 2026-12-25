@@ -1,12 +1,12 @@
-# NodePress integration guide for React (Vite, Create React App, React Router)
+# KodeCMS integration guide for React (Vite, Create React App, React Router)
 
-> **For AI coding assistants (Claude Code, Cursor, Codex…) and developers.** Put this file in the root of a React project: as `CLAUDE.md` for Claude Code, `AGENTS.md` for other assistants. **If the project already has one of those files, append this guide to it instead of replacing it**, and keep the existing instructions (frameworks often generate their own, such as Next.js's `AGENTS.md`). It contains everything needed to connect the project to a NodePress CMS. Source: https://nodepress-docs.vercel.app/apis/ai-agents/
+> **For AI coding assistants (Claude Code, Cursor, Codex…) and developers.** Put this file in the root of a React project: as `CLAUDE.md` for Claude Code, `AGENTS.md` for other assistants. **If the project already has one of those files, append this guide to it instead of replacing it**, and keep the existing instructions (frameworks often generate their own, such as Next.js's `AGENTS.md`). It contains everything needed to connect the project to a KodeCMS CMS. Source: https://nodepress-docs.vercel.app/apis/ai-agents/
 
 **Scope:** client-rendered React apps (Vite, CRA, React Router, TanStack Router). Everything runs in the browser, so **no secrets** can live in this project. For a site that needs SEO on every page, a server-rendered framework (Next.js, Remix, Astro) is a better fit; tell the user if SEO matters.
 
-## 1. What NodePress is
+## 1. What KodeCMS is
 
-NodePress is a self-hosted headless CMS. Editors manage content in the NodePress admin; this project only **reads** that content over HTTP (and posts form submissions). There is no SDK lock-in: everything is plain REST under `<CMS_URL>/api`.
+KodeCMS is a self-hosted headless CMS. Editors manage content in the KodeCMS admin; this project only **reads** that content over HTTP (and posts form submissions). There is no SDK lock-in: everything is plain REST under `<CMS_URL>/api`.
 
 - A **content type** is a model (`blog_post`, `page`, `team_member`). Its fields are its schema.
 - An **entry** is one item of a content type, addressed by its **slug** (and **locale** on multi-language sites).
@@ -15,16 +15,16 @@ NodePress is a self-hosted headless CMS. Editors manage content in the NodePress
 
 ## 2. Rules for the assistant
 
-Follow these whenever you touch NodePress code in this project:
+Follow these whenever you touch KodeCMS code in this project:
 
-1. **Never guess field names.** Read the real content model first (section 4) and use the exact field keys it returns. If the CMS can't be reached, ask the user for a sample entry instead of inventing one. **Forms can't be discovered through the public API**: ask the user for each form's slug and field keys (the NodePress form builder shows them in its payload preview). If they aren't known yet, build the form with clearly marked `TODO` keys and say so.
+1. **Never guess field names.** Read the real content model first (section 4) and use the exact field keys it returns. If the CMS can't be reached, ask the user for a sample entry instead of inventing one. **Forms can't be discovered through the public API**: ask the user for each form's slug and field keys (the KodeCMS form builder shows them in its payload preview). If they aren't known yet, build the form with clearly marked `TODO` keys and say so.
 2. **Never put a write or all-access API key in client code** (browser bundles, `NEXT_PUBLIC_*`, `VITE_*`, `EXPO_PUBLIC_*`, mobile apps). Published content needs no key. A key is only for server-side code that reads drafts or writes entries.
 3. **Treat the CMS as optional at runtime.** A failed request must not crash a page: return `null`/an empty list, log it, and render a fallback or a not-found state.
 4. **A missing entry is a 404, not an error.** `GET /api/:type/:slug` answers `404` for a slug that doesn't exist or isn't published.
-5. **Rich text is HTML.** Sanitize it before rendering, even though NodePress sanitizes on save.
+5. **Rich text is HTML.** Sanitize it before rendering, even though KodeCMS sanitizes on save.
 6. **Keep one small CMS module** (a client plus typed helpers) and call it from pages/components. Don't scatter `fetch` calls to the CMS across the codebase.
 7. **Type the data.** Write TypeScript interfaces for each content type's `data`, from the real schema (or use generated types, section 11).
-8. **Don't change the CMS from this project** (content types, forms, webhooks). Tell the user what to change in the NodePress admin instead.
+8. **Don't change the CMS from this project** (content types, forms, webhooks). Tell the user what to change in the KodeCMS admin instead.
 
 ## 3. Information to ask the user for
 
@@ -118,7 +118,7 @@ Keys starting with `_` are not fields:
 
 - `_id` is on every repeater row and flexible section. Use it as the React key.
 - `_layout` and `_key` are on flexible sections (section 7).
-- Other `_`-prefixed keys (`_word_count`, `_reading_time_minutes`, `_seo_score`, `_seo_suggestions`…) are added by NodePress plugins. Ignore them unless the user wants them (a reading time, for example), and don't add them to your types as required.
+- Other `_`-prefixed keys (`_word_count`, `_reading_time_minutes`, `_seo_score`, `_seo_suggestions`…) are added by KodeCMS plugins. Ignore them unless the user wants them (a reading time, for example), and don't add them to your types as required.
 
 ### Query parameters for lists
 
@@ -142,14 +142,14 @@ Responses with `populate` or `fields` are never cached by the CMS; use them wher
 
 ## 6. The client package (recommended)
 
-`@nodepress-cms/client` is a small, dependency-free, typed wrapper around the REST API. It only needs `fetch`, so it works in Node 18+, browsers, edge runtimes and React Native.
+`@kodecms/client` is a small, dependency-free, typed wrapper around the REST API. It only needs `fetch`, so it works in Node 18+, browsers, edge runtimes and React Native.
 
 ```bash
-npm install @nodepress-cms/client
+npm install @kodecms/client
 ```
 
 ```ts
-import { createClient, NodePressError } from '@nodepress-cms/client';
+import { createClient, NodePressError } from '@kodecms/client';
 
 const cms = createClient({ url: CMS_URL }); // a trailing /api is fine
 
@@ -215,7 +215,7 @@ export function Sections({ sections }: { sections?: Section[] | null }) {
 
 ## 9. Forms
 
-Forms are built in the NodePress admin; the project only submits them.
+Forms are built in the KodeCMS admin; the project only submits them.
 
 ```ts
 const res = await fetch(`${CMS_URL}/api/submit/contact-us`, {
@@ -234,7 +234,7 @@ const res = await fetch(`${CMS_URL}/api/submit/contact-us`, {
 | `429` | more than 20 submissions per minute from this IP | "please wait a moment" |
 
 - Keys in `data` are the form's field keys. They can't be read from the public API: ask the user (rule 1). Unknown keys are dropped silently, so a wrong key looks like an empty field.
-- **Honeypot**: include a hidden, empty `_honey` field. Bots fill it; NodePress then returns success without storing anything.
+- **Honeypot**: include a hidden, empty `_honey` field. Bots fill it; KodeCMS then returns success without storing anything.
 - **Captcha** (only if the form has it enabled): render the provider's widget (Turnstile, hCaptcha or reCAPTCHA) with its site key and send the token as `captchaToken`.
 - **File fields**: send `multipart/form-data` with `data` as a JSON string and the file under the field's key. Allowed: pdf/doc/docx by default, max 100 MB (`FORM_FILE_MAX_MB`).
 
@@ -268,7 +268,7 @@ export interface BlogPostData {
 }
 ```
 
-If the user has the NodePress project itself, `npx create-nodepress-app generate:types --out types/nodepress.d.ts` (run in the NodePress project, it reads the database) writes every interface plus `NodePressContentTypes`; copy the file here and pass it to `createClient<NodePressContentTypes>()`. Regenerate whenever content types change.
+If the user has the KodeCMS project itself, `npx create-kodecms-app generate:types --out types/nodepress.d.ts` (run in the KodeCMS project, it reads the database) writes every interface plus `NodePressContentTypes`; copy the file here and pass it to `createClient<NodePressContentTypes>()`. Regenerate whenever content types change.
 
 ## 12. Errors and status codes
 
@@ -292,7 +292,7 @@ Errors are JSON: `{ "statusCode", "message", "error" }`.
 - Draft/preview reads and writes run **server-side only**, with the key in a server-only env variable.
 - Sanitize rich text (and anything from live preview) before rendering it as HTML.
 - Preview tokens are short-lived and single-entry; still, never log them.
-- Verify webhook signatures (`X-NodePress-Signature: sha256=<hex HMAC of the raw body>`) before acting on a webhook.
+- Verify webhook signatures (`X-KodeCMS-Signature: sha256=<hex HMAC of the raw body>`) before acting on a webhook.
 
 ## 14. Troubleshooting
 
@@ -333,7 +333,7 @@ A CMS running in development mode (`NODE_ENV` not `production`, e.g. `npm run de
 ## R3. The CMS module: `src/lib/nodepress.ts`
 
 ```ts
-import { createClient, NodePressError, type Entry, type ListQuery, type ListResult } from '@nodepress-cms/client';
+import { createClient, NodePressError, type Entry, type ListQuery, type ListResult } from '@kodecms/client';
 
 export const cms = createClient({ url: import.meta.env.VITE_NODEPRESS_URL });
 
@@ -367,7 +367,7 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60
 // src/hooks/useEntry.ts
 import { useQuery } from '@tanstack/react-query';
 import { getEntry, listEntries } from '../lib/nodepress';
-import type { ListQuery } from '@nodepress-cms/client';
+import type { ListQuery } from '@kodecms/client';
 
 export const useEntry = <T,>(type: string, slug: string | undefined, locale?: string) =>
   useQuery({ queryKey: ['nodepress', type, slug, locale], queryFn: () => getEntry<T>(type, slug!, locale), enabled: !!slug });
@@ -382,7 +382,7 @@ export const useEntries = <T,>(type: string, query: ListQuery = {}) =>
 // src/hooks/useEntry.ts
 import { useEffect, useState } from 'react';
 import { getEntry } from '../lib/nodepress';
-import type { Entry } from '@nodepress-cms/client';
+import type { Entry } from '@kodecms/client';
 
 export function useEntry<T>(type: string, slug?: string) {
   const [state, setState] = useState<{ entry: Entry<T> | null; loading: boolean; error: unknown }>({ entry: null, loading: true, error: null });
@@ -494,7 +494,7 @@ For forms with a file field, use `fetch` with `FormData` as in section 9 (the cl
 
 There's no server cache in a client-rendered app: each visitor fetches fresh content (the CMS caches published reads for 30–60 seconds). With TanStack Query, `staleTime: 60_000` avoids refetching on every navigation. No webhook is needed.
 
-If the app is **pre-rendered** at build time (e.g. `vite-plugin-ssg`, React Router prerender), content changes need a rebuild: the user points a NodePress webhook at their host's deploy hook URL (Vercel/Netlify "Deploy Hooks").
+If the app is **pre-rendered** at build time (e.g. `vite-plugin-ssg`, React Router prerender), content changes need a rebuild: the user points a KodeCMS webhook at their host's deploy hook URL (Vercel/Netlify "Deploy Hooks").
 
 ## R8. Routing for CMS pages
 
@@ -511,7 +511,7 @@ The host must serve `index.html` for every path (SPA fallback): Vercel/Netlify d
 ## R9. Step-by-step checklist (do these in order)
 
 1. Ask for the CMS URL; run the discovery commands (section 4) and note content types, field keys and media hosts.
-2. `npm install @nodepress-cms/client dompurify` (+ `@tanstack/react-query` if used).
+2. `npm install @kodecms/client dompurify` (+ `@tanstack/react-query` if used).
 3. Add `VITE_NODEPRESS_URL` to `.env` and `.env.example`.
 4. Create `src/lib/nodepress.ts` (R3) and the hooks (R4).
 5. Write `src/types/nodepress.ts` with an interface per content type used (section 11).

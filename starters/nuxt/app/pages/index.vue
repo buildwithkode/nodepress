@@ -10,7 +10,7 @@ const { data } = await useFetch('/api/posts', { query: { cursor } });
 <template>
   <div v-if="data?.error" class="notice">
     <h1>Couldn't load posts</h1>
-    <p>Is NodePress running, with the content type set in <code>NODEPRESS_TYPE</code>?</p>
+    <p>Is KodeCMS running, with the content type set in <code>KODECMS_TYPE</code>?</p>
     <p class="muted">{{ data.error }}</p>
   </div>
   <template v-else>

@@ -12,7 +12,7 @@ name: Release
 # Servers then pull instead of building (scripts/install.sh, the `image:` lines
 # in docker-compose.yml).
 #
-# The same tag builds the server zips (scripts/build-bundle.sh: NodePress
+# The same tag builds the server zips (scripts/build-bundle.sh: KodeCMS
 # without Docker, for x64 and arm64), starts the x64 one on a clean runner, and
 # once the images are published creates the GitHub release with the zips.
 #

@@ -447,7 +447,7 @@ model FormFile {
 // form-submission email. Managed via GET/PUT /api/brand.
 model Setting {
   id            Int      @id @default(1)
-  brandName     String   @default("NodePress")
+  brandName     String   @default("KodeCMS")
   brandLogoUrl  String?
   brandColor    String   @default("#4f46e5")
   // Optional admin-UI theme overrides (hex). null = use the built-in theme default.
@@ -518,7 +518,7 @@ model Component {
   @@map("components")
 }
 
-// URL redirects for the site in front of NodePress (served by GET /api/redirects/resolve).
+// URL redirects for the site in front of KodeCMS (served by GET /api/redirects/resolve).
 model Redirect {
   id         Int       @id @default(autoincrement())
   from       String    @unique

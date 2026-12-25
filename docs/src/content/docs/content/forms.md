@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-Forms collect input from your site's visitors: contact forms, sign-ups, applications. You define a form's fields in the admin, your site posts submissions to a public endpoint, and NodePress validates them, stores them and runs the form's actions (email, webhook).
+Forms collect input from your site's visitors: contact forms, sign-ups, applications. You define a form's fields in the admin, your site posts submissions to a public endpoint, and KodeCMS validates them, stores them and runs the form's actions (email, webhook).
 
 Forms are separate from content types. A submission isn't an entry; it lives under the form's **Submissions**.
 
@@ -86,7 +86,7 @@ curl -X POST https://cms.example.com/api/submit/contact-us \
 { "success": true, "submissionId": 42, "message": "Your submission has been received." }
 ```
 
-`message` is the form's **Success message** from the form builder (up to 1,000 characters), or "Your submission has been received." when it has none. Show it to the visitor as it is: every successful reply carries the same message, including the ones NodePress answers without saving (a repeat of a **No duplicates** value, or a bot caught by the honeypot).
+`message` is the form's **Success message** from the form builder (up to 1,000 characters), or "Your submission has been received." when it has none. Show it to the visitor as it is: every successful reply carries the same message, including the ones KodeCMS answers without saving (a repeat of a **No duplicates** value, or a bot caught by the honeypot).
 
 Values are checked and converted against the form's fields. Keys that aren't fields of the form are dropped, and empty optional fields are stored as `null`.
 
@@ -150,7 +150,7 @@ Every form has two protections built in:
 
 ### Captcha
 
-For stronger protection, turn on **Spam Protection (Captcha)** in the form builder. Each submission must then include a captcha token, which NodePress verifies with the provider:
+For stronger protection, turn on **Spam Protection (Captcha)** in the form builder. Each submission must then include a captcha token, which KodeCMS verifies with the provider:
 
 1. Set the provider and its secret key on the server:
 

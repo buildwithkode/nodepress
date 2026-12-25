@@ -1,11 +1,11 @@
 ---
 title: Plugins
-description: Add features to NodePress with plugins, from the bundled ones to plugins installed from the directory or uploaded as a zip, and how to enable, configure and trust them.
+description: Add features to KodeCMS with plugins, from the bundled ones to plugins installed from the directory or uploaded as a zip, and how to enable, configure and trust them.
 sidebar:
   order: 1
 ---
 
-A plugin adds features to NodePress: it can react to entries being saved, change data before it's stored, reject invalid content, run background jobs and add its own API routes. Plugins run inside the NodePress server.
+A plugin adds features to KodeCMS: it can react to entries being saved, change data before it's stored, reject invalid content, run background jobs and add its own API routes. Plugins run inside the KodeCMS server.
 
 Only admins can manage plugins, on the **Plugins** page.
 
@@ -15,7 +15,7 @@ A plugin runs with full access to the server, its files and the database. Its de
 
 ## Bundled plugins
 
-These ship with NodePress and are enabled by default:
+These ship with KodeCMS and are enabled by default:
 
 | Plugin | What it does |
 |---|---|
@@ -49,7 +49,7 @@ The state is saved in the database and kept across restarts.
 The switch and the settings take effect on the instance that handled your click. Other instances read the saved state when they start, so restart them to apply the change everywhere.
 :::
 
-A plugin that can't run here stays off and can't be turned on. Its card says why: **Incompatible** (it needs a different NodePress version) or **Not running** (it failed to load).
+A plugin that can't run here stays off and can't be turned on. Its card says why: **Incompatible** (it needs a different KodeCMS version) or **Not running** (it failed to load).
 
 ## Settings
 
@@ -57,22 +57,22 @@ Plugins with settings have a **Configure** button. Change the values and click *
 
 ## Installing from the directory
 
-The **Browse** tab shows the NodePress plugin directory, a JSON list of plugins.
+The **Browse** tab shows the KodeCMS plugin directory, a JSON list of plugins.
 
 - **Install** (or **Update**) downloads the package, checks it against the directory's SHA-256 checksum, and then reviews and installs it exactly like an uploaded zip, with the same signature rules.
-- Plugins marked **Bundled** already ship with NodePress; turn them on in **Installed**.
+- Plugins marked **Bundled** already ship with KodeCMS; turn them on in **Installed**.
 - Plugins without a download link, such as paid plugins sold elsewhere, link to their homepage instead: **Get it** for paid plugins, **Learn more** for free ones.
-- **Incompatible** plugins can't be installed on this NodePress version.
+- **Incompatible** plugins can't be installed on this KodeCMS version.
 
 The server fetches the directory at most once an hour and keeps the last copy if it can't be reached. **Check again** fetches it now.
 
-By default the directory is the `plugins-registry.json` file in the NodePress repository. Point `PLUGIN_REGISTRY_URL` at your own file to show a different list, or set it to an empty value to turn the tab off. The format is on [Publishing plugins](/extending/publishing-plugins/#the-plugin-directory).
+By default the directory is the `plugins-registry.json` file in the KodeCMS repository. Point `PLUGIN_REGISTRY_URL` at your own file to show a different list, or set it to an empty value to turn the tab off. The format is on [Publishing plugins](/extending/publishing-plugins/#the-plugin-directory).
 
 ## Uploading a plugin
 
-Click **Upload plugin** and choose a plugin `.zip`. NodePress checks it **without running any of its code** and shows what installing it would do:
+Click **Upload plugin** and choose a plugin `.zip`. KodeCMS checks it **without running any of its code** and shows what installing it would do:
 
-- name, version, author and the NodePress versions it works with
+- name, version, author and the KodeCMS versions it works with
 - the permissions it asks for, with a description of each
 - whether it's signed, and by whom
 - whether this is a new install, an update, a reinstall or a downgrade
@@ -89,7 +89,7 @@ Installing, updating or deleting an uploaded plugin takes effect **after a serve
 
 Click **Restart now**. The server exits and expects a process manager to start it again: Docker, PM2, systemd or your platform's equivalent. Without one, start it yourself. With several backend instances, restart each one, for example with a rolling restart.
 
-If an uploaded plugin breaks startup, NodePress switches it off so the next start succeeds, and its card shows the error. Upload a fixed version or delete it.
+If an uploaded plugin breaks startup, KodeCMS switches it off so the next start succeeds, and its card shows the error. Upload a fixed version or delete it.
 
 ## Deleting a plugin
 
@@ -123,7 +123,7 @@ PLUGIN_UPLOADS=signed
 PLUGIN_TRUSTED_KEYS=Xq3v…base64url…,7hPa…base64url…
 ```
 
-Publishers create keys with `create-nodepress-app plugin keygen`; see [Publishing plugins](/extending/publishing-plugins/).
+Publishers create keys with `create-kodecms-app plugin keygen`; see [Publishing plugins](/extending/publishing-plugins/).
 
 ## Environment variables
 
@@ -133,7 +133,7 @@ Publishers create keys with `create-nodepress-app plugin keygen`; see [Publishin
 | `PLUGIN_TRUSTED_KEYS` | | Comma-separated Ed25519 public keys (base64url) |
 | `PLUGIN_MAX_UPLOAD_MB` | `25` | Largest package accepted |
 | `PLUGINS_DIR` | `backend/.plugins` | Where uploaded packages are unpacked |
-| `PLUGIN_REGISTRY_URL` | NodePress's `plugins-registry.json` on GitHub | The directory shown under **Browse**; empty turns it off |
+| `PLUGIN_REGISTRY_URL` | KodeCMS's `plugins-registry.json` on GitHub | The directory shown under **Browse**; empty turns it off |
 
 ## API
 

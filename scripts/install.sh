@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# NodePress one-line installer (Linux server with Docker):
+# KodeCMS one-line installer (Linux server with Docker):
 #
 #   curl -fsSL https://raw.githubusercontent.com/buildwithkode/nodepress/main/scripts/install.sh | bash
 #
@@ -20,6 +20,8 @@
 # Re-running it in an existing install directory updates to the newest release and
 # restarts; DOMAIN and ACME_EMAIL are remembered in .env, so they needn't be repeated.
 set -euo pipefail
+# KODECMS_* settings are the current names; the older NODEPRESS_* names still work (a KODECMS_ value wins).
+for _kc in $(env | sed -n 's/^KODECMS_\([A-Z0-9_]*\)=.*/\1/p'); do eval "export NODEPRESS_${_kc}=\"\${KODECMS_${_kc}}\""; done
 
 # Everything runs inside main(), called on the last line: with `curl | bash`, a
 # download cut off half-way then runs nothing instead of half a script.
@@ -59,7 +61,7 @@ if [ -n "$DOMAIN" ]; then
 fi
 
 # What to install: NODEPRESS_REF if given; otherwise the newest vX.Y.Z release (the
-# same rule as create-nodepress-app). Installs made before releases were tracked
+# same rule as create-kodecms-app). Installs made before releases were tracked
 # followed main, which may be ahead of the newest tag — they stay on main rather
 # than step back past migrations already applied.
 TRACK="$(env_value NODEPRESS_TRACK || true)"
@@ -80,8 +82,8 @@ if [ -d "$DIR/.git" ]; then
   git -C "$DIR" fetch --depth 1 origin "$REF"
   git -C "$DIR" checkout -q FETCH_HEAD
 else
-  [ -e "$DIR" ] && fail "$DIR exists and isn't a NodePress checkout — set NODEPRESS_DIR to another directory"
-  say "Downloading NodePress ($REF) into $DIR"
+  [ -e "$DIR" ] && fail "$DIR exists and isn't a KodeCMS checkout — set NODEPRESS_DIR to another directory"
+  say "Downloading KodeCMS ($REF) into $DIR"
   git clone --depth 1 --branch "$REF" "$REPO" "$DIR"
 fi
 cd "$DIR"
@@ -130,9 +132,9 @@ chmod 600 .env
 # `pull` then succeeds without fetching anything and `up` would keep the images an
 # earlier install built, so those always build. A failed pull (GHCR outage, a
 # release whose images weren't published) falls back to a build too.
-grep -qF 'nodepress-backend:${NODEPRESS_VERSION' docker-compose.yml || BUILD=1
+grep -qE 'nodepress-backend:\$\{(KODECMS|NODEPRESS)_VERSION' docker-compose.yml || BUILD=1
 if [ -z "$BUILD" ]; then
-  say "Downloading the NodePress $REF images"
+  say "Downloading the KodeCMS $REF images"
   if ! "${COMPOSE[@]}" pull backend frontend; then
     say "No prebuilt images for $REF — building them here instead"
     BUILD=1
@@ -150,7 +152,7 @@ fi
 say "Waiting for the API to come up"
 for _ in $(seq 1 60); do
   if "${COMPOSE[@]}" exec -T backend wget -qO- http://localhost:3000/api/health >/dev/null 2>&1; then
-    printf '\n\033[1;32m✔ NodePress is running at %s\033[0m\n' "$URL"
+    printf '\n\033[1;32m✔ KodeCMS is running at %s\033[0m\n' "$URL"
     printf '  Open %s/setup to create the admin account.\n' "$URL"
     [ -n "$DOMAIN" ] && printf '  The HTTPS certificate is issued on the first visit — make sure %s points at this server.\n' "$DOMAIN"
     printf '  Update later by running this installer again in %s.\n\n' "$(dirname "$PWD")"

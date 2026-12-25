@@ -1,4 +1,4 @@
-# NodePress — automatic HTTPS with Caddy (Let's Encrypt).
+# KodeCMS — automatic HTTPS with Caddy (Let's Encrypt).
 #
 #   DOMAIN=cms.example.com ACME_EMAIL=you@example.com \
 #     docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build

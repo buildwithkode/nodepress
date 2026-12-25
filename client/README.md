@@ -1,14 +1,14 @@
-# @nodepress-cms/client
+# @kodecms/client
 
-A small, typed client for the [NodePress](https://github.com/buildwithkode/nodepress) public API. No dependencies — it only needs `fetch` (Node 18+, browsers, Deno, Bun, edge runtimes).
+A small, typed client for the [KodeCMS](https://github.com/buildwithkode/nodepress) public API. No dependencies — it only needs `fetch` (Node 18+, browsers, Deno, Bun, edge runtimes).
 
 ```bash
-npm install @nodepress-cms/client
-npx nodepress generate:types   # optional: TypeScript types for your content types
+npm install @kodecms/client
+npx kodecms generate:types   # optional: TypeScript types for your content types
 ```
 
 ```ts
-import { createClient } from '@nodepress-cms/client';
+import { createClient } from '@kodecms/client';
 import type { NodePressContentTypes } from './types/nodepress';
 
 const cms = createClient<NodePressContentTypes>({ url: 'https://cms.example.com' });
@@ -63,9 +63,9 @@ frame, and clicking an element in the frame jumps to its field. `{token}` is a 1
 it expires.
 
 ```ts
-import { onPreviewUpdate, enableClickToEdit } from '@nodepress-cms/client/preview';
+import { onPreviewUpdate, enableClickToEdit } from '@kodecms/client/preview';
 
-const adminOrigin = 'https://cms.example.com'; // where the NodePress admin runs
+const adminOrigin = 'https://cms.example.com'; // where the KodeCMS admin runs
 
 // Sends `nodepress:ready`, then calls back on every edit (debounced by the editor).
 const stop = onPreviewUpdate((update) => {

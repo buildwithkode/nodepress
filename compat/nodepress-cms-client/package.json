@@ -1,0 +1,17 @@
+{
+  "name": "@nodepress-cms/client",
+  "version": "1.10.0",
+  "description": "Renamed: this package now lives at @kodecms/client. It re-exports it so existing imports keep working.",
+  "license": "MIT",
+  "author": "BuildWithKode <https://buildwithkode.com>",
+  "repository": { "type": "git", "url": "git+https://github.com/buildwithkode/nodepress.git", "directory": "compat/nodepress-cms-client" },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.mjs", "require": "./index.js" },
+    "./preview": { "types": "./preview.d.ts", "import": "./preview.mjs", "require": "./preview.js" }
+  },
+  "files": ["index.js", "index.mjs", "index.d.ts", "preview.js", "preview.mjs", "preview.d.ts", "README.md"],
+  "publishConfig": { "access": "public" },
+  "dependencies": { "@kodecms/client": "^1.10.0" }
+}

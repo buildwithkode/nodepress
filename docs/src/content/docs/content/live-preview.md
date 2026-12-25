@@ -37,20 +37,20 @@ GET /api/blog/my-draft-post/preview?token=<token>&locale=en
 
 The editor asks for a new token before the current one expires. Editors (and contributors) can also create one with `POST /api/entries/:id/preview-url`, which returns `{ "token": "…", "expiresAt": "…" }`.
 
-A typical setup is a route on your site that checks the token, switches the framework's draft or preview mode on, and keeps the token in a cookie so the page can read the draft. The Next.js starter in the NodePress repository (`starters/nextjs`) does exactly this in `app/api/draft/route.ts`, with `app/api/disable-draft/route.ts` to leave draft mode.
+A typical setup is a route on your site that checks the token, switches the framework's draft or preview mode on, and keeps the token in a cookie so the page can read the draft. The Next.js starter in the KodeCMS repository (`starters/nextjs`) does exactly this in `app/api/draft/route.ts`, with `app/api/disable-draft/route.ts` to leave draft mode.
 
 ## 3. Update the page as the editor types
 
 The editor sends the form's current values to the page in the pane with `postMessage`, a moment after each change. Install the client and listen for them:
 
 ```bash
-npm install @nodepress-cms/client
+npm install @kodecms/client
 ```
 
 ```ts
-import { onPreviewUpdate, enableClickToEdit } from '@nodepress-cms/client/preview';
+import { onPreviewUpdate, enableClickToEdit } from '@kodecms/client/preview';
 
-const adminOrigin = 'https://cms.example.com'; // where your NodePress admin runs
+const adminOrigin = 'https://cms.example.com'; // where your KodeCMS admin runs
 
 // Tells the editor the page is ready, then calls back on every edit.
 const stop = onPreviewUpdate((update) => {
